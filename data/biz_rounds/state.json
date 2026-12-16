@@ -180,9 +180,9 @@
   }
  ],
  "combine": {
-  "session": 5,
+  "session": 6,
   "phase": "대기",
-  "pair_done": 60,
+  "pair_done": 80,
   "due": [
    6,
    12,
@@ -196,7 +196,8 @@
    2,
    3,
    4,
-   5
+   5,
+   6
   ]
  }
 }
