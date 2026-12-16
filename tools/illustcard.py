@@ -238,7 +238,12 @@ def card_final(folder, key, fin):
     d = ImageDraw.Draw(c)
     y = 800
     y = center_text(d, y, fin["setup"], fit(d, fin["setup"], HEAVY, 62, W - 140), INK)
-    y = center_text(d, y, fin["punch"], fit(d, fin["punch"], PUNCH, 120, W - 140), RED)
+    if "|" in fin["punch"]:  # 두 줄 반전 문구
+        pf, plines = fit_lines(d, fin["punch"], PUNCH, 104, W - 120)
+        for line in plines:
+            y = center_text(d, y, line, pf, RED)
+    else:
+        y = center_text(d, y, fin["punch"], fit(d, fin["punch"], PUNCH, 120, W - 140), RED)
     y = center_text(d, y + 4, fin["aside"], fit(d, fin["aside"], XBODY, 38, W - 160, 26), GRAY)
     if fin.get("cta_style") == "plain":  # 알약 버튼은 AI 느낌이라는 검수 의견 → 평범한 한 줄
         if fin.get("cta"):
