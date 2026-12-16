@@ -45,7 +45,7 @@ def next_combo():
         z, m = cand[0]; sub = ""
     else:
         tot, sv = survival_rate()
-        pool = [c for c in allc if c[0] not in rest]
+        pool = [(z, m) for m in METHODS for z in ZONES if z not in rest]  # 24개 이후엔 구역이 번갈아 나오게(방법 우선 정렬)
         if s.get("force_method_change") and last_m: pool = [c for c in pool if c[1] != last_m] or pool
         n = len(used) - 24
         z, m = pool[n % len(pool)]
