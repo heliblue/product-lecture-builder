@@ -228,9 +228,9 @@
   }
  ],
  "combine": {
-  "session": 7,
+  "session": 8,
   "phase": "대기",
-  "pair_done": 100,
+  "pair_done": 120,
   "due": [
    6,
    12,
@@ -248,7 +248,8 @@
    4,
    5,
    6,
-   7
+   7,
+   8
   ]
  }
 }
