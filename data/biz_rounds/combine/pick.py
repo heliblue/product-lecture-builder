@@ -39,7 +39,8 @@ def main(sess, rnd):
             if st is None or st > 2: continue          # 거리 규칙: 같은 태그 2개 이하만
             use[a] += 1; use[b] += 1; out.append((a, b, kind, st))
     # [무작위] 모자란 상위 쌍은 무작위로 넘김. 2세션부터 2쌍은 부활전
-    allids = sorted(i for i, x in P.items() if x["자리"] == "일반")
+    # slots.csv 에 이미 빈칸 3개 이상으로 적힌 재료는 무작위에서도 뺀다(step1, 1세션 교훈: 18쌍이 빈칸으로 조합불가)
+    allids = sorted(i for i, x in P.items() if x["자리"] == "일반" and not (i in S and blanks(i) >= 3))
     kept = sorted(i for i, x in P.items() if x["자리"] == "부활전")
     need_rev = 2 if (sess >= 2 and kept) else 0
     tries = 0
