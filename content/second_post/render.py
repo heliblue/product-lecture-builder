@@ -21,14 +21,14 @@ def wrap(d, s, f, maxw):
         else: line = t
     return out + [line]
 def adband(d):
-    d.rectangle([40, 30, 600, 92], fill=INK); d.text((58, 40), "광고 | 쿠팡 파트너스 수수료 받음", font=font(BODY, 36), fill="white")
-def base(card, ad=False):
+    d.rectangle([80, 40, 640, 102], fill=INK); d.text((98, 50), "광고 | 쿠팡 파트너스 수수료 받음", font=font(BODY, 36), fill="white")
+def base(card, ad=True):
     c = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(c)
     ctext(d, 975, card["line"], fit(d, card["line"], HEAVY, 92, W - 110), INK)
     ctext(d, 1085, card["punch"], fit(d, card["punch"], HEAVY, 96, W - 110), RED)
     sf = font(BODY, 26); y = 1212
     for l in wrap(d, card["source"], sf, W - 100)[:3]: ctext(d, y, l, sf, GRAY); y += 34
-    d.text((W - 92, 34), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
+    d.text((W - 140, 50), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
     if ad: adband(d)
     return c, d
 def capsule(d, cx, cy, w, h, red_left=True, lw=6):
@@ -40,9 +40,9 @@ def capsule(d, cx, cy, w, h, red_left=True, lw=6):
         md.rectangle([a, 0, W, H], fill=0); d._image.paste(RED, mask=m)
         d.rounded_rectangle([x0, y0, x1, y1], radius=r, outline=INK, width=lw)
     for x in (a, b): d.line([x, y0 + lw, x, y1 - lw], fill=INK, width=max(3, lw - 1))
-def report(d, stamp, marks):
-    d.rectangle([240, 170, 840, 860], fill=PAPER, outline=INK, width=5)
-    for i in range(6):
+def report(d, stamp, marks, rows=6):
+    d.rectangle([240, 170, 840, 860 if rows == 6 else 480], fill=PAPER, outline=INK, width=5)
+    for i in range(rows):
         y = 290 + i * 95; d.line([400, y, 780, y], fill=INK, width=3)
         cx, cy = 340, y - 22; d.ellipse([cx - 25, cy - 25, cx + 25, cy + 25], fill="white", outline=INK, width=4)
         if marks[i] == "v": d.line([cx - 13, cy, cx - 3, cy + 12, cx + 15, cy - 12], fill=INK, width=6)
@@ -55,7 +55,7 @@ c, d = base(cards[0], ad=True); capsule(d, 540, 540, 560, 430); out.append(c)
 # 2 성적표 A
 c, d = base(cards[1]); report(d, "157원", "vvvvvv"); out.append(c)
 # 3 성적표 B
-c, d = base(cards[2]); report(d, "보통", " -   -"); out.append(c)
+c, d = base(cards[2]); report(d, "보통", "--", rows=2); out.append(c)
 # 4 막대
 c, d = base(cards[3]); sc = 560 / 950
 for gx, lab, lo, hi in [(160, "4kg", 157, 950), (600, "7kg", 314, 950)]:

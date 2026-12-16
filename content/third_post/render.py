@@ -22,14 +22,14 @@ def wrap(d, s, f, maxw):
         else: line = t
     return out + [line]
 def adband(d):
-    d.rectangle([40, 30, 600, 92], fill=INK); d.text((58, 40), "광고 | 쿠팡 파트너스 수수료 받음", font=font(BODY, 36), fill="white")
+    d.rectangle([80, 40, 640, 102], fill=INK); d.text((98, 50), "광고 | 쿠팡 파트너스 수수료 받음", font=font(BODY, 36), fill="white")
 def base(card, ad=False):
     c = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(c)
     ctext(d, 975, card["line"], fit(d, card["line"], HEAVY, 92, W - 110), INK)
     ctext(d, 1085, card["punch"], fit(d, card["punch"], HEAVY, 96, W - 110), RED)
     sf = font(BODY, 26); y = 1212
     for l in wrap(d, card["source"], sf, W - 100)[:3]: ctext(d, y, l, sf, GRAY); y += 34
-    d.text((W - 92, 34), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
+    d.text((W - 140, 50), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
     if ad: adband(d)
     return c, d
 def capsule(d, cx, cy, w, h, red_left=True, lw=6):
