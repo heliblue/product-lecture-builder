@@ -1,10 +1,15 @@
 {
+ "first_start": "2026-12-16 22:24",
+ "active_min": 0,
+ "session_start": "2026-12-16 22:24",
  "round": 0,
+ "phase": "대기",
  "patterns": [],
  "champions": [],
  "zero_streak": 0,
  "used_combos": [],
+ "pause_log": [],
+ "next_id": 1,
  "rest_zones": {},
- "force_method_change": false,
- "next_id": 1
+ "counted_until": "2026-12-16 22:24"
 }
