@@ -1,0 +1,646 @@
+{
+ "round": 14,
+ "zone": 2,
+ "method": "M2",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "AI",
+   "track": "A",
+   "topic": "갤럭시 '데이터 경고·한도' 설정으로 초과요금 막기",
+   "myth": "데이터 초과는 문자 오면 그때 끄면 된다",
+   "fact": "SKT 안내 기준 LTE 기본 제공량 초과분은 0.5KB당 0.011원(1MB 약 22.5원, 환산은 직접 계산). 폰 설정에서 월 한도를 걸면 그 지점에서 모바일 데이터가 끊긴다",
+   "action": "설정>연결>데이터 사용>청구 주기 및 데이터 경고에서 한도 입력",
+   "benefit": "초과 1GB 시 약 2.3만 원(0.011원/0.5KB 환산, 제한 속도 없는 요금제만)",
+   "hook": "데이터 1GB에 2만 원",
+   "hook_type": "손실형",
+   "target": "속도 제한(QoS) 없는 요금제·일부 알뜰폰 사용자",
+   "urls": [
+    "https://m.tworld.co.kr/customer/svc-info/service/detail?code=C00032",
+    "https://www.moyoplan.com/community/questions/7b44debc/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%B4%88%EA%B3%BC%ED%95%98%EB%A9%B4-%EC%9A%94%EA%B8%88-%EC%96%BC%EB%A7%88%EB%82%98-%EB%82%98%EC%98%A4%EB%82%98%EC%9A%94"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    1,
+    0,
+    2,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G3",
+   "reason": "초과요금 나는 요금제 쓰는 사람만 해당",
+   "memo": "[재심 Q4] 9점 이상 탈락작 25개를 한 줄 테스트로 돌리면 '꼭 필요하고'(G3=1)와 '바로 이득' 금액(G6) 칸이 가장 자주 빈다. 10점에 가장 가까운 조합: G1·G4·G5=2인 앱 기본값(구역 5·6) + 공식 할인율(정부 20%처럼 G6=2). 기기 설정(구역 2)은 원 단위 출처가 없어 G6가 안 채워짐. 이 행의 숫자는 SKT 원문 1곳 + 모요 22.53원/MB가 서로 맞음. 요금제 유형을 '속도 제한 없는 알뜰폰'으로 좁히면 A1로 떨어짐"
+  },
+  {
+   "tmp": "c02",
+   "origin": "AI",
+   "track": "A",
+   "topic": "아이폰 '저데이터 모드' 켜기",
+   "myth": "데이터는 영상 볼 때만 줄어든다",
+   "fact": "저데이터 모드는 백그라운드 데이터 사용을 줄이는 iOS 기능이다. 절감량을 밝힌 애플 공식 수치는 찾지 못함",
+   "action": "설정>셀룰러>셀룰러 데이터 옵션>데이터 모드>저데이터 모드",
+   "benefit": "숫자 없음",
+   "hook": "설정에 숨은 데이터 절약",
+   "hook_type": "비밀형",
+   "target": "아이폰 사용자(iOS 13 이상)",
+   "urls": [
+    "https://www.itworld.co.kr/article/3552672/%EC%95%84%EC%9D%B4%ED%8F%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%82%AC%EC%9A%A9%EB%9F%89%EC%9D%84-%EC%A4%84%EC%9D%B4%EB%8A%94-7%EA%B0%80%EC%A7%80-%EB%B0%A9%EB%B2%95.html"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "절감량 공식 숫자 없음",
+   "memo": "R2 'Wi-Fi 지원 끄기'·'사진 앱 셀룰러'와 묶으면 '아이폰 데이터 3종' 한 편으로 쓸 수는 있음"
+  },
+  {
+   "tmp": "c03",
+   "origin": "AI",
+   "track": "A",
+   "topic": "넷플릭스 모바일 데이터 '자동'을 '데이터 절약'으로",
+   "myth": "넷플릭스는 어떤 화질이든 데이터가 비슷하다",
+   "fact": "넷플릭스 공식 도움말: 저화질 시간당 최대 0.3GB, 중간 화질 최대 0.7GB. 자동은 1GB당 약 4시간",
+   "action": "앱>마이 Netflix>앱 설정>모바일 데이터 사용량",
+   "benefit": "시간당 최대 0.7GB→0.3GB(공식). 원 환산은 출처 없음",
+   "hook": "1시간에 0.4GB 덜 쓴다",
+   "hook_type": "비밀형",
+   "target": "모바일 데이터로 넷플릭스 보는 무제한 아닌 요금제 사용자",
+   "urls": [
+    "https://help.netflix.com/ko/node/87"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "GB만 있고 원 환산 출처 없음",
+   "memo": "기기가 아니라 앱 설정이라 구역2와 조금 어긋남. R2 넷플릭스 자동재생과는 다른 메뉴. 데이터 쿠폰 가격이 원문으로 잡히면 G6 1 가능"
+  },
+  {
+   "tmp": "c04",
+   "origin": "AI",
+   "track": "A",
+   "topic": "유튜브 화질 기본 '자동'을 모바일에서 '데이터 절약'으로",
+   "myth": "유튜브 화질은 영상마다 바꿔야 한다",
+   "fact": "앱 설정에서 모바일 데이터 화질을 데이터 절약으로 고정할 수 있다(블로그 안내). 절감량 공식 수치는 못 찾음",
+   "action": "프로필>설정>동영상 화질 환경설정>모바일 네트워크>데이터 절약",
+   "benefit": "숫자 없음",
+   "hook": "유튜브 화질 기본값의 비밀",
+   "hook_type": "비밀형",
+   "target": "모바일 데이터로 유튜브 보는 사람",
+   "urls": [
+    "https://www.wikitree.co.kr/articles/1153624",
+    "https://extrememanual.net/60018"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "절감량 공식 숫자 없음",
+   "memo": "유튜브 공식 고객센터 화질별 데이터량을 찾으면 c03처럼 GB는 채울 수 있음"
+  },
+  {
+   "tmp": "c05",
+   "origin": "AI",
+   "track": "A",
+   "topic": "삼성 냉장고 SmartThings 'AI 절약 모드' 켜기",
+   "myth": "냉장고 전기는 설정으로 못 줄인다",
+   "fact": "삼성 제품 페이지: AI 절약 모드 1단계 최대 12~15%, 2단계 최대 20~25% 절감. 모델·사용 환경에 따라 다르고 SmartThings에서만 지원",
+   "action": "SmartThings>에너지>월간 목표 사용량 '최대 절약'",
+   "benefit": "최대 25%(제조사 표기, 원 환산 출처 없음)",
+   "hook": "냉장고 전기 최대 25%",
+   "hook_type": "잭팟형",
+   "target": "Wi-Fi 연결되는 삼성 냉장고 보유자",
+   "urls": [
+    "https://www.samsung.com/sec/refrigerators/french-door-rm80f91h1w-d2c/RM80F91H1W/",
+    "https://news.samsung.com/kr/삼성전자-스마트싱스-ai-절약모드로-에너지-소비"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "dup": true,
+   "dup_of": "T-0031 삼성 TV 'AI 절약 모드'(같은 기능, 다른 기기)",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "R2 TV AI 절약과 같은 기능",
+   "memo": "'최대' 수치라 훅에 쓰면 과장 위험. 앱 가입·연동 필요해 G4 1, 절감액은 월 청구서에서나 확인"
+  },
+  {
+   "tmp": "c06",
+   "origin": "AI",
+   "track": "A",
+   "topic": "삼성 세탁기 AI 절약 모드 켜기",
+   "myth": "세탁 전기는 코스로만 줄인다",
+   "fact": "삼성 뉴스룸(2025.12): SmartThings AI 절약모드로 고효율 세탁기 에너지 사용량 약 30% 절감 실증",
+   "action": "SmartThings 에너지에서 AI 절약 모드 켜기",
+   "benefit": "약 30%(제조사 실증, 원 환산 출처 없음)",
+   "hook": "세탁기 전기 30% 덜",
+   "hook_type": "잭팟형",
+   "target": "SmartThings 연결되는 삼성 세탁기 보유자",
+   "urls": [
+    "https://news.samsung.com/kr/삼성전자-스마트싱스-ai-절약모드로-에너지-소비"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "dup": true,
+   "dup_of": "T-0031 삼성 TV 'AI 절약 모드'(같은 기능)",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "AI 절약 모드 소재 중복",
+   "memo": "제조사 자체 실증이라 반대 근거 필요. 1회 세탁 전기요금이 원문으로 나와야 G6 판단 가능"
+  },
+  {
+   "tmp": "c07",
+   "origin": "AI",
+   "track": "A",
+   "topic": "LG 세탁기 자동세제 투입량 기본값 한 단계 내리기",
+   "myth": "자동세제는 알아서 딱 맞게 넣는다",
+   "fact": "LG 안내: 4~6kg 기준 기본 세제 60ml, 3단계 조절 가능, 코스별로 저장. 과다 투입하면 거품이 많아짐",
+   "action": "설정창>자동세제>투입량 '적게'",
+   "benefit": "숫자 없음(ml는 있으나 원 환산 출처 없음)",
+   "hook": "자동세제, 기본값이 60ml",
+   "hook_type": "비밀형",
+   "target": "자동세제 투입 기능 있는 LG 세탁기 보유자",
+   "urls": [
+    "https://www.lge.co.kr/support/solutions-20154609587232",
+    "https://www.lge.co.kr/story/user-guide/washing-machine-auto-dosing"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "세제 절약은 몇 주 뒤에야 체감",
+   "memo": "세척력이 떨어질 수 있다는 반대 근거 있음. 세제 1L 가격 × 30ml로 1회 단가를 잡으면 G6 1 가능성"
+  },
+  {
+   "tmp": "c08",
+   "origin": "AI",
+   "track": "A",
+   "topic": "갤럭시 AOD(항상 켜진 화면) 끄기",
+   "myth": "AOD는 배터리를 많이 먹는다",
+   "fact": "삼성 뉴스룸(S7 시절): 시간당 1% 미만. TechSpot 측정 시간당 약 0.6%. 최신 기종 공식 수치는 없음",
+   "action": "설정>잠금화면>Always On Display 끄기",
+   "benefit": "시간당 1% 미만(2016 공식)",
+   "hook": "AOD, 한 시간에 1%도 안 써",
+   "hook_type": "비밀형",
+   "target": "갤럭시 사용자",
+   "urls": [
+    "https://news.samsung.com/global/in-depth-look-keeping-you-always-on-track-the-always-on-display-of-the-galaxy-s7-and-galaxy-s7-ed",
+    "https://www.techspot.com/news/64162-tested-galaxy-s7-always-display-consumes-little-battery.html"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "절약 폭 작고 원·분으로 못 씀",
+   "memo": "반전 각도('꺼도 거의 안 아껴진다')는 통념 깨기로 괜찮지만 이득이 없는 주제라 구역2 목적과 반대"
+  },
+  {
+   "tmp": "c09",
+   "origin": "AI",
+   "track": "A",
+   "topic": "갤럭시 '꺼진 화면에서 지문 인식' 끄기",
+   "myth": "지문 센서는 화면 꺼지면 같이 꺼진다",
+   "fact": "커뮤니티 글이 끄면 배터리 20~30% 더 간다고 주장. 공식 근거 없음",
+   "action": "설정>보안>생체 인식>지문>화면 꺼짐 시 지문 인식 끄기",
+   "benefit": "숫자 없음(20~30%는 출처 없는 주장)",
+   "hook": "지문 센서가 몰래 켜져 있다",
+   "hook_type": "비밀형",
+   "target": "화면 내장 지문 센서 갤럭시",
+   "urls": [
+    "https://gall.dcinside.com/healthflow/5795"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "수치가 커뮤니티 주장뿐",
+   "memo": "20~30%는 쓰면 안 됨(규칙 8). 삼성 공식 배터리 최적화 페이지에 항목이 있는지 확인 필요"
+  },
+  {
+   "tmp": "c10",
+   "origin": "AI",
+   "track": "A",
+   "topic": "차 주행모드 NORMAL 기본값을 ECO로",
+   "myth": "에코 모드는 차가 힘이 없어질 뿐이다",
+   "fact": "현대 취급설명서: ECO는 엔진·변속기 제어로 연비를 높이며 효과는 운전 습관에 따라 다름. 차종에 따라 시동 끄면 NORMAL로 돌아감. % 수치는 없음",
+   "action": "주행모드 버튼 1번(또는 설정에서 유지 선택)",
+   "benefit": "숫자 없음",
+   "hook": "시동 걸면 다시 NORMAL",
+   "hook_type": "비밀형",
+   "target": "주행모드 버튼 있는 차 운전자",
+   "urls": [
+    "https://ownersmanual.hyundai.com/full_webhelp/GN7/2026/ko_KR/id2581f1d0ebb.html",
+    "https://ownersmanual.kia.com/docview/webhelp/doc/422736ae-f220-4884-ad42-ec321a761e1b/topics/chapter4_9_1.html"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "제조사도 연비 개선율 안 밝힘",
+   "memo": "계기판 평균연비로 당일 비교는 되지만 사람마다 달라 훅 숫자를 못 씀"
+  },
+  {
+   "tmp": "c11",
+   "origin": "AI",
+   "track": "A",
+   "topic": "ISG(정차 시 시동 꺼짐) 습관적으로 끄지 않기",
+   "myth": "ISG는 배터리·시동모터를 망가뜨린다",
+   "fact": "현대·기아 취급설명서에 ISG 작동 조건만 있고 연비 개선율 공식 수치는 못 찾음",
+   "action": "시동 후 ISG OFF 버튼 누르지 않기",
+   "benefit": "숫자 없음",
+   "hook": "이 버튼 습관처럼 누르지 마",
+   "hook_type": "금지형",
+   "target": "ISG 장착 내연기관차 운전자",
+   "urls": [
+    "https://ownersmanual.hyundai.com/full_webhelp/NX4/2026/en_US/id29684c9bcdf.html",
+    "https://www.autoview.co.kr/ko-kr/articles/42369"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "연비 개선율 출처 없음",
+   "memo": "ISG가 배터리 수명에 주는 영향이 반대 근거로 있어 A3 위험. 숫자를 찾아도 논쟁형"
+  },
+  {
+   "tmp": "c12",
+   "origin": "AI",
+   "track": "A",
+   "topic": "겨울엔 A/C 버튼 기본 켜짐 끄기(김서림 없을 때)",
+   "myth": "A/C는 여름에만 켜진다",
+   "fact": "자동 공조에서 A/C가 같이 켜지는 차종이 있다. 겨울철 연료 영향 공식 수치는 못 찾음",
+   "action": "공조 패널 A/C 버튼 1번",
+   "benefit": "숫자 없음",
+   "hook": "겨울에도 에어컨 도는 중",
+   "hook_type": "손실형",
+   "target": "자동 공조 차량 운전자",
+   "urls": [
+    "https://ownersmanual.hyundai.com/full_webhelp/LX2/2024/ko_KR/id2234D0W0V5Z.html"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": true,
+   "dup_of": "[즉각혜택1회차] 김서림 제거 = 앞유리 버튼(A/C+외기 자동), [채널r3] 겨울 앞유리 김서림 A/C",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "김서림 A/C 주제와 정면 충돌",
+   "memo": "김서림 편과 메시지가 반대(A/C 켜라 vs 꺼라)라 같이 내면 혼란"
+  },
+  {
+   "tmp": "c13",
+   "origin": "AI",
+   "track": "A",
+   "topic": "아이폰 '백그라운드 앱 새로고침' 끄기",
+   "myth": "앱은 닫으면 데이터를 안 쓴다",
+   "fact": "백그라운드 새로고침은 기본 켜짐이며 데이터·배터리를 쓴다(블로그 안내). 절감량 공식 수치 없음",
+   "action": "설정>일반>백그라운드 앱 새로고침>끔 또는 Wi-Fi",
+   "benefit": "숫자 없음",
+   "hook": "닫은 앱이 데이터 쓰는 중",
+   "hook_type": "손실형",
+   "target": "아이폰 사용자",
+   "urls": [
+    "https://thebitjoy.com/ko/blogs/blog/how-to-save-data-on-iphone-essential-tips"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "절감량 숫자 없고 흔한 팁",
+   "memo": "메신저 알림이 늦어지는 부작용이 반대 근거"
+  },
+  {
+   "tmp": "c14",
+   "origin": "AI",
+   "track": "A",
+   "topic": "아이폰 사진 'iPhone 저장 공간 최적화' 켜기",
+   "myth": "폰 용량이 차면 사진을 지워야 한다",
+   "fact": "iCloud 사진 사용 시 원본은 iCloud에 두고 폰에는 작은 사본만 남기는 옵션. 확보 용량은 사람마다 다름",
+   "action": "설정>사진>iPhone 저장 공간 최적화",
+   "benefit": "숫자 없음(GB는 개인마다 다르고 원 환산 불가)",
+   "hook": "사진 안 지우고 용량 확보",
+   "hook_type": "비밀형",
+   "target": "iCloud 사진을 켠 아이폰 사용자",
+   "urls": [
+    "https://www.airalo.com/ko/help/using-managing-esims/ZSEEHBT5HW6F/how-can-i-save-data-usage-on-my-ios-device/94M5TCQC4WR1"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "혜택이 GB라 원·분으로 못 씀",
+   "memo": "iCloud 유료 저장 공간 가입자만 실질 효과. T-0055(iCloud 요금제 내리기)와 같이 묶을 여지"
+  },
+  {
+   "tmp": "c15",
+   "origin": "AI",
+   "track": "A",
+   "topic": "갤럭시 'Wi-Fi 약할 때 모바일 데이터로 전환' 끄기",
+   "myth": "와이파이 잡혀 있으면 데이터는 0이다",
+   "fact": "Wi-Fi가 약하면 자동으로 모바일 데이터를 쓰는 옵션. 사용량 공식 수치 없음",
+   "action": "설정>연결>Wi-Fi>인텔리전트 Wi-Fi>모바일 데이터로 전환 끄기",
+   "benefit": "숫자 없음",
+   "hook": "와이파이인데 데이터 새는 중",
+   "hook_type": "손실형",
+   "target": "갤럭시 사용자",
+   "urls": [
+    "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EA%B0%81%EC%A2%85-%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%A0%88%EC%95%BD-%ED%8C%81-%EB%AA%A8%EC%9D%8C/td-p/24630028"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": true,
+   "dup_of": "T-0033 아이폰 'Wi-Fi 지원' 끄기(같은 기능의 갤럭시판)",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "R2 Wi-Fi 지원 끄기의 갤럭시판",
+   "memo": ""
+  },
+  {
+   "tmp": "c16",
+   "origin": "AI",
+   "track": "A",
+   "topic": "보일러 '반복 예약' 기능 켜기(외출 대신)",
+   "myth": "나갈 땐 끄거나 외출 모드가 제일 싸다",
+   "fact": "외출 모드 작동은 제조사마다 다르다(나비엔 동파 방지, 린나이 4시간마다 10분, 귀뚜라미 8도 유지). 예약 난방 절감률 공식 수치 없음",
+   "action": "온도조절기 예약 버튼으로 간격 설정",
+   "benefit": "숫자 없음",
+   "hook": "외출 버튼보다 예약 버튼",
+   "hook_type": "비밀형",
+   "target": "가스보일러 가구(겨울)",
+   "urls": [
+    "https://mobile.newsis.com/view/NISX20251031_0003385808",
+    "https://ohou.se/advices/10205"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": true,
+   "dup_of": "T-0040 짧은 외출엔 보일러 외출 모드가 손해, [즉각혜택2회차] 보일러 '외출' 버튼",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "보일러 외출·예약 소재 이미 다룸",
+   "memo": "제조사별 외출 모드 차이는 새 정보지만 절감 숫자가 없음"
+  },
+  {
+   "tmp": "c17",
+   "origin": "AI",
+   "track": "A",
+   "topic": "갤럭시 '절전 모드' 켜면 남은 사용시간이 바로 뜬다",
+   "myth": "절전 모드는 배터리 10% 남았을 때만 쓰는 것",
+   "fact": "절전 모드를 켜면 예상 남은 사용시간이 설정 화면에 바로 보인다. 늘어나는 시간은 기종·사용 패턴마다 달라 공식 고정 수치 없음",
+   "action": "빠른 설정창에서 절전 모드 1번 터치",
+   "benefit": "숫자 없음(화면 표시는 개인마다 다름)",
+   "hook": "버튼 하나로 몇 시간 더",
+   "hook_type": "잭팟형",
+   "target": "갤럭시 사용자",
+   "urls": [
+    "https://www.samsung.com/sec/support/galaxy-battery/optimization"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "늘어나는 시간 공식 숫자 없음",
+   "memo": "G6만 빼면 10점. 배터리 시간은 개인 시간이 아니라서 '하루 10분' 기준에 맞추기 어려움. 삼성 지원 페이지에 기종별 연장 시간이 있으면 재심 가치 있음(원문 미확인)"
+  },
+  {
+   "tmp": "c18",
+   "origin": "AI",
+   "track": "A",
+   "topic": "TV '화면 끄기(소리만)'로 음악·라디오 듣기",
+   "myth": "TV로 소리만 들어도 화면 전기는 그대로 쓴다",
+   "fact": "TV 절전 메뉴에 화면만 끄는 기능이 있는 모델이 있다. 절감 수치 공식 자료는 못 찾음",
+   "action": "설정>일반>전원 및 에너지 절약>화면 끄기",
+   "benefit": "숫자 없음",
+   "hook": "TV 화면만 끄는 버튼",
+   "hook_type": "비밀형",
+   "target": "TV로 음악·라디오 듣는 소수",
+   "urls": [
+    "https://www.samsung.com/latin_en/support/apps-services/energy-saving/?r=true"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G3",
+   "reason": "소리만 듣는 사람이 적음",
+   "memo": "R2 TV 항목들과 다른 메뉴지만 대상이 좁음"
+  },
+  {
+   "tmp": "c19",
+   "origin": "AI",
+   "track": "A",
+   "topic": "공유기 2.4GHz·5GHz 이름 나눠 5GHz에 붙기",
+   "myth": "와이파이는 신호 막대가 많으면 빠르다",
+   "fact": "듀얼밴드 공유기는 대역을 나눠 쓸 수 있다. 속도 차이는 환경마다 달라 공식 고정 수치 없음",
+   "action": "공유기 관리 페이지에서 SSID 분리",
+   "benefit": "숫자 없음",
+   "hook": "공유기 설정에 숨은 속도",
+   "hook_type": "비밀형",
+   "target": "듀얼밴드 공유기 가구",
+   "urls": [
+    "https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EA%B0%81%EC%A2%85-%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%A0%88%EC%95%BD-%ED%8C%81-%EB%AA%A8%EC%9D%8C/td-p/24630028"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    0,
+    1,
+    1,
+    0,
+    2,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G1",
+   "reason": "용어 많고 관리자 페이지 진입 필요",
+   "memo": "속도 측정 앱으로 당일 확인은 됨. R2 공유기 관리자 비번과 진입 경로가 같아 한 편으로 묶을 여지"
+  },
+  {
+   "tmp": "c20",
+   "origin": "AI",
+   "track": "A",
+   "topic": "냉장고 자동 제빙 안 쓰면 끄기",
+   "myth": "얼음 안 꺼내면 제빙기는 쉬고 있다",
+   "fact": "제빙 기능을 끌 수 있는 모델이 있다. 전력 절감 공식 수치는 못 찾음",
+   "action": "냉장고 패널 또는 앱에서 제빙 끄기",
+   "benefit": "숫자 없음",
+   "hook": "안 쓰는 제빙기 끄기",
+   "hook_type": "손실형",
+   "target": "자동 제빙 냉장고 보유자",
+   "urls": [
+    "https://www.samsung.com/sec/sustainability/popup/popup_doc/AYTH4ckaAagAIyB3/"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "전기 절감 체감 불가",
+   "memo": "[learned] 1) 구역2×M2는 제조사가 %만 밝히고 원은 안 밝혀 G6가 막힘 2) 원 출처가 있는 기본값은 통신 요금(c01) 쪽뿐인데 대상이 좁음 3) 10점에 가장 가까운 조합: 화면에 바로 뜨는 기기 버튼(c17, 9점) + 공식 원 단가. 다음엔 한전·가스공사 원문 단가와 연결할 수 있는 설정부터 찾을 것"
+  }
+ ],
+ "attack": [],
+ "review": {
+  "md": "## full_review (R12까지, 2026-12-16)\n- 대상: 트랙A 생존확정은 0개다. T-0088은 이미 재심강등(9점), T-0011은 반박탈락(7점), T-0067은 트랙B 1차통과라 생존 수에 들어가지 않는다. 이번 라운드 후보와 반박 결과도 비어 있어서 새로 강등할 ID가 없다\n- Q1 물러짐: R10~R12 평균은 6.30점(4.45/6.55/7.90, 60개)으로 R7~R9의 6.17점(6.55/6.25/5.70, 60개)보다 0.13점 높다. 이유: R12(구역6×M2 설정 바꾸기)에서 G4가 1.70, G5가 1.80으로 오른 것은 설정 변경 소재라 생긴 일이다. G6은 0.45로 낮은 채다. 1점씩 깎아도 최고점이 9점에서 8점이 될 뿐이라 판정은 바뀌지 않는다\n- Q1 반대 근거: R12의 G3 평균 1.05는 16:45 결정메모(G3 해석 명시) 이후 값이다. 해석이 바뀐 탓인지 소재 탓인지 장부만으로는 가릴 수 없다\n- Q2 쏠림: 생존작이 0개라 쉬게 할 구역이 없다\n- Q3 훅=본문: 검사할 생존작이 없다. T-0067 훅은 17자라 15자 한도를 넘는다. 이 문제는 지난 점검에서 이미 지적됐다\n- Q4 한 줄 테스트: R11~R12의 9점작 9개는 모두 '바로 이득' 칸(G6, 숫자)이나 '잘 모르고' 칸(중복)을 못 채웠다\n- Q5 형식적 사유: 최근 사유문장 20개는 모두 서로 다른 문장이라 통과다. 다만 사유코드는 D-G6 11개, D-DUP 5개로 쏠려 있다\n- 숫자: 모두 events.csv와 ideas.csv에서 계산했다. 새로 쓴 외부 수치는 없다",
+  "demote": [],
+  "rest_zones": [],
+  "learned": [
+   "R12(구역6×M2)는 평균 7.90점으로 가장 높았지만 생존작은 0개다. 설정 변경 소재는 G1·G4·G5를 쉽게 채우는 대신 G6(혜택 숫자) 평균이 0.45점에 그쳐 9점에서 멈춘다",
+   "R11~R12의 9점작 9개 중 4개는 중복, 4개는 G6 탈락이다. 다음 묶음에서는 처음부터 '1회 금액 또는 하루 절약 분'이 출처로 확인되는 소재만 후보로 올려야 한다",
+   "직전 3라운드 대비 평균이 0.13점 올랐지만, 생존작이 0개면 1점 감점을 해도 판정이 바뀌지 않는다. Q1은 관문별 평균을 따로 비교해야 무엇이 물러졌는지 보인다(이번에는 G4·G5만 올랐다)"
+  ]
+ }
+}
