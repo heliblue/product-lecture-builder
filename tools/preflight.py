@@ -72,7 +72,8 @@ def check(path):
     prompts = [s["cover"]["image_prompt"], s["final"]["image_prompt"]]
     if s.get("image_mode") != "minimal":  # minimal이면 항목 그림을 안 쓰므로 표지·마지막만 본다
         prompts += [it["image_prompt"] for it in s["items"]]
-    bad = [i for i, p in enumerate(prompts) if not re.search(r"no text|no letters", p, re.I) or "no logos" not in p.lower()]
+    bad = [i for i, p in enumerate(prompts) if not re.search(r"no text|no letters", p, re.I) or "no logos" not in p.lower()
+           or re.search(r"photo ?realistic|realistic photo|photograph", p, re.I)]  # 실사풍이면 공정위 '가상인물' 표시·인스타 AI 라벨 대상
     res.append((not bad, "프롬프트 글자·로고 금지", "모두 있음" if not bad else f"{len(bad)}개 프롬프트에 빠짐"))
 
     md = [f"# 게시 전 점검: {s.get('title', path.parent.name)}", "",
@@ -84,6 +85,8 @@ def check(path):
            "- [ ] 실사처럼 보이는 AI 이미지면 인스타 'AI 정보' 라벨 켜기(만화풍은 대상이 아닐 수 있음)",
            "- [ ] 실존 인물·브랜드 로고·다른 작가 캐릭터가 그림에 없는지",
            "- [ ] 링크는 프로필 링크 모음에(본문 링크는 클릭 안 됨)",
+           "- [ ] 캐릭터가 '써 봤더니 좋더라' 같은 실제 사용 후기처럼 말하지 않는지(가상 캐릭터의 체험담은 부당 광고 소지)",
+           "- [ ] 그림이 실사풍이 아닌지(실사풍이면 공정위 '가상인물' 표시 + 인스타 'AI 정보' 라벨 필요)",
            "- [ ] 장마다 펀치 줄이 뜻 중간에서 꺾이지 않는지(꺾이면 원고에 '|'로 줄바꿈 위치 지정)"]
     if s.get("affiliate"):
         md += ["- [ ] 단가표 순위는 단가로만 정했는지(수수료 높은 상품으로 순위를 바꾸지 않음)"]

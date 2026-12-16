@@ -287,6 +287,11 @@ def render(script_path):
     if s.get("affiliate"):
         disclose(pages[0])
         disclose(pages[-1])
+    if s.get("character_note"):  # 가상 캐릭터 고지(자발적). 표지 위쪽 가운데에 작게
+        d0 = ImageDraw.Draw(pages[0])
+        ft = f(BODY, 24)
+        note = clean(s["character_note"])
+        d0.text(((W - text_w(d0, note, ft)) // 2, 18), note, font=ft, fill=(120, 120, 120))
     for k, p in enumerate(pages, 1):
         p.save(out / f"{k:02d}.png")
 
