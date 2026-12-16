@@ -6,7 +6,7 @@ C = os.path.dirname(os.path.abspath(__file__))
 def rows(p): return list(csv.DictReader(open(p, encoding="utf-8-sig"))) if os.path.exists(p) else []
 # 운영자 개인 아이디어(발수코팅·집중력 패치·넛지)에서 나온 교배는 풀에서 뺀다(v2 <operator>).
 OPER = re.compile(r"운영자 ?:?(발수|집중력|P1)|^운영자 넛지$|^e1, 운영자 넛지$")
-GR = {"S": 5, "A": 4, "B": 3, "C": 2, "D": 1}
+GR = {"S": 5, "A": 4, "B": 3, "C": 2, "D": 1, "보류": 0}
 def pool():
     ev = {}
     for e in rows(f"{D}/events.csv"):
