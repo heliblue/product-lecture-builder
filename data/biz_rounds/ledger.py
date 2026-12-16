@@ -118,7 +118,7 @@ def stats():
         if e["이벤트"] in ("1차통과", "1차탈락") and e["G1"]: first[e["ID"]] = e
     L += ["", "## 3. 관문별 평균(1차 채점), 등급별 개수"]
     if first: L.append(" / ".join(f"G{k} {sum(int(e[f'G{k}']) for e in first.values())/len(first):.2f}" for k in range(1, 7)))
-    gc = collections.Counter(grade_now().values()); L.append("등급: " + " / ".join(f"{k} {gc.get(k, 0)}" for k in "SABCD"))
+    gc = collections.Counter(grade_now().values()); L.append("등급: " + " / ".join(f"{k} {gc.get(k, 0)}" for k in ["S","A","B","C","D","보류"]))
     L += ["", "## 4. 이번 묶음에서 배운 것"] + [f"- {x}" for x in s.get("learned", [])[:3]]
     open(P("stats.md"), "w").write("\n".join(L) + "\n"); print("\n".join(L[:12]))
 KR_DOM = ("kmong.com","naver.com","daum.net","11st.co.kr","soomgo.com","tossplace.com","glasswallet.com","ajd.co.kr","bizforms.co.kr",
@@ -147,7 +147,7 @@ def src(rnd=None):
         out[k] = {"URL(고유)": n, "해외": ov, "국내": kr, "해외비율": round(ov / n, 2) if n else 0, "크몽": km, "통과": ok}
     if rnd: out = {rnd: out.get(rnd)}
     print(json.dumps(out, ensure_ascii=False))
-CODE = {"D-G1":"아픔 없음","D-G2":"이미 있음","D-G3":"10배 아님","D-G4":"혼자 못 함","D-G5":"고객 경로 없음","D-G6":"돈 안 됨",
+CODE = {"H-NOEV":"근거 부족(보류)","D-G1":"아픔 없음","D-G2":"이미 있음","D-G3":"10배 아님","D-G4":"혼자 못 함","D-G5":"고객 경로 없음","D-G6":"돈 안 됨",
         "D-A1":"재검색서 발견","D-A2":"삼켜짐","D-A3":"법·규제","D-A4":"산식 붕괴","D-A5":"시간 초과","D-DUP":"중복","D-EXC":"제외"}
 def grade_reason(e):
     g = [int(e[f"G{i}"]) if e.get(f"G{i}", "").strip() else None for i in range(1, 7)]
@@ -197,7 +197,7 @@ def xlsx(out=None):
         gd = collections.Counter(e.get("등급", "") for e in es)
         keep = sum(1 for e in es if e and not e.get("사유코드", "").startswith("D-"))
         w3.append([k, L[0]["구역"], L[0]["방법"], len(L), keep, len(L) - keep, max(tots) if tots else None,
-                   " ".join(f"{g}{gd[g]}" for g in "SABCD" if gd[g]), sum(1 for r in L if r["ID"] in picks)])
+                   " ".join(f"{g}{gd[g]}" for g in ["S","A","B","C","D","보류"] if gd[g]), sum(1 for r in L if r["ID"] in picks)])
     w4 = wb.create_sheet("사유코드·등급 기준"); w4.append(["코드","뜻"])
     for k, v in CODE.items(): w4.append([k, v])
     for k, v in [("S","합계 11~12 + 반박 통과 + 챔피언"),("A","합계 10 이상 + 반박 통과"),("B","합계 8~9 또는 반박에서 1관문만 깎여 탈락"),("C","합계 6~7"),("D","합계 5 이하, 0점 관문 2개 이상, 중복, 제외")]: w4.append([k, v])
