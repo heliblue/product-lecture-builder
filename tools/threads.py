@@ -27,9 +27,9 @@ def build(s):
     if s.get("affiliate"):
         head.append(f"[광고] {DISCLOSURE}")
     head.append(f"{cv['line1']}")
-    head.append(f"{cv['punch']}.")
+    head.append(f"{cv['punch'].replace('|', ' ')}.")
     body = [f"{it['n']}. {it['setup']}" for it in s["items"]]
-    tail = [f"{fin['setup']} {fin['punch']}", fin["aside"]]
+    tail = [f"{fin['setup']} {fin['punch'].replace('|', ' ')}", fin["aside"]]
     question = s.get("threads_question") or "여기서 몇 개 해당됐어요? 숫자만 남겨 주세요."
     tail.append(question)
 

@@ -141,5 +141,16 @@ class ClipLinesTest(unittest.TestCase):
         self.assertEqual(compare.clip_lines(d, "짧음", font(34, "Bold"), 300, 2), ["짧음"])
 
 
+class ManualBreakTest(unittest.TestCase):
+    def test_pipe_forces_break_and_is_not_drawn(self):
+        import illustcard
+        from PIL import Image, ImageDraw
+        d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+        ft = illustcard.f(illustcard.PUNCH, 80)
+        self.assertEqual(illustcard.wrap_balanced(d, "다음 라운드에|안 부르는 동반자 8", ft, 2000),
+                         ["다음 라운드에", "안 부르는 동반자 8"])
+        self.assertNotIn("|", "".join(illustcard.wrap(d, "가나|다라", ft, 2000)))
+
+
 if __name__ == "__main__":
     unittest.main()

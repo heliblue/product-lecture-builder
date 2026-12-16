@@ -63,7 +63,7 @@ def fit(d, s, path, size, max_w, min_size=36):
 
 def wrap(d, s, font, max_w):
     """어절 단위 줄바꿈."""
-    s = clean(s)
+    s = clean(s).replace("|", " ")
     lines, cur = [], ""
     for word in s.split():
         t = (cur + " " + word).strip()
@@ -78,8 +78,10 @@ def wrap(d, s, font, max_w):
 
 
 def wrap_balanced(d, s, font, max_w):
-    """두 줄로 나눌 때 두 줄 길이가 비슷하도록 어절 경계를 고른다."""
+    """두 줄로 나눌 때 두 줄 길이가 비슷하도록 어절 경계를 고른다. '|'가 있으면 그 자리에서 나눈다(원고에서 줄바꿈 지정)."""
     s = clean(s)
+    if "|" in s:
+        return [part.strip() for part in s.split("|") if part.strip()]
     if text_w(d, s, font) <= max_w:
         return [s]
     words = s.split()
@@ -228,11 +230,19 @@ def card_final(folder, key, fin):
     y = center_text(d, y, fin["setup"], fit(d, fin["setup"], HEAVY, 62, W - 140), INK)
     y = center_text(d, y, fin["punch"], fit(d, fin["punch"], PUNCH, 120, W - 140), RED)
     y = center_text(d, y + 4, fin["aside"], fit(d, fin["aside"], XBODY, 38, W - 160, 26), GRAY)
-    ft = fit(d, fin["cta"], XBODY, 42, W - 240, 28)
-    tw = text_w(d, fin["cta"], ft)
-    py = max(y + 16, 1140)
-    d.rounded_rectangle((W // 2 - tw // 2 - 70, py, W // 2 + tw // 2 + 70, py + 86), radius=43, fill=(24, 24, 24))
-    d.text((W // 2 - tw // 2, py + 20), fin["cta"], font=ft, fill=(255, 255, 255))
+    # CTA 알약: 한 줄에 34px 이상으로 들어가면 한 줄, 아니면 두 줄로 나눈다(화면 밖으로 넘치지 않게)
+    cta = clean(fin["cta"])
+    ft = fit(d, cta, XBODY, 42, W - 240, 34)
+    lines = [cta] if text_w(d, cta, ft) <= W - 240 else wrap_balanced(d, cta, f(XBODY, 34), W - 240)
+    if len(lines) > 1:
+        ft = f(XBODY, 34)
+    tw = max(text_w(d, ln, ft) for ln in lines)
+    lh = ft.size + 12
+    ph = 40 + lh * len(lines)
+    py = min(max(y + 16, 1140), H - ph - 120)  # 아래 대가성 문구(H-98부터) 자리를 비운다
+    d.rounded_rectangle((W // 2 - tw // 2 - 60, py, W // 2 + tw // 2 + 60, py + ph), radius=min(43, ph // 2), fill=(24, 24, 24))
+    for k, ln in enumerate(lines):
+        d.text((W // 2 - text_w(d, ln, ft) // 2, py + 20 + k * lh), ln, font=ft, fill=(255, 255, 255))
     return c
 
 
