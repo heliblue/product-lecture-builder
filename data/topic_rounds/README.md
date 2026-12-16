@@ -31,3 +31,5 @@
 - 주제·내용이 다른 일회성 문서만 별도 파일로 만든다.
 - (12-16 결정메모에 나오는 `최종보고_20261216.xlsx`는 지금의 `최종보고.xlsx`다.)
 - Workflow 스크립트: `data/topic_rounds/topic-loop-round.js`(scriptPath로 실행).
+
+- [결정메모 2026-12-16 22:00] 운영자 지시로 루프 주제를 "AI 코딩 사업 아이디어"로 전환, 합격선 9점. 새 루프는 data/biz_rounds/(spec.md·README.md). 이 주제 루프는 R90에서 멈춘 상태로 보관한다.
