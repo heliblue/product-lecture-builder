@@ -3,7 +3,7 @@
 자동으로 보는 것
 1. 제휴 게시물이면 캡션 첫 2줄 안에 대가성 문구가 있는가(공정위: 사진 안 또는 본문 첫 부분)
 2. 효능 단정 표현이 없는가(common.lint_text)
-3. 캡션에 숫자가 있으면 '출처'가 적혀 있는가
+3. 캡션에 숫자가 있으면 '출처' 문자열이 있는가 (내용 대조 아님: 원문에 그 숫자가 있는지는 사람이 확인)
 4. 그림 파일이 다 있는가(illust/ 폴더)
 5. 이미지 프롬프트에 글자·로고 금지 문구가 있는가
 
@@ -66,7 +66,7 @@ def check(path):
     body = re.sub(r"(?<![\d,.])\d{1,2}\s*(가지|개만|개|번)(?![\d가-힣]*원)", "", body)  # '8가지', '1번부터' 같은 항목 수는 뺀다
     has_num = bool(re.search(r"\d", body))
     has_src = "출처" in cap or "조사" in cap
-    res.append((not has_num or has_src, "캡션 숫자 출처", "숫자 없음" if not has_num else ("출처 표기 있음" if has_src else "숫자가 있는데 '출처'가 없음")))
+    res.append((not has_num or has_src, "캡션 숫자 출처", "숫자 없음" if not has_num else ("출처 문자열 있음(원문 대조는 별도)" if has_src else "숫자가 있는데 '출처'가 없음")))
     missing = []
     for k in image_keys(s):
         if not any((path.parent / "illust" / f"{k}.{e}").exists() for e in ("png", "jpg", "jpeg", "webp")):
