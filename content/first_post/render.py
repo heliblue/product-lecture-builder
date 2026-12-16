@@ -29,18 +29,26 @@ def base(card):
     for l in wrap(d, card["src"], sf, W - 100)[:3]: ctext(d, y, l, sf, GRAY); y += 36
     d.text((W - 92, 34), f"{card['n']}/7", font=font(BODY, 30), fill=GRAY)
     return c, d
-def stack(d, x, n, fill=MID, bottom=850, h=23, w=320):
+def container(d, x, y, w=128, h=60):
+    # 즉석밥 용기 정면: 위가 넓은 사각 통 + 테두리 턱 + 뚜껑 필름 + 가운데 라벨 띠
+    d.polygon([(x + 6, y + 10), (x + w - 6, y + 10), (x + w - 16, y + h), (x + 16, y + h)], fill=(250, 247, 240), outline=INK, width=4)
+    d.rounded_rectangle([x, y, x + w, y + 12], radius=4, fill=(215, 215, 215), outline=INK, width=3)
+    d.rectangle([x + 34, y + 26, x + w - 34, y + 44], fill=(225, 225, 225))
+def stack(d, x, n, fill=MID, bottom=850, cols=3, w=128, h=60, gap=8):
+    rows = (n + cols - 1) // cols
     for i in range(n):
-        y = bottom - (i + 1) * h; d.rounded_rectangle([x, y, x + w, y + h - 5], radius=8, fill=fill, outline=INK, width=3)
+        r, q = i // cols, i % cols
+        container(d, x + q * (w + gap), bottom - (r + 1) * (h + gap), w, h)
+    return bottom - rows * (h + gap)
 def bowl(d, x0, x1, ybot, fill=PAPER, rice=True):
     hgt = (x1 - x0) * 0.42
     d.pieslice([x0, ybot - 2 * hgt, x1, ybot], 0, 180, fill=fill, outline=INK, width=6)
     if rice: d.chord([x0 + 10, ybot - hgt - (x1 - x0) * 0.18, x1 - 10, ybot - hgt + (x1 - x0) * 0.18], 180, 360, fill="white", outline=INK, width=5)
 out = []
 # 1 표지
-c, d = base(cards[0]); stack(d, 100, 24); stack(d, 660, 18)
-ctext(d, 850 - 24 * 23 - 70, "24개", font(HEAVY, 56), INK, 260); ctext(d, 850 - 18 * 23 - 70, "18개", font(HEAVY, 56), INK, 820)
-ctext(d, 380, "?", font(HEAVY, 300), INK, 540); out.append(c)
+c, d = base(cards[0]); t1 = stack(d, 60, 24); t2 = stack(d, 612, 18)
+ctext(d, t1 - 78, "24개", font(HEAVY, 60), INK, 262); ctext(d, t2 - 78, "18개", font(HEAVY, 60), INK, 814)
+ctext(d, 560, "?", font(HEAVY, 220), INK, 540); out.append(c)
 # 2 그릇 + 동전 더미
 c, d = base(cards[1])
 for x0, val, col, lab in [(150, 494, RED, "18개 묶음"), (630, 573, MID, "24개 묶음")]:
@@ -84,9 +92,9 @@ for cy, s in [(300, "가격"), (680, "g")]:
     d.ellipse([430, cy - 110, 650, cy + 110], outline=INK, width=8); ctext(d, cy - 50 - (10 if s == "g" else 0), s, font(HEAVY, 92 if s == "가격" else 120), INK, 540)
 d.rectangle([290, 483, 790, 497], fill=RED); ctext(d, 450, "×100", font(HEAVY, 80), RED, 900); out.append(c)
 # 7 마지막: 1장 복귀
-c, d = base(cards[6]); stack(d, 100, 24, bottom=820); stack(d, 660, 18, bottom=820)
-for x in (100, 660):
-    tx, ty = x + 80, 835
+c, d = base(cards[6]); stack(d, 60, 24, bottom=830); stack(d, 612, 18, bottom=830)
+for x in (60, 612):
+    tx, ty = x + 122, 842
     d.rounded_rectangle([tx, ty, tx + 160, ty + 90], radius=8, fill="white", outline=INK, width=4)
     d.rectangle([tx + 90, ty + 52, tx + 150, ty + 82], fill=(235, 235, 235), outline=INK, width=2)
     d.ellipse([tx + 70, ty + 28, tx + 170, ty + 106], outline=RED, width=7)
