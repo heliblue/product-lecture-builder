@@ -69,7 +69,7 @@ def tagbox(d, red_cell=True):
     d.rounded_rectangle([200, 280, 880, 820], radius=30, fill="white", outline=INK, width=6)
     ctext(d, 330, "즉석밥 210g x 18개", font(BODY, 44), INK); ctext(d, 420, "OO,OOO원", font(HEAVY, 96), INK)
     d.rectangle([300, 600, 780, 740], fill=RED if red_cell else "white", outline=INK, width=5)
-    ctext(d, 625, "100g당 OOO원", font(HEAVY, 64), "white" if red_cell else INK)
+    ctext(d, 625, "단위가격 OOO원", font(HEAVY, 64), "white" if red_cell else INK)
 def draw(card, d):
     p = card["pic"]
     if p == "stacks":
