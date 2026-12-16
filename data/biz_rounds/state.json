@@ -1,6 +1,6 @@
 {
  "first_start": "2026-12-16 22:24",
- "active_min": 4,
+ "active_min": 17,
  "session_start": "2026-12-17 02:40",
  "round": 5,
  "phase": "대기",
@@ -49,5 +49,5 @@
  ],
  "next_id": 76,
  "rest_zones": {},
- "counted_until": "2026-12-17 02:40"
+ "counted_until": "2026-12-17 02:41"
 }
