@@ -244,7 +244,13 @@ def card_final(folder, key, fin):
             y = center_text(d, y, line, pf, RED)
     else:
         y = center_text(d, y, fin["punch"], fit(d, fin["punch"], PUNCH, 120, W - 140), RED)
-    y = center_text(d, y + 4, fin["aside"], fit(d, fin["aside"], XBODY, 38, W - 160, 26), GRAY)
+    af = fit(d, fin["aside"], XBODY, 38, W - 160, 28)
+    if text_w(d, clean(fin["aside"]), af) > W - 160:  # 길면 두 줄로
+        af = f(XBODY, 28)
+        for line in wrap_balanced(d, fin["aside"], af, W - 160)[:2]:
+            y = center_text(d, y + 2, line, af, GRAY)
+    else:
+        y = center_text(d, y + 4, fin["aside"], af, GRAY)
     if fin.get("cta_style") == "plain":  # 알약 버튼은 AI 느낌이라는 검수 의견 → 평범한 한 줄
         if fin.get("cta"):
             center_text(d, max(y + 20, 1150), fin["cta"], fit(d, fin["cta"], XBODY, 40, W - 160, 28), INK)

@@ -1,0 +1,68 @@
+{
+ "project": "B5_전자레인지",
+ "title": "B5_전자레인지 원고 샘플(그림 미정, 운영자 확인 전)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "전자레인지만 돌리면 영상이 멈춘다?",
+  "punch": "\"범인이 부엌에|있을 수도 있다\"",
+  "src": "출처: 위키백과 '2.4 GHz radio use', 미국 FDA 'Microwave Ovens' (2026.12 확인)",
+  "scene": "부엌 전자레인지가 돌아가는 동안 옆 식탁의 노트북 화면에 로딩 원이 빙글빙글 도는 장면, 전자레인지 캐릭터가 머쓱한 표정으로 곁눈질",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 부엌 전자레인지가 돌아가는 동안 옆 식탁의 노트북 화면에 로딩 원이 빙글빙글 도는 장면, 전자레인지 캐릭터가 머쓱한 표정으로 곁눈질"
+ },
+ "items": [
+  {
+   "setup": "전자레인지가 쓰는 전파",
+   "punch": "약 2.45GHz|물 분자를 흔든다",
+   "src": "위키백과 '2.4 GHz radio use' (2026.12 확인)",
+   "scene": "전자레인지 캐릭터가 컵 속 물방울 캐릭터들을 흔들어 춤추게 하는 장면, 물결 모양 선",
+   "n": 1,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 전자레인지 캐릭터가 컵 속 물방울 캐릭터들을 흔들어 춤추게 하는 장면, 물결 모양 선"
+  },
+  {
+   "setup": "와이파이 2.4GHz 대역",
+   "punch": "2.45GHz는|그 대역 한가운데",
+   "src": "위키백과 '2.4 GHz radio use' (2026.12 확인)",
+   "scene": "좁은 골목 하나를 전자레인지 캐릭터와 공유기 캐릭터가 서로 비집고 지나가려는 장면",
+   "n": 2,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 좁은 골목 하나를 전자레인지 캐릭터와 공유기 캐릭터가 서로 비집고 지나가려는 장면"
+  },
+  {
+   "setup": "문을 닫아도 조금 샌다",
+   "punch": "미국 기준|5cm 거리, 제곱cm당 5mW",
+   "src": "미국 FDA 21 CFR 1030.10 · 새 제품 1mW, 사용 중 5mW(제곱cm당)",
+   "scene": "전자레인지 문틈으로 아주 가는 물결선 몇 가닥이 새어 나오고, 옆 공유기 안테나가 움찔하는 장면",
+   "n": 3,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 전자레인지 문틈으로 아주 가는 물결선 몇 가닥이 새어 나오고, 옆 공유기 안테나가 움찔하는 장면"
+  },
+  {
+   "setup": "와이파이 표준도 대비했다",
+   "punch": "\"데이터를 잘게 쪼개|레인지 쉬는 틈에\"",
+   "src": "위키백과 '2.4 GHz radio use', IEEE 802.11 위원회 조사 내용 (2026.12 확인)",
+   "scene": "전자레인지가 숨 고르는 사이사이에 작은 택배 상자(데이터)가 줄지어 빠르게 지나가는 장면",
+   "n": 4,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 전자레인지가 숨 고르는 사이사이에 작은 택배 상자(데이터)가 줄지어 빠르게 지나가는 장면"
+  },
+  {
+   "setup": "몸 걱정과는 별개 문제",
+   "punch": "비전리 전파|문제는 간섭",
+   "src": "\"미국 FDA 'Microwave Ovens' (2026.12 확인)\"",
+   "scene": "전자레인지 캐릭터가 사람 쪽에는 손을 젓고, 공유기 쪽 신호선만 엉켜 있는 장면",
+   "n": 5,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 전자레인지 캐릭터가 사람 쪽에는 손을 젓고, 공유기 쪽 신호선만 엉켜 있는 장면"
+  }
+ ],
+ "final": {
+  "setup": "끊길 때마다 공유기를 껐다 켰다",
+  "punch": "범인은 방금|내가 누른 버튼일지도",
+  "aside": "단서: 5GHz는 벽에 약하고 닿는 거리가 짧다. 영국 조사(75%가 간섭을 모름)는 한국 수치가 아니고, 모든 끊김이 전자레인지 탓도 아니다.",
+  "cta": "집 와이파이 목록에 5G가 붙은 이름이 있는지 한번 확인해 보세요.",
+  "src": "ISPreview 2021.6.30(영국 2,014명 조사) · 위키백과 '2.4 GHz radio use'",
+  "scene": "사람이 새 공유기 상자를 들고 있다가 멈칫, 휴대폰 와이파이 목록 화면(글자 없이 막대 아이콘 두 줄)을 들여다보는 장면, 뒤에서 전자레인지 캐릭터가 휘파람",
+  "cta_style": "plain",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 사람이 새 공유기 상자를 들고 있다가 멈칫, 휴대폰 와이파이 목록 화면(글자 없이 막대 아이콘 두 줄)을 들여다보는 장면, 뒤에서 전자레인지 캐릭터가 휘파람"
+ },
+ "caption": "전자레인지 돌릴 때 영상이 멈춘 적 있다면, 기분 탓만은 아닐 수 있다.\n\n- 전자레인지는 약 2.45GHz 전파로 음식을 데운다. 이 주파수는 와이파이 2.4GHz 대역 안에 들어간다.\n- 차폐가 있어도 아주 적은 양은 샌다. 미국 기준은 표면에서 약 5cm 떨어진 곳에서 5mW/㎠ 이하다.\n- 와이파이 표준(IEEE 802.11)에는 전자레인지가 쉬는 틈에 데이터를 나눠 보내는 방식이 있다.\n- 5GHz 대역은 주파수가 달라서 전자레인지 간섭을 덜 받는다.\n\n반대 근거\n- 5GHz는 벽 같은 장애물에 약하고 닿는 거리가 짧아서, 방이 멀면 오히려 더 불안정할 수 있다.\n- 끊김은 공유기 위치, 이웃 와이파이, 회선 문제 때문일 수도 있다. 전자레인지 탓인지는 돌릴 때만 끊기는지 보면 알 수 있다.\n- 간섭이 얼마나 심한지는 제품과 거리에 따라 다르다. 특정 제품이 해결해 준다는 뜻은 아니다.\n\n출처\n- 위키백과 '2.4 GHz radio use'\n- 미국 FDA 'Microwave Ovens' / 21 CFR 1030.10\n- Science ABC 'Do microwaves interfere with WiFi signals?'\n- ISPreview (2021.06) 'Microwave ovens cause WiFi confusion for UK consumers'\n(모두 2026.12 확인)\n\n#전자레인지 #와이파이 #생활과학 #공유기 #알고나면신기한"
+}

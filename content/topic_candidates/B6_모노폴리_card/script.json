@@ -1,0 +1,68 @@
+{
+ "project": "B6_모노폴리",
+ "title": "B6_모노폴리 원고 샘플(그림 미정, 운영자 확인 전)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "땅 사고, 호텔 짓고, 통행료 받는 그 게임",
+  "punch": "원래는 건물주를|비판하려던 게임",
+  "src": "미국 특허 748,626호(1904.1.5) / NYT 2015.2.13",
+  "scene": "보드게임 판 위에서 작은 빨간 호텔 말이 자기 그림자를 보고 깜짝 놀라는 장면. 그림자는 '경고' 표지판 모양. 손그림, 글자 없음",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 보드게임 판 위에서 작은 빨간 호텔 말이 자기 그림자를 보고 깜짝 놀라는 장면. 그림자는 '경고' 표지판 모양. 손그림, 글자 없음"
+ },
+ "items": [
+  {
+   "setup": "1904년 1월, 특허 하나가 났다",
+   "punch": "이름은 '집주인 게임'|만든 이는 리지 매기",
+   "src": "미국 특허청 748,626호(1903 출원, 1904.1.5 등록)",
+   "scene": "옛날 타자기 앞에 앉은 여성이 네모난 게임판 설계도를 들고 있고, 호텔 말이 책상 모서리에서 구경하는 장면",
+   "n": 1,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 옛날 타자기 앞에 앉은 여성이 네모난 게임판 설계도를 들고 있고, 호텔 말이 책상 모서리에서 구경하는 장면"
+  },
+  {
+   "setup": "매기가 알리고 싶은 사상이 있었다",
+   "punch": "땅값 그 자체에|세금을 매기자",
+   "src": "헨리 조지 『진보와 빈곤』(1879) / Public Domain Review",
+   "scene": "두꺼운 낡은 책이 펼쳐져 있고 그 위로 작은 땅 조각과 세금 저울이 떠 있는 장면, 호텔 말이 책장 위에 올라서 있음",
+   "n": 2,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 두꺼운 낡은 책이 펼쳐져 있고 그 위로 작은 땅 조각과 세금 저울이 떠 있는 장면, 호텔 말이 책장 위에 올라서 있음"
+  },
+  {
+   "setup": "규칙은 두 벌이었다",
+   "punch": "독점하면 이기는 판|다 함께 불어나는 판",
+   "src": "Public Domain Review / British Library 'Lizzie Magie and the history of monopoly'",
+   "scene": "게임판이 반으로 갈라져 한쪽엔 말 하나가 돈을 독차지하고, 다른 쪽엔 말들이 나란히 동전을 나눠 든 장면",
+   "n": 3,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 게임판이 반으로 갈라져 한쪽엔 말 하나가 돈을 독차지하고, 다른 쪽엔 말들이 나란히 동전을 나눠 든 장면"
+  },
+  {
+   "setup": "1935년, 다른 사람 이름으로 팔렸다",
+   "punch": "찰스 대로가|발명자로 알려졌다",
+   "src": "History.com / Lemelson-MIT 'Charles Darrow'",
+   "scene": "정장 입은 남자가 게임 상자를 들고 박수받는 무대, 무대 뒤 커튼 틈으로 호텔 말이 고개를 갸웃하는 장면",
+   "n": 4,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 정장 입은 남자가 게임 상자를 들고 박수받는 무대, 무대 뒤 커튼 틈으로 호텔 말이 고개를 갸웃하는 장면"
+  },
+  {
+   "setup": "회사는 매기의 특허도 사들였다",
+   "punch": "값은 500달러|이름은 수십 년 흐려졌다",
+   "src": "NYT 2015.2.13 / 위키백과 'Lizzie Magie'",
+   "scene": "지폐 몇 장과 특허 서류가 교환되는 손, 서류 위 이름 칸이 지우개로 반쯤 지워진 장면",
+   "n": 5,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 지폐 몇 장과 특허 서류가 교환되는 손, 서류 위 이름 칸이 지우개로 반쯤 지워진 장면"
+  }
+ ],
+ "final": {
+  "setup": "그렇게 살아남은 규칙은 한 벌뿐",
+  "punch": "친구를 파산시키고 웃던 나|그게 매기가 그린 악역",
+  "aside": "단, 1904년 판과 오늘의 모노폴리 사이엔 여러 사람이 손본 단계가 있어 '매기 혼자 발명'이라 보긴 어렵다는 시각도 있다.",
+  "cta": "다음 게임 때는 '다 함께 불어나는 판' 규칙도 한번 떠올려 보세요.",
+  "src": "NYT 2015.2.13 / 위키백과 'History of Monopoly'",
+  "scene": "게임이 끝난 판 위에 혼자 남은 호텔 말이 텅 빈 거리를 둘러보며 머리를 긁는 장면, 바닥에 파산한 말들이 누워 있음",
+  "cta_style": "plain",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 게임이 끝난 판 위에 혼자 남은 호텔 말이 텅 빈 거리를 둘러보며 머리를 긁는 장면, 바닥에 파산한 말들이 누워 있음"
+ },
+ "caption": "건물 사고 통행료 받아 상대를 파산시키는 게임. 그 원형은 땅 독점을 비판하려고 만든 게임이었다.\n\n- 1903년 출원, 1904.1.5 등록: 리지 매기(Lizzie Magie)의 'The Landlord's Game', 미국 특허 748,626호\n- 목적: 헨리 조지(『진보와 빈곤』, 1879)의 토지가치세(단일세) 주장을 게임으로 알리는 것\n- 규칙 두 벌: 독점해서 남을 몰아내면 이기는 판과, 부가 생길 때 모두에게 돌아가는 판(뒤에 'Prosperity'로 불림)\n- 1935년: 파커 브라더스가 찰스 대로에게서 모노폴리를 사서 팔기 시작했다. 대로는 오랫동안 발명자로 알려졌다\n- 같은 해 회사는 매기의 특허를 500달러에 샀다(NYT 보도)\n- 매기의 이름은 1970년대 '안티 모노폴리' 게임 소송 때 랠프 안스파크가 특허를 찾아내면서 다시 알려졌다\n\n반대 근거와 단서\n- 매기의 특허는 1904년 것과 1924년 것 두 개다. 이름은 같지만 내용이 달라서 기사마다 섞어 쓰는 경우가 있다\n- 1904년 판과 1935년 모노폴리 사이에는 여러 지역 사람들이 손으로 만들어 돌려 하며 고친 단계가 있다. 그래서 '매기 혼자 다 만들었다'고 보기는 어렵다\n- 파커 브라더스가 매기 특허를 산 이유는 자료마다 설명이 다르다\n\n출처\n- 미국 특허 748,626호(1904.1.5)\n- Mary Pilon, \"Monopoly's Inventor: The Progressive Who Didn't Pass 'Go'\", The New York Times, 2015.2.13\n- Public Domain Review, \"The Landlord's Game: Lizzie Magie and Monopoly's Anti-Capitalist Origins\"\n- History.com, \"Monopoly game inventor Elizabeth Magie\"\n- Lemelson-MIT, \"Charles Darrow\"\n- 위키백과: Lizzie Magie / The Landlord's Game / History of Monopoly\n- British Library, \"Lizzie Magie and the history of monopoly\"\n\n#모노폴리 #보드게임역사 #리지매기 #헨리조지 #알고보면"
+}

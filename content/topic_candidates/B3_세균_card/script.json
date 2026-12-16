@@ -1,0 +1,68 @@
+{
+ "project": "B3_세균",
+ "title": "B3_세균 원고 샘플(그림 미정, 운영자 확인 전)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "화장실 다녀오면 나는 더 '사람'이 될까?",
+  "punch": "볼일 한 번이면|비율이 뒤집힌다?",
+  "src": "Sender·Fuchs·Milo, PLOS Biology 2016",
+  "scene": "변기 위에 앉아 신문을 읽는 사람 옆에서, 작은 세균 캐릭터들이 물 내려가는 쪽으로 손을 흔들며 떠나는 손그림. 남은 세균 하나가 당황한 표정으로 저울 눈금을 본다.",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 변기 위에 앉아 신문을 읽는 사람 옆에서, 작은 세균 캐릭터들이 물 내려가는 쪽으로 손을 흔들며 떠나는 손그림. 남은 세균 하나가 당황한 표정으로 저울 눈금을 본다."
+ },
+ "items": [
+  {
+   "setup": "세균이 사람 세포의 10배라는 말",
+   "punch": "세균 수 출발점은|1972년 어림셈 하나",
+   "src": "Sender 외, PLOS Biology 2016 (Luckey 1972 추적)",
+   "scene": "낡은 1972년 논문 종이 위에 연필로 쓴 '×10' 낙서, 그 옆에서 세균 캐릭터가 돋보기로 숫자를 들여다보는 손그림.",
+   "n": 1,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 낡은 1972년 논문 종이 위에 연필로 쓴 '×10' 낙서, 그 옆에서 세균 캐릭터가 돋보기로 숫자를 들여다보는 손그림."
+  },
+  {
+   "setup": "세균은 주로 어디에 살까",
+   "punch": "대부분 대장 속|부피는 약 0.4L",
+   "src": "Sender 외, PLOS Biology 2016",
+   "scene": "사람 몸 윤곽 안에서 대장 부분만 북적이는 세균 아파트처럼 그려지고, 위·소장은 텅 빈 동네처럼 한산한 손그림.",
+   "n": 2,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 사람 몸 윤곽 안에서 대장 부분만 북적이는 세균 아파트처럼 그려지고, 위·소장은 텅 빈 동네처럼 한산한 손그림."
+  },
+  {
+   "setup": "2016년, 다시 계산했다",
+   "punch": "세균 약 38조|사람 세포 약 30조",
+   "src": "Sender 외, PLOS Biology 2016 (70kg 성인 남성 기준)",
+   "scene": "시소 한쪽에 세균 무리, 다른 쪽에 사람 세포 무리가 앉아 있는데 거의 수평에 가깝게 살짝만 기운 손그림.",
+   "n": 3,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 시소 한쪽에 세균 무리, 다른 쪽에 사람 세포 무리가 앉아 있는데 거의 수평에 가깝게 살짝만 기운 손그림."
+  },
+  {
+   "setup": "사람 세포 수를 채운 건",
+   "punch": "개수로 84%가|적혈구다",
+   "src": "Sender 외, PLOS Biology 2016",
+   "scene": "혈관 속을 빨간 원반 모양 적혈구가 줄지어 흘러가고, 세균 캐릭터가 '이렇게 많아?' 하는 표정으로 손가락으로 세는 손그림.",
+   "n": 4,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 혈관 속을 빨간 원반 모양 적혈구가 줄지어 흘러가고, 세균 캐릭터가 '이렇게 많아?' 하는 표정으로 손가락으로 세는 손그림."
+  },
+  {
+   "setup": "그럼 세균 무게는 얼마나",
+   "punch": "다 합쳐도|약 0.2kg",
+   "src": "Sender 외, PLOS Biology 2016",
+   "scene": "부엌 저울 위에 작은 사과 하나 크기의 세균 덩어리가 올라가 있고, 세균 캐릭터가 저울 바늘을 보며 머쓱해하는 손그림.",
+   "n": 5,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 부엌 저울 위에 작은 사과 하나 크기의 세균 덩어리가 올라가 있고, 세균 캐릭터가 저울 바늘을 보며 머쓱해하는 손그림."
+  }
+ ],
+ "final": {
+  "setup": "10배설은 40년 넘게 돌았다",
+  "punch": "이 카드의 38조도|또 하나의 어림셈",
+  "aside": "단, 1.3:1도 추정이다. 오차가 약 25%로 보도됐고(Science News) 사람마다 다르다. 세균이 적다고 덜 중요하다는 뜻은 아니다.",
+  "cta": "주변에 '세균이 10배'라고 말하는 분이 있다면 보내 주세요.",
+  "src": "Sender·Fuchs·Milo, PLOS Biology 2016 / Science News 2016.1",
+  "scene": "책상 위 펼쳐진 교과서의 '10배' 문장에 세균 캐릭터가 지우개를 들고 서 있고, 책 앞에 앉은 독자 머리 위에 물음표가 떠 있는 손그림.",
+  "cta_style": "plain",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 책상 위 펼쳐진 교과서의 '10배' 문장에 세균 캐릭터가 지우개를 들고 서 있고, 책 앞에 앉은 독자 머리 위에 물음표가 떠 있는 손그림."
+ },
+ "caption": "몸속 세균이 사람 세포보다 10배 많다는 말, 한 번쯤 들어 봤을 거다.\n\n이 숫자를 따라가면 1972년 Luckey 논문의 어림셈 하나가 나온다. 2016년 이스라엘 와이즈만 연구소의 Sender·Fuchs·Milo가 다시 계산했다.\n- 70kg 성인 남성 기준 세균 약 38조, 사람 세포 약 30조 → 약 1.3:1\n- 세균은 대부분 대장(부피 약 0.4L)에 산다\n- 사람 세포는 개수로 84%가 적혈구\n- 세균 총무게는 약 0.2kg\n- 연구진은 두 수가 비슷해서 대변 한 번에 비율이 사람 쪽으로 뒤집힐 수도 있다고 썼다\n\n반대 근거와 단서\n- 1.3:1도 추정이고, 언론 보도 기준 오차는 약 25%다. 사람마다 다르다.\n- 기준이 '성인 남성 한 명'이라 여성·아이·체중이 다르면 숫자가 달라진다.\n- 세균 수가 사람 세포와 비슷하다고 해서 장내 세균이 덜 중요하다는 뜻은 아니다. 이 게시물은 개수 이야기만 한다.\n\n출처\n- Sender R, Fuchs S, Milo R. Revised Estimates for the Number of Human and Bacteria Cells in the Body. PLOS Biology, 2016. doi:10.1371/journal.pbio.1002533\n- Weizmann Institute, \"Germs, Humans and Numbers\", 2016.1\n- Science News, \"Body's bacteria don't outnumber human cells so much after all\", 2016.1\n\n#장내세균 #마이크로바이옴 #과학상식 #상식뒤집기 #카드뉴스"
+}
