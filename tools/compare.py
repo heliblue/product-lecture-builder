@@ -206,6 +206,7 @@ def main():
     ap.add_argument("--handle", default="")
     ap.add_argument("--affiliate", action="store_true", help="제휴 링크 게시물 → 대가성 문구 삽입")
     ap.add_argument("--ship-known", action="store_true", help="배송비를 확인한 제품만 비교(미확인 행 제외)")
+    ap.add_argument("--note", action="append", default=[], help="마크다운 끝에 붙일 주의 문구(여러 번 가능). 다시 만들어도 사라지지 않게 여기로 넣는다")
     ap.add_argument("--out", type=Path, help="출력 파일 이름 앞부분 (기본: CSV와 같은 위치·이름)")
     a = ap.parse_args()
 
@@ -223,6 +224,10 @@ def main():
         print("  검수:", p, file=sys.stderr)
     base = a.out or a.csv.with_suffix("")
     md = to_markdown(rows, title)
+    for n in a.note:
+        for p in lint_text(n, has_source=True):
+            print("  검수(주의 문구):", p, file=sys.stderr)
+        md = md.rstrip("\n") + f"\n- {n}\n"
     base.with_suffix(".md").write_text(md, encoding="utf-8")
     render(rows, title, a.theme, a.handle, a.affiliate).save(base.with_suffix(".png"), optimize=True)
     print(md)
