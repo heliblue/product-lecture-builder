@@ -127,6 +127,23 @@ class LintNegationAndPreflightTest(unittest.TestCase):
                 self.assertEqual(res["대가성 문구 위치"], want)
                 self.assertFalse(res["그림 파일"])
 
+    def test_preflight_numbers_on_cards_need_source(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        import preflight
+        prompt = "x, no text, no logos"
+        base = {"title": "동반자 8", "affiliate": False, "split": [],
+                "cover": {"line1": "a", "punch": "b", "scene": "s", "image_prompt": prompt},
+                "items": [{"n": 1, "setup": "공 찾는다고 5분 넘게", "punch": "d", "scene": "s", "image_prompt": prompt}],
+                "final": {"setup": "e", "punch": "f", "aside": "g", "cta": "h", "scene": "s", "image_prompt": prompt}}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "script.json"
+            for cap, want in (("1. 훅\n2. 본문", False), ("1. 훅\n출처: 규칙 18.2a", True)):
+                p.write_text(json.dumps(dict(base, caption=cap), ensure_ascii=False), encoding="utf-8")
+                res = {name: ok for ok, name, _ in preflight.check(p)}
+                self.assertEqual(res["캡션 숫자 출처"], want)
+
 
 class ClipLinesTest(unittest.TestCase):
     def test_clip_marks_cut_text(self):

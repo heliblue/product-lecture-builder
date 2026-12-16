@@ -61,7 +61,10 @@ def check(path):
         res.append((True, "이미지 안 대가성 문구", "illustcard.py가 표지·마지막 장에 자동 삽입"))
     probs = lint_text(all_text(s) + "\n" + cap, affiliate=bool(s.get("affiliate")), has_source=True)
     res.append((not probs, "효능 단정 표현", "없음" if not probs else "; ".join(probs)))
-    has_num = bool(re.search(r"\d[\d,.]*\s*(%|원|명|만|배)", cap))
+    # 목록 번호(줄 맨 앞 "1.")와 카드 번호를 빼고, 캡션이나 카드 글자에 숫자가 하나라도 있으면 출처를 요구한다
+    body = re.sub(r"(?m)^\s*\d+[.)]\s", "", cap + "\n" + all_text(s))
+    body = re.sub(r"(?<![\d,.])\d{1,2}\s*(가지|개만|개|번)(?![\d가-힣]*원)", "", body)  # '8가지', '1번부터' 같은 항목 수는 뺀다
+    has_num = bool(re.search(r"\d", body))
     has_src = "출처" in cap or "조사" in cap
     res.append((not has_num or has_src, "캡션 숫자 출처", "숫자 없음" if not has_num else ("출처 표기 있음" if has_src else "숫자가 있는데 '출처'가 없음")))
     missing = []

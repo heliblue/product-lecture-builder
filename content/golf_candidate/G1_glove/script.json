@@ -1,7 +1,7 @@
 {
  "project": "G1_glove",
  "title": "연습장 사장님이 계산대에서 막는 골프장갑 구매 실수 8",
- "persona": "동네 실내 연습장 사장님 '곰사장'(가상 캐릭터, 실화 아님). 카운터에서 손님 차림·장비를 보고 한마디씩 한다. 짧고 툭툭, 반말 섞인 존댓말. 결과는 약속하지 않고 '이건 챙겼나'만 확인. 입버릇: '차에 다녀와요'. 손님은 연습장·스크린으로 입문한 '김프로'(가상).",
+ "persona": "동네 골프연습장(지붕 있는 야외 타석) 사장님 '곰사장'(가상 캐릭터, 실화 아님). 카운터에서 손님 차림·장비를 보고 한마디씩 한다. 짧고 툭툭, 반말 섞인 존댓말. 결과는 약속하지 않고 '이건 챙겼나'만 확인. 입버릇: '차에 다녀와요'. 손님은 연습장·스크린으로 입문한 '김프로'(가상).",
  "characters_en": "a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag",
  "affiliate": true,
  "cover": {
@@ -22,14 +22,14 @@
    "n": 2,
    "setup": "양손 세트를 덥석 담았다",
    "punch": "너 양손 껴? 그것부터 정해",
-   "scene": "분할 카드 왼쪽. 입문자가 양손 장갑 세트를 자랑스럽게 들고 있고, 사장님이 한 손에만 장갑을 끼고 스윙하는 타석 쪽을 턱으로 가리킨다. 내가 어떻게 끼는지부터 정하라는 장면.",
+   "scene": "분할 카드 위. 입문자가 양손 장갑 세트를 자랑스럽게 들고 있고, 사장님이 한 손에만 장갑을 끼고 스윙하는 타석 쪽을 턱으로 가리킨다. 내가 어떻게 끼는지부터 정하라는 장면.",
    "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: inside the driving range, the beginner proudly lifts a pair of gloves for both hands while Bear Boss tilts his chin toward the hitting bays where swinging figures wear a glove on only one hand, question mark above the beginner. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
   },
   {
    "n": 3,
    "setup": "끼는 손 확인 안 했다",
-   "punch": "오른손잡이면 보통 왼손용이야",
-   "scene": "분할 카드 오른쪽. 입문자가 받은 장갑을 오른손에 억지로 끼우려 하는데 엄지 위치가 반대라 안 들어간다. 사장님이 입문자의 왼손을 손가락으로 톡톡 가리킨다.",
+   "punch": "오른손잡이면|보통 왼손용이야",
+   "scene": "분할 카드 아래. 입문자가 받은 장갑을 오른손에 억지로 끼우려 하는데 엄지 위치가 반대라 안 들어간다. 사장님이 입문자의 왼손을 손가락으로 톡톡 가리킨다.",
    "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: at the shop counter, the beginner struggles to force a single golf glove onto the wrong hand with the thumb sticking out the wrong way, yellow surprise lines, while Bear Boss taps the beginner's other hand with one finger. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
   },
   {
@@ -63,7 +63,7 @@
   {
    "n": 8,
    "setup": "겨울에도 여름 장갑 그대로",
-   "punch": "겨울에도 문 여는 데 있어",
+   "punch": "겨울용은|따로 있어",
    "scene": "매점 창밖에 눈이 내린다. 입문자는 두꺼운 패딩을 입었는데 손에는 얇은 장갑 한 장뿐이라 손을 비빈다. 사장님이 계산대 위로 두툼한 겨울용 장갑 한 켤레를 내민다. 겨울에도 문 여는 골프장이 있다는 맥락.",
    "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: in the range shop with snow falling outside the window, the beginner in a puffy winter jacket wears only one thin golf glove and rubs his hands together, while Bear Boss pushes a pair of thick winter golf gloves across the counter. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
   }
@@ -79,13 +79,12 @@
   "scene": "타석 옆. 김프로가 사장님 손을 가리킨다. 사장님 손에 낀 장갑이 7번 카드의 장갑보다 더 반들반들 닳아 있다. 사장님은 손을 등 뒤로 숨기며 땀을 흘리고, 김프로는 웃음을 참는다.",
   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: beside a hitting bay, the beginner points at Bear Boss's hand, which wears an extremely worn, shiny, cracked old golf glove; Bear Boss tries to hide that hand behind his back with big blue sweat drops and yellow surprise lines, while the beginner covers his mouth trying not to laugh. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
  },
- "caption": "김프로, 장갑 한 장 사러 왔다가 연습장 곰사장한테 계산대에서 8번 붙잡혔습니다.\n이 게시물은 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.\n\n신규 골프 참가자의 52.4%가 연습장·스크린골프로 입문했다는 조사가 있습니다. 첫 장갑을 사는 곳이 그만큼 계산대 앞이라는 뜻이죠.\n\n계산대 앞 체크리스트\n1. 치수: 브랜드마다 치수표가 다릅니다. 옷 치수 말고 그 브랜드 표를 보세요\n2. 한 손/양손: 한 손으로 낄지 양손으로 낄지 먼저 정하세요\n3. 끼는 손: 오른손잡이는 보통 왼손용입니다. 주문 전에 확인하세요\n4. 소재: '반양피'와 '올양피'는 다릅니다. 온라인 최저가 예로 반양피 약 2,840원, 올양피 약 4,860~5,160원이었습니다\n5. 단품 배송비: 한 장만 사면 배송비 2,500원이 따로 붙는 경우가 있습니다\n6. 묶음: 총액 말고 한 장당 값으로 나눠 보세요\n7. 교체 시점: 공식 기준은 없습니다. 인터넷 추정도 2~20라운드로 제각각입니다\n8. 겨울: 동절기에도 휴장 없이 운영하는 골프장이 약 60곳이라는 보도가 있습니다. 겨울용이 따로 필요한지 따져 보세요\n\n다음 게시물: 장갑 1장·묶음, 배송비까지 넣으면 한 장에 얼마?\n\n※ 곰사장과 김프로는 가상 캐릭터이며 실제 인물·사연이 아닙니다.\n출처: 입문 경로 - 대한골프협회 2025 한국골프지표(헤럴드경제) / 장갑 가격·배송비 - 다나와 목록(2026-12-16 검색, 가격 변동 가능) / 동절기 운영 골프장 - 헤럴드K(2025-12-23)",
+ "caption": "김프로, 장갑 한 장 사러 왔다가 연습장 곰사장한테 계산대에서 8번 붙잡혔습니다.\n이 게시물은 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.\n\n신규 골프 참가자의 52.4%가 연습장·스크린골프로 입문했다는 조사가 있습니다.\n\n주문 전 체크리스트\n1. 치수: 브랜드마다 치수표가 다릅니다. 옷 치수 말고 그 브랜드 표를 보세요\n2. 한 손/양손: 한 손으로 낄지 양손으로 낄지 먼저 정하세요\n3. 끼는 손: 오른손잡이는 보통 왼손용입니다. 주문 전에 확인하세요\n4. 소재: '반양피'와 '올양피'는 다릅니다. 예: 반양피 1장 4,500원(11번가), 올양피 1장 약 4,860~7,500원(G마켓·SSG). 소재가 같아도 판매처마다 값이 다릅니다\n5. 단품 배송비: 한 장만 사면 배송비 2,500~3,000원이 따로 붙는 경우가 있습니다(G마켓·11번가)\n6. 묶음: 총액 말고 한 장당 값으로 나눠 보세요. 치수를 모르면 첫 구매는 1장이 안전할 수 있습니다\n7. 교체 시점: 공식 교체 기준은 없습니다. 손바닥이 미끄럽거나 얇아졌는지 보세요\n8. 겨울: 겨울용(기모·방한) 장갑이 따로 있습니다. 겨울에도 칠 계획이면 따져 보세요\n\n다음 게시물: 장갑 1장·묶음, 배송비까지 넣으면 한 장에 얼마?\n\n※ 곰사장과 김프로는 가상 캐릭터이며 실제 인물·사연이 아닙니다.\n출처: 입문 경로 - 대한골프협회 2025 한국골프지표(헤럴드경제) / 장갑 가격·배송비 - 11번가·G마켓·SSG 상품 페이지(2026-12-16 조사, 가격 변동 가능)",
  "sources_needed": [
-  "다나와 장갑 가격(반양피 약 2,840원, 올양피 약 4,860~5,160원)과 단품 배송비 2,500원: 목록에 가격 시점 표기가 없으므로 게시 직전에 재확인 필요",
-  "헤럴드K 2025-12-23 동절기 운영 골프장 약 60곳 기사 원문 URL 확보 필요",
   "대한골프협회 2025 한국골프지표 52.4% 수치: 헤럴드경제 biz.heraldcorp.com/article/10922549 원문 대조 필요",
   "'오른손잡이는 보통 왼손용'은 숫자 없는 일반 서술. 게시 전 근거를 확보하거나 '보통' 수준을 유지",
-  "'브랜드마다 치수표가 다르다'의 근거는 제조사 자료. 실존 브랜드 지목 금지 때문에 캡션에서는 출처를 생략하고, 장부에만 기록"
+  "'브랜드마다 치수표가 다르다'의 근거는 제조사 자료. 실존 브랜드 지목 금지 때문에 캡션에서는 출처를 생략하고, 장부에만 기록",
+  "장갑 가격(반양피 1장 4,500원, 올양피 1장 4,860~7,500원)·배송비 2,500~3,000원: 장갑_단가비교.csv 행을 게시 직전 각 상품 페이지에서 재확인"
  ],
  "counter_evidence": [
   "치수를 모르는 첫 구매라면 단품이 오히려 나을 수 있다. 묶음으로 샀는데 치수가 안 맞으면 전부 손해다",

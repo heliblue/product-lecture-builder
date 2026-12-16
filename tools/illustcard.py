@@ -55,7 +55,7 @@ def text_w(d, s, font):
 
 def fit(d, s, path, size, max_w, min_size=36):
     """한 줄에 들어가도록 글자 크기를 줄인다."""
-    s = clean(s)
+    s = clean(s).replace("|", " ")
     while size > min_size and text_w(d, s, f(path, size)) > max_w:
         size -= 2
     return f(path, size)
@@ -105,7 +105,7 @@ def fit_lines(d, s, path, size, max_w, max_lines=2, min_size=56):
 
 
 def center_text(d, y, s, font, fill):
-    s = clean(s)
+    s = clean(s).replace("|", " ")  # 한 줄로 그릴 때 줄바꿈 표시는 공백으로
     d.text(((W - text_w(d, s, font)) // 2, y), s, font=font, fill=fill)
     b = d.textbbox((0, 0), s, font=font)
     return y + (b[3] - b[1]) + int(font.size * 0.28)
@@ -147,11 +147,11 @@ def illust(canvas, box, img_path, label, scene):
 def disclose(c):
     """제휴 게시물: 대가성 문구를 이미지 안 아래쪽에 넣는다(공정위 지침: 사진 안 또는 본문 첫 부분)."""
     d = ImageDraw.Draw(c)
-    ft = f(BODY, 24)
-    y = H - 34 - 2 * 32
+    ft = f(XBODY, 26)  # 휴대폰에서 읽히게: 굵게, 진한 회색(공정위 '쉽게 알아볼 수 있게')
+    y = H - 30 - 2 * 34
     for line in wrap(d, DISCLOSURE, ft, W - 160):
-        d.text(((W - text_w(d, line, ft)) // 2, y), line, font=ft, fill=(120, 120, 120))
-        y += 32
+        d.text(((W - text_w(d, line, ft)) // 2, y), line, font=ft, fill=(80, 80, 80))
+        y += 34
 
 
 def find_img(folder, key):
@@ -169,7 +169,8 @@ def card_single(folder, key, n, setup, punch, scene, label):
     head = f"{n}. {setup}" if n else setup
     y = 935
     one = fit(d, head, HEAVY, 64, W - 140, 46)  # 레퍼런스는 상황 줄 한 줄이 원칙: 먼저 줄여서 맞춘다
-    lines = [head] if text_w(d, clean(head), one) <= W - 140 else wrap_balanced(d, head, f(HEAVY, 56), W - 140)[:2]
+    fits = "|" not in head and text_w(d, clean(head), one) <= W - 140
+    lines = [head] if fits else wrap_balanced(d, head, f(HEAVY, 56), W - 140)[:2]
     for line in lines:
         y = center_text(d, y, line, one if len(lines) == 1 else fit(d, line, HEAVY, 56, W - 140), INK)
     y += 6

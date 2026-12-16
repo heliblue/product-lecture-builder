@@ -25,14 +25,14 @@ Hand-drawn colored pencil illustration, warm crayon texture with visible diagona
 ```
 
 ## 02a
-- 장면: 분할 카드 왼쪽. 입문자가 양손 장갑 세트를 자랑스럽게 들고 있고, 사장님이 한 손에만 장갑을 끼고 스윙하는 타석 쪽을 턱으로 가리킨다. 내가 어떻게 끼는지부터 정하라는 장면.
+- 장면: 분할 카드 위. 입문자가 양손 장갑 세트를 자랑스럽게 들고 있고, 사장님이 한 손에만 장갑을 끼고 스윙하는 타석 쪽을 턱으로 가리킨다. 내가 어떻게 끼는지부터 정하라는 장면.
 
 ```
 Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: inside the driving range, the beginner proudly lifts a pair of gloves for both hands while Bear Boss tilts his chin toward the hitting bays where swinging figures wear a glove on only one hand, question mark above the beginner. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos.
 ```
 
 ## 02b
-- 장면: 분할 카드 오른쪽. 입문자가 받은 장갑을 오른손에 억지로 끼우려 하는데 엄지 위치가 반대라 안 들어간다. 사장님이 입문자의 왼손을 손가락으로 톡톡 가리킨다.
+- 장면: 분할 카드 아래. 입문자가 받은 장갑을 오른손에 억지로 끼우려 하는데 엄지 위치가 반대라 안 들어간다. 사장님이 입문자의 왼손을 손가락으로 톡톡 가리킨다.
 
 ```
 Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: at the shop counter, the beginner struggles to force a single golf glove onto the wrong hand with the thumb sticking out the wrong way, yellow surprise lines, while Bear Boss taps the beginner's other hand with one finger. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos.
