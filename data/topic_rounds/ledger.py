@@ -131,11 +131,14 @@ def ingest(path):
     s["force_method_change"] = s["zero_streak"] >= 2
     save(s)
     if rnd % 3 == 2 or rv: stats()
-    codes = collections.Counter(e["사유코드"] for e in ev if e["사유코드"].startswith("D-"))
+    report(rnd, R, len(ideas), len(keep), ev, t)
+def report(rnd, R, ngen, nkeep, ev, t):
+    s = st()
+    codes = collections.Counter(e.get("사유코드", "") for e in ev if e.get("사유코드", "").startswith("D-"))
     nc = next_combo()
-    rep = [f"R{rnd} 구역{R['zone']}×{R['method']}: 생성 {len(ideas)} / 생존 {len(keep)}",
+    rep = [f"R{rnd} 구역{R['zone']}×{R['method']}: 생성 {ngen} / 생존 {nkeep}",
            f"탈락 1위 사유: {codes.most_common(1)[0] if codes else '-'}",
-           f"챔피언 교체: {'있음' if any(e['이벤트']=='챔피언탈락' for e in ev) else '없음'} (명단 {len(s['champions'])}개)",
+           f"챔피언 교체: {'있음' if any(e.get('이벤트')=='챔피언탈락' for e in ev) else '없음'} (명단 {len(s['champions'])}개)",
            f"다음: 구역{nc['zone']} {nc['zoneName']} × {nc['method']} {nc['methodName']}"]
     print("\n".join(rep)); open(f"{D}/round_reports.md", "a").write(f"\n## R{rnd} ({t})\n" + "\n".join("- " + x for x in rep) + "\n")
 def stats():
@@ -161,3 +164,8 @@ if __name__ == "__main__":
     elif cmd == "next": print(json.dumps(next_combo(), ensure_ascii=False))
     elif cmd == "ingest": ingest(sys.argv[2])
     elif cmd == "stats": stats()
+    elif cmd == "report":  # 이미 반영된 라운드의 보고만 다시 출력
+        rnd = int(sys.argv[2]); R = json.load(open(f"{D}/rounds/R{rnd:02d}.json"))
+        ids = {r["ID"] for r in rows("ideas.csv") if r["라운드"] == str(rnd)}
+        ev = [e for e in rows("events.csv") if e["ID"] in ids]
+        report(rnd, R, len(ids), sum(e["이벤트"] == "생존확정" and e["사유코드"].startswith("K") for e in ev), ev, now())
