@@ -105,3 +105,27 @@ class CompareShippingTest(unittest.TestCase):
             md = compare.to_markdown(list(rows.values()), "t")
             self.assertIn("미확인(제외)", md)
             self.assertIn("무료", md)
+
+
+class LintNegationAndPreflightTest(unittest.TestCase):
+    def test_negated_disclaimer_passes(self):
+        self.assertEqual(common.lint_text("효과나 안전이 보장되는 건 아니에요"), [])
+        self.assertTrue(common.lint_text("효과를 보장합니다"))
+        self.assertTrue(common.lint_text("부작용 없어요"))
+
+    def test_preflight_flags_disclosure_position(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        import preflight
+        base = {"title": "t", "affiliate": True, "split": [],
+                "cover": {"line1": "a", "punch": "b", "scene": "s", "image_prompt": "x, no text, no logos"},
+                "items": [{"n": 1, "setup": "c", "punch": "d", "scene": "s", "image_prompt": "x, no text, no logos"}],
+                "final": {"setup": "e", "punch": "f", "aside": "g", "cta": "h", "scene": "s", "image_prompt": "x, no text, no logos"}}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "script.json"
+            for cap, want in ((f"훅\n{common.DISCLOSURE}", True), (f"훅\n본문\n{common.DISCLOSURE}", False)):
+                p.write_text(json.dumps(dict(base, caption=cap), ensure_ascii=False), encoding="utf-8")
+                res = {name: ok for ok, name, _ in preflight.check(p)}
+                self.assertEqual(res["대가성 문구 위치"], want)
+                self.assertFalse(res["그림 파일"])

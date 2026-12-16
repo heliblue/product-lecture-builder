@@ -1,0 +1,95 @@
+"""게시 전 점검: script.json 하나를 보고 체크리스트(preflight.md)를 만든다.
+
+자동으로 보는 것
+1. 제휴 게시물이면 캡션 첫 2줄 안에 대가성 문구가 있는가(공정위: 사진 안 또는 본문 첫 부분)
+2. 효능 단정 표현이 없는가(common.lint_text)
+3. 캡션에 숫자가 있으면 '출처'가 적혀 있는가
+4. 그림 파일이 다 있는가(illust/ 폴더)
+5. 이미지 프롬프트에 글자·로고 금지 문구가 있는가
+
+사람이 봐야 하는 것(자동 판정 안 함): sources_needed 항목 확인, AI 이미지 라벨, 타인 IP·실존 인물 여부
+
+사용: python3 tools/preflight.py content/golf_candidate/G1_glove/script.json
+게시는 이 점검과 별개로 운영자 확인 후에만 한다.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import DISCLOSURE, lint_text  # noqa: E402
+
+
+def all_text(s):
+    parts = [s.get("title", ""), s["cover"]["line1"], s["cover"]["punch"]]
+    for it in s["items"]:
+        parts += [it["setup"], it["punch"]]
+    f = s["final"]
+    parts += [f["setup"], f["punch"], f["aside"], f["cta"]]
+    return "\n".join(parts)
+
+
+def image_keys(s):
+    keys = ["00"]
+    split = set(s.get("split", [])) if s.get("image_mode") != "minimal" else set()
+    items = s["items"]
+    i = 0
+    while i < len(items):
+        n = items[i]["n"]
+        if s.get("image_mode") == "minimal":
+            i += 1
+            continue
+        if n in split and i + 1 < len(items):
+            keys += [f"{n:02d}a", f"{n:02d}b"]
+            i += 2
+        else:
+            keys.append(f"{n:02d}")
+            i += 1
+    return keys + ["99"]
+
+
+def check(path):
+    path = Path(path)
+    s = json.loads(path.read_text(encoding="utf-8"))
+    res = []  # (ok, 항목, 설명)
+    cap = s.get("caption", "")
+    first2 = "\n".join(cap.splitlines()[:2])
+    if s.get("affiliate"):
+        ok = DISCLOSURE in first2
+        res.append((ok, "대가성 문구 위치", "캡션 첫 2줄 안에 있음" if ok else "캡션 첫 2줄 안에 없음 → 둘째 줄로 옮기세요"))
+        res.append((True, "이미지 안 대가성 문구", "illustcard.py가 표지·마지막 장에 자동 삽입"))
+    probs = lint_text(all_text(s) + "\n" + cap, affiliate=bool(s.get("affiliate")), has_source=True)
+    res.append((not probs, "효능 단정 표현", "없음" if not probs else "; ".join(probs)))
+    has_num = bool(re.search(r"\d[\d,.]*\s*(%|원|명|만|배)", cap))
+    has_src = "출처" in cap or "조사" in cap
+    res.append((not has_num or has_src, "캡션 숫자 출처", "숫자 없음" if not has_num else ("출처 표기 있음" if has_src else "숫자가 있는데 '출처'가 없음")))
+    missing = []
+    for k in image_keys(s):
+        if not any((path.parent / "illust" / f"{k}.{e}").exists() for e in ("png", "jpg", "jpeg", "webp")):
+            missing.append(k)
+    res.append((not missing, "그림 파일", "모두 있음" if not missing else f"없음: {', '.join(missing)} (prompts.md 참고)"))
+    prompts = [s["cover"]["image_prompt"], s["final"]["image_prompt"]] + [it["image_prompt"] for it in s["items"]]
+    bad = [i for i, p in enumerate(prompts) if not re.search(r"no text|no letters", p, re.I) or "no logos" not in p.lower()]
+    res.append((not bad, "프롬프트 글자·로고 금지", "모두 있음" if not bad else f"{len(bad)}개 프롬프트에 빠짐"))
+
+    md = [f"# 게시 전 점검: {s.get('title', path.parent.name)}", "",
+          "자동 점검 결과입니다. 통과해도 게시는 운영자 확인 후에만 합니다.", "", "## 자동 점검", ""]
+    md += [f"- [{'x' if ok else ' '}] {name}: {desc}" for ok, name, desc in res]
+    md += ["", "## 사람이 확인할 것", ""]
+    md += [f"- [ ] {x}" for x in s.get("sources_needed", [])]
+    md += ["- [ ] 가격은 게시 직전에 다시 확인(가격은 자주 바뀜)",
+           "- [ ] 실사처럼 보이는 AI 이미지면 인스타 'AI 정보' 라벨 켜기(만화풍은 대상이 아닐 수 있음)",
+           "- [ ] 실존 인물·브랜드 로고·다른 작가 캐릭터가 그림에 없는지",
+           "- [ ] 링크는 프로필 링크 모음에(본문 링크는 클릭 안 됨)"]
+    (path.parent / "preflight.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    return res
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print(__doc__)
+        sys.exit(1)
+    r = check(sys.argv[1])
+    fails = [n for ok, n, _ in r if not ok]
+    print(f"자동 점검 {len(r) - len(fails)}/{len(r)} 통과" + (f" — 미통과: {', '.join(fails)}" if fails else ""))
