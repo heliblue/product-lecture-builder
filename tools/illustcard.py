@@ -162,6 +162,15 @@ def find_img(folder, key):
     return None
 
 
+def footnote(c, text):
+    """카드 하단 출처 한 줄(카드만 캡처돼 퍼져도 근거가 붙어 있게)."""
+    if not text:
+        return
+    d = ImageDraw.Draw(c)
+    ft = fit(d, text, BODY, 24, W - 120, 18)
+    d.text(((W - text_w(d, clean(text), ft)) // 2, H - 44), clean(text), font=ft, fill=(130, 130, 130))
+
+
 def card_single(folder, key, n, setup, punch, scene, label):
     c = Image.new("RGB", (W, H), PAPER)
     illust(c, (40, 60, W - 40, 880), find_img(folder, key), label, scene)
@@ -231,6 +240,10 @@ def card_final(folder, key, fin):
     y = center_text(d, y, fin["setup"], fit(d, fin["setup"], HEAVY, 62, W - 140), INK)
     y = center_text(d, y, fin["punch"], fit(d, fin["punch"], PUNCH, 120, W - 140), RED)
     y = center_text(d, y + 4, fin["aside"], fit(d, fin["aside"], XBODY, 38, W - 160, 26), GRAY)
+    if fin.get("cta_style") == "plain":  # 알약 버튼은 AI 느낌이라는 검수 의견 → 평범한 한 줄
+        if fin.get("cta"):
+            center_text(d, max(y + 20, 1150), fin["cta"], fit(d, fin["cta"], XBODY, 40, W - 160, 28), INK)
+        return c
     # CTA 알약: 한 줄에 34px 이상으로 들어가면 한 줄, 아니면 두 줄로 나눈다(화면 밖으로 넘치지 않게)
     cta = clean(fin["cta"])
     ft = fit(d, cta, XBODY, 42, W - 240, 34)
@@ -258,6 +271,7 @@ def render(script_path):
 
     cv = s["cover"]
     pages.append(card_single(out, "00", None, cv["line1"], cv["punch"], cv["scene"], "그림 자리 - 표지"))
+    footnote(pages[-1], cv.get("src"))
     prompts.append(("00 표지", cv["scene"], cv["image_prompt"]))
 
     items = s["items"]
@@ -277,12 +291,15 @@ def render(script_path):
         if minimal and not find_img(out, key):
             pages.append(card_text(it["n"], it["setup"], it["punch"]))
         else:
-            pages.append(card_single(out, key, it["n"], it["setup"], it["punch"], it["scene"], f"그림 자리 {key}"))
+            shown = None if s.get("no_numbers") else it["n"]  # 번호 리스티클이 AI 느낌이라는 검수 의견
+            pages.append(card_single(out, key, shown, it["setup"], it["punch"], it["scene"], f"그림 자리 {key}"))
+            footnote(pages[-1], it.get("src"))
         prompts.append((key, it["scene"], it["image_prompt"]))
         i += 1
 
     fin = s["final"]
     pages.append(card_final(out, "99", fin))
+    footnote(pages[-1], fin.get("src"))
     prompts.append(("99 마지막", fin["scene"], fin["image_prompt"]))
 
     if s.get("affiliate"):
