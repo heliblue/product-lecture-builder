@@ -1,4 +1,4 @@
-# 사용: python3 data/topic_rounds/report/make_xlsx.py HH:MM  → 최종보고_YYYYMMDD.xlsx(KST 날짜) 생성. 생성 뒤 xlsx 스킬의 recalc.py로 수식 재계산
+# 사용: python3 data/topic_rounds/report/make_xlsx.py HH:MM  → 최종보고.xlsx(파일 하나) 다시 생성. 생성 뒤 xlsx 스킬의 recalc.py로 수식 재계산
 import csv, sys
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -7,7 +7,7 @@ import subprocess,datetime,zoneinfo
 ROOT=subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip()
 D=ROOT+'/data/topic_rounds/'
 TODAY=datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Seoul'))
-OUT=D+'최종보고_'+TODAY.strftime('%Y%m%d')+'.xlsx'
+OUT=D+'최종보고.xlsx'  # 파일 하나만 유지. 날짜·시간 추적은 '시간별_기록'·'일자별_요약' 시트
 STAMP=sys.argv[1] if len(sys.argv)>1 else ''
 ev=list(csv.DictReader(open(D+'events.csv',encoding='utf-8-sig')))
 ide=list(csv.DictReader(open(D+'ideas.csv',encoding='utf-8-sig')))
@@ -305,4 +305,34 @@ for i,x in enumerate(ide,2):
         if c=='라운드': v=int(v)
         ws.cell(i,j,v).font=B
 ws.freeze_panes='A2'
+
+# ---- 시간 단위 추적: 시간별_기록.csv(파일 하나, append-only) ----
+import os
+HF_=D+'시간별_기록.csv'
+hrs=list(csv.DictReader(open(HF_,encoding='utf-8-sig'))) if os.path.exists(HF_) else []
+ws=sheet('시간별_기록')
+hc=['일시','날짜','시각','누적라운드','이번라운드','누적후보','이번후보','누적1차통과','이번1차통과','챔피언','메모']
+header(ws,1,hc,[17,12,8,11,11,11,10,12,12,8,60])
+for r,x in enumerate(hrs,2):
+    for j,c in enumerate(hc,1):
+        v=x.get(c,'')
+        if c not in('일시','날짜','시각','메모') and str(v).strip()!='': v=int(v)
+        ws.cell(r,j,v).font=B
+ws.freeze_panes='A2'
+NH=max(len(hrs)+1,2)
+ws=sheet('일자별_요약')
+header(ws,1,['날짜','기록 횟수','이번라운드 합','이번후보 합','이번1차통과 합','하루 끝 누적라운드','하루 끝 챔피언'],[12,10,13,12,14,17,14])
+days=sorted({x['날짜'] for x in hrs})
+R=f"시간별_기록!$B$2:$B${NH}"
+for r,dte in enumerate(days,2):
+    ws.cell(r,1,dte).font=B
+    ws.cell(r,2,f'=COUNTIF({R},A{r})')
+    ws.cell(r,3,f'=SUMIF({R},A{r},시간별_기록!$E$2:$E${NH})')
+    ws.cell(r,4,f'=SUMIF({R},A{r},시간별_기록!$G$2:$G${NH})')
+    ws.cell(r,5,f'=SUMIF({R},A{r},시간별_기록!$I$2:$I${NH})')
+    ws.cell(r,6,f'=_xlfn.MAXIFS(시간별_기록!$D$2:$D${NH},{R},A{r})')
+    ws.cell(r,7,f'=INDEX(시간별_기록!$J$2:$J${NH},MATCH(2,1/({R}=A{r}),1))')
+ws.freeze_panes='A2'
+for nm,pos in (('일자별_요약',1),('시간별_기록',2)):
+    w_=wb[nm]; wb.move_sheet(w_,offset=pos-wb.sheetnames.index(nm))
 wb.save(OUT); print(OUT)

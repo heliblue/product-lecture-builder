@@ -20,7 +20,14 @@
 
 ## 매일 고정 루틴 (운영자 지시 2026-12-16)
 - 00:00~22:50 KST 작업: 매시 정각 새 세션이 이 README와 spec.md를 읽고 라운드를 이어서 돌린다(시마다 :50 전에 커밋·푸시하고 끝냄).
-- 23:00~23:30 마감: 최종.md·최종보고_YYYYMMDD.xlsx 생성 → Drive 업로드까지 23:30 전에 끝낸다.
+- 23:00~23:30 마감: 최종.md·최종보고.xlsx·daily/진행정리.md 갱신 → Drive 업로드까지 23:30 전에 끝낸다.
 - 23:30~24:00 휴식, 00:00 재시작.
 - 보고서 생성: `python3 data/topic_rounds/report/make_xlsx.py HH:MM`, `python3 data/topic_rounds/report/fill.py HH:MM`(템플릿 report/최종_template.md).
+
+## 파일 원칙 (운영자 지시 2026-12-16 21:3x)
+- 날짜별로 새 파일을 만들지 않는다. 계속 갱신되는 파일은 통합 파일 하나만 두고, 파일 안에 날짜 구역(`<!-- day:YYYY-MM-DD -->`)과 '갱신 기록' 표(일시)로 구분한다: `data/topic_rounds/최종.md`, `daily/진행정리.md`, `data/topic_rounds/최종보고.xlsx`(시트 '일자별_요약'·'시간별_기록').
+- 날짜 구역 넣기·바꾸기: `python3 tools/daysection.py <통합파일> <YYYY-MM-DD> <본문.md> --title "제목" --memo "메모"`.
+- 시간 단위 추적: 작업 루프가 매 시 끝에 `python3 data/topic_rounds/hourly_log.py "메모"`로 `시간별_기록.csv`(파일 하나, append-only)에 한 줄을 남긴다.
+- 주제·내용이 다른 일회성 문서만 별도 파일로 만든다.
+- (12-16 결정메모에 나오는 `최종보고_20261216.xlsx`는 지금의 `최종보고.xlsx`다.)
 - Workflow 스크립트: `data/topic_rounds/topic-loop-round.js`(scriptPath로 실행).
