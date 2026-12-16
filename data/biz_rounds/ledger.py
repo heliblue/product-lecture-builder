@@ -124,7 +124,7 @@ def stats():
 KR_DOM = ("kmong.com","naver.com","daum.net","11st.co.kr","soomgo.com","tossplace.com","glasswallet.com","ajd.co.kr","bizforms.co.kr",
           "yugacrew.com","miso.kr","i-boss.co.kr","jab-guyver.co.kr","eopla.net","kyobobook.co.kr","ridibooks.com","brunch.co.kr","ssg.com","marpple.com","postype.com",
           "coupang.com","tistory.com","kakao.com","kakaocorp.com","yes24.com","musinsa.com","ohou.se","tumblbug.com","idus.com","misik.io","toss.im",
-          "baemin.com","yanolja.com","goodchoice.kr","zigbang.com","dabangapp.com","wanted.co.kr","sooldamhwa.com","inflearn.com","class101.net","snaps.com","redprinting.co.kr","ajunews.com","oding.co.kr","sinbuya.com","weddingday.kr","naewoeilbo.com","dominilbo.com","smarthaccp.io","ewangmart.com","marpple.com","mrtee.co.kr","ddaily.co.kr","asiae.co.kr","reci.menu","liptong.com","nongmin.com","ihopenews.com","sesang-file.com","newsis.com")
+          "baemin.com","yanolja.com","goodchoice.kr","zigbang.com","dabangapp.com","wanted.co.kr","sooldamhwa.com","inflearn.com","class101.net","snaps.com","redprinting.co.kr","ajunews.com","oding.co.kr","sinbuya.com","weddingday.kr","naewoeilbo.com","dominilbo.com","smarthaccp.io","ewangmart.com","marpple.com","mrtee.co.kr","ddaily.co.kr","asiae.co.kr","reci.menu","liptong.com","nongmin.com","ihopenews.com","sesang-file.com","newsis.com","hankyung.com","venturesquare.net","dandiplan.com")
 def is_kr(u):
     h = u.split("//")[-1].split("/")[0].lower()
     if "apps.apple.com/kr" in u or "/sec/" in u or "play.google.com" in u and "hl=ko" in u: return True
