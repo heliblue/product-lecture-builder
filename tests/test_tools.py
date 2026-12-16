@@ -1,0 +1,66 @@
+"""도구 검사. 실행: python3 -m unittest discover -s tests"""
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import common  # noqa: E402
+import metrics  # noqa: E402
+import weekly_review  # noqa: E402
+import compare  # noqa: E402
+
+
+def sample_metrics(path):
+    for d, p, c, s in [("2026-12-23", "P2", 10, 3), ("2026-12-24", "P2", 20, 2),
+                       ("2026-12-30", "P2", 50, 10), ("2026-12-30", "P3", 5, 1)]:
+        common.append_csv(path, common.METRICS_COLS,
+                          {"날짜": d, "프로젝트": p, "노출": 1000, "클릭": c, "저장": s, "구매": 0})
+
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.m = self.dir / "metrics.csv"
+        sample_metrics(self.m)
+
+    def test_week_range_tuesday(self):
+        a, b = metrics.week_range(date(2026, 12, 25))  # 금
+        self.assertEqual((a, b), (date(2026, 12, 22), date(2026, 12, 28)))
+        self.assertEqual(a.weekday(), 1)
+
+    def test_summarize(self):
+        s = metrics.summarize(metrics.rows_between(date(2026, 12, 22), date(2026, 12, 28), self.m))
+        self.assertEqual(s["P2"]["클릭"], 30)
+        self.assertEqual(s["P2"]["게시물"], 2)
+
+    def test_weekly_verdict(self):
+        md, rows = weekly_review.build(date(2026, 12, 30), {"P2": "3", "P3": "1"}, {"P2": "3/4", "P3": "1/4"}, self.m)
+        r = {x["프로젝트"]: x for x in rows}
+        self.assertEqual(r["P2"]["판정"], "계속")        # ◎◎◎
+        self.assertEqual(r["P3"]["실행률"], "✕")          # 25%
+        self.assertEqual(r["P3"]["선행지표"], "△")        # 지난주 없음
+        self.assertIn("반대 근거", md)
+
+    def test_verdict_rule(self):
+        self.assertEqual(weekly_review.verdict(["✕", "✕", "◎"]), "축소·보류")
+        self.assertEqual(weekly_review.verdict(["✕", "✕", "✕"]), "중단")
+
+    def test_lint(self):
+        self.assertTrue(common.lint_text("이걸 붙이면 집중력이 좋아진다"))
+        self.assertTrue(common.lint_text("제휴 링크", affiliate=True))
+        self.assertTrue(common.lint_text("30% 저렴"))
+        self.assertFalse(common.lint_text("성분과 가격만 비교합니다"))
+
+    def test_compare_unit_price(self):
+        p = self.dir / "c.csv"
+        p.write_text("제품명,가격,수량,판매처,확인일\nA,20000,40,몰,2026-12-16\nB,9000,10,,\n", encoding="utf-8")
+        rows = compare.load(p)
+        self.assertEqual([r["제품명"] for r in rows], ["A", "B"])
+        self.assertEqual(rows[0]["단가"], 500)
+        self.assertFalse(rows[1]["확인됨"])
+
+
+if __name__ == "__main__":
+    unittest.main()
