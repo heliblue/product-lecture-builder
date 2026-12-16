@@ -1,0 +1,156 @@
+{
+ "project": "G2_winter",
+ "title": "곰사장이 연습장 입구에서 차로 돌려보내는 겨울 차림 8",
+ "persona": "동네 연습장 사장님 '곰사장'(명백한 가상 캐릭터, 실화 아님). 입구 카운터에서 손님 차림을 훑어보고 한 마디씩 하는 사람. 말투는 짧고 툭툭, 반말 섞인 존댓말. 결과는 약속하지 않고 '이건 챙겼나' 확인만 한다. 입버릇: '차에 다녀와요'.",
+ "characters_en": "a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks, carrying a small golf bag",
+ "affiliate": true,
+ "cover": {
+  "line1": "겨울 연습장 입구 카운터",
+  "punch": "곰사장이 차로 돌려보내는 차림 8",
+  "scene": "겨울 아침 연습장 입구. 곰사장이 팔짱 끼고 문 앞을 막아섰고, 패딩을 부풀리고 목도리를 칭칭 감은 손님이 골프백을 멘 채 멈칫한다. 사장님 손가락은 주차장 쪽을 가리킨다.",
+  "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks, carrying a small golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: on a frosty winter morning at the entrance of a small driving range, the owner stands in the doorway with arms crossed, one finger pointing back toward the parking lot, while the customer, puffed up in a huge padded jacket and a long scarf wrapped many times, freezes mid-step with a question mark above. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+ },
+ "items": [
+  {
+   "n": 1,
+   "setup": "롱패딩 하나로 버티겠다는 분",
+   "punch": "백스윙이 어깨에서 멈춤 차에 다녀와요",
+   "scene": "타석에서 손님이 두꺼운 롱패딩 한 벌만 입고 백스윙을 하다 팔이 어깨 높이에서 걸려 멈춘다. 뒤에서 곰사장이 천천히 고개를 젓는다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: at a driving range hitting bay, the customer wears only one enormous puffy long padded coat and tries a backswing, but the arms get stuck at shoulder height like a stiff snowman, blue sweat drops flying; the owner behind shakes his head slowly. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  },
+  {
+   "n": 2,
+   "setup": "작년 장갑 그대로 끼고 온 분",
+   "punch": "손끝이 남아서 펄럭펄럭 차에 다녀와요",
+   "scene": "카운터 위로 손님이 낡고 헐렁한 장갑 낀 손을 내밀자 손가락 끝이 남아 펄럭인다. 곰사장이 돋보기로 들여다본다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: at a wooden reception counter, the customer holds up a hand in a worn, faded golf glove that is far too big, empty fingertips flopping over; the owner leans in with a magnifying glass, yellow surprise lines around his face. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  },
+  {
+   "n": 3,
+   "setup": "긴 목도리 휘날리며 온 분",
+   "punch": "목도리가 샤프트를 감음 차에 다녀와요",
+   "scene": "분할 카드 왼쪽: 스윙하는 손님의 긴 목도리가 풀려 클럽 샤프트에 감긴다. 곰사장이 놀라 손을 뻗는다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: in a driving range bay, the customer swings a club and a very long knitted scarf unravels and wraps around the club shaft mid-swing; the owner reaches out in alarm with yellow surprise lines. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  },
+  {
+   "n": 4,
+   "setup": "모자는 썼는데 귀는 내놓은 분",
+   "punch": "귀만 빨갛게 노출 차에 다녀와요",
+   "scene": "분할 카드 오른쪽: 손님이 챙 모자, 장갑까지 다 갖췄는데 귀만 빨갛게 드러나 있다. 곰사장이 귀를 가리키며 귀마개를 들어 보인다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: outdoors on a cold driving range deck, the customer is fully bundled in a visor cap, jacket and gloves, but both ears stick out bright red; the owner points at the ears while holding up a fluffy pair of ear muffs. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  },
+  {
+   "n": 5,
+   "setup": "핫팩을 맨살에 붙이려는 분",
+   "punch": "맨살에 바로 착? 스톱, 설명서부터",
+   "scene": "대기 벤치에서 손님이 옷을 걷고 붙이는 핫팩을 맨 허리에 붙이려 한다. 곰사장이 다급하게 '스톱' 손바닥을 내민다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: on a waiting bench at the driving range, the customer lifts the hem of a sweater and is about to stick an adhesive heat pack directly onto bare skin; the owner rushes in holding out a flat palm to stop, blue sweat drops flying. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  },
+  {
+   "n": 6,
+   "setup": "기모 겹쳐 입고 바지는 그대로인 분",
+   "punch": "허리가 안 숙여짐 차에 다녀와요",
+   "scene": "타석에서 손님이 어드레스 자세를 잡으려는데 기모 레깅스 위에 껴입은 바지가 뻣뻣해서 반쯤 선 채로 굳는다. 곰사장이 눈을 질끈 감는다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: in a hitting bay, the customer tries to bend into an address stance but the stiff trousers layered over thick fleece leggings stop the movement, leaving the customer frozen half-upright like a stiff robot with blue sweat drops; the owner squeezes his eyes shut with yellow surprise lines. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  },
+  {
+   "n": 7,
+   "setup": "손 시리다고 장갑 벗는 분",
+   "punch": "맨손으로 딱 한 타? 옆 타석이 먼저 피함",
+   "scene": "손님이 손을 호호 불다가 장갑을 벗고 맨손으로 클럽을 쥐었는데, 클럽이 손에서 미끄러져 앞으로 날아간다. 옆 타석의 곰사장이 몸을 숙여 피한다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: on a chilly driving range, the customer has taken off a glove, blowing on red bare hands, and the club slips out of the hands mid-swing and spins away; the owner in the next bay ducks with big yellow surprise lines, a discarded glove lying on the mat. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  },
+  {
+   "n": 8,
+   "setup": "장갑 딱 한 장 챙겨 온 분",
+   "punch": "그 한 장 젖었죠? 카운터 서랍도 비었어요",
+   "scene": "비 섞인 눈이 오는 날, 손님이 축축하게 젖은 장갑 한 장을 들고 울상이다. 곰사장이 텅 빈 카운터 서랍을 열어 보이며 한숨 쉰다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: at the reception counter on a sleety day, the customer holds up a single soaking wet golf glove dripping water, with a teary face; the owner sighs while pulling open an empty counter drawer. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+  }
+ ],
+ "split": [
+  3
+ ],
+ "final": {
+  "setup": "8개 다 통과했으면",
+  "punch": "입구 통과 들어오세요",
+  "aside": "(목도리 걸러낸 곰사장, 본인 목엔 수건 한 장 칭칭)",
+  "cta": "연습장 가기 전날 밤에 다시 보게 저장. 같이 다니는 사람한테도 보내 두세요.",
+  "scene": "연습장 입구. 곰사장이 문을 활짝 열고 '어서 오세요' 손짓을 하는데, 고개 숙여 인사하다 목에 두른 긴 수건이 풀려 바닥까지 늘어진다. 제대로 겹쳐 입은 손님이 그 수건을 가리키며 어이없어한다.",
+  "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: at the driving range entrance, the owner holds the door wide open with a welcoming bow, but the long white towel around his neck has slipped loose and dangles down to the floor, blue sweat drops appearing; the customer, neatly layered with a snug neck warmer and fitted gloves, points at the dangling towel with a deadpan face and a question mark. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+ },
+ "caption": "곰사장 입구에서 막히는 겨울 차림 8. 하나라도 걸리면 차에 다녀오세요.\n이 게시물은 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.\n\n※ 곰사장은 가상 캐릭터이고, 실제 있었던 일이 아닙니다.\n\n[나가기 전 확인 순서]\n1. 겹쳐 입기: 안쪽 얇은 이너 → 중간 니트·플리스 → 겉 바람막이. 다 입고 거울 앞에서 빈 스윙 한 번, 어깨가 걸리는지 확인\n2. 장갑: 작년 것 그대로 끼기 전에 손 치수부터. 치수표는 브랜드마다 다름. 한 장갑 제조사는 골퍼 절반 이상이 맞지 않는 장갑을 낀다고 자체 추정함(제조사 추정, 독립 연구 아님)\n3. 목: 긴 목도리 대신 풀리지 않는 넥워머인지 확인\n4. 귀: 모자만 챙겼다면 귀마개나 귀 덮는 비니가 있는지 확인\n5. 핫팩: 붙이는 제품은 맨살 말고 옷 위에. 위치·사용 시간은 제품 설명서에 적힌 대로\n6. 기모 레깅스: 껴입은 상태로 바지 입고 어드레스 자세, 앉았다 일어나기 해보기\n7. 손 시릴 때: 장갑 벗고 맨손으로 치지 않기. 스윙 사이에는 주머니나 손 토시에 손 넣기\n8. 장갑 여벌: 젖거나 미끄러울 때 바꿀 한 장 더. 교체 주기는 공식 기준이 없음\n\n새로 골프를 시작한 사람의 52.4%가 연습장(29.1%)·스크린골프(23.3%)에서 입문했다는 조사가 있습니다. 동절기에도 휴장 없이 운영하는 골프장은 약 60곳이라는 보도도 있습니다.\n\n다음 편: 장갑·넥워머·핫팩 겨울 소품 가격 비교\n\n출처: 대한골프협회 2025 한국골프지표(헤럴드경제 biz.heraldcorp.com/article/10922549) / 헤럴드K 2025-12-23 동절기 골프장 보도 / 장갑 치수 수치는 제조사 자체 추정",
+ "sources_needed": [
+  "헤럴드K 2025-12-23 동절기 운영 골프장 약 60곳 보도 원문 URL 확보(게시 전 필수, 캡션 출처에 URL 추가)",
+  "장갑 제조사 '골퍼 50% 이상 맞지 않는 장갑' 추정 원문 링크 확인(브랜드명은 게시물에 노출하지 않음)",
+  "붙이는 핫팩 제품 설명서에 '피부에 직접 부착 금지' 문구가 실제로 있는지 확인(5번 항목 근거)",
+  "대한골프협회 2025 한국골프지표 원문(보도자료) 직접 확인",
+  "다음 편용: 다나와 장갑 가격(반양피 약 2,840원, 올양피 약 4,860~5,160원, 배송비 2,500원) 게시 직전 재검색하고 검색 시점 표기"
+ ],
+ "counter_evidence": [
+  "골프 참가자가 2023년 624만 명에서 약 581만 명으로 -7.0% 줄어, 타깃 풀 자체가 줄어드는 중",
+  "연습장·스크린 입문자(52.4%) 중 실내에서 치는 사람은 방한 준비 리스트에 관심이 낮을 수 있음",
+  "겹쳐 입는 순서·소품 선택은 공식 기준이 없고 개인차가 커서, 댓글에서 '나는 다르게 입는다'는 반박이 나올 수 있음",
+  "장갑 치수 통계는 제조사 자체 추정이라 근거 수준이 낮음(독립 연구 아님)",
+  "'차에 다녀와요' 후렴이 손님을 훈계하는 느낌으로 읽히면 40~60대 타깃이 반감을 가질 수 있음. 댓글 반응으로 확인 필요",
+  "정보성 체크리스트는 저장은 많아도 제휴 링크 클릭으로 이어지지 않을 수 있음. 클릭률은 다음 편 가격 비교에서 따로 재야 함",
+  "겨울 한정 주제라 2~3월 이후에는 다시 쓰기 어려움(시즌성)"
+ ],
+ "next_post": "곰사장 카운터 앞 가격표: 장갑·넥워머·핫팩 겨울 소품 개당 단가 비교(반양피 vs 올양피 장갑, 배송비 포함 계산)",
+ "review": {
+  "hook_score_before_fix": 5,
+  "hook_notes": "원본 5점. 그림 장면(롱패딩 스윙, 목도리가 샤프트에 감김, 맨손 클럽이 날아감)은 눈에 확 들어와서 좋음. 다만 표지 문구가 '겨울 준비 8가지'라는 흔한 정보 글 톤이라 화면을 멈추게 하는 힘이 약함. 후렴 '걸러요'는 레퍼런스 프레임을 그대로 베꼈고, 같은 문장이 8번 반복돼 단조로움. 마지막 반전도 레퍼런스의 화자 디스 구조를 그대로 옮긴 데다 본문과 연결되지 않음.\n수정본은 7점 예상. (1) 표지에 화자 이름과 구체적 행동을 넣음: '곰사장이 차로 돌려보내는'. (2) 연습장 사장님만 쓸 수 있는 고유 후렴 '차에 다녀와요'. (3) 반전은 캐릭터 설정의 수건과 3번 목도리 항목을 엮어 본문 안에서 회수함.\n남은 약점 두 가지. 첫째, 겨울에만 쓸 수 있는 주제임. 둘째, 정보성 체크리스트라 저장은 많아도 제휴 링크 클릭으로 이어질지는 모름. 클릭은 다음 편 가격 비교 게시물에서 따로 재야 함.",
+  "violations_fixed": [
+   {
+    "where": "items 1~8 punch 후렴 '그 준비, 걸러요', 캡션 첫 줄 '8개만 거르고 가세요'",
+    "rule": "레퍼런스 베끼기 금지('걸러야 할 남자 10'의 '거르기' 프레임을 그대로 가져옴)",
+    "fix": "연습장 사장님 화자에 맞는 고유 후렴 '차에 다녀와요'(입구에서 주차장으로 돌려보내기)로 바꿈. 안전 항목(5·7·8)은 상황에 맞게 다른 말로 바꿈"
+   },
+   {
+    "where": "final.aside '정작 난로는 맨날 손님 오고 나서 켬'",
+    "rule": "레퍼런스의 '아빠 디스' 반전 구조를 그대로 씀(화자 쪽 허점을 막판에 폭로). 본문 항목과도 연결되지 않음",
+    "fix": "캐릭터 설정(목에 두른 흰 수건)과 3번 목도리 항목을 엮은 반전으로 바꿈: 목도리 걸러낸 사장님 목엔 수건이 칭칭. 이미지도 같이 고침"
+   },
+   {
+    "where": "cover.punch '사장님이 돌려보낼 겨울 준비 8가지', title",
+    "rule": "약한 훅: '겨울 준비'는 흔한 말이고 화자 이름도 없음",
+    "fix": "'곰사장이 차로 돌려보내는 차림 8'로 화자와 구체적 행동(돌려보내기)을 앞에 둠"
+   },
+   {
+    "where": "items setup·punch 전체",
+    "rule": "페르소나와 대사가 안 맞음: '반말 섞인 존댓말'로 정해 놓고 실제 문장은 '~한 손님' 같은 3인칭 설명뿐",
+    "fix": "setup은 '~하는 분'으로 사장님이 부르는 말투로, punch 첫 줄은 장면이 바로 보이는 짧은 관찰로 바꿈(예: '백스윙이 어깨에서 멈춤')"
+   },
+   {
+    "where": "items 1~8 후렴 8번 반복",
+    "rule": "약한 훅 / 단조로움: 같은 문장이 8번 나와 뒤쪽 카드를 넘길 이유가 약해짐",
+    "fix": "후렴은 5개 항목에만 쓰고, 안전 항목 3개(핫팩·맨손·젖은 장갑)는 결말을 다르게 써서 리듬을 바꿈"
+   },
+   {
+    "where": "캡션 '겨울에도 준비물 체크는 필요하다는 얘기.'",
+    "rule": "AI스러운 교훈조 마무리이고 논리가 비약됨(입문 경로 통계가 준비물이 필요한 이유가 되지 않음)",
+    "fix": "해석 문장을 빼고 숫자와 출처만 남김"
+   },
+   {
+    "where": "item 6 scene·image_prompt '단추가 튀어나갈 듯'",
+    "rule": "체형 개그로 읽힐 수 있음(비하 위험). 포인트(겹쳐 입었을 때 움직이기 어려움)도 흐려짐",
+    "fix": "허리를 숙여 어드레스를 못 잡고 반쯤 선 채 굳는 장면으로 바꿈"
+   },
+   {
+    "where": "characters_en / 모든 image_prompt 손님 묘사",
+    "rule": "타깃(40~60대) 불일치: 손님이 나이 표시 없이 젊어 보이는 캐릭터",
+    "fix": "'a fictional middle-aged beginner golfer customer'로 나이대를 맞춤"
+   },
+   {
+    "where": "final.cta와 캡션의 '다음 편' 중복, final.punch '현관 나서기 전 이 장 한 번 더'",
+    "rule": "약한 마무리 / 중복",
+    "fix": "CTA는 저장·공유 이유 하나만 남기고, 다음 편 예고는 캡션에 한 번만 둠. punch는 화자 행동 '입구 통과, 들어오세요'로 마무리"
+   },
+   {
+    "where": "캡션 출처 표기",
+    "rule": "수치 출처는 캡션 끝에 적기. 60곳 보도는 URL이 아직 없음",
+    "fix": "출처 줄을 캡션 맨 끝에 두고, 헤럴드K URL 확보는 sources_needed에 남김(게시 전 필수)"
+   }
+  ]
+ }
+}

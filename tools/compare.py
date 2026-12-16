@@ -37,6 +37,10 @@ def load(path: Path) -> list[dict]:
         if not name:
             continue
         price, qty = to_num(r.get("가격")), to_num(r.get("수량"))
+        # 배송비 열(선택): 숫자면 단가에 포함, 비어 있으면 '미확인'. 열이 없으면 예전처럼 상품가만 계산
+        has_ship = "배송비" in r
+        ship_raw = (r.get("배송비") or "").strip() if has_ship else ""
+        ship = to_num(ship_raw) if ship_raw else None
         unit = (r.get("단위") or "개").strip() or "개"
         verified = bool((r.get("판매처") or "").strip() and (r.get("확인일") or "").strip())
         rows.append({
@@ -45,7 +49,9 @@ def load(path: Path) -> list[dict]:
             "가격": price,
             "수량": qty,
             "단위": unit,
-            "단가": price / qty if qty else None,
+            "단가": (price + (ship or 0)) / qty if qty else None,
+            "배송비": ship,
+            "배송비열": has_ship,
             "판매처": (r.get("판매처") or "").strip(),
             "확인일": (r.get("확인일") or "").strip(),
             "비고": (r.get("비고") or "").strip(),
@@ -62,17 +68,29 @@ def won(v: float | None) -> str:
 
 
 def to_markdown(rows, title) -> str:
-    out = [f"## {title}", "", "| 순위 | 제품 | 주요 성분 | 가격 | 수량 | 단가 | 가격 확인 |",
-           "|---|---|---|---|---|---|---|"]
+    ship_mode = any(r.get("배송비열") for r in rows)
+    if ship_mode:
+        out = [f"## {title}", "", "| 순위 | 제품 | 주요 성분 | 가격 | 배송비 | 수량 | 배송비 포함 단가 | 가격 확인 |",
+               "|---|---|---|---|---|---|---|---|"]
+    else:
+        out = [f"## {title}", "", "| 순위 | 제품 | 주요 성분 | 가격 | 수량 | 단가 | 가격 확인 |",
+               "|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         chk = f"{r['판매처']} {r['확인일']}" if r["확인됨"] else "미확인"
-        out.append(f"| {i} | {r['제품명']} | {r['주요성분'] or '-'} | {won(r['가격'])} | "
-                   f"{r['수량']:g}{r['단위']} | {won(r['단가'])}/{r['단위']} | {chk} |")
+        if ship_mode:
+            sh = won(r["배송비"]) if r["배송비"] else ("무료" if r["배송비"] == 0 else "미확인(제외)")
+            out.append(f"| {i} | {r['제품명']} | {r['주요성분'] or '-'} | {won(r['가격'])} | {sh} | "
+                       f"{r['수량']:g}{r['단위']} | {won(r['단가'])}/{r['단위']} | {chk} |")
+        else:
+            out.append(f"| {i} | {r['제품명']} | {r['주요성분'] or '-'} | {won(r['가격'])} | "
+                       f"{r['수량']:g}{r['단위']} | {won(r['단가'])}/{r['단위']} | {chk} |")
     if len(rows) >= 2 and rows[0]["단가"] and rows[-1]["단가"]:
         lo, hi = rows[0], rows[-1]
         out += ["", f"- 단가 최저 {lo['제품명']} {won(lo['단가'])}/{lo['단위']}, "
                     f"최고 {hi['제품명']} {won(hi['단가'])}/{hi['단위']} "
                     f"(차이 {hi['단가'] / lo['단가']:.1f}배)"]
+    if ship_mode:
+        out += ["- 단가는 (가격 + 배송비) ÷ 수량입니다. 배송비가 '미확인'인 제품은 배송비를 빼고 계산했으므로 실제보다 낮게 보일 수 있습니다."]
     out += ["- 효능은 비교하지 않았습니다. 성분·가격·수량만 비교합니다."]
     return "\n".join(out) + "\n"
 
@@ -97,36 +115,56 @@ def render(rows, title, theme="light", handle="", affiliate=False) -> Image.Imag
         x += w
     y += 80
 
-    row_h = min(170, max(120, (H - y - 230) // max(1, len(rows))))
-    for i, r in enumerate(rows[:8], 1):
+    shown = rows[:8]
+    reserve = 210 + (90 if affiliate else 0) + (40 if any(r.get("배송비열") for r in rows) else 0)
+    row_h = min(170, (H - y - reserve) // max(1, len(shown)))  # 아래 출처·대가성 문구 자리를 비워 둔다
+    compact = row_h < 120  # 행이 많으면 한 줄 모드
+    for i, r in enumerate(shown, 1):
         if i % 2 == 1:
-            d.rounded_rectangle((M, y, W - M, y + row_h - 10), 16, fill=t["box"])
+            d.rounded_rectangle((M, y, W - M, y + row_h - 8), 14, fill=t["box"])
         x = M
-        d.text((x + 28, y + 22), str(i), font=font(44, "ExtraBold"),
+        d.text((x + 28, y + (14 if compact else 22)), str(i), font=font(38 if compact else 44, "ExtraBold"),
                fill=t["accent"] if i == 1 else t["fg"])
         x += cols[0][1]
-        nl = wrap(d, r["제품명"], font(34, "Bold"), cols[1][1] - 24)[:2]
-        yy = y + 18
-        for ln in nl:
-            d.text((x + 12, yy), ln, font=font(34, "Bold"), fill=t["fg"])
-            yy += 42
-        if r["주요성분"]:
-            d.text((x + 12, yy + 2), wrap(d, r["주요성분"], font(26), cols[1][1] - 24)[0],
-                   font=font(26), fill=t["sub"])
+        if compact:
+            nf = font(28, "Bold")
+            name = r["제품명"]
+            while d.textbbox((0, 0), name, font=nf)[2] > cols[1][1] - 24 and len(name) > 4:
+                name = name[:-2] + "…"
+            d.text((x + 12, y + 12), name, font=nf, fill=t["fg"])
+            if r["주요성분"]:
+                d.text((x + 12, y + 50), r["주요성분"], font=font(22), fill=t["sub"])
+        else:
+            nl = wrap(d, r["제품명"], font(34, "Bold"), cols[1][1] - 24)[:2]
+            yy = y + 18
+            for ln in nl:
+                d.text((x + 12, yy), ln, font=font(34, "Bold"), fill=t["fg"])
+                yy += 42
+            if r["주요성분"]:
+                d.text((x + 12, yy + 2), wrap(d, r["주요성분"], font(26), cols[1][1] - 24)[0],
+                       font=font(26), fill=t["sub"])
         x += cols[1][1]
-        d.text((x + 12, y + 22), won(r["가격"]), font=font(32, "Bold"), fill=t["fg"])
-        d.text((x + 12, y + 64), f"{r['수량']:g}{r['단위']}", font=font(28), fill=t["sub"])
+        d.text((x + 12, y + (12 if compact else 22)), won(r["가격"]), font=font(28 if compact else 32, "Bold"), fill=t["fg"])
+        sub = f"{r['수량']:g}{r['단위']}"
+        if r.get("배송비열"):
+            sub += f" +배송 {won(r['배송비'])}" if r["배송비"] else (" 무료배송" if r["배송비"] == 0 else " 배송비?")
+        d.text((x + 12, y + (50 if compact else 64)), sub, font=font(22 if compact else 24), fill=t["sub"])
         x += cols[2][1]
-        d.text((x + 12, y + 22), won(r["단가"]), font=font(36, "ExtraBold"), fill=t["fg"])
-        d.text((x + 12, y + 68), f"/{r['단위']}", font=font(26), fill=t["sub"])
+        d.text((x + 12, y + (12 if compact else 22)), won(r["단가"]), font=font(32 if compact else 36, "ExtraBold"), fill=t["fg"])
+        if not compact:
+            d.text((x + 12, y + 68), f"/{r['단위']}", font=font(26), fill=t["sub"])
         if not r["확인됨"]:
-            d.text((x + 12, y + 98), "미확인", font=font(22, "Bold"), fill=(220, 60, 60))
+            d.text((x + 12, y + (52 if compact else 98)), "미확인", font=font(22, "Bold"), fill=(220, 60, 60))
         y += row_h
+    if len(rows) > len(shown):
+        d.text((M, y + 4), f"외 {len(rows) - len(shown)}개는 표(.md)에 있음", font=font(22), fill=t["sub"])
 
     notes = []
     srcs = sorted({f"{r['판매처']}({r['확인일']})" for r in rows if r["확인됨"]})
     if srcs:
         notes.append("가격 출처: " + ", ".join(srcs) + " · 가격은 바뀔 수 있음")
+    if any(r.get("배송비열") and r["배송비"] is None for r in rows):
+        notes.append("배송비? = 배송비를 빼고 계산한 값(실제 단가는 더 높을 수 있음)")
     if affiliate:
         notes.append(DISCLOSURE)
     small = font(24)

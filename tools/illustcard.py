@@ -92,6 +92,16 @@ def wrap_balanced(d, s, font, max_w):
     return best[1] if best and best[0] <= max_w else wrap(d, s, font, max_w)
 
 
+def fit_lines(d, s, path, size, max_w, max_lines=2, min_size=56):
+    """잘라내지 않는다: max_lines 줄 안에 다 들어갈 때까지 글자를 줄인다."""
+    while True:
+        font = f(path, size)
+        lines = wrap_balanced(d, s, font, max_w) if max_lines == 2 else wrap(d, s, font, max_w)
+        if (len(lines) <= max_lines and all(text_w(d, ln, font) <= max_w for ln in lines)) or size <= min_size:
+            return font, lines
+        size -= 4
+
+
 def center_text(d, y, s, font, fill):
     s = clean(s)
     d.text(((W - text_w(d, s, font)) // 2, y), s, font=font, fill=fill)
@@ -161,8 +171,11 @@ def card_single(folder, key, n, setup, punch, scene, label):
     for line in lines:
         y = center_text(d, y, line, one if len(lines) == 1 else fit(d, line, HEAVY, 56, W - 140), INK)
     y += 6
-    for line in wrap(d, punch, f(PUNCH, 128), W - 120)[:2]:
-        y = center_text(d, y, line, fit(d, line, PUNCH, 128, W - 120), RED)
+    pf, plines = fit_lines(d, punch, PUNCH, 124, W - 120)
+    if len(plines) == 2:  # 두 줄이면 아래 대가성 문구 자리를 침범하지 않게 조금 더 줄인다
+        pf, plines = fit_lines(d, punch, PUNCH, min(pf.size, 104), W - 120)
+    for line in plines:
+        y = center_text(d, y, line, pf, RED)
     return c
 
 
@@ -175,8 +188,8 @@ def card_text(n, setup, punch):
     b = d.textbbox((0, 0), num, font=fn)
     fs, fp = f(HEAVY, 74), f(PUNCH, 132)
     lines = wrap_balanced(d, setup, fs, W - 160)[:3]
-    plines = wrap_balanced(d, punch, fp, W - 120)[:2]
-    lh_s, lh_p = int(74 * 1.3), int(132 * 1.25)
+    fp, plines = fit_lines(d, punch, PUNCH, 132, W - 120)
+    lh_s, lh_p = int(74 * 1.3), int(fp.size * 1.25)
     block = len(lines) * lh_s + 18 + len(plines) * lh_p
     num_h = b[3] - b[1]
     top = (H - (num_h + 60 + block)) // 2  # 번호+글자 묶음을 세로 가운데에
@@ -186,7 +199,7 @@ def card_text(n, setup, punch):
         y = center_text(d, y, line, fit(d, line, HEAVY, 74, W - 160), INK)
     y += 18
     for line in plines:
-        y = center_text(d, y, line, fit(d, line, PUNCH, 132, W - 120), RED)
+        y = center_text(d, y, line, fp, RED)
     return c
 
 
