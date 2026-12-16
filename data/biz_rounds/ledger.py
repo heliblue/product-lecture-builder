@@ -9,6 +9,7 @@
 #   | tail                        행 수와 마지막 40행 요약
 #   | stats                       stats.md 다시 계산
 #   | status                      종료 조건 확인
+#   | xlsx [경로]                 전체 아이디어·유지/탈락 사유·등급 사유 엑셀 저장(biz_ideas.xlsx)
 #   | src [라운드]                출처 해외 비율·크몽 건수 점검(해외 50% 이상, 크몽 2건 이하)
 import csv, json, sys, os, subprocess, collections
 from datetime import datetime, timezone, timedelta
@@ -140,6 +141,67 @@ def src(rnd=None):
                "통과": bool(v[0]) and v[1] / v[0] >= 0.5 and v[2] <= 2} for k, v in sorted(R.items(), key=lambda kv: int(kv[0]))}
     if rnd: out = {rnd: out.get(rnd)}
     print(json.dumps(out, ensure_ascii=False))
+CODE = {"D-G1":"아픔 없음","D-G2":"이미 있음","D-G3":"10배 아님","D-G4":"혼자 못 함","D-G5":"고객 경로 없음","D-G6":"돈 안 됨",
+        "D-A1":"재검색서 발견","D-A2":"삼켜짐","D-A3":"법·규제","D-A4":"산식 붕괴","D-A5":"시간 초과","D-DUP":"중복","D-EXC":"제외"}
+def grade_reason(e):
+    g = [int(e[f"G{i}"]) if e.get(f"G{i}", "").strip() else None for i in range(1, 7)]
+    if None in g: return ""
+    tot = sum(g); zeros = [f"G{i+1}" for i, v in enumerate(g) if v == 0]; rec = e.get("등급", "")
+    if e["이벤트"] == "중복": r, rule = "중복 처리 → D", "D"
+    elif len(zeros) >= 2: r, rule = f"0점 관문 {len(zeros)}개({','.join(zeros)}) → D", "D"
+    elif tot >= 11: r, rule = f"합계 {tot}(11~12) + 반박 통과 시 S", "S"
+    elif tot >= 10: r, rule = f"합계 {tot}(10 이상) + 반박 통과 시 A", "A"
+    elif tot >= 8: r, rule = f"합계 {tot}(8~9) → B", "B"
+    elif tot >= 6: r, rule = f"합계 {tot}(6~7) → C", "C"
+    else: r, rule = f"합계 {tot}(5 이하) → D", "D"
+    if rec and rec != rule: r += f" / 기록 등급 {rec}: 결정메모 참조"
+    return r
+def xlsx(out=None):
+    # 모든 아이디어 + 유지·탈락 사유 + 등급 사유를 엑셀로 (운영자 2026-12-17 요청)
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    out = out or P("biz_ideas.xlsx")
+    ev = {}
+    for e in rows("events.csv"):
+        if e["이벤트"] != "생성": ev[e["ID"]] = e          # 마지막 판정 이벤트
+    picks = {r["ID"]: r for r in rows("miniapp_picks.csv")} if os.path.exists(P("miniapp_picks.csv")) else {}
+    wb = Workbook(); ws = wb.active; ws.title = "전체 아이디어"
+    H = ["ID","라운드","구역","방법","한줄정의","대상","지금쓰는대안","대안가격","10배근거","월수입산식","유형","갈고리",
+         "G1","G2","G3","G4","G5","G6","합계","등급","판정(유지/탈락)","사유코드","사유코드 뜻","유지·탈락 사유","등급 사유","결정메모",
+         "미니앱 채택","검색어3개","출처URL","검증상태","생성시각"]
+    ws.append(H)
+    for r in rows("ideas.csv"):
+        e = ev.get(r["ID"], {}); code = e.get("사유코드", "")
+        verdict = "" if not e else ("탈락" if code.startswith("D-") or e["이벤트"] in ("1차탈락","중복","반박탈락") else "유지")
+        ws.append([r["ID"], int(r["라운드"]), f'{r["구역"]} {ZONES.get(int(r["구역"]), "")}', f'{r["방법"]} {METHODS.get(r["방법"], "")}',
+                   r["한줄정의"], r["대상"], r["지금쓰는대안"], r["대안가격"], r["10배근거"], r["월수입산식"], r["유형"], r["갈고리"]]
+                  + [int(e[f"G{i}"]) if e.get(f"G{i}", "").strip() else None for i in range(1, 7)]
+                  + [int(e["합계"]) if e.get("합계", "").strip() else None, e.get("등급", ""), verdict, code, CODE.get(code, ""),
+                     e.get("사유문장", ""), grade_reason(e) if e else "", e.get("결정메모", ""),
+                     "Y" if r["ID"] in picks else "", r["검색어3개"], r["출처URL"], r["검증상태"], r["생성시각"]])
+    if picks:
+        w2 = wb.create_sheet("미니앱 트랙"); c = list(next(iter(picks.values())).keys()); w2.append(c)
+        for v in picks.values(): w2.append([v[k] for k in c])
+    w3 = wb.create_sheet("라운드 요약"); w3.append(["라운드","구역","방법","생성","유지","탈락","최고 합계","등급 분포","미니앱 채택"])
+    byr = collections.defaultdict(list)
+    for r in rows("ideas.csv"): byr[int(r["라운드"])].append(r)
+    for k in sorted(byr):
+        L = byr[k]; es = [ev.get(r["ID"], {}) for r in L]
+        tots = [int(e["합계"]) for e in es if e.get("합계", "").strip()]
+        gd = collections.Counter(e.get("등급", "") for e in es)
+        keep = sum(1 for e in es if e and not e.get("사유코드", "").startswith("D-"))
+        w3.append([k, L[0]["구역"], L[0]["방법"], len(L), keep, len(L) - keep, max(tots) if tots else None,
+                   " ".join(f"{g}{gd[g]}" for g in "SABCD" if gd[g]), sum(1 for r in L if r["ID"] in picks)])
+    w4 = wb.create_sheet("사유코드·등급 기준"); w4.append(["코드","뜻"])
+    for k, v in CODE.items(): w4.append([k, v])
+    for k, v in [("S","합계 11~12 + 반박 통과 + 챔피언"),("A","합계 10 이상 + 반박 통과"),("B","합계 8~9 또는 반박에서 1관문만 깎여 탈락"),("C","합계 6~7"),("D","합계 5 이하, 0점 관문 2개 이상, 중복, 제외")]: w4.append([k, v])
+    for s in wb.worksheets:
+        for cell in s[1]: cell.font = Font(bold=True, color="FFFFFF"); cell.fill = PatternFill("solid", fgColor="305496"); cell.alignment = Alignment(wrap_text=True)
+        s.freeze_panes = "B2"
+        for col in s.columns:
+            s.column_dimensions[col[0].column_letter].width = min(45, max(8, max(len(str(c.value or "")) for c in col[:60]) * 1.3))
+    ws.auto_filter.ref = ws.dimensions
+    wb.save(out); print(out, ws.max_row - 1, "행")
 def status():
     s = st(); h = mins(s["first_start"], now()) / 60
     print(json.dumps({"active_min": s["active_min"], "hours_since_first": round(h, 1), "done": s["active_min"] >= BUDGET or h >= DEADLINE_H,
@@ -157,4 +219,5 @@ if __name__ == "__main__":
     elif c == "tail": tail()
     elif c == "stats": stats()
     elif c == "status": status()
+    elif c == "xlsx": xlsx(sys.argv[2] if len(sys.argv) > 2 else None)
     elif c == "src": src(sys.argv[2] if len(sys.argv) > 2 else None)
