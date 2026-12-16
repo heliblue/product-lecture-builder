@@ -27,10 +27,6 @@
   [
    5,
    "M4"
-  ],
-  [
-   6,
-   "M5"
   ]
  ],
  "pause_log": [
@@ -53,5 +49,22 @@
  ],
  "next_id": 91,
  "rest_zones": {},
- "counted_until": "2026-12-17 02:42"
+ "counted_until": "2026-12-17 02:42",
+ "legacy_combos": [
+  {
+   "combo": [
+    6,
+    "M5"
+   ],
+   "메모": "R6은 구역6=넛지(v1 정의). v2에서 구역6=기다림·확인으로 바뀌어 used_combos에서 뺌"
+  }
+ ],
+ "combine": {
+  "session": 0,
+  "phase": "대기",
+  "pair_done": 0,
+  "due": [
+   6
+  ]
+ }
 }
