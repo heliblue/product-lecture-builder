@@ -1,15 +1,24 @@
 {
- "round": 1,
+ "round": 2,
  "patterns": [],
  "champions": [],
- "zero_streak": 1,
+ "zero_streak": 2,
  "used_combos": [
   [
    1,
    "M1"
+  ],
+  [
+   2,
+   "M1"
   ]
  ],
  "rest_zones": {},
- "force_method_change": false,
- "next_id": 25
+ "force_method_change": true,
+ "next_id": 45,
+ "learned": [
+  "구역1(안 찾아간 돈)은 기존 장부와 겹쳐 24개 중 9개가 D-DUP였다. 생성 전에 existing_topics로 미리 걸러야 한다",
+  "1차 채점의 G3(필요하다)이 후했다. 1회성 환급은 '주 1회 이상' 기준에서 0점이 되므로 처음부터 엄격하게 매긴다",
+  "합계 금액(255억 등) 훅은 개인 혜택처럼 읽히는 과장이다. 개인이 받는 숫자가 없으면 G6와 훅이 함께 무너진다"
+ ]
 }

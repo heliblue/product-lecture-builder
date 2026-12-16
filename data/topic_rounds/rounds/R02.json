@@ -1,0 +1,650 @@
+{
+ "round": 2,
+ "zone": 2,
+ "method": "M1",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "AI",
+   "track": "A",
+   "topic": "보일러 온수 온도 60℃ 기본값 낮추기",
+   "myth": "다들 온수는 뜨겁게 두고 찬물 섞어 쓰면 된다는데",
+   "fact": "사실은 온수 설정 온도가 높을수록 가스를 더 쓴다. 일상 샤워는 40~50℃면 충분하다는 보도. 한 가정 사례로 60℃→40℃ 후 가스 사용 약 15% 감소(사례 보도, 일반화 불가)",
+   "action": "보일러 리모컨 온수 버튼으로 45℃ 안팎으로 내리기",
+   "benefit": "숫자 없음(가정 1곳 사례 약 15% 감소 보도, 원화 금액 미확인)",
+   "hook": "온수 60도, 가스 새는 중",
+   "hook_type": "손실형",
+   "target": "개별 가스보일러 가정(지역난방·중앙난방 제외)",
+   "urls": [
+    "https://www.wikitree.co.kr/articles/1100987",
+    "https://v.daum.net/v/20260123161604860"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "절감액을 원화로 못 씀",
+   "memo": "15%는 한 가정 사례뿐. 계량기 기준 원화 절감 사례를 찾으면 G6 재채점 가능. 겨울 난방 기사에 이미 흔해 G2도 1점"
+  },
+  {
+   "tmp": "c02",
+   "origin": "AI",
+   "track": "A",
+   "topic": "난방 설정 온도 1℃ 낮추기",
+   "myth": "다들 보일러는 넉넉히 높여 둬야 따뜻하다는데",
+   "fact": "사실은 난방 온도 1℃를 낮추면 에너지 소비가 7% 준다는 한국에너지공단 자료가 보도로 인용됨. 권장 실내 온도 약 20℃",
+   "action": "실내온도 설정을 1℃ 내리기",
+   "benefit": "에너지 소비 7% 절감(에너지공단 자료 보도 인용, 원문 미확인, 원화 금액 없음)",
+   "hook": "1도 내리면 7%",
+   "hook_type": "잭팟형",
+   "target": "개별난방 가정",
+   "urls": [
+    "https://www.wikitree.co.kr/articles/1178075",
+    "https://mediahub.seoul.go.kr/archives/1127483"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "매년 나오는 흔한 절약 팁",
+   "memo": "7%를 고지서 원화로 바꾼 공식 예시가 있으면 손실형 훅 가능. 다만 이미 유명(A2) 가능성 큼"
+  },
+  {
+   "tmp": "c03",
+   "origin": "AI",
+   "track": "A",
+   "topic": "보일러 온돌 모드 vs 실내온도 모드",
+   "myth": "다들 온돌 모드가 무조건 가스를 아낀다는데",
+   "fact": "사실은 집 상황에 따라 다르다. 웃풍 없으면 실내온도 모드, 웃풍 있으면 온돌 모드가 권장된다는 제조사·보도 설명. 어느 쪽이 몇 % 아끼는지 수치는 없음",
+   "action": "웃풍 여부를 보고 리모컨 모드 전환",
+   "benefit": "숫자 없음",
+   "hook": "온돌 모드의 함정",
+   "hook_type": "비밀형",
+   "target": "개별 가스보일러 가정",
+   "urls": [
+    "https://www.segye.com/newsView/20251201501679",
+    "https://ohou.se/advices/8260"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    1,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "정답이 집마다 달라 효과 불명",
+   "memo": "통념 반전 자체는 흥미로움. 단 '집마다 다르다'는 결론이라 카드 한 장 숫자가 안 나옴"
+  },
+  {
+   "tmp": "c04",
+   "origin": "AI",
+   "track": "A",
+   "topic": "TV '빨리 켜기(Q스타트+·인스턴트 온)' 끄기",
+   "myth": "다들 TV 전원 끄면 전기를 안 쓴다는데",
+   "fact": "사실은 빨리 켜기 기능이 켜져 있으면 완전히 꺼지지 않고 대기 모드로 남아 대기전력이 소폭 늘어난다(LG 공식 FAQ)",
+   "action": "TV 설정 > 시스템(일반) > TV 빨리 켜기 끄기",
+   "benefit": "숫자 없음(제조사 표현 '소폭 증가')",
+   "hook": "꺼진 TV도 전기 먹는다",
+   "hook_type": "비밀형",
+   "target": "해당 기능 있는 LG·삼성 TV 일부 모델",
+   "urls": [
+    "https://www.lg.com/us/support/help-library/how-to-turn-quick-start-on-or-off-on-your-lg-tv-CT10000030-20155512833565",
+    "https://www.lge.co.kr/support/solutions-20151968246102"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "대기전력 차이 체감 불가",
+   "memo": "통념 문장은 좋음. 모델별 대기전력 W 수치를 찾으면 비밀형 훅으로 재도전 가능. 메뉴가 깊어 G4 1점"
+  },
+  {
+   "tmp": "c05",
+   "origin": "AI",
+   "track": "A",
+   "topic": "TV 매장 모드를 가정 모드로",
+   "myth": "다들 매장에서 보던 화면 설정이 제일 좋은 줄 아는데",
+   "fact": "사실은 매장 모드에선 광고 문구가 뜨고 절전 모드를 켜도 해제될 수 있다(LG·삼성 안내). 출하 시엔 둘 다 미선택, 첫 설치 때 고름",
+   "action": "TV 설정에서 사용 모드를 가정 모드로",
+   "benefit": "숫자 없음",
+   "hook": "매장 모드 절대 쓰지 마",
+   "hook_type": "금지형",
+   "target": "첫 설치 때 매장 모드를 잘못 고른 소수 가구",
+   "urls": [
+    "https://www.samsungsvc.co.kr/solution/24540",
+    "https://www.lg.com/us/support/help-library/lg-tv-how-to-disable-store-mode-on-an-lg-tv-CT10000018-20153119161966"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G3",
+   "reason": "잘못 설정한 소수만 해당",
+   "memo": "전력 차이 수치 없음(추정만 가능). 중고·전시품 TV 구매자 대상으로 좁히면 쓸 여지"
+  },
+  {
+   "tmp": "c06",
+   "origin": "AI",
+   "track": "A",
+   "topic": "TV 영상 모드 '선명한' 대신 '표준'",
+   "myth": "다들 선명한 모드가 화질 좋은 설정이라는데",
+   "fact": "사실은 영상 모드와 절전 모드가 밝기에 영향을 준다는 제조사 안내뿐, 모드별 전력 차이 공식 수치는 찾지 못함",
+   "action": "TV 설정 > 영상 모드를 표준으로",
+   "benefit": "숫자 없음",
+   "hook": "선명한 모드의 비밀",
+   "hook_type": "비밀형",
+   "target": "TV 보유 가구",
+   "urls": [
+    "https://www.lge.co.kr/support/solutions-20152050850392",
+    "https://www.samsungsvc.co.kr/solution/1477613"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "전력·요금 차이 근거 없음",
+   "memo": "모드별 소비전력 측정 자료를 찾으면 재검토. 화질 취향 문제라 반대 근거도 큼"
+  },
+  {
+   "tmp": "c07",
+   "origin": "AI",
+   "track": "A",
+   "topic": "삼성 TV 'AI 절약 모드' 켜기",
+   "myth": "다들 TV 전기는 원래 그만큼 든다는데",
+   "fact": "사실은 스마트싱스 앱에서 AI 절약 모드를 켜면 소비전력을 자동으로 줄인다. 삼성 자체 테스트 최대 23%(주변 100lux 조건, 게임·아트 모드 미지원)",
+   "action": "스마트싱스 앱 > TV > AI 절약 모드 켜기",
+   "benefit": "최대 23%(삼성 자체 테스트, 100lux 조건 한정)",
+   "hook": "앱 버튼 하나로 절전",
+   "hook_type": "잭팟형",
+   "target": "지원 모델 삼성 TV + 스마트싱스 앱 사용자",
+   "urls": [
+    "https://news.samsung.com/kr/%ec%b9%b4%eb%93%9c%eb%89%b4%ec%8a%a4-ai%eb%a1%9c-%ec%97%90%eb%84%88%ec%a7%80-%ec%a0%88%ec%95%bd%eb%8f%84-%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%95%98%ea%b2%8c-tv%ed%8e%b8"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G4",
+   "reason": "앱 설치·계정 연동이 필요",
+   "memo": "23%는 '최대'라 훅에 쓰면 과장. 제조사 자체 수치라 반대 근거 약함. 삼성 한정(A1)"
+  },
+  {
+   "tmp": "c08",
+   "origin": "AI",
+   "track": "A",
+   "topic": "세탁기 기본 온수 코스 대신 냉수",
+   "myth": "다들 따뜻한 물로 빨아야 깨끗하다는데",
+   "fact": "사실은 세탁기 에너지의 90%가 물 데우는 데 쓰인다(서울시 환경 누리집). 기름때·위생 세탁은 40℃ 이상이 낫다는 반대 근거도 있음",
+   "action": "평소 빨래는 세탁 온도를 냉수로 바꾸기",
+   "benefit": "세탁 에너지의 90%가 물 데우기(서울시 안내), 가구당 원화 절감은 숫자 없음",
+   "hook": "세탁 전기 90%는 물값",
+   "hook_type": "손실형",
+   "target": "세탁기 쓰는 가구(저온 세제 필요)",
+   "urls": [
+    "https://news.seoul.go.kr/env/archives/558867"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "90%는 비율일 뿐 금액 없음",
+   "memo": "연간 금액 차이는 소비자원 실험 보도뿐이라 쓰면 제외 규칙 해당. 소비자원 외 출처의 원화 수치가 있어야 살아남"
+  },
+  {
+   "tmp": "c09",
+   "origin": "AI",
+   "track": "A",
+   "topic": "아이폰 'Wi-Fi 지원' 끄기",
+   "myth": "다들 와이파이 잡혀 있으면 데이터 안 나간다는데",
+   "fact": "사실은 Wi-Fi 지원이 켜져 있으면 신호가 약할 때 몰래 셀룰러로 전환한다. iOS 27에선 Wi-Fi 메뉴의 Connectivity Assist로 옮겨졌다는 블로그 1곳",
+   "action": "설정 > 셀룰러(또는 Wi-Fi) 맨 아래 Wi-Fi 지원 끄기",
+   "benefit": "숫자 없음",
+   "hook": "와이파이인데 데이터 샌다",
+   "hook_type": "손실형",
+   "target": "아이폰 사용자 중 데이터 제한 요금제",
+   "urls": [
+    "https://extrememanual.net/6001",
+    "https://yellowit.co.kr/it-review/%ec%95%a0%ed%94%8c-apple-iphone-ipad/iphone-ios-27-connectivity-assist-cellular-data/"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "새는 데이터 양 수치 없음",
+   "memo": "무제한 요금제엔 의미 없음. 끄면 약한 와이파이에서 끊김(반대 근거). 데이터 초과 과금 사례 수치 찾으면 재도전"
+  },
+  {
+   "tmp": "c10",
+   "origin": "AI",
+   "track": "A",
+   "topic": "앱 자동 업데이트를 와이파이 전용으로",
+   "myth": "다들 앱 업데이트는 데이터 신경 안 써도 된다는데",
+   "fact": "사실은 자동 업데이트·자동 다운로드가 모바일 데이터를 크게 쓸 수 있어 와이파이 전용 설정이 권장된다. 기기에 따라 기본값이 이미 와이파이 전용일 수 있음(미확인)",
+   "action": "Play 스토어 > 설정 > 네트워크 환경설정 > 와이파이에서만",
+   "benefit": "숫자 없음",
+   "hook": "업데이트가 데이터 먹는 중",
+   "hook_type": "손실형",
+   "target": "데이터 제한 요금제 스마트폰 사용자",
+   "urls": [
+    "https://www.itworld.co.kr/article/3552672/",
+    "https://www.samsung.com/pk/support/mobile-devices/galaxy-note3-how-to-reduce-fast-data-consumption"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "기본값 손해 여부도 금액도 불명",
+   "memo": "최신 폰 기본값부터 확인 필요. 이미 와이파이 전용이면 통념 자체가 무너짐"
+  },
+  {
+   "tmp": "c11",
+   "origin": "AI",
+   "track": "A",
+   "topic": "공유기 관리자 비밀번호 기본값 바꾸기",
+   "myth": "다들 와이파이 비번만 걸면 안전하다는데",
+   "fact": "사실은 초기 관리자 비밀번호를 그대로 두면 몇 초 만에 뚫렸다는 재현 보도(YTN 2021), 해킹에 쓰인 네트워크 장비 800여 대 파악 보도",
+   "action": "공유기 관리자 페이지 접속 후 관리자 비번 변경",
+   "benefit": "숫자 없음(돈·시간 혜택 아님)",
+   "hook": "공유기 비번 그대로면",
+   "hook_type": "금지형",
+   "target": "가정용 공유기 사용자",
+   "urls": [
+    "https://www.ytn.co.kr/_ln/0103_202112060435051771",
+    "https://www.ytn.co.kr/_ln/0103_202112061409310202"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G3",
+   "reason": "보안 팁이라 매주 겪는 일 아님",
+   "memo": "관리자 페이지 접속이 5분 넘게 걸리고 용어 설명 필요. 보안 채널이면 재활용 가능"
+  },
+  {
+   "tmp": "c12",
+   "origin": "AI",
+   "track": "A",
+   "topic": "넷플릭스 '다음 에피소드 자동 재생' 끄기",
+   "myth": "다들 한 화만 보고 잔다는데",
+   "fact": "사실은 다음 화 자동 재생 스위치를 끌 수 있다(넷플릭스 공식 도움말). 출고 기본값과 절약 시간 수치는 확인 못 함",
+   "action": "프로필 관리 > 다음 에피소드 자동 재생 끄기",
+   "benefit": "숫자 없음",
+   "hook": "한 화만 보는 설정",
+   "hook_type": "비밀형",
+   "target": "넷플릭스 구독자",
+   "urls": [
+    "https://help.netflix.com/ko/node/121518",
+    "https://help.netflix.com/ko/node/2102"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "아끼는 시간을 숫자로 못 씀",
+   "memo": "자동재생이 시청시간을 늘린다는 연구 수치를 찾으면 시간형 혜택으로 G6 재평가 가능"
+  },
+  {
+   "tmp": "c13",
+   "origin": "AI",
+   "track": "A",
+   "topic": "갤럭시 화면 주사율 '적응형'을 '표준'으로",
+   "myth": "다들 배터리 아끼려면 밝기만 줄이면 된다는데",
+   "fact": "사실은 120Hz 고주사율이 배터리를 더 쓴다. 구형 S20 측정에서 120Hz 시 사용시간 12시간12분→7시간45분(PhoneArena). 최신 가변 주사율 기기는 차이가 작다는 보고도 있음",
+   "action": "설정 > 디스플레이 > 화면 모션 부드러움 > 표준",
+   "benefit": "S20 기준 사용시간 약 36% 감소(해외 리뷰 1곳, 구형 기종)",
+   "hook": "배터리 36% 먹는 설정",
+   "hook_type": "손실형",
+   "target": "고주사율 갤럭시 사용자",
+   "urls": [
+    "https://www.phonearena.com/news/120Hz-vs-60hz-battery-life-comparison-samsung-galaxy-s20-ultra-plus_id122967"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "돈·시간 이득으로 환산 안 됨",
+   "memo": "36%는 2020년 구형 기종 수치라 최신폰에 쓰면 과장. 화면이 덜 부드러워지는 부작용"
+  },
+  {
+   "tmp": "c14",
+   "origin": "AI",
+   "track": "A",
+   "topic": "냉장고 온도 '강' 기본값 조정",
+   "myth": "다들 냉장고는 세게 틀어 둬야 안전하다는데",
+   "fact": "사실은 냉장실 1℃ 상향 시 전력 5~10% 감소라는 주장은 판매업체 블로그뿐이고 공식 수치 없음",
+   "action": "냉장고 패널에서 권장 온도로 조정",
+   "benefit": "숫자 없음(출처 신뢰도 낮은 5~10% 주장만)",
+   "hook": "냉장고 강 설정의 함정",
+   "hook_type": "비밀형",
+   "target": "냉장고 보유 가구",
+   "urls": [
+    "https://blog.hansungshowcase.kr/88432"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "dup": true,
+   "dup_of": "[즉각혜택1회차] 냉동실 -18℃ 이하 설정 확인",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "냉장고 온도 설정 소재 중복",
+   "memo": "에너지공단 권장 온도 원문을 찾으면 냉장실 쪽으로 차별화 여지"
+  },
+  {
+   "tmp": "c15",
+   "origin": "AI",
+   "track": "A",
+   "topic": "김치냉장고 살얼음이면 약냉, 빨리 시면 강냉",
+   "myth": "다들 김치냉장고는 표준 모드면 다 된다는데",
+   "fact": "사실은 김치에 살얼음이 보이면 약냉, 빨리 익으면 강냉·아삭 모드로 한 단계씩 조정하라는 삼성 안내. 전기 절약 수치는 없음",
+   "action": "김치 상태를 보고 모드 한 단계 조정",
+   "benefit": "숫자 없음",
+   "hook": "김치냉장고 모드의 비밀",
+   "hook_type": "비밀형",
+   "target": "김치냉장고 보유 가구",
+   "urls": [
+    "https://www.samsungsvc.co.kr/solution/120532",
+    "https://www.lge.co.kr/support/solutions-20152666845907"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "맛 관리 팁이라 혜택 체감 늦음",
+   "memo": "김장철 시의성은 있음. 돈 혜택이 아니라 음식 보관 팁"
+  },
+  {
+   "tmp": "c16",
+   "origin": "AI",
+   "track": "A",
+   "topic": "짧은 외출엔 보일러 외출 모드가 손해",
+   "myth": "다들 잠깐 나갈 때도 외출 모드를 누르는데",
+   "fact": "사실은 외출 모드는 이틀 이상 비울 때 쓰고 6~8시간 짧은 외출엔 오히려 가스 낭비라는 업계 말 인용 보도. 반대로 외출 시 전원 차단은 비추천이라는 보도도 있어 엇갈림",
+   "action": "짧은 외출은 온도만 1~2℃ 낮추기",
+   "benefit": "숫자 없음",
+   "hook": "외출 버튼 누르지 마",
+   "hook_type": "금지형",
+   "target": "개별 가스보일러 가정",
+   "urls": [
+    "https://www.esquirekorea.co.kr/article/1914162",
+    "https://breaknews.com/1181084"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": true,
+   "dup_of": "[즉각혜택2회차] 보일러 '외출' 버튼(끄지 말고 외출)",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "기존 보일러 외출 버튼과 같은 소재",
+   "memo": "기존 주제와 결론이 반대(짧은 외출엔 외출 모드 비추). 기존 원고 사실 확인에 쓸 반대 근거"
+  },
+  {
+   "tmp": "c17",
+   "origin": "AI",
+   "track": "A",
+   "topic": "TV 자동 전원 끄기(방치 시 꺼짐) 켜기",
+   "myth": "다들 TV 켜 놓고 잠들면 밤새 켜져 있는 게 당연하다는데",
+   "fact": "사실은 삼성 TV는 시청하지 않으면 화면을 자동으로 끄는 자동 절전 기능이 있다(모델·연식별 상이). 절감 수치 없음",
+   "action": "설정 > 일반 > 전원 및 절전 > 자동 전원 끄기 시간 지정",
+   "benefit": "숫자 없음",
+   "hook": "잠들면 TV 알아서 꺼짐",
+   "hook_type": "비밀형",
+   "target": "지원 모델 삼성 TV 사용자",
+   "urls": [
+    "https://www.samsung.com/sg/support/tv-audio-video/use-power-and-energy-saving-functions-on-your-2025-samsung-smart-tv"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "절약 전력이 화면에 안 보임",
+   "memo": "아이폰 타이머 재생 중단(기존)과 결이 비슷함. TV판으로 묶으면 시리즈 가능"
+  },
+  {
+   "tmp": "c18",
+   "origin": "AI",
+   "track": "A",
+   "topic": "TV 밝기 자동 조절(에코 센서) 켜기",
+   "myth": "다들 TV 밝기는 처음 그대로 두는데",
+   "fact": "사실은 주변 밝기에 맞춰 화면 밝기를 낮추는 절전 기능이 있다(삼성 안내). 모델별 절감 수치는 공개 자료에서 확인 못 함",
+   "action": "설정 > 전원 및 절전 > 밝기 최적화 켜기",
+   "benefit": "숫자 없음",
+   "hook": "설정에 숨은 절전 센서",
+   "hook_type": "비밀형",
+   "target": "지원 모델 TV 사용자",
+   "urls": [
+    "https://www.samsung.com/au/support/tv-audio-video/reduce-energy-consumption-of-your-smart-tv"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G5",
+   "reason": "효과 수치 없고 체감 불가",
+   "memo": "c06·c07과 소재 겹침. TV 절전은 한 편으로 묶어야 할 후보"
+  },
+  {
+   "tmp": "c19",
+   "origin": "AI",
+   "track": "A",
+   "topic": "아이폰 사진 앱 셀룰러 데이터 끄기",
+   "myth": "다들 사진 백업은 와이파이에서만 되는 줄 아는데",
+   "fact": "사실은 사진 앱 셀룰러 데이터가 켜져 있으면 iCloud 동기화로 데이터가 늘 수 있다는 사용자 커뮤니티 사례(공식 수치 없음)",
+   "action": "설정 > 앱 > 사진 > 셀룰러 데이터 끄기",
+   "benefit": "숫자 없음",
+   "hook": "사진 백업이 데이터 먹음",
+   "hook_type": "손실형",
+   "target": "iCloud 사진 쓰는 아이폰 사용자",
+   "urls": [
+    "https://discussionskorea.apple.com/thread/256065517"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G6",
+   "reason": "커뮤니티 사례 1건, 수치 없음",
+   "memo": "c09와 같은 '데이터 새는 아이폰 설정' 묶음으로 합칠 여지"
+  },
+  {
+   "tmp": "c20",
+   "origin": "AI",
+   "track": "A",
+   "topic": "공유기 원격 관리(WAN 접근) 끄기",
+   "myth": "다들 공유기는 꽂아만 두면 된다는데",
+   "fact": "사실은 관리 페이지가 인터넷에 노출되지 않도록 WAN 접근을 끄는 것이 보안에 도움된다는 제조사(ASUS) 안내",
+   "action": "공유기 관리 페이지 > 원격 관리 끄기",
+   "benefit": "숫자 없음",
+   "hook": "공유기 이 설정 꺼",
+   "hook_type": "금지형",
+   "target": "원격 관리 기능 켜진 공유기 사용자",
+   "urls": [
+    "https://www.asus.com/kr/support/FAQ/1039292"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-G1",
+   "reason": "WAN 용어부터 설명이 길다",
+   "memo": "c11과 같은 보안 묶음. 일반 대중 카드뉴스엔 어려움"
+  }
+ ],
+ "attack": [],
+ "review": {
+  "demote": [],
+  "rest_zones": [],
+  "md": "## full_review (R1까지, 2026-12-16)\n- 대상: 생존확정 0개. T-0011은 1차통과(10점) 뒤 반박에서 7점, D-A1로 이미 탈락. 챔피언 0개, 강등할 것 없음\n- Q1 물러짐: 끝난 라운드가 1개뿐이라 앞뒤 3라운드를 비교할 수 없음. 판정 보류. 다만 T-0011은 1차 G3=1이 반박에서 0이 됨 → 1차 채점이 무른 쪽이었음\n- Q2 쏠림: 생존작이 0개라 쉬는 구역 없음. 후보 24개가 모두 구역1인 것은 R1 설계(구역1×M1) 탓이라 쏠림 판정에서 뺌\n- Q3 훅=본문: 생존작 없음. 참고로 T-0011 훅 '255억'은 전체 합계를 개인 금액처럼 읽히게 한 과장이었음(반박에서 지적됨)\n- Q4 한 줄 테스트: 해당 없음. 1차탈락 중 '꼭 필요하고' 칸을 10자로 채운 건 T-0017(중복) 1개뿐\n- Q5 형식적 사유: 사유문장 25개 중 같은 문장 0개 → 통과\n- 장부 결함: T-0011 1차통과 행의 사유코드가 D-G3이고, 결정메모는 '9점으로 아깝다'인데 합계는 10점 → 다음 기록부터 통과 행에는 K- 코드를 쓸 것\n- 반대 근거: 생존작이 0이라 이번 점검이 채점 눈높이를 실제로 확인하지는 못함. R3 뒤 점검부터 의미가 있음",
+  "learned": [
+   "구역1(안 찾아간 돈)은 기존 장부와 겹쳐 24개 중 9개가 D-DUP였다. 생성 전에 existing_topics로 미리 걸러야 한다",
+   "1차 채점의 G3(필요하다)이 후했다. 1회성 환급은 '주 1회 이상' 기준에서 0점이 되므로 처음부터 엄격하게 매긴다",
+   "합계 금액(255억 등) 훅은 개인 혜택처럼 읽히는 과장이다. 개인이 받는 숫자가 없으면 G6와 훅이 함께 무너진다"
+  ]
+ }
+}
