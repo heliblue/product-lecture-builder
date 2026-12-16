@@ -9,6 +9,7 @@
 #   | tail                        행 수와 마지막 40행 요약
 #   | stats                       stats.md 다시 계산
 #   | status                      종료 조건 확인
+#   | src [라운드]                출처 해외 비율·크몽 건수 점검(해외 50% 이상, 크몽 2건 이하)
 import csv, json, sys, os, subprocess, collections
 from datetime import datetime, timezone, timedelta
 D = "data/biz_rounds"; KST = timezone(timedelta(hours=9))
@@ -119,6 +120,26 @@ def stats():
     gc = collections.Counter(grade_now().values()); L.append("등급: " + " / ".join(f"{k} {gc.get(k, 0)}" for k in "SABCD"))
     L += ["", "## 4. 이번 묶음에서 배운 것"] + [f"- {x}" for x in s.get("learned", [])[:3]]
     open(P("stats.md"), "w").write("\n".join(L) + "\n"); print("\n".join(L[:12]))
+KR_DOM = ("kmong.com","naver.com","daum.net","11st.co.kr","soomgo.com","tossplace.com","glasswallet.com","ajd.co.kr","bizforms.co.kr",
+          "yugacrew.com","miso.kr","i-boss.co.kr","jab-guyver.co.kr","eopla.net","kyobobook.co.kr","ridibooks.com","brunch.co.kr","ssg.com","marpple.com","postype.com")
+def is_kr(u):
+    h = u.split("//")[-1].split("/")[0].lower()
+    if "apps.apple.com/kr" in u: return True
+    return h.endswith(".kr") or any(h == d or h.endswith("." + d) for d in KR_DOM)
+def src(rnd=None):
+    # 라운드별 출처URL 해외 비율(운영자 2026-12-17 규칙: 해외 50% 이상, 크몽 2건 이하)
+    R = collections.defaultdict(lambda: [0, 0, 0]); rid = {}
+    def cnt(k, text):
+        for u in text.split():
+            if not u.startswith("http"): continue
+            x = R[k]; x[0] += 1; x[1] += 0 if is_kr(u) else 1; x[2] += "kmong.com" in u
+    for r in rows("ideas.csv"): rid[r["ID"]] = r["라운드"]; cnt(r["라운드"], r["출처URL"])
+    for e in rows("events.csv"):   # 보강 URL은 결정메모에 적는다
+        if e["ID"] in rid: cnt(rid[e["ID"]], e["결정메모"])
+    out = {k: {"URL": v[0], "해외": v[1], "해외비율": round(v[1] / v[0], 2) if v[0] else 0, "크몽": v[2],
+               "통과": bool(v[0]) and v[1] / v[0] >= 0.5 and v[2] <= 2} for k, v in sorted(R.items(), key=lambda kv: int(kv[0]))}
+    if rnd: out = {rnd: out.get(rnd)}
+    print(json.dumps(out, ensure_ascii=False))
 def status():
     s = st(); h = mins(s["first_start"], now()) / 60
     print(json.dumps({"active_min": s["active_min"], "hours_since_first": round(h, 1), "done": s["active_min"] >= BUDGET or h >= DEADLINE_H,
@@ -136,3 +157,4 @@ if __name__ == "__main__":
     elif c == "tail": tail()
     elif c == "stats": stats()
     elif c == "status": status()
+    elif c == "src": src(sys.argv[2] if len(sys.argv) > 2 else None)

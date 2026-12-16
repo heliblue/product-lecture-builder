@@ -325,3 +325,15 @@ D = 합계 5 이하, 0점 관문 2개 이상, 중복, 제외
 
 끝나면 OUT_DIR/DONE 파일을 만들고 마지막 커밋을 한다.
 </final_outputs>
+
+<source_mix>  # 운영자 추가 규칙 (2026-12-17 02:4x KST): "웹검색에서 크몽이 너무 많아, 해외 사이트가 루프당 50% 이상"
+- 라운드마다 ideas.csv 출처URL 중 해외 사이트가 50% 이상이어야 한다. 크몽 URL은 라운드당 2건 이하.
+- 검색 순서: 영어 검색을 먼저 한다. 가격·수요 근거는 Product Hunt, Etsy, Fiverr, Upwork, Reddit, Indie Hackers,
+  Starter Story, TrustMRR, G2·Capterra, App Store(US), 해외 언론에서 먼저 찾고, 한국 시장 확인은 그다음에 한다.
+- G2(새로움)의 한국어 검색 1회는 유지하되, 한국 근거는 크몽 대신 공식 사이트·언론·앱스토어(kr)를 우선한다.
+- 해외 가격은 원문 통화 그대로 적는다(환산하면 환율 출처를 붙인다).
+- 라운드를 커밋하기 전에 `python3 data/biz_rounds/ledger.py src <라운드>` 를 실행한다. "통과": false 면
+  해외 근거를 더 찾아 events.csv 에 "보강" 이벤트 행을 추가하고 결정메모에 보강 URL을 적고 다시 점검한다.
+  (ideas.csv 는 append-only 이므로 기존 행을 고치지 않는다.) src 도구는 출처URL과 결정메모의 URL을 함께 센다.
+- 관문 점수 기준은 바꾸지 않는다. 출처만 바꾼다.
+</source_mix>
