@@ -83,8 +83,10 @@ def lint_text(text: str, *, affiliate: bool = False, has_source: bool = False) -
     """원고 검수. 문제 목록을 돌려준다(빈 목록이면 통과)."""
     problems = []
     for lineno, line in enumerate(text.splitlines(), 1):
+        # 따옴표 안은 '이런 말을 쓰는 광고는 걸러라' 같은 인용이므로 검사에서 뺀다
+        bare = re.sub(r"[‘'\"“][^’'\"”]{1,20}[’'\"”]", "", line)
         for pat in BANNED_PATTERNS:
-            m = re.search(pat, line)
+            m = re.search(pat, bare)
             if m:
                 problems.append(f"{lineno}행: 효능 단정 표현 의심 '{m.group(0)}' → 성분·가격·근거 수준으로 바꾸세요")
     if affiliate and DISCLOSURE not in text and "수수료" not in text:

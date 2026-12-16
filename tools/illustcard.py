@@ -77,6 +77,21 @@ def wrap(d, s, font, max_w):
     return lines
 
 
+def wrap_balanced(d, s, font, max_w):
+    """두 줄로 나눌 때 두 줄 길이가 비슷하도록 어절 경계를 고른다."""
+    s = clean(s)
+    if text_w(d, s, font) <= max_w:
+        return [s]
+    words = s.split()
+    best = None
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        wmax = max(text_w(d, a, font), text_w(d, b, font))
+        if best is None or wmax < best[0]:
+            best = (wmax, [a, b])
+    return best[1] if best and best[0] <= max_w else wrap(d, s, font, max_w)
+
+
 def center_text(d, y, s, font, fill):
     s = clean(s)
     d.text(((W - text_w(d, s, font)) // 2, y), s, font=font, fill=fill)
@@ -142,12 +157,36 @@ def card_single(folder, key, n, setup, punch, scene, label):
     head = f"{n}. {setup}" if n else setup
     y = 935
     one = fit(d, head, HEAVY, 64, W - 140, 46)  # 레퍼런스는 상황 줄 한 줄이 원칙: 먼저 줄여서 맞춘다
-    lines = [head] if text_w(d, clean(head), one) <= W - 140 else wrap(d, head, f(HEAVY, 56), W - 140)[:2]
+    lines = [head] if text_w(d, clean(head), one) <= W - 140 else wrap_balanced(d, head, f(HEAVY, 56), W - 140)[:2]
     for line in lines:
         y = center_text(d, y, line, one if len(lines) == 1 else fit(d, line, HEAVY, 56, W - 140), INK)
     y += 6
     for line in wrap(d, punch, f(PUNCH, 128), W - 120)[:2]:
         y = center_text(d, y, line, fit(d, line, PUNCH, 128, W - 120), RED)
+    return c
+
+
+def card_text(n, setup, punch):
+    """그림 없는 장(image_mode=minimal): 큰 번호를 그림 대신 쓰고 글자를 가운데 놓는다."""
+    c = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(c)
+    num = f"{n:02d}"
+    fn = f(PUNCH, 420)
+    b = d.textbbox((0, 0), num, font=fn)
+    fs, fp = f(HEAVY, 74), f(PUNCH, 132)
+    lines = wrap_balanced(d, setup, fs, W - 160)[:3]
+    plines = wrap_balanced(d, punch, fp, W - 120)[:2]
+    lh_s, lh_p = int(74 * 1.3), int(132 * 1.25)
+    block = len(lines) * lh_s + 18 + len(plines) * lh_p
+    num_h = b[3] - b[1]
+    top = (H - (num_h + 60 + block)) // 2  # 번호+글자 묶음을 세로 가운데에
+    d.text(((W - (b[2] - b[0])) // 2 - b[0], top - b[1]), num, font=fn, fill=(244, 234, 218))
+    y = top + num_h + 60
+    for line in lines:
+        y = center_text(d, y, line, fit(d, line, HEAVY, 74, W - 160), INK)
+    y += 18
+    for line in plines:
+        y = center_text(d, y, line, fit(d, line, PUNCH, 132, W - 120), RED)
     return c
 
 
@@ -195,7 +234,8 @@ def render(script_path):
     prompts.append(("00 표지", cv["scene"], cv["image_prompt"]))
 
     items = s["items"]
-    split = set(s.get("split", []))  # 번호 목록. [5]면 5번과 다음 항목을 한 장에 묶는다
+    minimal = s.get("image_mode") == "minimal"  # 그림은 표지·마지막만, 나머지는 글자 장
+    split = set(s.get("split", [])) if not minimal else set()  # 번호 목록. [5]면 5번과 다음 항목을 한 장에 묶는다
     i = 0
     while i < len(items):
         it = items[i]
@@ -207,7 +247,10 @@ def render(script_path):
             prompts.append((f"{key}b", nxt["scene"], nxt["image_prompt"]))
             i += 2
             continue
-        pages.append(card_single(out, key, it["n"], it["setup"], it["punch"], it["scene"], f"그림 자리 {key}"))
+        if minimal and not find_img(out, key):
+            pages.append(card_text(it["n"], it["setup"], it["punch"]))
+        else:
+            pages.append(card_single(out, key, it["n"], it["setup"], it["punch"], it["scene"], f"그림 자리 {key}"))
         prompts.append((key, it["scene"], it["image_prompt"]))
         i += 1
 
@@ -224,6 +267,8 @@ def render(script_path):
     md = [f"# {s['title']} — 그림 프롬프트", "",
           "이미지 생성 도구에 아래 프롬프트를 넣고 결과를 `illust/<번호>.png`로 저장한 뒤 다시 실행하세요.",
           "분할 카드는 `<번호>a`, `<번호>b`로 저장합니다.", ""]
+    if minimal:
+        prompts = [p for p in prompts if p[0].startswith(("00", "99"))]
     for key, scene, prompt in prompts:
         md += [f"## {key}", f"- 장면: {scene}", "", "```", prompt, "```", ""]
     (out / "prompts.md").write_text("\n".join(md), encoding="utf-8")

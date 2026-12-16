@@ -64,3 +64,24 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IllustCardTest(unittest.TestCase):
+    def test_render_full_and_minimal(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        import illustcard
+        script = {"title": "t", "affiliate": True,
+                  "cover": {"line1": "표지 한 줄", "punch": "걸러라", "scene": "s", "image_prompt": "p"},
+                  "items": [{"n": i, "setup": f"상황·{i}… 길게 써 본 문장", "punch": "걸러라", "scene": "s", "image_prompt": "p"} for i in range(1, 5)],
+                  "split": [2],
+                  "final": {"setup": "마지막", "punch": "걸러라", "aside": "(반전)", "cta": "저장해 두세요", "scene": "s", "image_prompt": "p"}}
+        for mode, pages in (("full", 5), ("minimal", 6)):
+            with tempfile.TemporaryDirectory() as d:
+                s = dict(script, image_mode=mode)
+                p = Path(d) / "script.json"
+                p.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+                self.assertEqual(illustcard.render(p), pages)
+                self.assertTrue((Path(d) / "prompts.md").exists())
+        self.assertEqual(illustcard.clean("a·b…"), "a, b...")
