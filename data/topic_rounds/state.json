@@ -1,8 +1,8 @@
 {
- "round": 2,
+ "round": 3,
  "patterns": [],
  "champions": [],
- "zero_streak": 2,
+ "zero_streak": 3,
  "used_combos": [
   [
    1,
@@ -11,11 +11,15 @@
   [
    2,
    "M1"
+  ],
+  [
+   3,
+   "M2"
   ]
  ],
  "rest_zones": {},
  "force_method_change": true,
- "next_id": 45,
+ "next_id": 65,
  "learned": [
   "구역1(안 찾아간 돈)은 기존 장부와 겹쳐 24개 중 9개가 D-DUP였다. 생성 전에 existing_topics로 미리 걸러야 한다",
   "1차 채점의 G3(필요하다)이 후했다. 1회성 환급은 '주 1회 이상' 기준에서 0점이 되므로 처음부터 엄격하게 매긴다",
