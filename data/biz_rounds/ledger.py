@@ -122,23 +122,29 @@ def stats():
     L += ["", "## 4. 이번 묶음에서 배운 것"] + [f"- {x}" for x in s.get("learned", [])[:3]]
     open(P("stats.md"), "w").write("\n".join(L) + "\n"); print("\n".join(L[:12]))
 KR_DOM = ("kmong.com","naver.com","daum.net","11st.co.kr","soomgo.com","tossplace.com","glasswallet.com","ajd.co.kr","bizforms.co.kr",
-          "yugacrew.com","miso.kr","i-boss.co.kr","jab-guyver.co.kr","eopla.net","kyobobook.co.kr","ridibooks.com","brunch.co.kr","ssg.com","marpple.com","postype.com")
+          "yugacrew.com","miso.kr","i-boss.co.kr","jab-guyver.co.kr","eopla.net","kyobobook.co.kr","ridibooks.com","brunch.co.kr","ssg.com","marpple.com","postype.com",
+          "coupang.com","tistory.com","kakao.com","kakaocorp.com","yes24.com","musinsa.com","ohou.se","tumblbug.com","idus.com","misik.io","toss.im",
+          "baemin.com","yanolja.com","goodchoice.kr","zigbang.com","dabangapp.com","wanted.co.kr","sooldamhwa.com","inflearn.com","class101.net","snaps.com","redprinting.co.kr")
 def is_kr(u):
     h = u.split("//")[-1].split("/")[0].lower()
-    if "apps.apple.com/kr" in u: return True
+    if "apps.apple.com/kr" in u or "/sec/" in u or "play.google.com" in u and "hl=ko" in u: return True
     return h.endswith(".kr") or any(h == d or h.endswith("." + d) for d in KR_DOM)
 def src(rnd=None):
-    # 라운드별 출처URL 해외 비율(운영자 2026-12-17 규칙: 해외 50% 이상, 크몽 2건 이하)
-    R = collections.defaultdict(lambda: [0, 0, 0]); rid = {}
+    # 라운드별 출처 검사. 운영자 규칙(2026-12-17): 해외 50% 이상, 크몽 2건 이하.
+    # 서칭 규칙 개선(2026-12-17): 같은 URL은 라운드당 1번만 센다, 국내 출처(크몽 제외) 2개 이상 필수.
+    R = collections.defaultdict(set); rid = {}
     def cnt(k, text):
         for u in text.split():
-            if not u.startswith("http"): continue
-            x = R[k]; x[0] += 1; x[1] += 0 if is_kr(u) else 1; x[2] += "kmong.com" in u
+            if u.startswith("http"): R[k].add(u.rstrip(".,)"))
     for r in rows("ideas.csv"): rid[r["ID"]] = r["라운드"]; cnt(r["라운드"], r["출처URL"])
     for e in rows("events.csv"):   # 보강 URL은 결정메모에 적는다
         if e["ID"] in rid: cnt(rid[e["ID"]], e["결정메모"])
-    out = {k: {"URL": v[0], "해외": v[1], "해외비율": round(v[1] / v[0], 2) if v[0] else 0, "크몽": v[2],
-               "통과": bool(v[0]) and v[1] / v[0] >= 0.5 and v[2] <= 2} for k, v in sorted(R.items(), key=lambda kv: int(kv[0]))}
+    out = {}
+    for k, us in sorted(R.items(), key=lambda kv: int(kv[0])):
+        n = len(us); km = sum("kmong.com" in u for u in us); kr = sum(is_kr(u) and "kmong.com" not in u for u in us)
+        ov = n - kr - km; new_rule = int(k) >= 184
+        ok = bool(n) and ov / n >= 0.5 and km <= 2 and (kr >= 2 or not new_rule)
+        out[k] = {"URL(고유)": n, "해외": ov, "국내": kr, "해외비율": round(ov / n, 2) if n else 0, "크몽": km, "통과": ok}
     if rnd: out = {rnd: out.get(rnd)}
     print(json.dumps(out, ensure_ascii=False))
 CODE = {"D-G1":"아픔 없음","D-G2":"이미 있음","D-G3":"10배 아님","D-G4":"혼자 못 함","D-G5":"고객 경로 없음","D-G6":"돈 안 됨",
