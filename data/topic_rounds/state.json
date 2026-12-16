@@ -1,17 +1,8 @@
 {
  "round": 5,
  "patterns": [],
- "champions": [
-  {
-   "ID": "T-0088",
-   "total": 10,
-   "verify": "보도2곳일치",
-   "breadth": 2,
-   "hook": 3,
-   "round": 5
-  }
- ],
- "zero_streak": 0,
+ "champions": [],
+ "zero_streak": 1,
  "used_combos": [
   [
    1,
