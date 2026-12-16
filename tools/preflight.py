@@ -69,7 +69,9 @@ def check(path):
         if not any((path.parent / "illust" / f"{k}.{e}").exists() for e in ("png", "jpg", "jpeg", "webp")):
             missing.append(k)
     res.append((not missing, "그림 파일", "모두 있음" if not missing else f"없음: {', '.join(missing)} (prompts.md 참고)"))
-    prompts = [s["cover"]["image_prompt"], s["final"]["image_prompt"]] + [it["image_prompt"] for it in s["items"]]
+    prompts = [s["cover"]["image_prompt"], s["final"]["image_prompt"]]
+    if s.get("image_mode") != "minimal":  # minimal이면 항목 그림을 안 쓰므로 표지·마지막만 본다
+        prompts += [it["image_prompt"] for it in s["items"]]
     bad = [i for i, p in enumerate(prompts) if not re.search(r"no text|no letters", p, re.I) or "no logos" not in p.lower()]
     res.append((not bad, "프롬프트 글자·로고 금지", "모두 있음" if not bad else f"{len(bad)}개 프롬프트에 빠짐"))
 

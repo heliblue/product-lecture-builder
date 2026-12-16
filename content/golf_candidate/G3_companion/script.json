@@ -1,0 +1,93 @@
+{
+ "project": "G3_companion",
+ "title": "곰사장이 듣는 '다음 라운드에 안 부르는' 동반자 8",
+ "purpose": "모객형(공유·저장 유도). 제휴 링크 없음. 숫자 없이 공감만으로 쓰는 편",
+ "persona": "동네 실내 연습장 사장님 '곰사장'(가상 캐릭터, 실화 아님). 카운터에서 손님 차림·장비를 보고 한마디씩 한다. 짧고 툭툭, 반말 섞인 존댓말. 결과는 약속하지 않고 '이건 챙겼나'만 확인. 입버릇: '차에 다녀와요'. 손님은 연습장·스크린으로 입문한 '김프로'(가상).",
+ "characters_en": "a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag",
+ "affiliate": false,
+ "image_mode": "minimal",
+ "cover": {
+  "line1": "월요일 아침 연습장 카운터",
+  "punch": "다음 라운드에 안 부르는 동반자 8",
+  "scene": "월요일 아침 카운터. 곰사장이 팔짱을 끼고 듣고 있고, 손님이 주말 라운드 얘기를 하며 손가락을 하나씩 접는다. 곰사장 머리 위에 땀방울.",
+  "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks, carrying a small golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: on a Monday morning at a small driving range counter, the customer leans on the wooden counter complaining about last weekend's round, folding fingers one by one to count, while Bear Boss listens with arms crossed and a big blue sweat drop. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+ },
+ "items": [
+  {
+   "n": 1,
+   "setup": "티샷 순서 오면 그제야 장갑 찾는 분",
+   "punch": "뒤 팀이 먼저 칩니다",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  },
+  {
+   "n": 2,
+   "setup": "남의 퍼팅 라인 밟고 지나가는 분",
+   "punch": "공보다 발자국이 먼저 굴러가요",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  },
+  {
+   "n": 3,
+   "setup": "동반자 스윙할 때 비닐 부스럭",
+   "punch": "그 소리 OB 소리로 들려요",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  },
+  {
+   "n": 4,
+   "setup": "묻지도 않았는데 스윙 고쳐 주는 분",
+   "punch": "레슨비 받을 거 아니면 참아요",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  },
+  {
+   "n": 5,
+   "setup": "공 찾는다고 5분 넘게 숲에 있는 분",
+   "punch": "새 공 꺼내는 게 더 싸요",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  },
+  {
+   "n": 6,
+   "setup": "스코어 셀 때만 계산이 느려지는 분",
+   "punch": "더블이 보기로 바뀌는 마술",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  },
+  {
+   "n": 7,
+   "setup": "남이 친 공 '굿샷' 한 번 안 하는 분",
+   "punch": "말 한마디 공짜예요",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  },
+  {
+   "n": 8,
+   "setup": "정산할 때 잔돈까지 따지는 분",
+   "punch": "다음 달 단톡방에서 조용히 빠짐",
+   "scene": "(글자 장)",
+   "image_prompt": ""
+  }
+ ],
+ "final": {
+  "setup": "하나도 안 걸렸으면",
+  "punch": "다음 주에도 불러 줍니다",
+  "aside": "(근데 곰사장은 굿샷 대신 '공 더 사요'라고 함)",
+  "cta": "같이 치는 사람 단톡방에 슬쩍 보내 보세요. 본인 얘기인 줄 알면 다음엔 장갑 미리 낍니다.",
+  "scene": "카운터에서 곰사장이 엄지를 들어 주는데, 다른 손으로는 공 바구니를 슬쩍 내밀고 있다. 손님이 어이없어 웃는다.",
+  "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck; a fictional middle-aged beginner golfer customer with a round face, short bob hair and rosy cheeks, carrying a small golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: at the driving range counter, Bear Boss gives a thumbs-up with one hand while sneakily pushing a basket of practice balls forward with the other; the customer laughs in disbelief with a sweat drop. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
+ },
+ "caption": "곰사장이 월요일마다 듣는 얘기 8. 하나라도 걸리면 다음 주 단톡방을 확인하세요.\n\n※ 곰사장은 가상 캐릭터이고, 실제 있었던 일이 아닙니다.\n\n1. 티샷 차례 전에 장갑·공·티 미리 챙기기\n2. 그린에서는 남의 퍼팅 라인(공과 홀 사이) 밟지 않기\n3. 동반자가 스윙할 때는 움직이거나 소리 내지 않기\n4. 조언은 상대가 물어볼 때만\n5. 공 찾기는 3분(골프 규칙의 분실구 기준)\n6. 스코어는 친 그대로\n7. 좋은 샷엔 한마디\n8. 정산은 미리 정한 방식대로\n\n여러분이 만난 동반자는 몇 번이었나요? 댓글로 번호만 남겨 주세요.\n\n출처: 5번 '3분' = R&A·USGA 골프 규칙 18.2(분실구, 2019년 개정)",
+ "threads_question": "같이 치기 싫은 동반자, 몇 번 만나 봤어요? 번호만 남겨 주세요.",
+ "sources_needed": [
+  "골프 규칙 18.2 분실구 3분 기준 원문(대한골프협회 규칙 번역본) 확인"
+ ],
+ "counter_evidence": [
+  "에티켓 리스트는 흔한 주제라 이미 비슷한 게시물이 많음 → 차별점은 곰사장 화자와 펀치 줄뿐",
+  "'안 부른다'는 표현이 특정인 저격처럼 읽히면 공유 대신 반감이 생길 수 있음",
+  "제휴 링크가 없어 이 편 자체로는 매출 0. 팔로우·저장으로 이어지는지만 봐야 함"
+ ],
+ "next_post": "G1 장갑 편(제휴)으로 연결: 1번 '장갑 찾는 분' → '장갑 고르는 실수 8'",
+ "review": []
+}
