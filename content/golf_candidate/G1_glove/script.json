@@ -75,11 +75,11 @@
   "setup": "근데 사장님 손에 낀 장갑은요?",
   "punch": "이건… 길들인 거야",
   "aside": "(7번 카드 다시 보세요)",
-  "cta": "다음 게시물: 장갑 묶음 한 장 값 비교표|장바구니 열기 전에 저장해 두세요",
+  "cta": "다음 게시물: 장갑 한 장 진짜 값|장바구니 열기 전에 저장해 두세요",
   "scene": "타석 옆. 김프로가 사장님 손을 가리킨다. 사장님 손에 낀 장갑이 7번 카드의 장갑보다 더 반들반들 닳아 있다. 사장님은 손을 등 뒤로 숨기며 땀을 흘리고, 김프로는 웃음을 참는다.",
   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching and paper grain, soft brown pencil outlines (no black ink), warm ochre/orange/wood-brown palette with fresh green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and blushed cheeks. Recurring characters: a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter; and a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag. Manga emotion marks (yellow surprise lines, blue sweat drops, question marks). Scene: beside a hitting bay, the beginner points at Bear Boss's hand, which wears an extremely worn, shiny, cracked old golf glove; Bear Boss tries to hide that hand behind his back with big blue sweat drops and yellow surprise lines, while the beginner covers his mouth trying not to laugh. Wide 5:4 landscape, one location, one key prop explains the situation. Edges fade softly into pure white, no border, no text, no letters, no numbers, no logos."
  },
- "caption": "김프로, 장갑 한 장 사러 왔다가 연습장 곰사장한테 계산대에서 8번 붙잡혔습니다.\n이 게시물은 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.\n\n신규 골프 참가자의 52.4%가 연습장·스크린골프로 입문했다는 조사가 있습니다.\n\n주문 전 체크리스트\n1. 치수: 브랜드마다 치수표가 다릅니다. 옷 치수 말고 그 브랜드 표를 보세요\n2. 한 손/양손: 한 손으로 낄지 양손으로 낄지 먼저 정하세요\n3. 끼는 손: 오른손잡이는 보통 왼손용입니다. 주문 전에 확인하세요\n4. 소재: '반양피'와 '올양피'는 다릅니다. 예: 반양피 1장 4,500원(11번가), 올양피 1장 약 4,860~7,500원(G마켓·SSG). 소재가 같아도 판매처마다 값이 다릅니다\n5. 단품 배송비: 한 장만 사면 배송비 2,500~3,000원이 따로 붙는 경우가 있습니다(G마켓·11번가)\n6. 묶음: 총액 말고 한 장당 값으로 나눠 보세요. 치수를 모르면 첫 구매는 1장이 안전할 수 있습니다\n7. 교체 시점: 공식 교체 기준은 없습니다. 손바닥이 미끄럽거나 얇아졌는지 보세요\n8. 겨울: 겨울용(기모·방한) 장갑이 따로 있습니다. 겨울에도 칠 계획이면 따져 보세요\n\n다음 게시물: 장갑 1장·묶음, 배송비까지 넣으면 한 장에 얼마?\n\n※ 곰사장과 김프로는 가상 캐릭터이며 실제 인물·사연이 아닙니다.\n출처: 입문 경로 - 대한골프협회 2025 한국골프지표(헤럴드경제) / 장갑 가격·배송비 - 11번가·G마켓·SSG 상품 페이지(2026-12-16 조사, 가격 변동 가능)",
+ "caption": "김프로, 장갑 한 장 사러 왔다가 연습장 곰사장한테 계산대에서 8번 붙잡혔습니다.\n이 게시물은 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.\n\n신규 골프 참가자의 52.4%가 연습장·스크린골프로 입문했다는 조사가 있습니다.\n\n주문 전 체크리스트\n1. 치수: 브랜드마다 치수표가 다릅니다. 옷 치수 말고 그 브랜드 표를 보세요\n2. 한 손/양손: 한 손으로 낄지 양손으로 낄지 먼저 정하세요\n3. 끼는 손: 오른손잡이는 보통 왼손용입니다. 주문 전에 확인하세요\n4. 소재: '반양피'와 '올양피'는 다릅니다. 예: 반양피 1장 4,500원(11번가), 올양피 1장 약 4,860~7,500원(G마켓·SSG). 소재가 같아도 판매처마다 값이 다릅니다\n5. 단품 배송비: 한 장만 사면 배송비 2,500~3,000원이 따로 붙는 경우가 있습니다(G마켓·11번가)\n6. 묶음: 총액 말고 한 장당 값으로 나눠 보세요. 치수를 모르면 첫 구매는 1장이 안전할 수 있습니다\n7. 교체 시점: 공식 교체 기준은 없습니다. 손바닥이 미끄럽거나 얇아졌는지 보세요\n8. 겨울: 겨울용(기모·방한) 장갑이 따로 있습니다. 겨울에도 칠 계획이면 따져 보세요\n\n다음 게시물: 장갑 1장 살 때, 배송비까지 넣으면 얼마?\n\n※ 곰사장과 김프로는 가상 캐릭터이며 실제 인물·사연이 아닙니다.\n출처: 입문 경로 - 대한골프협회 2025 한국골프지표(헤럴드경제) / 장갑 가격·배송비 - 11번가·G마켓·SSG 상품 페이지(2026-12-16 조사, 가격 변동 가능)",
  "sources_needed": [
   "대한골프협회 2025 한국골프지표 52.4% 수치: 헤럴드경제 biz.heraldcorp.com/article/10922549 원문 대조 필요",
   "'오른손잡이는 보통 왼손용'은 숫자 없는 일반 서술. 게시 전 근거를 확보하거나 '보통' 수준을 유지",
@@ -95,7 +95,7 @@
   "골프 참가자는 2023년 624만 명에서 2025년 약 581만 명으로 7.0% 줄었다(대한골프협회). 타깃 시장이 줄어 반응이 예상보다 낮을 수 있다",
   "셀프 모순 엔딩(사장님 장갑이 제일 낡음)이 7번 카드의 조언을 가볍게 보이게 할 수 있다"
  ],
- "next_post": "골프장갑 1장·3장·5장·10장 묶음, 배송비까지 넣으면 한 장에 얼마? 한 장당 값 비교표",
+ "next_post": "장갑 1장 살 때 배송비 포함 한 장에 얼마? (배송비 확인된 1장 상품 4개: 7,360~8,900원)",
  "review": {
   "hook_score_before_fix": 5,
   "hook_notes": "원고는 5점이다. 화자 설정(연습장 박사장)과 계산대라는 장소는 타깃에 잘 맞고, 레퍼런스의 엄마 화자를 베끼지도 않았다. 다만 punch 8개가 전부 같아서 2장부터는 넘길 이유가 없다. 표지도 '사장님이 거르는 장갑'이라는 설명형이라 멈춰 세우는 힘이 약하다. 마지막 반전은 레퍼런스의 '내 편 디스' 구조와 같다. 수정본에서는 표지를 명령형 대사('그 장갑 내려놔요')로 열고, 카드마다 반말 한 줄을 넣고, 마지막은 7번 카드를 다시 부르는 셀프 모순으로 닫았다. 수정본은 7~8점으로 본다. 게시 전에 다나와 가격·배송비를 다시 확인하고, 헤럴드K 원문 URL을 확보해야 한다.",
