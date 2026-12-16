@@ -1,0 +1,160 @@
+{
+ "project": "P2 집중력 패치 비교 (제휴 링크 클릭 측정용 갈고리 게시물)",
+ "title": "결제 전 엄마 검문: 집중력 패치 걸러야 할 신호 8가지",
+ "cover": {
+  "line1": "집중력 패치 결제 직전",
+  "punch": "엄마 검문 8단계",
+  "scene": "아늑한 거실 소파. 왼쪽 주인공(긴 갈색 생머리, 연두 퍼프소매 롱원피스, 크림 메리제인)이 휴대폰을 들고 들뜬 표정으로 노란 놀람선을 띄운다. 오른쪽 엄마(곱슬 단발, 붉은 카디건, 갈색 주름치마)는 팔짱을 끼고 돋보기안경을 코끝에 걸친 채 휴대폰을 째려본다. 소품: 탁자 위 라벨이 빈 작은 패치 상자. 글자·숫자·로고 없음.",
+  "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a cozy living room sofa; on the left the young woman excitedly holds up her smartphone with yellow surprise lines around her head; on the right the mom stands with arms crossed, reading glasses on the tip of her nose, squinting suspiciously at the phone; on the coffee table sits one small patch box with a completely blank label. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+ },
+ "items": [
+  {
+   "n": 1,
+   "setup": "성분표 찾다가 스크롤이 끝나 버리면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "카페 창가. 주인공이 상세페이지를 끝까지 내리며 물음표를 띄운다. 엄마가 돋보기를 화면에 대고 고개를 젓는다. 소품: 화면 속 빈 회색 칸(글자 없음).",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a cafe window seat; on the left the young woman scrolls endlessly on her smartphone with floating question marks above her head; on the right the mom leans in holding a large magnifying glass over the phone and shakes her head; the phone screen shows only an empty gray box. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  },
+  {
+   "n": 2,
+   "setup": "한 장에 뭐가 얼마나 들었는지 안 적혀 있으면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "부엌 식탁. 주인공이 패치 한 장을 불빛에 비춰 보며 파란 땀방울을 흘린다. 엄마가 주방 저울을 내밀며 눈을 가늘게 뜬다. 소품: 숫자 없는 주방 저울.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a home kitchen table; on the left the young woman pinches a single small round patch and holds it up to the light with a blue sweat drop; on the right the mom holds out a small kitchen scale with narrowed eyes; the scale display is completely blank. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  },
+  {
+   "n": 3,
+   "setup": "그래프는 화려한데 출처 칸이 비어 있으면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "동네 도서관 열람실. 주인공이 휴대폰 속 상승 화살표 그래프를 보고 눈을 반짝인다. 엄마가 그래프 아래 빈자리를 손가락으로 톡톡 짚으며 물음표를 띄운다. 소품: 숫자 없는 막대그래프.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a quiet neighborhood library reading room; on the left the young woman looks at her phone with sparkling starry eyes, the screen showing only a big upward arrow bar chart without any numbers; on the right the mom taps an empty spot under the chart with her finger, a big question mark floating over her head. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  },
+  {
+   "n": 4,
+   "setup": "한 장에 얼마인지 계산이 안 되면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "골목 가게 앞 평상. 주인공이 계산기를 두드리다 머리 위에 낙서 먹구름을 띄운다. 엄마가 크기가 다른 상자 두 개를 양손에 들고 저울처럼 기울인다. 소품: 라벨이 빈 상자 두 개, 화면이 빈 계산기.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a wooden bench in front of a small alley shop; on the left the young woman frantically presses a pocket calculator with a blank screen, a scribbled dark cloud above her head; on the right the mom holds two patch boxes of very different sizes, one in each hand, tilting them like a balance scale; the boxes have blank labels. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  },
+  {
+   "n": 5,
+   "setup": "‘치료’·‘처방’ 같은 말이 보이면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "공원 벤치. 주인공이 청진기와 빈 알약병 그림만 있는 전단을 들고 고개를 갸웃한다. 엄마가 전단을 손가락으로 밀어내며 단호한 표정을 짓는다. 소품: 글자·십자 표시·로고가 없는 전단.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a park bench under autumn trees; on the left the young woman tilts her head holding a flyer that shows only a simple drawing of a stethoscope and an unlabeled pill bottle; on the right the mom gently pushes the flyer away with one finger, with a stern, determined expression. No cross symbols of any color, no medical emblems. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  },
+  {
+   "n": 6,
+   "setup": "후기는 끝없이 쌓였는데 근거는 하나도 없으면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "[분할 카드 위 칸, 파노라마] 학교 앞 버스 정류장. 주인공 휴대폰에서 별과 빈 하트 말풍선이 쏟아진다. 엄마가 빈 서류철을 펼쳐 보이며 어깨를 으쓱한다. 소품: 빈 서류철.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a bus stop in front of a school, characters drawn small; on the left an endless stream of star shapes and empty heart bubbles pours out of the young woman's phone; on the right the mom opens an empty folder and shrugs. Wide panoramic landscape composition (about 2.6:1), characters small with more background, one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  },
+  {
+   "n": 7,
+   "setup": "‘오늘만’ 타이머가 째깍째깍 돌아가면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "[분할 카드 아래 칸, 파노라마] 정류장 옆 횡단보도. 주인공 휴대폰 위로 큰 모래시계가 떠 있고, 주인공은 땀방울을 흘리며 발을 동동 구른다. 엄마가 빨간 신호등을 가리키며 멈춤 손바닥을 내민다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a crosswalk next to the bus stop, characters drawn small; a big glowing hourglass floats above the young woman's phone while she hops nervously with blue sweat drops; the mom points at a red traffic light and holds out her palm in a stop gesture. Wide panoramic landscape composition (about 2.6:1), characters small with road and traffic light in the background, one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  },
+  {
+   "n": 8,
+   "setup": "누가 만들고 누가 파는지 안 보이면",
+   "punch": "이런 패치는 걸러라",
+   "scene": "집 현관. 택배 상자를 뒤집어 보는 주인공 머리 위에 물음표 세 개가 떠 있다. 엄마가 손전등으로 상자 바닥을 비추지만 아무 표시도 없다. 복선: 뒤쪽 창밖 달빛과 숫자 없는 벽시계, 소파 위 휴대폰이 장바구니 아이콘으로 은은하게 빛난다.",
+   "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a home entrance hallway; on the left the young woman turns a plain cardboard delivery box upside down with three question marks above her head; on the right the mom shines a flashlight on the bottom of the box, which is completely blank; in the background moonlight through a window, a plain wall clock with no numerals, and a phone on the sofa glowing softly with a simple shopping cart icon. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+  }
+ ],
+ "final": {
+  "setup": "이거 하나도 안 보고 결제부터 누르는",
+  "punch": "그 엄지부터 걸러라",
+  "aside": "(근데 엄마 장바구니도 꽉 차 있었음)",
+  "cta": "저장해 두고 결제 전에 한 번 꺼내 보세요",
+  "scene": "늦은 밤 거실(8번 복선 회수). 보라·남색 그림자와 노란 스탠드 조명. 주인공이 소파에 누워 결제 버튼 위에 엄지를 올린 순간, 엄마가 뒤에서 손목을 살짝 잡는다. 엄마 뒤 탁자 위 노트북 화면에도 장바구니 아이콘이 빛난다(반전). 혼내는 장면이 아니라 귀엽게 끝난다. 글자 없음.",
+  "image_prompt": "Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, with evening purple and navy shadows and a warm yellow lamp glow, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a living room late at night lit by a yellow floor lamp; the young woman lies on the sofa with her thumb hovering over a single round button on her phone screen, yellow surprise lines and a blue sweat drop, as the mom, leaning in from behind the sofa, gently catches her wrist with a half-smiling, firm, affectionate expression; behind the mom, an open laptop on a side table glows with a simple shopping cart icon. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no letters, no numbers, no logos, no brand marks, no speech bubbles with words, lots of clean white space around."
+ },
+ "caption": "집중력 패치, 장바구니에만 담아 둔 사람?\n이 게시물은 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.\n\n결제 전에 엄마 검문 8단계부터 통과해 보세요.\n이 게시물은 효과를 판단하지 않습니다. 성분 표시, 함량, 장당 가격, 광고 문구, 근거 출처처럼 결제 전에 직접 확인할 수 있는 것만 모았어요. 8개를 다 통과해도 효과나 안전이 보장되는 건 아니에요.\n\n다음 편에서는 같은 기준으로 성분표와 장당 가격을 비교한 표를 올립니다. 비교 링크는 프로필 링크 모음에 있어요.\n\n#집중력패치 #성분표확인 #결제전체크리스트 #엄마잔소리",
+ "sources_needed": [
+  "국내 판매 '집중력 패치'의 제품 분류(일반식품·화장품·의약외품·공산품)와 분류별 의무 표시 항목. 1번 전성분과 2번 1장당 함량이 법적 의무인지, 권장 기준인지 확인",
+  "분류별 금지 광고 표현: 식품표시광고법, 화장품법, 약사법에서 '치료'·'처방'·질병 예방 표현을 어떻게 다루는지 확인(5번 근거)",
+  "전자상거래법상 통신판매업자 정보와 제조원·판매원 표시 의무 범위(8번 근거)",
+  "'오늘만' 카운트다운 타이머 등 다크패턴 관련 현행 규정과 시행 시점. 위법으로 단정하지 말고 확인 후 표현을 정한다(7번 근거)",
+  "공정위 '추천·보증 등에 관한 표시·광고 심사지침'의 대가성 표시 위치 기준. 캡션 첫 부분만으로 충분한지, 이미지(표지·마지막 장)에도 '광고' 표시가 필요한지 확인. 인스타 '유료 파트너십' 라벨 사용 여부 결정",
+  "실제로 가입한 제휴 프로그램이 요구하는 대가성 문구의 정확한 문장",
+  "다음 편 비교표에 쓸 실제 제품의 상세페이지 캡처와 성분·함량·가격·수량 원자료(URL, 확인 날짜). 특정 브랜드를 '걸러라' 사례로 지목하지 않는다",
+  "'8단계'는 이 원고가 고른 기준 개수일 뿐 공식 기준이 아니라는 점을 캡션에 밝힐지 결정",
+  "counter_evidence에 쓴 참고 게시물 수치(좋아요 31, 공유 31, 17시간 시점)의 원본 캡처 보관",
+  "본문 서체의 상업적 사용 라이선스 확인",
+  "생성된 이미지에 글자, 숫자, 십자 표장, 로고가 섞여 나오지 않았는지 게시 전에 눈으로 검수"
+ ],
+ "counter_evidence": [
+  "참고 게시물은 표본 1개이고 17시간 시점 숫자(좋아요 31, 공유 31)뿐이다. 이 형식이 우리 계정에서도 공유를 만든다는 근거가 없다",
+  "연애 주제의 '걸러라'는 감정 자극이 강하다. 상품 확인 기준은 자극이 약해서 같은 공유율이 안 나올 수 있다",
+  "8개 기준을 모두 통과해도 효과나 안전성은 보장되지 않는다. 함량 표기 같은 일부 항목은 제품 분류에 따라 의무가 아닐 수 있어 '걸러라'가 지나친 판정일 수 있다. 규정을 확인한 뒤 해당 펀치를 '일단 보류'로 낮출 수 있다",
+  "명령형 '이런 패치는 걸러라'를 반복하면 판매자 전체를 비난하는 것처럼 읽힐 수 있다. 실제 제품 캡처를 붙이면 특정 브랜드 비방이 될 위험이 있다",
+  "엄마 화자는 원본에서 빌린 설정이다. 주 구매층(수험생·직장인 추정, 미확인)에게 맞는 화자인지 검증되지 않았다",
+  "남자 캐릭터를 빼고 엄마와 딸 구도로 바꿔 성별 대립은 없앴다. 대신 장면 대립이 원본보다 약할 수 있다",
+  "AI 이미지로 9장 내내 캐릭터 외형을 똑같이 유지하기 어렵다. 보정 시간이 주 7시간을 넘을 수 있으니 처음에는 표지와 3~4장만 그려 반응부터 본다",
+  "이 게시물은 갈고리일 뿐이다. 클릭이 제휴 구매로 이어진다는 근거가 없다. P2 통과 기준(클릭 100회·구매 3건 또는 클릭률 2%)은 다음 편 비교 게시물과 함께 재야 한다",
+  "그림체, 문구, 주제 중 무엇이 반응을 만드는지 이번 한 번의 게시로는 구분할 수 없다",
+  "수정본 훅 점수 7점은 검수자의 추정일 뿐 측정값이 아니다"
+ ],
+ "affiliate": true,
+ "split": [],
+ "review": {
+  "hook_score_before_fix": 5,
+  "hook_notes": "원본 점수 5/10. 표지 '결제 전에 엄마가 말하는 / 걸러야 할 패치 8가지'는 엄마 화자가 들어가서 형식은 살아 있다. 하지만 8개 '제품'을 지목하는 것처럼 읽히고, 넘겨 볼 이유가 약하다. 본문 setup은 규정 문서 말투라 장면이 떠오르지 않는다. 같은 펀치를 8번 반복하는 것은 리듬이 되지만, setup이 밋밋하면 단조롭게 느껴진다. 마지막 장의 '너부터 걸러라'는 세지만 독자를 공격한다. 괄호 반전은 교훈조라 AI 문장처럼 보인다. 수정본에서 바꾼 점: 표지를 '집중력 패치 결제 직전 / 엄마 검문 8단계'로 바꿔 통과할 수 있는지 궁금하게 만들었다. setup은 '~면' 구어체 조건문으로 바꿔 한 번에 장면이 떠오르게 했다. 마무리는 '그 엄지부터 걸러라'와 개그 반전으로 바꿨다. 수정본 자체 예상 점수는 7점이다. 측정된 값이 아닌 추정이다.",
+  "violations_fixed": [
+   {
+    "where": "표지 title·punch '걸러야 할 집중력 패치 8가지'",
+    "rule": "특정 브랜드 비방 위험 및 오해 소지(8개 '제품'을 지목하는 것으로 읽힘). 본문은 제품이 아니라 확인 기준 8개다",
+    "fix": "'걸러야 할 신호 8가지', '엄마 검문 8단계'처럼 기준이라는 점이 드러나게 바꿨다"
+   },
+   {
+    "where": "캡션의 대가성 문구 위치",
+    "rule": "제휴 게시물 대가성 표시. 공정위 심사지침은 소비자가 쉽게 볼 수 있는 첫 부분에 표시하라고 권한다. 캡션 중간에 두면 '더 보기'에 가려진다",
+    "fix": "훅 첫 줄 바로 다음(둘째 줄)으로 옮기고 지정 문구를 그대로 썼다. 마지막 장에도 넣을지는 sources_needed에 확인 항목으로 남겼다"
+   },
+   {
+    "where": "5번 image_prompt 'a plain cross symbol'",
+    "rule": "보호 표장 위험. 생성 모델이 적십자 표장(빨간 십자)을 그릴 수 있고, 적십자 표장은 법으로 사용이 제한된다",
+    "fix": "십자를 빼고 청진기와 빈 알약병 그림으로 바꿨다. 색 있는 십자는 그리지 말라고 명시했다"
+   },
+   {
+    "where": "8번 image_prompt 'a wall clock shows late night'",
+    "rule": "이미지 안 글자·숫자 금지. 시계를 넣으면 숫자판이 생성될 가능성이 크다",
+    "fix": "숫자 없는 시계, 창밖 달빛으로 밤을 표현하게 바꿨다"
+   },
+   {
+    "where": "모든 image_prompt 끝부분",
+    "rule": "글자 금지, 실존 브랜드 금지. 'no numbers', 'no logos'가 5번에만 있고 나머지 장에는 없다",
+    "fix": "모든 장에 'no letters, no numbers, no logos, no brand marks'를 넣었다"
+   },
+   {
+    "where": "final punch '너부터 걸러라'",
+    "rule": "독자를 직접 공격하는 표현. 저장·공유용 게시물에서 반감을 살 수 있다(비하 금지 규칙의 취지)",
+    "fix": "'그 엄지부터 걸러라'. 결제 버튼 위 엄지를 가리키는 말이라 장면과 바로 연결되고 사람을 탓하지 않는다"
+   },
+   {
+    "where": "final aside '(걸러야 할 건 패치보다 급한 마음이었다...)'",
+    "rule": "운영자 기준 'AI스러우면 탈락'. 교훈조 문장에 말줄임표까지 붙어 전형적인 AI 마무리 문장처럼 읽힌다",
+    "fix": "'(근데 엄마 장바구니도 꽉 차 있었음)'. 반전 개그로 바꾸고 숫자는 넣지 않았다"
+   },
+   {
+    "where": "items setup 1~8 문장",
+    "rule": "훅 약함. '전성분표를 안 보여 주는', '1장당 함량을 안 적은'은 규정 문서 말투라 장면이 떠오르지 않는다",
+    "fix": "'~면' 조건문 구어체로 바꿨다(예: '성분표 찾다가 스크롤이 끝나 버리면'). 펀치 줄 '이런 패치는 걸러라' 반복은 형식의 리듬이라 유지했다"
+   },
+   {
+    "where": "캡션 첫 줄의 이모지 🙋‍♀️와 '들어 보고 가요'",
+    "rule": "운영자 기준 'AI스러우면 탈락'. 판에 박힌 이모지와 말투",
+    "fix": "이모지를 빼고 짧은 질문형 훅으로 바꿨다"
+   },
+   {
+    "where": "2번 '1장당 함량을 안 적은 → 걸러라'",
+    "rule": "반대 근거 반영 부족. 제품 분류에 따라 함량 표기가 법적 의무가 아닐 수 있다",
+    "fix": "문구는 유지하되 게시 전 확인 항목에 넣었다. 확인 결과 의무가 아니면 펀치를 '일단 보류'로 낮추도록 counter_evidence에 적었다"
+   }
+  ]
+ }
+}

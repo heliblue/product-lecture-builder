@@ -1,0 +1,74 @@
+# 의지 탓하기 전에, 엄마의 방 검사 8가지 — 그림 프롬프트
+
+이미지 생성 도구에 아래 프롬프트를 넣고 결과를 `illust/<번호>.png`로 저장한 뒤 다시 실행하세요.
+분할 카드는 `<번호>a`, `<번호>b`로 저장합니다.
+
+## 00 표지
+- 장면: 집 거실. 왼쪽에 연두색 퍼프소매 원피스를 입은 딸이 소파에 반쯤 누워 폰을 보다가 깜짝 놀라 고개를 든다. 머리 위에 파란 땀방울과 물음표가 떠 있다. 오른쪽에서 붉은 카디건의 엄마가 빈 클립보드를 옆구리에 끼고, 검지로 방 안(충전기, 과자 봉지, 구석에 구겨진 운동복)을 가리킨다. 엄마는 단호하지만 귀여운 표정이다. 소품: 엄마의 빈 클립보드.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a cozy living room; on the left the young woman, half-lying on a sofa with her phone, jolts up in surprise with a blue sweat drop and a question mark above her head; on the right the mom stands with a blank clipboard tucked under one arm like an inspector, pointing firmly but cutely at the messy room where a phone charger, an open snack bag and a crumpled workout outfit are scattered. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 01
+- 장면: 밤의 침실(2번 카드). 딸이 이불 속에서 폰 불빛에 얼굴이 비친 채 화면에 빠져 있다. 충전 케이블이 베개 바로 옆 콘센트에 꽂혀 있다. 오른쪽 문틈으로 엄마가 팔짱을 끼고 째려본다. 소품: 머리맡의 충전 케이블.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a bedroom at night; on the left the young woman lies under a blanket, her absorbed face lit by a glowing phone screen showing only blank colored shapes, a charging cable plugged into the outlet right next to her pillow; on the right the mom peeks through the half-open door with crossed arms and a squinting glare. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 02
+- 장면: 거실 한쪽 책상(3번 카드). 딸이 문제집을 펴 놓았지만 손에는 TV 리모컨을 쥐고 고개가 TV 쪽으로 돌아가 있다. 노란 놀람선. 오른쪽에서 엄마가 리모컨을 가리키며 이를 악문 표정. 소품: 문제집 위의 리모컨.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a study desk in a living room corner; on the left the young woman sits with an open workbook but holds a TV remote, her head turned toward a TV, yellow surprise lines around her; on the right the mom points at the remote with clenched teeth. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 03
+- 장면: 아침 방 안 옷장 앞(4번 카드). 딸이 옷장 깊숙이 몸을 반쯤 넣고 운동복을 찾느라 파란 땀방울을 흘린다. 바닥에 꺼낸 옷이 쌓여 있다. 오른쪽에서 엄마가 방문 옆 빈 의자를 가리킨다. 소품: 옷더미 아래 삐져나온 운동화 끈.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a bedroom in the morning; on the left the young woman is half inside a deep wardrobe digging for workout clothes, blue sweat drops flying, a pile of pulled-out clothes on the floor with a sneaker lace sticking out; on the right the mom points at an empty chair beside the bedroom door. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 04
+- 장면: 카페 창가 자리(5번 카드). 딸이 노트북 앞에 앉았지만 테이블 위 폰이 진동으로 들썩이고(진동선), 딸 머리 위에 낙서 먹구름이 떠 있다. 맞은편에서 엄마가 폰을 엎어 놓으려 손을 뻗는다. 소품: 진동하는 폰.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a window seat in a cafe; on the left the young woman sits in front of a laptop with a scribbled dark cloud above her head while a smartphone on the table buzzes with vibration lines; on the right the mom, sitting across, reaches out to flip the phone face down. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 05
+- 장면: 분할 카드(6번 카드) 위 칸. 부엌 냉장고 문이 열린 와이드 컷. 딸이 작게 서서 앞줄의 라벨 없는 캔음료로 손을 뻗고, 물병은 뒷줄에 가려져 있다. 오른쪽 끝에서 엄마가 물병을 앞으로 옮긴다. 6번 항목과 같은 냉장고 주제라 한 장에 묶는다.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a kitchen with an open refrigerator shown as a very wide panoramic strip; on the left the small young woman reaches for unlabeled soda cans lined up in the front row while plain water bottles hide in the back; on the far right the mom moves a water bottle to the front. Wide landscape composition (very wide panoramic strip, about 2.6:1), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 06
+- 장면: 분할 카드(6번 카드) 아래 칸. 같은 부엌 와이드 컷. 식탁 위 과자 그릇은 잘 보이는데 사과는 냉장고 아래 채소칸 깊숙이 숨어 있다. 딸이 과자를 집으며 물음표를 띄우고, 엄마는 사과를 꺼내 식탁 위 그릇에 올리는 중이다. 위·아래 칸 사이에 베이지 회색 얇은 구분선.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: the same kitchen as a very wide panoramic strip; a bowl of snacks sits in plain sight on the dining table while red apples are hidden deep in the bottom vegetable drawer of the fridge; on the left the small young woman grabs a snack with a question mark above her; on the right the mom takes apples out and places them in a bowl on the table. Wide landscape composition (very wide panoramic strip, about 2.6:1), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 07
+- 장면: 딸 방 책장 앞(7번 카드). 딸이 까치발을 들고도 꼭대기 칸 책에 손이 닿지 않아 땀방울을 흘리고, 다른 손에는 폰이 들려 있다. 오른쪽에서 엄마가 표지가 비어 있는 책 한 권을 소파 팔걸이 위에 올려 둔다. 소품: 꼭대기 칸의 책.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: in front of a tall wooden bookshelf in a bedroom with a small sofa; on the left the young woman stands on tiptoe failing to reach a book on the very top shelf, blue sweat drops, a phone in her other hand; on the right the mom places a single book with a blank cover on the armrest of the sofa. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 08
+- 장면: 저녁 거실 소파(8번 카드). 보라·남색 그림자와 노란 스탠드 조명. 딸이 폰 첫 화면의 알록달록한 앱 아이콘에 홀린 듯한 눈을 하고 있다. 옆에서 엄마가 화면을 가리키며 앱을 폴더로 옮기라는 손짓을 한다. 그런데 엄마 카디건 주머니에서 엄마 폰이 몰래 빛나고 있다(마지막 장 복선).
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a living room sofa in the evening with purple and navy shadows and a warm yellow lamp; on the left the young woman stares hypnotized at her phone home screen full of colorful blank app icons; on the right the mom points at her screen, gesturing to drag an app into a folder, while the mom's own phone glows secretly from her cardigan pocket. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```
+
+## 99 마지막
+- 장면: 밤의 안방(마지막 카드, 그림을 약 40px 위로). 엄마가 침대에 누워 머리맡 충전기에 꽂힌 폰을 보다가 문 앞에 선 딸에게 들킨다. 엄마는 노란 놀람선과 파란 땀방울을 띄우며 어색하게 웃고, 딸은 팔짱을 끼고 째려본다. 1번 항목(침대 머리맡 충전)과 이어지는 반전이고, 8번 장 주머니 속 엄마 폰 복선을 회수한다.
+
+```
+Hand-drawn colored pencil illustration, warm crayon texture with visible diagonal hatching strokes and paper grain, soft brown pencil outlines (no black ink), warm palette of ochre, orange, wood brown and fresh light green accents, cute Korean webtoon-style characters with round faces, big expressive eyes and pink blushed cheeks. Recurring characters: a young woman with long straight brown hair wearing a light green puff-sleeve long dress and cream Mary Jane shoes; a middle-aged mom with short curly hair, red cardigan and brown pleated skirt. Manga emotion marks such as yellow surprise lines, blue sweat drops, question marks, scribbled dark cloud for anger. Scene: a bedroom at night; on the left the young woman stands at the doorway with crossed arms and a squinting glare; on the right the mom lies in bed holding a phone whose charging cable is plugged in right next to her pillow, caught in the act with yellow surprise lines, a blue sweat drop and an awkward sheepish grin. Wide landscape composition (5:4), one everyday location, two characters in clear contrast, one key prop that explains the situation at a glance. Edges fade softly into a pure white background like a vignette, no border, no frame, no text, no speech bubbles with words, no letters, lots of clean white space around.
+```

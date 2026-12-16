@@ -20,14 +20,28 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
 W, H = 1080, 1350
-RED = (168, 22, 32)
-INK = (28, 28, 28)
-GRAY = (110, 104, 100)
+RED = (165, 28, 48)    # #A51C30, 레퍼런스 스크린샷에서 눈으로 추정
+INK = (30, 30, 30)
+GRAY = (110, 94, 85)
 PAPER = (255, 255, 255)
 
-HEAVY = FONTS / "DoHyeon-Regular.ttf"      # 둥근 굵은 고딕 (상황·펀치 줄)
-PUNCH = FONTS / "BlackHanSans-Regular.ttf"  # 더 무거운 펀치 줄
+# 레퍼런스 서체는 각진 매우 굵은 고딕(둥근 서체 아님) → 두 줄 모두 블랙한산스
+HEAVY = FONTS / "BlackHanSans-Regular.ttf"
+PUNCH = FONTS / "BlackHanSans-Regular.ttf"
 BODY = FONTS / "Pretendard-Bold.otf"
+XBODY = FONTS / "Pretendard-ExtraBold.otf"
+
+sys.path.insert(0, str(ROOT))
+from common import DISCLOSURE  # noqa: E402
+
+# 블랙한산스에 없는 글자를 바꿔 쓴다(네모 깨짐 방지)
+_SUBST = {"·": ", ", "…": "...", "—": "-", "‘": "'", "’": "'", "“": '"', "”": '"'}
+
+
+def clean(s):
+    for a, b in _SUBST.items():
+        s = s.replace(a, b)
+    return s.replace(" ,", ",").replace(",  ", ", ")
 
 
 def f(path, size):
@@ -41,6 +55,7 @@ def text_w(d, s, font):
 
 def fit(d, s, path, size, max_w, min_size=36):
     """한 줄에 들어가도록 글자 크기를 줄인다."""
+    s = clean(s)
     while size > min_size and text_w(d, s, f(path, size)) > max_w:
         size -= 2
     return f(path, size)
@@ -48,6 +63,7 @@ def fit(d, s, path, size, max_w, min_size=36):
 
 def wrap(d, s, font, max_w):
     """어절 단위 줄바꿈."""
+    s = clean(s)
     lines, cur = [], ""
     for word in s.split():
         t = (cur + " " + word).strip()
@@ -62,6 +78,7 @@ def wrap(d, s, font, max_w):
 
 
 def center_text(d, y, s, font, fill):
+    s = clean(s)
     d.text(((W - text_w(d, s, font)) // 2, y), s, font=font, fill=fill)
     b = d.textbbox((0, 0), s, font=font)
     return y + (b[3] - b[1]) + int(font.size * 0.28)
@@ -100,6 +117,16 @@ def illust(canvas, box, img_path, label, scene):
     canvas.paste(im, (x0, y0), feather_mask((bw, bh)))
 
 
+def disclose(c):
+    """제휴 게시물: 대가성 문구를 이미지 안 아래쪽에 넣는다(공정위 지침: 사진 안 또는 본문 첫 부분)."""
+    d = ImageDraw.Draw(c)
+    ft = f(BODY, 24)
+    y = H - 34 - 2 * 32
+    for line in wrap(d, DISCLOSURE, ft, W - 160):
+        d.text(((W - text_w(d, line, ft)) // 2, y), line, font=ft, fill=(120, 120, 120))
+        y += 32
+
+
 def find_img(folder, key):
     for ext in ("png", "jpg", "jpeg", "webp"):
         p = folder / "illust" / f"{key}.{ext}"
@@ -114,8 +141,10 @@ def card_single(folder, key, n, setup, punch, scene, label):
     d = ImageDraw.Draw(c)
     head = f"{n}. {setup}" if n else setup
     y = 935
-    for line in wrap(d, head, f(HEAVY, 66), W - 140)[:2]:
-        y = center_text(d, y, line, fit(d, line, HEAVY, 66, W - 140), INK)
+    one = fit(d, head, HEAVY, 64, W - 140, 46)  # 레퍼런스는 상황 줄 한 줄이 원칙: 먼저 줄여서 맞춘다
+    lines = [head] if text_w(d, clean(head), one) <= W - 140 else wrap(d, head, f(HEAVY, 56), W - 140)[:2]
+    for line in lines:
+        y = center_text(d, y, line, one if len(lines) == 1 else fit(d, line, HEAVY, 56, W - 140), INK)
     y += 6
     for line in wrap(d, punch, f(PUNCH, 128), W - 120)[:2]:
         y = center_text(d, y, line, fit(d, line, PUNCH, 128, W - 120), RED)
@@ -146,12 +175,12 @@ def card_final(folder, key, fin):
     y = 800
     y = center_text(d, y, fin["setup"], fit(d, fin["setup"], HEAVY, 62, W - 140), INK)
     y = center_text(d, y, fin["punch"], fit(d, fin["punch"], PUNCH, 120, W - 140), RED)
-    y = center_text(d, y + 4, fin["aside"], fit(d, fin["aside"], HEAVY, 44, W - 160), GRAY)
-    ft = fit(d, fin["cta"], HEAVY, 46, W - 240)
+    y = center_text(d, y + 4, fin["aside"], fit(d, fin["aside"], XBODY, 38, W - 160, 26), GRAY)
+    ft = fit(d, fin["cta"], XBODY, 42, W - 240, 28)
     tw = text_w(d, fin["cta"], ft)
-    py = max(y + 20, 1180)
-    d.rounded_rectangle((W // 2 - tw // 2 - 70, py, W // 2 + tw // 2 + 70, py + 92), radius=46, fill=(24, 24, 24))
-    d.text((W // 2 - tw // 2, py + 18), fin["cta"], font=ft, fill=(255, 255, 255))
+    py = max(y + 16, 1140)
+    d.rounded_rectangle((W // 2 - tw // 2 - 70, py, W // 2 + tw // 2 + 70, py + 86), radius=43, fill=(24, 24, 24))
+    d.text((W // 2 - tw // 2, py + 20), fin["cta"], font=ft, fill=(255, 255, 255))
     return c
 
 
@@ -186,6 +215,9 @@ def render(script_path):
     pages.append(card_final(out, "99", fin))
     prompts.append(("99 마지막", fin["scene"], fin["image_prompt"]))
 
+    if s.get("affiliate"):
+        disclose(pages[0])
+        disclose(pages[-1])
     for k, p in enumerate(pages, 1):
         p.save(out / f"{k:02d}.png")
 
