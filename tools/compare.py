@@ -26,6 +26,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DISCLOSURE, font, lint_text, read_csv, to_num  # noqa: E402
 from cardnews import THEMES, wrap  # noqa: E402
 
+
+def clip_lines(d, text, f, width, n):
+    """줄바꿈 후 n줄까지만 쓰고, 잘린 게 있으면 마지막 줄 끝에 '…'을 붙인다(말없이 자르지 않음)."""
+    lines = wrap(d, text, f, width)
+    if len(lines) <= n:
+        return lines
+    out = lines[:n]
+    last = out[-1].rstrip(" (") + "…"
+    while d.textbbox((0, 0), last, font=f)[2] > width and len(last) > 2:
+        last = last[:-2].rstrip(" (") + "…"
+    out[-1] = last
+    return out
+
 W, H = 1080, 1350
 M = 64
 
@@ -135,13 +148,13 @@ def render(rows, title, theme="light", handle="", affiliate=False) -> Image.Imag
             if r["주요성분"]:
                 d.text((x + 12, y + 50), r["주요성분"], font=font(22), fill=t["sub"])
         else:
-            nl = wrap(d, r["제품명"], font(34, "Bold"), cols[1][1] - 24)[:2]
+            nl = clip_lines(d, r["제품명"], font(34, "Bold"), cols[1][1] - 24, 2)
             yy = y + 18
             for ln in nl:
                 d.text((x + 12, yy), ln, font=font(34, "Bold"), fill=t["fg"])
                 yy += 42
             if r["주요성분"]:
-                d.text((x + 12, yy + 2), wrap(d, r["주요성분"], font(26), cols[1][1] - 24)[0],
+                d.text((x + 12, yy + 2), clip_lines(d, r["주요성분"], font(26), cols[1][1] - 24, 1)[0],
                        font=font(26), fill=t["sub"])
         x += cols[1][1]
         d.text((x + 12, y + (12 if compact else 22)), won(r["가격"]), font=font(28 if compact else 32, "Bold"), fill=t["fg"])

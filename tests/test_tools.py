@@ -62,9 +62,6 @@ class T(unittest.TestCase):
         self.assertFalse(rows[1]["확인됨"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class IllustCardTest(unittest.TestCase):
     def test_render_full_and_minimal(self):
@@ -129,3 +126,20 @@ class LintNegationAndPreflightTest(unittest.TestCase):
                 res = {name: ok for ok, name, _ in preflight.check(p)}
                 self.assertEqual(res["대가성 문구 위치"], want)
                 self.assertFalse(res["그림 파일"])
+
+
+class ClipLinesTest(unittest.TestCase):
+    def test_clip_marks_cut_text(self):
+        import compare
+        from PIL import Image, ImageDraw
+        from common import font
+        d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+        long = "아주 긴 제품 이름 " * 10
+        out = compare.clip_lines(d, long, font(34, "Bold"), 300, 2)
+        self.assertEqual(len(out), 2)
+        self.assertTrue(out[-1].endswith("…"))
+        self.assertEqual(compare.clip_lines(d, "짧음", font(34, "Bold"), 300, 2), ["짧음"])
+
+
+if __name__ == "__main__":
+    unittest.main()
