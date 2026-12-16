@@ -1,0 +1,1142 @@
+[
+ {
+  "angle": "car",
+  "items": [
+   {
+    "keyword": "스마트키 원격시동 버튼 (잠금 → 4초 안에 길게)",
+    "hook": "차 키에 있는 그 동그란 화살표 버튼, 장식 아니야. 집 안에서 시동 걸어두는 버튼이야",
+    "action": "차에서 10m 안에서 잠금 버튼 1번 → 4초 안에 원격시동 버튼 2초 이상 누르기",
+    "benefit": "내려가기 전에 엔진과 실내를 미리 데워둠. 비상등이 깜빡이면 시동이 걸린 것. 기아 설명서 기준으로 조작하지 않으면 10분 뒤 자동으로 꺼짐. 실내가 몇 도까지 오르는지는 모름",
+    "why_unknown": "버튼에 글자 없이 기호만 있고, '잠금 먼저 → 4초 안에' 순서를 모르면 눌러도 반응이 없어 고장인 줄 앎",
+    "sources": [
+     "https://ownersmanual.kia.com/full_webhelp/SP3/2026/ko_KR/topics/t00292.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/NE1/2024/en_US/idfd4de632c0f.html",
+     "https://www.kia.com/kr/kia-connect/service/remote-control/air"
+    ],
+    "manual_quote": "(검색 요약 기준, 기아 SP3 2026 ko_KR) \"차량과의 거리 약 10 m 이내에서 도어 잠금 버튼을 눌러 도어를 잠그십시오.\" \"약 4초 이내에 원격 시동 버튼을 2초 이상 길게 누르면 비상경고등이 깜박이며 엔진 시동이 켜졌음을 알립니다.\" 현대 영문판(NE1 2024)도 같은 순서: \"Press the remote start button for over 2 seconds within 4 seconds after locking the doors.\"",
+    "audience_signal": "SNS 실제 반응 못 찾음. 원격시동 겨울 활용 블로그 글(getcha 2026)은 공급 신호일 뿐 반응 수치 아님",
+    "counter": "원격시동 버튼이 없는 키·트림이 많음(사양 적용 시). 쉐보레·르노·KG는 공식 매뉴얼 원문 확인 못 함. 공회전 단속 지역이 있어 길게 켜두면 과태료 위험(기준은 지자체마다 다름). 10분 수치는 기아 1개 차종 기준",
+    "affiliate": "없음",
+    "season": "12~2월 아침 출근 직전. 영하 아침 기사 뜨는 날"
+   },
+   {
+    "keyword": "원격시동 전 와이퍼 OFF 확인 (마지막 장 반전용)",
+    "hook": "원격시동 걸었는데 와이퍼가 혼자 움직인다? 어제 끈 방법 때문이야",
+    "action": "시동 끄기 전에 와이퍼 레버를 OFF로 내려두기",
+    "benefit": "다음 날 원격시동·원격공조 때 얼어붙은 유리 위에서 와이퍼가 움직이는 걸 막음. 손상 정도·수리비는 출처 없어 모름",
+    "why_unknown": "원격시동이 '마지막 상태'를 그대로 불러온다는 걸 생각하지 못함",
+    "sources": [
+     "https://www.kia.com/kr/kia-connect/service/remote-control/air"
+    ],
+    "manual_quote": "(검색 요약 기준, 기아 공식 커넥트 안내) \"이전 주행 시 와이퍼가 켜진 상태에서 시동을 종료하였다면 원격 공조 제어 실행 시 와이퍼가 작동할 수 있습니다.\" (취급설명서가 아니라 기아 공식 서비스 페이지)",
+    "audience_signal": "못 찾음",
+    "counter": "취급설명서 본문이 아니라 Kia Connect(앱 원격공조) 안내 문구. 스마트키 원격시동에도 똑같이 적용되는지는 확인 못 함. 1회차 '와이퍼 서비스 위치'와 소재가 가까워 단독보다는 원격시동 5장의 반전 장으로 쓰는 게 안전",
+    "affiliate": "없음(와이퍼 블레이드는 가능하나 근거 약함)",
+    "season": "12~2월, 눈·비 예보 다음 날 아침"
+   },
+   {
+    "keyword": "핸들·운전석 열선 '공조 연동 자동 제어' 설정",
+    "hook": "매일 아침 열선 버튼 누르고 있어? 설정 1번이면 차가 알아서 켜",
+    "action": "인포테인먼트 설정 > 차량 > 시트 > 열선/통풍 편의 > 공조 연동 자동 제어에서 핸들 열선·운전석 시트 열선 켜기(1회)",
+    "benefit": "시동을 걸면 실내·외 온도에 따라 핸들·운전석 열선이 자동 제어됨. 매일 누르던 버튼 조작이 사라짐. 데워지는 시간은 모름",
+    "why_unknown": "버튼이 아니라 화면 메뉴 4단계 안쪽에 숨어 있음. 재시동하면 열선이 꺼지는 게 기본이라 '원래 매번 눌러야 하는 것'으로 앎",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/GN7/2026/ko_KR/idad25a5e132a.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/NE1/2027/ko_KR/id23C5G0G0JE6.html",
+     "https://ownersmanual.kia.com/full_webhelp/MQ4A/2026/en_US/topics/t00327.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 현대 GN7 2026 ko_KR) \"시동을 걸면 운전석 열선 시트 기능이 차량의 내부/외부 온도에 따라 자동으로 제어됩니다.\" \"기능을 켜려면 인포테인먼트 시스템의 설정 > 차량 > 시트 > 열선/통풍 편의 > 공조 연동 자동 제어 > 운전석 시트 열선/통풍을 차례로 선택하십시오.\" 핸들: \"시동을 걸면 스티어링 휠 열선이 차량의 내부/외부 온도에 따라 자동으로 제어됩니다.\"",
+    "audience_signal": "못 찾음",
+    "counter": "그랜저(GN7)·코나(SX2) 등 최근 현대 고급 사양 위주. 메뉴 경로는 업데이트로 바뀔 수 있음. 배터리 전원이 끊겼다 연결되면 설정이 초기화된다고 명시. 기아는 영문판에서 AUTO 공조일 때만 작동한다고 적힘",
+    "affiliate": "없음",
+    "season": "12~2월 전체"
+   },
+   {
+    "keyword": "핸들 열선 2단은 30분 뒤 알아서 1단",
+    "hook": "핸들 열선 끄는 거 깜빡해도 괜찮아. 30분이면 차가 알아서 낮춰",
+    "action": "핸들 열선 버튼 1번(OFF → 2단). 끄는 걸 신경 쓰지 않아도 됨",
+    "benefit": "2단(강)으로 켜면 30분 뒤 자동으로 1단(약)으로 내려감. '켜놓으면 뜨거워질까' 걱정을 덜어줌",
+    "why_unknown": "설명서 본문 한 줄에만 적혀 있고, 계기판에 표시가 크게 안 나옴",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/ko_KR/id6064783aaed.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/SX2/2025/ko_KR/id6064783aaed.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 현대 NX4·SX2 ko_KR) \"2단(강)으로 사용 시 30분이 지나면 자동으로 1단(약)으로 낮아집니다. 사용자가 수동으로 조작하지 않으면 시동을 끌 때까지 1단(약)으로 유지합니다.\"",
+    "audience_signal": "못 찾음",
+    "counter": "혜택이 '안심'이라 즉각 체감이 약함. 1단에서는 자동 온도 조절이 작동하지 않는다고 명시. 핸들 열선 없는 트림 많음. 열선 시트의 자동 하향 시간은 차종마다 달라 현대 한국어판에서는 숫자를 확인 못 함",
+    "affiliate": "없음",
+    "season": "12~2월"
+   },
+   {
+    "keyword": "SNOW(눈길) 모드 버튼",
+    "hook": "눈 오는 날 출발할 때 바퀴 헛돌지? 드라이브 모드에 눈 결정 표시가 숨어 있어",
+    "action": "드라이브 모드(또는 TERRAIN MODE) 버튼 → SNOW 선택",
+    "benefit": "설명서 표현으로 구동력을 적절히 배분해 미끄러운 노면에서 안정적으로 출발하도록 돕고 휠 슬립을 억제함. 얼마나 줄어드는지는 모름",
+    "why_unknown": "평소엔 ECO·SPORT만 써서 SNOW 모드가 있는 줄 모름. 그리고 재시동하면 NORMAL로 돌아가 매번 다시 골라야 한다는 걸 모름",
+    "sources": [
+     "https://ownersmanual.kia.com/full_webhelp/MQ4/2026/ko_KR/topics/chapter5_3_1.html",
+     "https://ownersmanual.kia.com/full_webhelp/TK1/2027/ko_KR/topics/t00617.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/NE1/2025/ko_KR/iddf661a37926b.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 기아 ko_KR) \"SNOW(눈길) 모드를 사용하면 눈길처럼 미끄러운 노면에서 차량의 구동력을 적절하게 배분하여 안정적으로 출발할 수 있고, 휠 슬립 발생 억제를 통해 안전하게 주행할 수 있습니다.\" \"엔진을 다시 시동하면 드라이브 모드가 NORMAL로 돌아갑니다. SNOW 모드가 필요하면 드라이브 모드 선택 다이얼에서 SNOW를 다시 선택하십시오.\"",
+    "audience_signal": "못 찾음",
+    "counter": "AWD/4WD·특정 트림에만 있는 차가 많음. 모드를 켜도 미끄러짐은 생길 수 있다고 매뉴얼이 경고(급가속·급제동 금지). 스노 타이어·체인을 대신하지 못함. '안전해진다'는 단정 표현 금지",
+    "affiliate": "가능: 스노체인·스노삭스(대가성 표시 필수). 단 P1 발수코팅과는 직접 연결 약함",
+    "season": "첫눈·폭설 예보일(12~2월)"
+   },
+   {
+    "keyword": "눈에 빠졌을 때 ESC OFF 버튼 '짧게' 1번",
+    "hook": "눈에 바퀴 빠져서 헛돌기만 해? 그때만 쓰라고 만든 버튼이 있어",
+    "action": "평지·정지 상태에서 ESC OFF 버튼을 짧게 1번(3초 미만). 빠져나오면 다시 켜기",
+    "benefit": "구동력 제어만 해제돼 바퀴에 힘이 전달되고, 안전용 브레이크 제어는 계속 작동. 재시동하면 ESC는 자동으로 다시 켜짐",
+    "why_unknown": "'끄면 위험한 버튼'으로만 알고 있고, 짧게/길게 누르기가 다르다는 걸 모름",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/ko_KR/id0901bae25b0.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_US/idde8129c14df.html",
+     "https://ownersmanual.kia.com/full_webhelp/TAM/2026/ko_KR/topics/chapter5_5_2.html",
+     "https://topictree.co.kr/automobiles/news/hidden-car-functions-that-appear-when-you-long-press/"
+    ],
+    "manual_quote": "(검색 요약 기준) 현대 투싼 ko_KR: \"구동력 제어 기능은 해제되지만 안전을 위한 브레이크 제어 기능은 작동합니다.\" 현대 영문판: \"The ESC OFF mode should only be used briefly to help free the vehicle if stuck in snow or mud\", \"Upon restarting the vehicle, ESC automatically turns on again.\" 기아 ko_KR: \"일상적인 차량 운행 시에는 가능한 ESC 작동 가능 상태로 운행하십시오.\"",
+    "audience_signal": "SNS 반응 못 찾음. '길게 누르기 비밀' 기사(topictree)가 있어 공급 신호는 있음",
+    "counter": "반전 장 필수: 3초 이상 길게 누르면 브레이크 제어까지 꺼짐(기아·현대). ESC 표시등이 깜빡이는 중에는 누르지 말라고 경고. 혜택이 '빠진 날'에만 옴. 오용 시 사고 위험이 있어 '탈출할 때만'을 크게 써야 함. '눈길 탈출' 한국어 원문 문장은 확인 못 함(영문판에만 있음)",
+    "affiliate": "없음(견인 비용 절약 수치는 출처 없어 모름)",
+    "season": "폭설 당일·다음 날"
+   },
+   {
+    "keyword": "전기차 예약 공조(충전기 꽂은 채로)",
+    "hook": "전기차 겨울 아침, 배터리 안 쓰고 따뜻하게 출발하는 방법이 설명서에 있어",
+    "action": "충전기 연결 상태에서 EV > 예약 충전 및 공조 > 예약 공조에 출발 시간·온도 1번 설정",
+    "benefit": "충전기 전원으로 난방해 구동용 배터리 충전량 손실 없이 실내를 데움. 배터리 온도를 올리는 데도 도움. 기아는 이때 윈터 모드로 충전·주행 성능 향상이라고 적음. km 차이는 모름",
+    "why_unknown": "앱 원격공조만 알고, '충전기 꽂은 채 예약'하면 배터리를 안 쓴다는 차이를 모름",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/NE1/2024/ko_KR/iddfb0e08f37c.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/CE1/2024/ko_KR/id225JF0U0I7N.html",
+     "https://ownersmanual.kia.com/ivi/DA_GEN2_V/AV/EUR/Korean/002_Features_electricvehicle.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 현대 ko_KR) \"겨울철 충전 케이블이 연결된 상태에서 예약 공조를 통해 희망 온도를 설정하면 구동용(고전압) 배터리 충전량 손실 없이 실내 난방이 가능하며\" \"예약 충전 및 공조 기능을 이용하려면 예약 시점에 차량이 충전기와 연결되어 있어야 합니다.\" 기아 인포테인먼트 매뉴얼: \"윈터 모드: 겨울철에 예약 충전 또는 예약 공조 기능을 사용하는 경우, 배터리 온도를 미리 올려 충전 및 주행 성능을 향상시킬 수 있습니다.\"",
+    "audience_signal": "못 찾음",
+    "counter": "집·직장에 완속충전기가 있는 전기차 운전자만 해당(대상 좁음). 아파트 공용 충전기는 밤새 점유가 어려울 수 있음. 예약 충전은 완속·휴대용 충전기에서만 사용 가능",
+    "affiliate": "없음",
+    "season": "12~2월, 한파 특보일"
+   },
+   {
+    "keyword": "급속충전소를 내비 목적지로 → 배터리 컨디셔닝",
+    "hook": "겨울에 급속충전이 느리다고? 충전소를 내비에 찍기만 해도 차가 준비해",
+    "action": "내비게이션에서 급속·초급속 충전소를 목적지(경유지)로 설정 1번",
+    "benefit": "도착 시간에 맞춰 배터리 온도를 조절. 블루링크 원격 작동 시 적합 온도 도달 또는 30분 작동 후 종료. 충전 시간이 몇 분 줄어드는지는 매뉴얼에 숫자 없음(모름)",
+    "why_unknown": "충전소를 '그냥 알고 가는 곳'이라 내비에 찍지 않음. 찍어야 작동한다는 걸 모름",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/AXEV/2026/ko_KR/id225JFA0005H.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/NE1/2026/ko_KR/id225JFA0005H.html",
+     "https://ownersmanual.kia.com/full_webhelp/MV1/2026/en_GB/topics/t00027.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 현대 ko_KR) \"배터리 컨디셔닝 기능은 배터리 히터가 장착된 차량에서만 사용할 수 있습니다.\" 급속·초급속 충전소를 목적지나 경유지로 설정하면 도착 시간에 맞춰 배터리 온도를 조절한다는 취지. \"배터리 온도가 적합 범위에 도달하거나 30분 작동한 후 배터리 컨디셔닝 기능이 종료됩니다.\"",
+    "audience_signal": "못 찾음",
+    "counter": "배터리 히터 장착 차만 가능. 배터리 에너지를 써서 주행 가능 거리가 줄 수 있다고 명시. 충전량이 적거나 이미 적합 온도면 작동 안 할 수 있음. 충전 시간 단축 폭은 출처 없음",
+    "affiliate": "없음",
+    "season": "12~2월 장거리 이동(연말·설 연휴)"
+   },
+   {
+    "keyword": "운전석 개별 공조(DRIVER ONLY) 버튼",
+    "hook": "혼자 타는데 히터가 빈 조수석까지 데우고 있어. 바람을 나한테만 모으는 버튼이 있어",
+    "action": "공조 패널의 운전석 개별 공조(DRIVER ONLY) 버튼 1번",
+    "benefit": "표시등이 켜지고 풍량이 운전석 송풍구에 집중됨. 에너지가 얼마나 줄어드는지는 모름",
+    "why_unknown": "버튼 이름이 영어 약자이고 'SYNC'와 헷갈려 눌러본 적이 없음",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/NE1/2026/ko_KR/id042e6950a36.html",
+     "https://ownersmanual.hyundai.com/ivi/DA_GEN2_V/AV/KOR/Korean/002_Features_climate.html",
+     "https://ownersmanual.kia.com/ivi/SwitchableController/AUS/Korean/001_Basic_4.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 현대 NE1 2026 ko_KR) 운전석 개별 공조 버튼을 누르면 표시등이 켜지고 풍량이 운전석 송풍구에 집중되며, 쾌적도를 위해 다른 송풍구에서도 바람이 약하게 나올 수 있음. 앞유리 서리 제거를 함께 쓰면 양쪽 송풍구가 모두 작동. DA_GEN2 인포테인먼트 매뉴얼: DRIVER ONLY 모드에서는 운전석 에어컨과 히터만 작동(요약, 원문 문장 아님)",
+    "audience_signal": "못 찾음",
+    "counter": "'사양 적용 시'라 없는 차가 많음. 기아 매뉴얼은 지역판마다 EV 전용/HEV·PHEV 전용으로 다르게 적어 대상 차종이 불분명. 다른 송풍구 바람이 완전히 꺼지지 않음. 원문 직접 인용이 아닌 요약이라 카드에 따옴표 인용은 피할 것",
+    "affiliate": "없음",
+    "season": "12~2월 출퇴근(1인 탑승)"
+   },
+   {
+    "keyword": "얼어붙은 사이드미러는 손 말고 '접이 버튼'",
+    "hook": "얼어서 안 접히는 사이드미러, 손으로 꺾으면 모터가 나갈 수 있어. 정답은 따로 있어",
+    "action": "손으로 접지 말고 접이 버튼만 쓰기. 얼어서 안 움직이면 얼음 제거 스프레이 또는 따뜻한 곳에서 녹이기",
+    "benefit": "미러·모터 파손을 피함. 수리비는 출처 없어 모름",
+    "why_unknown": "추운 날 미러가 안 접히면 손으로 밀어 넣는 게 습관",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/US4/2026/ko_KR/idce3017f48fe.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/GN7/2026/ko_KR/idce3017f48fe.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/DN8/2024/ko_KR/idce3017f48fe.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 현대 ko_KR 여러 차종) \"빙결로 미러가 움직이지 않으면, 억지로 조절하거나 접지 마십시오.\" \"미러가 얼어 움직이지 않는 경우, 얼음 제거 스프레이를 이용하거나 차량을 따뜻한 장소로 이동해 얼음을 녹이십시오. 강제로 미러를 조절하거나 접는 경우 미러가 파손될 수 있습니다.\" \"실외 미러를 접거나 펼 때는 항상 접이 버튼으로 조작하십시오. 손으로 접거나 펼 경우 모터가 고장 날 수 있으며\"",
+    "audience_signal": "못 찾음",
+    "counter": "운영자가 선호하지 않는 '손해 피하기' 프레임. 1회차 사이드미러 열선과 소재가 겹쳐 새로움이 떨어짐(열선 편의 후속편으로만 쓸 만함). '미러 표면 얼음 긁어내지 마라'는 경고도 있어 행동이 2개로 늘 수 있음",
+    "affiliate": "가능: 얼음 제거 스프레이·발수 미러 필름(P1 발수코팅과 연결, 대가성 표시 필수)",
+    "season": "영하 10도 안팎 한파 아침, 눈비 뒤 결빙"
+   },
+   {
+    "keyword": "겨울용 와셔액으로 바꾸기",
+    "hook": "와셔액 뿌렸는데 유리에 얼음이 생겼다면? 여름용이 들어 있어서야",
+    "action": "와셔액 통을 겨울용으로 채우기(1회)",
+    "benefit": "여름용 와셔액이 유리에서 얼어붙는 걸 막음. 어는 온도 기준은 제품마다 달라 여기선 숫자 안 씀",
+    "why_unknown": "와셔액에 계절 구분이 있다는 걸 모르거나, 정비소에서 넣어준 걸 그대로 씀",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/US4/2026/ko_KR/idc0853a3fd8c.html",
+     "https://ownersmanual.hyundai.com/full_webhelp/CN8/2027/ko_KR/convenience-window_defog_defrost-effective_window_fog_removal_method.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 현대 ko_KR) \"기온이 낮을 때는 겨울용 와셔액을 사용해야 합니다. 여름용 와셔액을 사용하면 유리창 표면에 얼음이 얼 수 있습니다.\"",
+    "audience_signal": "못 찾음",
+    "counter": "'숨은 버튼'이 아니라 소모품 교체라 각도에서 조금 벗어남. 이미 아는 사람이 많을 수 있음(모름 점수 낮음). 남은 여름용을 비우는 방법은 확인 못 함",
+    "affiliate": "가능: 겨울용·발수 와셔액(P1 발수 연결, 대가성 표시 필수)",
+    "season": "12월 초~1월, 첫 한파 직전"
+   },
+   {
+    "keyword": "한파 밤 주차: 전자식 파킹 브레이크 대신 P + 고임목",
+    "hook": "겨울엔 파킹 브레이크 버튼, 안 누르는 게 맞을 때가 있어. 설명서에 그렇게 적혀 있어",
+    "action": "한파·눈비 뒤 장시간 주차 시 평지에서 P단에 두고 고임목 사용(EPB 버튼 누르지 않기)",
+    "benefit": "다음 날 아침 브레이크가 얼어 안 풀리는 상황을 피함. 발생 빈도는 모름",
+    "why_unknown": "'주차하면 무조건 파킹 브레이크'가 상식이라 반대 지침이 있다는 걸 모름",
+    "sources": [
+     "https://ownersmanual.hyundai.com/full_webhelp/MX5/2026/ko_KR/id76e01aea2d0.html",
+     "https://ownersmanual.kia.com/full_webhelp/DL3/2026/ko_KR/topics/chapter5_5_3.html",
+     "https://www.autoview.co.kr/ko-kr/articles/50443"
+    ],
+    "manual_quote": "(검색 요약 기준, 원문 문장 미확보) 현대 EPB 항목: 겨울철에는 EPB가 얼어 해제되지 않을 수 있으니 EPB를 사용하지 말고 평탄한 곳에 P단으로 주차한 뒤 고임목을 받치라는 취지. 기아 ko_KR: 겨울철 주차 브레이크 부품이 얼 수 있다는 취지",
+    "audience_signal": "못 찾음",
+    "counter": "경사로·평지가 아닌 곳에서는 위험하므로 오해 소지가 큼. 고임목이 없는 사람이 대부분(행동 1개가 아님). 원문 문장을 직접 확보하지 못해 카드에 따옴표 인용 불가. 다른 11개보다 우선순위 낮음",
+    "affiliate": "가능: 고임목(근거 약함, 대가성 표시 필수)",
+    "season": "한파 특보·폭설 직후"
+   }
+  ],
+  "verdicts": [
+   {
+    "keyword": "스마트키 원격시동 버튼 (잠금 → 4초 안에 길게)",
+    "keep": true,
+    "fact_check": "공식 매뉴얼 원문 직접 확인은 못 함. ownersmanual.kia.com과 ownersmanual.hyundai.com이 이 세션 네트워크에서 차단돼 열 수 없었음. 검색 요약 기준으로는 기아 여러 차종 매뉴얼에서 '10m 이내 잠금 → 4초 이내 원격시동 버튼 2초 이상 → 비상등 깜빡임'을 확인함(영문판은 '3회 깜빡임'). 단 자동 꺼짐 시간은 대부분 10분이지만 일부 모델은 '3분 이내에 탑승하지 않으면 꺼짐'이라 차종마다 다름. 그래서 카드에 '10분'을 일반값처럼 쓰면 안 됨. 원격시동 버튼은 '사양 적용 시'라 없는 키가 많음. 끌 때는 버튼 1번(기아 영문판 기준)",
+    "already_common": "검색 요약 기준 '모르는 사람이 많다'는 기사는 못 찾음. getcha 2026 가이드(AI 작성 블로그)와 현대·기아 앱 원격공조 안내가 있어 공급은 있음. 버튼이 있는 사람 중 상당수는 알 가능성이 있음(모름 정도는 중간). SNS 실제 반응은 못 찾음",
+    "instant_score": 8,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "(1) '집 안에서'는 거짓이 될 수 있음. 작동 거리가 약 10m라 아파트 고층에서는 안 닿음. (2) 공회전 제한 지역 과태료(기준은 지자체마다 다름). (3) 자동 꺼짐 시간이 차종마다 3분/10분으로 다름. (4) 원격시동 중 스마트키 없이 타면 시동이 꺼짐. (5) 밀폐된 지하·실내 주차장에서 원격시동은 배기가스 위험이 있어 반대 근거 장에 넣어야 함(이 항목은 매뉴얼 원문을 확인하지 못했으니 '확인 필요'로 표시)",
+    "fixed_hook": "차 키에 있는 그 동그란 화살표 버튼, 장식 아니야. 차 근처에서 미리 시동 걸어두는 버튼이야",
+    "fixed_benefit": "타기 전에 엔진과 실내를 미리 데워 둠. 비상등이 깜빡이면 시동이 걸린 것. 안 타면 알아서 꺼지는데, 몇 분 뒤인지는 차마다 달라(기아 설명서에는 10분도 있고 3분도 있음). 실내가 몇 도까지 오르는지는 몰라. 작동 거리는 약 10m라 집 안에서는 안 닿을 수 있어"
+   },
+   {
+    "keyword": "원격시동 전 와이퍼 OFF 확인 (마지막 장 반전용)",
+    "keep": false,
+    "fact_check": "검색 요약 기준 현대 블루링크와 기아 커넥트 안내에 '와이퍼가 켜진 상태에서 시동을 끄셨다면 원격 공조 제어 실행 시 와이퍼가 작동할 수 있습니다'라는 문구가 있음. 다만 이건 앱 원격공조(커넥티드 서비스) 기준임. 스마트키 원격시동에서도 똑같이 그런지는 공식 문서에서 확인 못 함. 그래서 스마트키 원격시동 5장의 반전 장으로 붙이면 근거가 어긋남",
+    "already_common": "검색 상위에 현대 공식 안내와 블로그(wikidocs CarMoneyLab)의 '시동 끄기 전 와이퍼 OFF' 팁이 이미 있음. 꽤 흔한 겨울 팁. SNS 반응은 못 찾음",
+    "instant_score": 4,
+    "hook_score": 7,
+    "need_score": 5,
+    "unknown_score": 4,
+    "positive_frame": false,
+    "risk": "손상 정도·수리비 근거가 없음(블로그 주장만 있음). 앱 원격공조 문구를 스마트키 원격시동에 일반화하는 사실 오류 위험. 혜택이 '다음 날 막아줌'이라 즉시성이 약함. 1회차 와이퍼 소재와도 겹침",
+    "fixed_hook": "앱으로 원격 공조 켰는데 와이퍼가 혼자 움직였다면, 어제 와이퍼를 켠 채 시동을 꺼서야",
+    "fixed_benefit": "(앱 원격공조 기준, 현대·기아 공식 안내) 시동 끄기 전에 와이퍼를 OFF로 두면 다음 날 원격 공조 때 와이퍼가 안 움직여. 스마트키 원격시동에서도 그런지는 확인 못 했어"
+   },
+   {
+    "keyword": "핸들·운전석 열선 '공조 연동 자동 제어' 설정",
+    "keep": true,
+    "fact_check": "원문 페이지 직접 접속 실패(호스트 차단). 검색 요약 기준으로 현대 GN7 2026 ko_KR에서 메뉴 경로 '설정 > 차량 > 시트 > 열선/통풍 편의 > 공조 연동 자동 제어'와 '시동을 걸면 … 자동으로 제어됩니다', 배터리 재연결 시 초기화를 확인함. 기아는 메뉴 이름이 다름('설정→차량→시트→스마트 열선/통풍→운전석 공조 연동 자동 제어'). 그래서 카드에 현대 경로 하나만 쓰면 기아 운전자는 못 찾음. 자동 제어 중 버튼을 누르면 수동으로 바뀜. 최근 고급 사양 위주",
+    "already_common": "검색 상위에는 매뉴얼만 나오고 이 설정을 다룬 대중 기사·꿀팁 글은 못 찾음(검색 요약 기준). 모름 정도는 높다고 봄. SNS 반응은 못 찾음",
+    "instant_score": 6,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 8,
+    "positive_frame": true,
+    "risk": "해당 차종이 좁음(현대 GN7·SX2·NE1 등, 기아 일부). 메뉴 경로가 업데이트로 바뀔 수 있음. 혜택은 설정한 순간이 아니라 다음 시동 때 옴. 기아 영문판은 AUTO 공조일 때만 작동한다고 적음. 효능 단정 위험은 낮음",
+    "fixed_hook": "매일 아침 열선 버튼 누르고 있어? 설정 화면에서 한 번만 켜두면 차가 알아서 켜",
+    "fixed_benefit": "현대(그랜저 등) 설명서 기준으로 시동을 걸면 실내·외 온도에 따라 핸들·운전석 열선이 자동으로 조절돼. 기아는 메뉴 이름이 '스마트 열선/통풍'이야. 데워지는 시간은 몰라. 배터리가 끊겼다 다시 연결되면 설정이 초기화돼"
+   },
+   {
+    "keyword": "핸들 열선 2단은 30분 뒤 알아서 1단",
+    "keep": false,
+    "fact_check": "검색 요약 기준 현대 매뉴얼에 '2단 설정 후 30분이 지나면 자동으로 1단으로 변경'이라고 있음(원문 페이지는 차단돼 직접 확인 못 함). 1단에서는 온도 자동 조절이 작동하지 않는다는 문구도 확인",
+    "already_common": "대중 기사는 못 찾음. SNS 반응도 못 찾음",
+    "instant_score": 2,
+    "hook_score": 4,
+    "need_score": 3,
+    "unknown_score": 7,
+    "positive_frame": true,
+    "risk": "할 행동이 없음(혜택이 안심뿐). 즉각 체감 혜택이라는 기준에 맞지 않음. 열선 시트 시간과 헷갈릴 위험",
+    "fixed_hook": "(단독 사용 비추천) 공조 연동 자동 제어 카드의 부가 정보 1줄로만",
+    "fixed_benefit": "현대 설명서 기준 핸들 열선 2단은 30분 뒤 1단으로 내려가"
+   },
+   {
+    "keyword": "SNOW(눈길) 모드 버튼",
+    "keep": false,
+    "fact_check": "원문 직접 확인 실패. 검색 요약 기준 기아 매뉴얼에 구동력 배분·휠 슬립 억제 문구와 '재시동하면 NORMAL로 돌아감'이 있음. AWD나 특정 트림에만 있음",
+    "already_common": "드라이브 모드는 비교적 잘 알려져 있음. SNS 반응은 못 찾음",
+    "instant_score": 3,
+    "hook_score": 6,
+    "need_score": 6,
+    "unknown_score": 4,
+    "positive_frame": true,
+    "risk": "'안전하게 출발'이라고 단정하는 효능 표현이 되기 쉬움. 체인·스노 타이어를 대신하는 것처럼 오해할 수 있음. 혜택이 눈 오는 날에만 와서 즉시성이 약함. 안전 관련이라 잘못 전달되면 피해 가능",
+    "fixed_hook": "드라이브 모드에 눈 결정 표시가 있으면 SNOW 모드야. 단, 시동 다시 걸면 꺼져",
+    "fixed_benefit": "설명서 표현으로는 미끄러운 길 출발을 '돕는' 모드. 미끄러짐을 얼마나 줄이는지는 몰라. 타이어·체인을 대신하지 않아"
+   },
+   {
+    "keyword": "눈에 빠졌을 때 ESC OFF 버튼 '짧게' 1번",
+    "keep": false,
+    "fact_check": "검색 요약 기준 기아 매뉴얼에 '짧게 누르면 구동력 제어만 꺼지고 제동 제어는 작동, 3초 이상 누르면 제동 제어까지 꺼짐'이 있음. 단 차종에 따라 짧게 눌러도 엔진 제어만 멈추는 등 동작이 다름. '눈길 탈출' 용도는 영문판에만 있고 한국어 원문 문장은 확보하지 못함",
+    "already_common": "커뮤니티(디시 오토놀로지)와 topictree 기사에서 다룸. SNS 반응은 못 찾음",
+    "instant_score": 3,
+    "hook_score": 7,
+    "need_score": 4,
+    "unknown_score": 6,
+    "positive_frame": true,
+    "risk": "안전 위험이 큼. 길게 누르거나 끈 채로 계속 달리면 사고 위험. 차종마다 버튼 동작이 다른데 카드 5장으로 일반화하면 오용 가능. 혜택이 빠진 날에만 옴",
+    "fixed_hook": "(게시 비추천)",
+    "fixed_benefit": "(게시 비추천) 차종마다 동작이 달라 카드로 일반화하기 위험함"
+   },
+   {
+    "keyword": "전기차 예약 공조(충전기 꽂은 채로)",
+    "keep": false,
+    "fact_check": "원문 직접 확인 실패. 검색 요약 기준으로는 현대 매뉴얼 '충전 케이블이 연결된 상태에서 예약 공조… 구동용 배터리 충전량 손실 없이' 문구가 일관됨. 예약 시점에 충전기와 연결돼 있어야 함",
+    "already_common": "전기차 운전자 사이에서는 기본 팁에 가까움(확인 수준은 추정). SNS 반응은 못 찾음",
+    "instant_score": 4,
+    "hook_score": 6,
+    "need_score": 6,
+    "unknown_score": 3,
+    "positive_frame": true,
+    "risk": "집이나 직장에 완속충전기가 있는 EV 운전자만 해당돼 대상이 좁음. 공용 충전기를 오래 점유하는 문제. km 수치는 출처가 없음",
+    "fixed_hook": "(우선순위 낮음) 충전기 꽂아둔 채 예약 공조하면 배터리 대신 충전기 전기로 데워",
+    "fixed_benefit": "현대 설명서 기준 충전 케이블이 연결된 상태면 구동 배터리 충전량 손실 없이 난방돼. 주행거리가 몇 km 차이 나는지는 몰라"
+   },
+   {
+    "keyword": "급속충전소를 내비 목적지로 → 배터리 컨디셔닝",
+    "keep": false,
+    "fact_check": "검색 요약 기준 현대 AXEV 등 매뉴얼에 '도착 시간에 맞춰 배터리 온도를 조절… 도착 즉시 충전할 수 있어 충전 시간을 단축'과 '배터리 히터 장착 차량만', '충전량이 적거나 이미 적합 온도면 작동 안 할 수 있음', '원격 제어 시 30분 후 종료'가 있음. 단축 폭 수치는 없음",
+    "already_common": "EV 커뮤니티와 블로그(jab-guyver 등)에서 다루고, 테슬라 '프리컨디셔닝'으로 알려져 있음. EV 운전자에게는 흔한 편. SNS 반응은 못 찾음",
+    "instant_score": 5,
+    "hook_score": 7,
+    "need_score": 6,
+    "unknown_score": 4,
+    "positive_frame": true,
+    "risk": "배터리를 써서 주행 가능 거리가 줄 수 있음. 대상이 EV 중 배터리 히터가 있는 차로 좁음. '충전이 빨라진다' 단정 금지(몇 분인지 모름)",
+    "fixed_hook": "(EV 전용 후속편 후보) 겨울 급속충전 전에 충전소를 내비에 찍어두면 차가 배터리를 미리 데워",
+    "fixed_benefit": "현대 설명서 기준 배터리 히터가 있는 차는 도착 시간에 맞춰 배터리 온도를 맞춰. 몇 분 줄어드는지는 몰라. 배터리를 써서 주행거리가 줄 수 있어"
+   },
+   {
+    "keyword": "운전석 개별 공조(DRIVER ONLY) 버튼",
+    "keep": false,
+    "fact_check": "원문 직접 확인 실패. 제출 자료도 원문이 아닌 요약이고, 기아는 지역판마다 대상 차종을 다르게 적음. 사양 적용 시",
+    "already_common": "확인 못 함. SNS 반응도 못 찾음",
+    "instant_score": 7,
+    "hook_score": 7,
+    "need_score": 5,
+    "unknown_score": 6,
+    "positive_frame": true,
+    "risk": "근거가 요약뿐이라 인용할 수 없음. 대상 차종이 불분명. 에너지 절감은 수치가 없어 암시하면 출처 없는 주장이 됨",
+    "fixed_hook": "(원문 확보 후 재검토)",
+    "fixed_benefit": "(원문 확보 후 재검토)"
+   },
+   {
+    "keyword": "얼어붙은 사이드미러는 손 말고 '접이 버튼'",
+    "keep": false,
+    "fact_check": "원문 직접 확인 실패. 제출된 인용은 현대 여러 차종에 공통으로 나오는 경고 문구로 보임",
+    "already_common": "흔한 겨울 주의사항 수준. SNS 반응은 못 찾음",
+    "instant_score": 3,
+    "hook_score": 5,
+    "need_score": 5,
+    "unknown_score": 4,
+    "positive_frame": false,
+    "risk": "운영자가 비선호하는 손해 피하기 프레임. 1회차 미러 열선과 겹침. 결빙 시 할 행동이 2개(스프레이·이동)로 늘어남",
+    "fixed_hook": "(비추천)",
+    "fixed_benefit": "(비추천)"
+   },
+   {
+    "keyword": "겨울용 와셔액으로 바꾸기",
+    "keep": false,
+    "fact_check": "검색 요약 기준 현대 매뉴얼 문구와 일치(원문은 직접 확인 못 함)",
+    "already_common": "매우 흔한 겨울 정비 팁",
+    "instant_score": 3,
+    "hook_score": 5,
+    "need_score": 6,
+    "unknown_score": 2,
+    "positive_frame": false,
+    "risk": "새로움이 낮음. 숨은 버튼·설정 각도에서 벗어남. 여름용을 비우는 방법은 확인 못 해 행동이 1개로 끝나지 않을 수 있음",
+    "fixed_hook": "(비추천)",
+    "fixed_benefit": "(비추천)"
+   },
+   {
+    "keyword": "한파 밤 주차: 전자식 파킹 브레이크 대신 P + 고임목",
+    "keep": false,
+    "fact_check": "검색 요약 기준 현대 원문은 조건부임: '기온이 낮을 때 주차 브레이크 관련 장치가 어는 경우 해제되지 않을 수 있습니다. 이런 경우 주차 브레이크를 사용하지 말고, 평탄하고 안전한 장소에… P에 두고 바퀴에 고임목을 설치하십시오.' 동시에 기본 원칙은 'P로 변속하고 주차 브레이크를 체결'임. 따라서 '한파 밤에는 미리 EPB를 쓰지 마라'로 읽는 건 원문을 과장한 것",
+    "already_common": "news-wa 2026-11 'EPB와 P 버튼 차이' 기사가 있음. SNS 반응은 못 찾음",
+    "instant_score": 2,
+    "hook_score": 7,
+    "need_score": 3,
+    "unknown_score": 6,
+    "positive_frame": false,
+    "risk": "안전 위험이 높음. 원문을 잘못 읽고 EPB를 생략하면 차가 밀릴 수 있음. 고임목이 없는 사람이 대부분. 사실 왜곡 소지",
+    "fixed_hook": "(게시 금지)",
+    "fixed_benefit": "(게시 금지) 원문은 '얼어서 안 풀릴 때' 조건부 지침이라 일반 주차 팁으로 쓰면 안 됨"
+   }
+  ]
+ },
+ {
+  "angle": "device",
+  "items": [
+   {
+    "keyword": "아이폰 타이머 '재생 중단'(잠들면 음악·영상 자동 꺼짐)",
+    "hook": "자기 전에 틀어둔 유튜브, 아이폰이 알아서 꺼줘",
+    "action": "시계 앱 > 타이머 > 시간 설정 > '타이머 종료 시' > 맨 아래 '재생 중단' 선택(iOS 버전에 따라 '실행 중단'으로 보일 수 있음, 블로그 기준) > 시작",
+    "benefit": "잠든 뒤 음악·팟캐스트·영상이 밤새 재생되지 않음. 별도 앱 설치 필요 없음",
+    "why_unknown": "알람 소리 목록 맨 아래에 숨어 있어 소리 고르는 메뉴로만 인식됨. 앱 안이 아니라 시계 앱에 있음",
+    "sources": [
+     "https://support.apple.com/guide/iphone/set-timers-iph8241d6b2a/ios",
+     "https://www.techradar.com/phones/ios/listen-to-music-while-you-sleep-this-hidden-iphone-trick-will-make-drifting-off-easier",
+     "https://www.imore.com/iphone/this-hidden-setting-in-the-iphones-clock-app-makes-falling-asleep-to-your-favorite-music-or-tv-show-a-joy",
+     "https://extrememanual.net/53471"
+    ],
+    "manual_quote": "(검색 요약 기준, Apple 지원 'Set timers in Clock on iPhone') When Timer Ends 소리 목록 맨 아래의 Stop Playing 선택 — 라디오 듣다 잠들 때 유용하다고 안내. 원문 페이지 직접 열람은 네트워크 차단으로 못 함",
+    "audience_signal": "해외 IT 매체가 'hidden iPhone trick'으로 반복 기사화(TechRadar, iMore, Livingetc). 국내 인스타·스레드 반응은 못 찾음(차단)",
+    "counter": "이미 알려진 팁이라 IT에 익숙한 층에는 새롭지 않을 수 있음. 제3자 앱(넷플릭스·유튜브)에서도 된다는 건 기사 테스트 결과일 뿐 Apple 공식 범위는 미확인",
+    "affiliate": "없음(무료 기능). P3 넛지 모객용",
+    "season": "상시. 겨울밤 긴 수면 시간대에 무난"
+   },
+   {
+    "keyword": "아이폰 스페이스바 길게 누르기 = 커서 트랙패드",
+    "hook": "오타 고칠 때 화면 콕콕 찌르지 마. 스페이스바 하나면 돼",
+    "action": "키보드 스페이스바를 한 손가락으로 길게 누름 → 키보드가 회색으로 바뀌면 손가락을 밀어 커서 이동",
+    "benefit": "글자 사이에 정확히 커서를 놓을 수 있어 오타 수정이 즉시 쉬워짐. 두 번째 손가락으로 누르면 범위 선택까지 가능",
+    "why_unknown": "키보드 위에 표시가 전혀 없고, 설정 메뉴에도 없는 제스처라 우연히 발견하지 않으면 모름",
+    "sources": [
+     "https://support.apple.com/guide/iphone/select-edit-and-move-text-iph1a9cae52c/ios",
+     "https://support.apple.com/en-euro/guide/iphone/iph3c50f96e/ios"
+    ],
+    "manual_quote": "(검색 요약 기준, Apple 지원) \"Touch and hold the Space bar with one finger until the keyboard turns light gray. To move the insertion point, slide your finger around the keyboard.\"",
+    "audience_signal": "못 찾음(인스타·스레드 차단, 검색에서 반응 지표 확인 안 됨)",
+    "counter": "아이폰 사용 기간이 긴 사람에겐 익숙한 팁일 가능성. 갤럭시 사용자에게는 해당 없음(갤럭시 동등 기능은 이번에 공식 문서로 확인 못 함)",
+    "affiliate": "없음(무료 기능)",
+    "season": "상시"
+   },
+   {
+    "keyword": "아이폰 뒷면 탭(뒤판 두 번·세 번 두드리기)",
+    "hook": "아이폰 뒷면, 그냥 두드리면 버튼이 돼",
+    "action": "설정 > 손쉬운 사용 > 터치 > 뒷면 탭 > 이중 탭(또는 삼중 탭)에 스크린샷·손전등 등 원하는 동작 지정",
+    "benefit": "폰 뒤를 톡톡 두드리는 것만으로 스크린샷·제어 센터 등 즉시 실행",
+    "why_unknown": "'손쉬운 사용' 메뉴 깊숙이 있어 장애인 전용 기능으로 오해하고 안 열어봄",
+    "sources": [
+     "https://support.apple.com/vi-vn/111772",
+     "https://support.apple.com/guide/iphone/back-tap-iphaa57e7885/ios",
+     "https://www.tomsguide.com/phones/iphones/i-use-this-hidden-iphone-trick-to-snap-faster-selfies-and-turn-on-the-flashlight-heres-to-do-it"
+    ],
+    "manual_quote": "(검색 요약 기준, Apple 지원 'Use Back Tap on your iPhone') \"With Back Tap in iOS 14 or later, a quick double or triple tap on the back of your iPhone can open Control Center, take a screenshot, trigger accessibility-specific actions, and more.\" 지원: iPhone 8 이후",
+    "audience_signal": "해외 매체 Tom's Guide 'hidden iPhone trick' 기사. 국내 SNS 반응은 못 찾음",
+    "counter": "두꺼운 케이스에서 인식이 떨어진다는 문제 해결 글이 따로 있을 만큼 오작동·미작동 사례 존재. iPhone 8 미만은 불가",
+    "affiliate": "없음(무료 기능)",
+    "season": "상시"
+   },
+   {
+    "keyword": "아이폰 '반복된 통화 허용'(방해금지 중에도 급한 전화는 울림)",
+    "hook": "무음 모드여도, 3분 안에 두 번 오면 울리게 할 수 있어",
+    "action": "설정 > 집중 모드 > (방해 금지 등) 선택 > 사람 > '반복된 통화 허용' 켜기",
+    "benefit": "밤에 방해금지를 켜도 가족이 급하게 연달아 걸면 받을 수 있음",
+    "why_unknown": "집중 모드 하위 '사람' 항목 안에 있어 방해금지를 켜기만 하고 세부 설정은 안 열어봄",
+    "sources": [
+     "https://support.apple.com/guide/iphone/allow-or-silence-notifications-for-a-focus-iph21d43af5b/ios",
+     "https://support.apple.com/guide/mac-help/set-up-a-focus-to-stay-on-task-mchl613dc43f/mac"
+    ],
+    "manual_quote": "(검색 요약 기준, Apple 지원) Allow repeated calls: 3분 안에 같은 사람이 두 번 이상 전화하면 알림을 받음",
+    "audience_signal": "못 찾음",
+    "counter": "일부 기기에서 이미 기본 켜짐일 가능성이 있으나 기본값은 공식 문서로 확인 못 함. 스팸·텔레마케팅 반복 전화도 울릴 수 있음. 1회차 탈락 '갤럭시 SOS·의료 ID'와 안전 카테고리가 겹쳐 보일 수 있음",
+    "affiliate": "없음(무료 기능)",
+    "season": "상시. 연말연시 가족 연락 시즌에 적합"
+   },
+   {
+    "keyword": "사진 속 글자 바로 복사(아이폰 라이브 텍스트·갤럭시 T 버튼)",
+    "hook": "영수증·안내문 글자, 손으로 받아 적지 마. 사진에서 바로 복사돼",
+    "action": "사진 앱(갤러리)에서 글자 있는 사진 열기 → 글자를 길게 누르거나 T(텍스트 인식) 아이콘 → 복사",
+    "benefit": "계좌번호·주소·와이파이 비번 등을 타이핑 없이 붙여넣기. 번역·검색도 바로 가능",
+    "why_unknown": "사진은 '보는 것'이라는 인식 때문에 글자를 길게 눌러볼 생각을 안 함. 아이콘이 작음",
+    "sources": [
+     "https://support.apple.com/guide/iphone/interact-with-content-in-a-photo-or-video-iph37fdd714b/ios",
+     "https://support.apple.com/en-us/120004",
+     "https://www.samsung.com/au/support/mobile-devices/scan-text-qr-codes-and-documents/"
+    ],
+    "manual_quote": "(검색 요약 기준, Apple 지원) 단어를 길게 누르고 그랩 포인트로 범위 조정 후 복사. 라이브 텍스트는 iPhone XS·XR 이상, iOS 15 이상 / 설정 > 일반 > 언어 및 지역에서 켬. (삼성 au 지원) 설정 Scanning 메뉴에서 Scan Text 켜기",
+    "audience_signal": "못 찾음",
+    "counter": "한국어 인식 정확도는 공식 수치 없음. 구형 기기 미지원. 이미 꽤 알려진 기능일 수 있음",
+    "affiliate": "없음(무료 기능)",
+    "season": "상시. 연말정산·영수증 정리 시즌(1월)에 연결 가능"
+   },
+   {
+    "keyword": "와이파이 비번, QR로 보여주기(갤럭시·아이폰)",
+    "hook": "친구가 와이파이 비번 물어보면, 화면만 보여줘",
+    "action": "갤럭시: 설정 > 연결 > Wi-Fi > 연결된 네트워크 톱니바퀴 > QR 코드 / 아이폰: 상대가 네트워크 선택 시 뜨는 '암호 공유' 탭(또는 Wi-Fi 설정의 QR 표시)",
+    "benefit": "긴 비번을 불러주거나 공유기 뒤를 볼 필요 없이 바로 연결",
+    "why_unknown": "비번을 몰라도 공유된다는 사실 자체를 모름. 연결된 네트워크 상세 화면을 열 일이 없음",
+    "sources": [
+     "https://www.samsung.com/sg/support/mobile-devices/share-your-wi-fi-password-without-typing-it/",
+     "https://www.samsung.com/ae/support/mobile-devices/how-to-share-your-wi-fi-password-without-typing-it/",
+     "https://support.apple.com/en-us/102635",
+     "https://support.apple.com/guide/iphone/find-and-share-your-wi-fi-password-iph96e6aa9bb/ios"
+    ],
+    "manual_quote": "(검색 요약 기준, Apple 지원) 공유 측 기기는 잠금 해제·Wi-Fi 연결·Apple 계정 로그인 상태, 상대는 연락처에 있고 근처에 있어야 함. (삼성 지원) Wi-Fi 설정의 연결 네트워크 > QR 코드",
+    "audience_signal": "Samsung Members 커뮤니티에 관련 팁 글 다수(수요 신호). SNS 반응은 못 찾음",
+    "counter": "QR 이미지를 저장하면 파일명에 비번이 들어간다는 사용자 보고(커뮤니티) — 보안 주의 문구 필요. 아이폰 근처 공유는 조건(연락처·블루투스)이 까다로워 실패 사례 있음",
+    "affiliate": "없음(무료 기능)",
+    "season": "연말 모임·명절 귀성(손님 방문) 시즌에 적합"
+   },
+   {
+    "keyword": "에어컨 자동건조 — LG는 출하 시 '꺼짐'",
+    "hook": "에어컨 냄새, 버튼 하나 켜두면 다음 여름이 달라져",
+    "action": "LG: 리모컨 [자동건조] 버튼(또는 기능설정 > 자동건조 > 설정) / 삼성: 리모컨 부가기능(청소 3초) 또는 SmartThings 앱 옵션",
+    "benefit": "냉방 끝나면 내부를 말려 습기를 줄임. LG 2020년 이후 일부 모델은 10·30·60분 선택, 삼성 2024년형 일부는 시간건조 20~120분",
+    "why_unknown": "LG는 공장 출하 때 꺼져 있다고 공식 안내 — 켜야 하는 기능인지 모름",
+    "sources": [
+     "https://www.lge.co.kr/support/solutions-20154105470686",
+     "https://www.lge.co.kr/support/solutions-20151496190823",
+     "https://downloadcenter.samsung.com/content/UM/202402/20240220153608159/DB68-12833A-00_IB_24Y_AF9900_KR_KO_240220-D07.pdf",
+     "https://news.samsung.com/kr/%EC%B2%AD%EA%B2%B0%ED%95%98%EA%B3%A0-%EC%8B%9C%EC%9B%90%ED%95%9C-%EC%9A%B0%EB%A6%AC-%EC%A7%91-%EC%97%AC%EB%A6%84%EC%B2%A0-%EC%97%90%EC%96%B4%EC%BB%A8-%EA%B4%80%EB%A6%AC-%EC%9D%B4%EB%A0%87%EA%B2%8C"
+    ],
+    "manual_quote": "(검색 요약 기준, LG 고객지원) \"제품 출하 시 자동건조 기능은 '해제'되어 있으므로, 필요시 직접 설정해 주셔야 합니다.\" / (삼성 설명서 DB68-12833A-00) 시간건조 20분~최대 120분, \"청정 운전 후에는 맞춤건조 기능이 작동되지 않습니다\"",
+    "audience_signal": "Samsung Members에 '자동건조 시간설정 건의' 글이 여러 건(관심 신호). SNS 반응은 못 찾음",
+    "counter": "지금(12월)은 냉방 비시즌이라 즉각 체감이 약함. LG 원문: 운전 5분 이내 정지 시 미작동 가능. 삼성 일부 모델은 기본 켜짐(뉴스룸, 연도 기준 불명확). '냄새 제거' 효능 단정 금지 — '내부 습기 건조'까지만",
+    "affiliate": "약함(에어컨 세정제 등 가능하나 P1·P2와 연결 안 됨)",
+    "season": "여름 직전(5~6월) 비축 주제. 12월엔 우선순위 낮음"
+   },
+   {
+    "keyword": "냉장고 특급냉동 버튼(장 본 날 한 번)",
+    "hook": "고기 잔뜩 산 날, 냉장고에 버튼 하나 더 눌러",
+    "action": "LG: 표시창 [잠금풀림] 3초 → [특급냉동] 누름(또는 ThinQ 앱에서 켜기). 24시간 뒤 자동 해제",
+    "benefit": "한꺼번에 많은 식품을 넣을 때 냉동실 전체를 빠르게 냉각. 끄는 걸 잊어도 자동 해제",
+    "why_unknown": "표시창 잠금 때문에 버튼을 눌러본 적이 없음. 상시 켜는 기능으로 오해해 안 씀",
+    "sources": [
+     "https://www.lge.co.kr/support/solutions-20151274172251",
+     "https://www.lge.co.kr/support/solutions-20153041646804",
+     "https://www.lge.co.kr/upload/PDF/CNZ/22244/1103020933_MFL62093510_T751.pdf"
+    ],
+    "manual_quote": "(검색 요약 기준, LG 고객지원) \"[특급냉동] 버튼을 누르면 표시창에 불이 들어오며 냉동실 전체를 빠르게 냉각합니다. 24시간이 지나면 기능이 자동으로 해제됩니다.\" / 설명서: \"한꺼번에 많은 냉동식품의 투입시 사용하는 기능\"",
+    "audience_signal": "못 찾음",
+    "counter": "모델별 작동 시간 상이(일부 다이얼형 약 21시간, 구형 2~3시간). 1회차 탈락 '냉동실 온도'와 소재가 가까움. 삼성 동등 기능은 이번에 공식 문서로 확인 못 함. 전기 사용 증가 여부 공식 수치 없음",
+    "affiliate": "없음",
+    "season": "연말·설 명절 장보기(12월 말~2월)"
+   },
+   {
+    "keyword": "건조기 구김방지(늦게 꺼내도 덜 구겨짐)",
+    "hook": "건조 끝나고 바로 못 꺼내도 괜찮아. 건조기가 알아서 돌려줘",
+    "action": "LG: 전원 → 건조 코스 선택 → [구김방지] 버튼(램프 켜짐)",
+    "benefit": "건조 후 드럼을 5분 간격 10초씩, 최대 2시간 회전시켜 방치 구김을 줄임",
+    "why_unknown": "건조 끝나면 '끝'이라고 생각해 종료 후 기능이 있는지 모름. 버튼 이름만 보고 효과를 모름",
+    "sources": [
+     "https://www.lge.co.kr/support/solutions-20151817602699",
+     "https://www.lge.co.kr/support/solutions-20151281389292",
+     "https://www.lge.co.kr/support/solutions-20151819330887"
+    ],
+    "manual_quote": "(검색 요약 기준, LG 고객지원) 드럼을 5분 간격으로 10초씩 회전, 최대 2시간 작동 후 해제. \"구김을 줄이는 용도일 뿐 구김을 완벽히 제거할 수는 없습니다.\"",
+    "audience_signal": "못 찾음",
+    "counter": "작동 중 문이 잠겨 '고장'으로 오해하는 문의가 공식 FAQ에 있을 정도. 구김 완전 제거 아님(공식). 삼성 동등 기능 공식 문서 미확인",
+    "affiliate": "약함(건조기 시트 등). P1·P2 연결 없음",
+    "season": "겨울(실내 건조 많은 시기)에 적합"
+   },
+   {
+    "keyword": "TV 대사 잘 들리게 — 삼성 '액티브 보이스 증폭'",
+    "hook": "TV 소리 키웠는데 대사만 안 들리지? 설정 하나면 돼",
+    "action": "삼성 TV: 설정 > 전체 설정 > 일반 및 개인정보 보호 > 지능형 모드 설정 > 액티브 보이스 증폭 켜기(모델에 따라 소리 > 전문가 설정)",
+    "benefit": "주변 소음에 맞춰 대사를 키워 볼륨을 계속 올리지 않아도 됨",
+    "why_unknown": "메뉴 이름이 '지능형 모드' 하위라 소리 설정에서 찾지 못함. 2024년 이후 일부 모델은 이름이 '액티브 보이스 Pro', 기본값 꺼짐",
+    "sources": [
+     "https://www.samsung.com/au/support/tv-audio-video/active-voice-amplifier-on-samsung-tvs/",
+     "https://www.samsung.com/ae/support/tv-audio-video/active-voice-amplifier-on-samsung-tvs/",
+     "https://www.samsung.com/us/support/answer/ANS10006961/"
+    ],
+    "manual_quote": "(검색 요약 기준, 삼성 지원) TV 하단 마이크 스위치가 켜져 있고 소리 출력이 TV 스피커여야 작동. 게임 모드 등 일부 모드 미지원",
+    "audience_signal": "Samsung Members에 '사람 목소리가 작다' 문의 다수(수요 신호). SNS 반응 못 찾음",
+    "counter": "사운드바·외부 스피커 연결 시 미작동. 마이크 켜야 함(사생활 우려 반응 가능). LG TV 동등 기능은 이번에 공식 문서로 확인 못 함. 메뉴 경로가 해외 지원 페이지 기준이라 국내 메뉴명과 다를 수 있음",
+    "affiliate": "약함(사운드바). P1·P2 연결 없음",
+    "season": "연말·설 연휴 부모님 집 TV 시청 시즌"
+   },
+   {
+    "keyword": "밥솥 냄새, '자동세척' 버튼(쿠쿠)",
+    "hook": "밥솥에서 쉰내 나면, 물 붓고 버튼 하나",
+    "action": "내솥에 물 눈금 2까지 → 뚜껑 잠금 → [자동세척] 선택 → [압력취사/백미쾌속] 눌러 시작 → 끝나면 내솥 헹굼",
+    "benefit": "취사·보온 후 밴 냄새를 증기로 세척. 같은 기능으로 패킹 증기 누설 점검도 가능",
+    "why_unknown": "메뉴 목록 속 한 항목이라 존재를 모르거나 '청소는 손으로'라고 생각함",
+    "sources": [
+     "https://cdn.cuckoo.co.kr/upload_cuckoo/_bo_rep/manual/file_1301d13e-2062-4d0e-83f6-c2eabb44654c.pdf",
+     "https://www.cuckoo.co.kr/upload_cuckoo/_bo_rep/manual/file_a08048c6-32de-48ca-9115-5ba066ea47cc.pdf",
+     "https://www.cuckoo.co.kr/customer/keyword/customerSelfItemView?asIdx=509&keyword=%ED%8C%A8%ED%82%B9&page=1"
+    ],
+    "manual_quote": "(검색 요약 기준, 쿠쿠 설명서) \"대기상태에서 자동세척 버튼을 누른 후, 압력취사/백미쾌속 버튼을 눌러 주십시오.\" / 물을 물눈금 2까지",
+    "audience_signal": "못 찾음(오늘의집 생활팁 글은 있음, 반응 수치 미확인)",
+    "counter": "모델마다 버튼 순서 상이. '살균' 효과 단정 금지. 식초 추가 팁은 비공식이라 쓰지 않음. 쿠쿠 외 브랜드는 미확인",
+    "affiliate": "약함(밥솥 패킹 교체품)",
+    "season": "상시. 명절 전 대청소 시즌"
+   },
+   {
+    "keyword": "보일러 '외출' 버튼(끄지 말고 외출)",
+    "hook": "며칠 집 비울 때 보일러, 끄는 대신 '외출' 한 번",
+    "action": "보일러 리모컨 [외출] 버튼 누름(해제는 외출·난방 버튼). 장기 외출 시 각방 밸브 열어두기",
+    "benefit": "최소 난방을 주기적으로 돌려 실내 보온. 귀뚜라미는 한파 때 끄기보다 외출 모드·10~15℃ 설정 권장",
+    "why_unknown": "외출 버튼이 실제로 무엇을 하는지(최소 난방 반복) 설명서를 안 읽으면 모름. 모델마다 동작이 다름",
+    "sources": [
+     "https://rhpa2.rinnai.co.kr/upload/explain/1642135968708_20220114135324323.pdf",
+     "https://rhpa2.rinnai.co.kr/upload/explain/1613970684346_20210222141251213.pdf",
+     "https://kiturami.co.kr/m41_view.php?idx=64",
+     "https://www.wikitree.co.kr/articles/1182881"
+    ],
+    "manual_quote": "(검색 요약 기준, 린나이 설명서) 외출 버튼을 누르면 최소 난방을 4시간 간격으로 반복해 실내를 보온. (귀뚜라미 안내) \"외출 시 보일러 전원을 끄는 것보다는 실내온도를 10∼15℃로 설정하거나 외출모드(최소온도유지), 예약모드를 사용하는 것을 권장\"",
+    "audience_signal": "국내 언론·생활팁 기사 다수(위키트리, 다음 등) — 관심은 높음. SNS 반응은 못 찾음",
+    "counter": "경동나비엔은 모델별 동작이 달라 원문 미확인. 기사에 따르면 한파(-12℃ 이하 지속) 땐 외출·예약 모두 효과 미미할 수 있음. 1회차 탈락 '보일러 플러그'와 같은 소재라 중복 인상. 난방비 절감 수치는 출처 없음 — 쓰지 않음. '몰랐는데 좋은 소식'보다 '동파 손해' 프레임으로 흐르기 쉬움",
+    "affiliate": "없음",
+    "season": "12월~2월(지금 시즌 최적), 연말 귀성 직전"
+   }
+  ],
+  "verdicts": [
+   {
+    "keyword": "아이폰 타이머 '재생 중단'(잠들면 음악·영상 자동 꺼짐)",
+    "keep": true,
+    "fact_check": "support.apple.com 직접 열람은 네트워크 차단으로 실패. 검색 요약 기준: 시계 앱 > 타이머 > 타이머 종료 시 > 목록 맨 아래 '재생 중단'(iOS 18.x는 '실행 중단'으로 표시). 기기 모델 한정 없음. Spotify·Netflix에서 된다는 건 TechRadar·Livingetc 기사 테스트 결과일 뿐 Apple 공식 범위는 확인 못 함 → 카드에는 '음악·팟캐스트'까지만 쓰고 앱 이름은 넣지 않는다. 일반 타이머를 쓰기 전에 소리로 되돌려야 한다는 주의점이 있음(검색 요약 기준)",
+    "already_common": "흔함. TechRadar, iMore, MacRumors, Livingetc, Gadget Hacks, extrememanual(국내)이 'hidden trick'으로 반복 기사화. 다만 국내 일반층 노출 정도는 확인 못 함(인스타·스레드 차단)",
+    "instant_score": 9,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "이미 흔한 팁이라 IT에 익숙한 층은 그냥 넘길 수 있음. 메뉴 이름이 iOS 버전마다 다름(재생 중단/실행 중단)이라 카드에 두 이름을 모두 써야 함. 다 쓴 뒤 소리로 안 되돌리면 다음 타이머가 울리지 않음 — 반전 장이나 주의 문구로 처리. 효능 표현(수면 질 향상·배터리 절약 수치)은 쓰지 않음",
+    "fixed_hook": "자기 전에 틀어둔 유튜브, 아이폰 시계가 알아서 꺼줘",
+    "fixed_benefit": "정한 시간이 지나면 재생이 멈춤. 앱 설치 필요 없음(메뉴 이름: '재생 중단' 또는 '실행 중단')"
+   },
+   {
+    "keyword": "아이폰 스페이스바 길게 누르기 = 커서 트랙패드",
+    "keep": true,
+    "fact_check": "Apple 원문은 직접 열람 못 함. 검색 요약 기준 MacRumors·Inc·iDownloadBlog 내용이 같음: 스페이스바를 한 손가락으로 길게 누르면 키보드가 회색으로 바뀌고 손가락을 밀어 커서를 옮김, 다른 손가락으로 탭하면 범위 선택. 아이폰에서는 iOS 12부터 됨(3D Touch 없는 기종 포함). 특정 모델 한정 없음. 천지인 같은 서드파티 키보드나 일부 한글 자판에서도 되는지는 확인 못 함",
+    "already_common": "매우 흔함. 2018년부터 MacRumors, Inc, Business Insider(일본판 포함) 등이 반복 기사화",
+    "instant_score": 10,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 3,
+    "positive_frame": true,
+    "risk": "오래 쓴 아이폰 사용자에게는 새롭지 않을 가능성이 큼('잘 모르는' 조건이 가장 약함). 갤럭시 사용자는 해당 없음. 서드파티 키보드에서는 안 될 수 있음",
+    "fixed_hook": "오타 고칠 때 화면 콕콕 찌르지 마. 스페이스바 꾹 누르면 돼",
+    "fixed_benefit": "키보드가 트랙패드로 바뀌어 원하는 글자 사이에 커서를 바로 놓을 수 있음(아이폰 기본 키보드 기준)"
+   },
+   {
+    "keyword": "아이폰 뒷면 탭(뒤판 두 번·세 번 두드리기)",
+    "keep": true,
+    "fact_check": "지원 기종 기록이 서로 다름: 항목 원문(Apple 검색 요약)은 iPhone 8 이후, 국내 블로그 요약은 'iPhone X부터'. Apple 원문 직접 열람은 차단 → 카드에는 'iOS 14 이상, 지원 기종은 설정에서 확인'으로만 적는다. 경로: 설정 > 손쉬운 사용 > 터치 > 뒷면 탭(검색 요약 기준)",
+    "already_common": "흔함. 2020년부터 GQ코리아·ITWorld 등 국내 '아이폰 숨은 기능' 목록의 단골이고, Tom's Guide에도 기사가 있음",
+    "instant_score": 7,
+    "hook_score": 8,
+    "need_score": 5,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "행동이 버튼 1번이 아님. 메뉴 4단계를 들어가 동작까지 골라야 함. 두꺼운 케이스에서는 인식이 떨어지고, 주머니 속에서 잘못 눌리는 사례도 있음. '꼭 필요'(need) 조건이 약함. 동작을 하나로 정해 줘야 함(예: 스크린샷)",
+    "fixed_hook": "아이폰 뒷면, 톡톡 두 번 치면 스크린샷 찍혀",
+    "fixed_benefit": "뒷면 두 번 두드리기에 스크린샷 하나만 지정. 설정 후에는 버튼을 같이 누를 필요 없음(iOS 14 이상, 케이스에 따라 인식 차이)"
+   },
+   {
+    "keyword": "아이폰 '반복된 통화 허용'(방해금지 중에도 급한 전화는 울림)",
+    "keep": false,
+    "fact_check": "Apple 사용 설명서(검색 요약 기준)는 '3분 안에 같은 사람이 두 번 이상 전화'라는 정의만 있고 기본값은 적혀 있지 않음. Apple 커뮤니티 답변에서는 '기본 켜짐'이라고 함(공식 아님). 2025년 12월 커뮤니티 글에서는 켜 두어도 FaceTime 반복 통화가 차단된 사례가 보고됨",
+    "already_common": "중간. 방해금지 설명 기사에 자주 나옴. 국내 SNS 반응은 확인 못 함",
+    "instant_score": 3,
+    "hook_score": 7,
+    "need_score": 6,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "기본값이 이미 켜짐이라면 '켜라'는 행동이 필요 없음 → 핵심 전제가 무너짐. 안전(급한 전화)과 연결되는데 작동이 보장되지 않는다는 보고가 있어, 믿고 의존하다 놓치면 해가 될 수 있음. 스팸 반복 전화도 울림. 1회차에서 탈락한 SOS 소재와 겹침",
+    "fixed_hook": "(보류) 방해금지 켜도, 3분 안에 두 번 오면 울려",
+    "fixed_benefit": "(보류) 기본값을 공식 문서로 확인하기 전까지 쓰지 않음. 쓴다면 '켜져 있는지 확인'까지만"
+   },
+   {
+    "keyword": "사진 속 글자 바로 복사(아이폰 라이브 텍스트·갤럭시 T 버튼)",
+    "keep": true,
+    "fact_check": "Apple 원문 직접 열람 못 함. 검색 요약 기준 iPhone XS·XR 이상, iOS 15 이상. 갤럭시 근거는 삼성 호주 지원 페이지뿐이라 국내 One UI 메뉴 이름과 T 아이콘 위치는 확인 못 함. 한국어 인식 정확도에 대한 공식 수치는 없음",
+    "already_common": "중간~흔함. 출시(2021년) 때 많이 보도됨. 일반층이 실제로 얼마나 쓰는지는 데이터 못 찾음",
+    "instant_score": 9,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "구형 기기는 안 됨. 계좌번호 같은 숫자는 인식이 틀릴 수 있어 '붙여넣은 뒤 한 번 확인' 문구가 필요함(송금 실수 위험). 갤럭시 경로는 국내 공식 문서로 다시 확인해야 함. 반전 장 소재로 '번역도 바로 됨'을 쓸 수 있음",
+    "fixed_hook": "영수증 글자, 받아 적지 마. 사진에서 바로 복사돼",
+    "fixed_benefit": "사진 속 글자를 길게 누르면 복사·붙여넣기 가능. 숫자는 붙여넣은 뒤 한 번 확인(아이폰 XS 이상·iOS 15 이상, 갤럭시는 사진 속 T 아이콘)"
+   },
+   {
+    "keyword": "와이파이 비번, QR로 보여주기(갤럭시·아이폰)",
+    "keep": true,
+    "fact_check": "갤럭시: 설정 > 연결 > Wi-Fi > 연결된 네트워크 톱니바퀴 > QR 코드(삼성 지원·커뮤니티, 검색 요약 기준). 현재 연결된 네트워크만 됨. 아이폰: 근처 '암호 공유'는 조건(연락처 등록·잠금 해제·근처)이 까다로움. 블로그 요약은 '아이폰은 기본 QR 기능 없음'이라고 했지만 최신 iOS 암호 앱의 QR 표시 여부는 Apple 원문 차단으로 확인 못 함 → 아이폰 쪽 QR 주장은 빼야 함",
+    "already_common": "중간. Samsung Members에 팁 글이 많음(수요 신호). 일반층이 얼마나 아는지는 확인 못 함",
+    "instant_score": 9,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 6,
+    "positive_frame": true,
+    "risk": "QR 이미지를 저장하거나 올리면 비번이 노출됨(네이버 스마트렌즈로 비번이 보인다는 커뮤니티 글) → 카드에 '캡처·게시 금지' 문구 필요. 아이폰 경로가 불확실해 갤럭시 전용으로 좁혀야 정확함. 받는 쪽은 아이폰 카메라로도 연결 가능",
+    "fixed_hook": "친구가 와이파이 비번 물어보면, 화면만 보여줘(갤럭시)",
+    "fixed_benefit": "연결된 와이파이 톱니바퀴 > QR 코드. 상대는 카메라로 찍으면 바로 연결(아이폰 카메라도 가능). QR 이미지는 저장·게시하지 않기"
+   },
+   {
+    "keyword": "에어컨 자동건조 — LG는 출하 시 '꺼짐'",
+    "keep": false,
+    "fact_check": "LG 고객지원 문구 재확인(검색 요약 기준): \"제품 출하 시 자동건조 기능은 '해제'되어 있으므로, 필요시 직접 설정해 주셔야 합니다.\" 2020년 이후 제품은 10·30·60분 선택. 리모컨 종류(일반·베이직·디럭스 A/B·유선)마다 버튼이 다르고, 천장형 4WAY는 2019년 생산분부터 지원. 사실관계는 맞음",
+    "already_common": "중간. 매년 여름 '에어컨 냄새' 기사에 나옴",
+    "instant_score": 2,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 7,
+    "positive_frame": true,
+    "risk": "12월은 냉방을 안 해서 '즉각 혜택' 조건 불충족. 리모컨이 5종이라 '버튼 하나'라고 쓰면 부정확함. '냄새 제거'를 단정하면 효능 단정 위반 → '내부 습기 건조'까지만. 5~6월 비축 주제로 넘김",
+    "fixed_hook": "(5월에 쓸 것) LG 에어컨, '자동건조'는 처음엔 꺼져 있어",
+    "fixed_benefit": "냉방 후 내부를 말리는 기능. LG는 공장 출하 때 꺼져 있다고 공식 안내 — 리모컨 종류별로 켜는 법이 다름"
+   },
+   {
+    "keyword": "냉장고 특급냉동 버튼(장 본 날 한 번)",
+    "keep": false,
+    "fact_check": "lge.co.kr 직접 열람 차단. 항목의 인용(24시간 후 자동 해제)은 다시 확인 못 함. 항목에 적힌 대로 모델별 작동 시간이 다름(약 21시간, 구형 2~3시간). LG 한정이고 삼성 동등 기능은 미확인",
+    "already_common": "낮음~중간. 반응 데이터 못 찾음",
+    "instant_score": 4,
+    "hook_score": 5,
+    "need_score": 5,
+    "unknown_score": 6,
+    "positive_frame": true,
+    "risk": "LG 냉장고 한정에 모델별 조작(잠금풀림 3초 등)이 달라 '버튼 하나'가 정확하지 않음. 혜택(빠른 냉각)이 눈에 보이지 않아 즉각 체감이 약함. 전기 사용 증가 여부는 공식 수치 없음. 1회차 탈락 '냉동실 온도'와 소재가 겹침",
+    "fixed_hook": "(보류) 고기 잔뜩 산 날, 냉장고에 버튼 하나 더",
+    "fixed_benefit": "(보류) LG 일부 모델 기준, 냉동실 전체를 빠르게 냉각하고 정해진 시간 뒤 자동 해제 — 모델별 시간 확인 필요"
+   },
+   {
+    "keyword": "건조기 구김방지(늦게 꺼내도 덜 구겨짐)",
+    "keep": false,
+    "fact_check": "lge.co.kr 직접 열람 차단으로 '5분 간격 10초, 최대 2시간'은 다시 확인 못 함(항목의 검색 요약만 있음). LG 공식 문구에 '구김을 완벽히 제거할 수는 없음'. 삼성 동등 기능은 미확인",
+    "already_common": "중간. 건조기 패널에 버튼이 보여 존재 자체는 아는 사람이 많을 것으로 추정(데이터 없음)",
+    "instant_score": 5,
+    "hook_score": 6,
+    "need_score": 6,
+    "unknown_score": 4,
+    "positive_frame": true,
+    "risk": "LG 한정. 작동 중 문이 잠겨 '고장'으로 오해한다는 공식 FAQ가 있을 정도라 혼란을 줄 수 있음. 효과가 '덜 구겨짐' 수준이라 반전 장의 힘이 약함. 삼성 사용자에게는 쓸 수 없는 정보",
+    "fixed_hook": "(보류) 건조 끝나고 바로 못 꺼내도 괜찮아",
+    "fixed_benefit": "(보류) LG 건조기 구김방지: 건조 후 드럼을 가끔 돌려 방치 구김을 줄임. 완전 제거는 아님(공식)"
+   },
+   {
+    "keyword": "TV 대사 잘 들리게 — 삼성 '액티브 보이스 증폭'",
+    "keep": false,
+    "fact_check": "삼성 해외 지원 페이지(검색 요약 기준): 기본 꺼짐, 마이크 스위치 켜짐과 TV 스피커 출력이 필요하고 게임 모드 등에서는 지원 안 됨. 모델 한정: 2020~2023년은 Q70 이상만 지능형 모드 사용 가능, 2025년형은 QN70 이상(32인치 제외). 메뉴 경로가 연도별로 다름(지능형 모드/적응형 사운드/AI 모드). 국내 메뉴 이름은 확인 못 함",
+    "already_common": "낮음. 해외 Tom's Guide·SlashGear 기사가 있고 Samsung Members에 '대사가 작다' 문의가 많음(수요 신호)",
+    "instant_score": 6,
+    "hook_score": 9,
+    "need_score": 8,
+    "unknown_score": 8,
+    "positive_frame": true,
+    "risk": "모델 한정이 커서(보급형 크리스탈 UHD 등 제외 가능) 따라 했는데 메뉴가 없는 사람이 많을 수 있음. 사운드바 연결 시 작동 안 함. 마이크를 켜야 해서 사생활 우려 반응이 나올 수 있음. LG TV는 해당 없음. 국내 메뉴 경로를 samsung.com/sec로 다시 확인하면 다시 올릴 만한 주제(훅·필요성 높음, 설 연휴 시즌)",
+    "fixed_hook": "(재확인 후) TV 볼륨 올렸는데 대사만 안 들리지? 삼성 TV면 설정 하나 있어",
+    "fixed_benefit": "(재확인 후) 주변 소음에 맞춰 대사 쪽 소리를 키움. 기본 꺼짐. 일부 모델 한정, TV 스피커·마이크 켜짐일 때만 작동"
+   },
+   {
+    "keyword": "밥솥 냄새, '자동세척' 버튼(쿠쿠)",
+    "keep": false,
+    "fact_check": "쿠쿠 설명서 PDF는 직접 열람 못 함(항목의 검색 요약만 있음). 항목에도 '모델마다 버튼 순서 상이'라고 적혀 있음. 쿠쿠 외 브랜드는 미확인",
+    "already_common": "중간. 오늘의집 등 생활팁 글이 있음. 반응 수치는 확인 못 함",
+    "instant_score": 5,
+    "hook_score": 6,
+    "need_score": 5,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "쿠쿠 한정에 모델별 조작이 달라 '버튼 하나'가 정확하지 않음. 물 붓기·잠금·두 버튼·헹굼까지 행동이 여러 개. '냄새 제거·살균'으로 읽히면 효능 단정 위험. 쉰내를 '좋은 소식'으로 풀기도 어려움",
+    "fixed_hook": "(보류) 밥솥에 '자동세척' 메뉴 있는 거 알아?",
+    "fixed_benefit": "(보류) 쿠쿠 일부 모델: 물 눈금 2까지 붓고 자동세척 실행 — 모델별 설명서 확인 필요"
+   },
+   {
+    "keyword": "보일러 '외출' 버튼(끄지 말고 외출)",
+    "keep": false,
+    "fact_check": "린나이 설명서(4시간 간격 최소 난방)와 귀뚜라미 안내(전원 끄기보다 10~15℃ 또는 외출 모드 권장)는 항목의 검색 요약뿐이고 다시 확인 못 함. 경동나비엔은 미확인. 제조사·모델마다 외출 버튼 동작이 다름",
+    "already_common": "흔함. 겨울마다 국내 언론(위키트리 등)이 반복 보도",
+    "instant_score": 3,
+    "hook_score": 6,
+    "need_score": 7,
+    "unknown_score": 3,
+    "positive_frame": false,
+    "risk": "동파·손해 프레임으로 흐르기 쉬워 운영자가 선호하는 '몰랐는데 좋은 소식'과 맞지 않음. 혜택이 즉각 체감되지 않음(집을 비운 동안의 예방). 제조사별 동작이 달라 일반화하기 어렵고, 한파 때는 효과가 미미할 수 있다는 기사도 있음. 1회차 탈락 '보일러 플러그'와 소재가 겹침. 난방비 절감 수치는 출처 없음",
+    "fixed_hook": "(보류) 며칠 집 비울 때 보일러, 끄지 말고 '외출'",
+    "fixed_benefit": "(보류) 제조사별로 최소 난방을 유지하는 모드. 동작은 제조사 설명서로 확인"
+   }
+  ]
+ },
+ {
+  "angle": "new",
+  "items": [
+   {
+    "keyword": "실손24 '미청구 보험금 찾기' 출시",
+    "hook": "병원 다녀오고 보험금 청구 안 한 거, 이제 앱이 대신 찾아줘",
+    "action": "출시 당일 실손24 앱 열고 '미청구 보험금 찾기'에서 마이데이터 조회에 동의 → 뜨는 진료 내역 바로 청구",
+    "benefit": "과거 3년 카드 결제 기록과 보험금 지급 내역을 대조해 청구 안 한 진료를 알려줌. 금융위 추산으로 2024~2026년 미청구 실손보험금은 최대 1조원(검색 요약 기준)",
+    "why_unknown": "청구 기간이 3년이라 기한이 지나면 사라지는데, 소액 진료는 영수증 챙기기가 귀찮아 그냥 넘김. 정확한 출시일이 아직 안 나옴(1분기로만 발표됨)",
+    "sources": [
+     "https://www.fnnews.com/news/202611191337239520",
+     "https://news.bizwatch.co.kr/article/finance/2026/11/19/0015",
+     "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789917",
+     "https://newneek.co/@newneek/article/48822"
+    ],
+    "manual_quote": "(검색 요약 기준, 금융위 보도자료 인용) '관련 기관 간 시스템 개발과 법령 개정을 거쳐 2027년 1분기 중 출시할 예정' / '최근 3년간(2024~2026년) 미청구 실손보험금은 최대 1조원에 달할 것으로 추산' / '과거 3년 중 청구하지 않은 내역을 알려준다'",
+    "audience_signal": "SNS 실제 반응은 못 찾음(인스타·스레드 접속 차단, 커뮤니티 댓글 검색 결과 없음). 뉴닉 등 생활정보 매체가 '3년간 안 찾아간 실손보험금 1조 원' 제목으로 다룸",
+    "counter": "현금 결제분은 못 찾음. 예상 보험금 액수는 안 알려주고 진료 내역만 보여줌. 실손24와 연계 안 된 병원은 서류를 직접 떼야 함(2026-11-18 기준 연계율 약 54.2%). 법령 개정이 필요해서 출시가 밀릴 수 있음. 1조원은 업계 전체 추정치라 개인이 받는 금액과는 무관",
+    "affiliate": "없음(공공 서비스). 제휴 링크 붙이지 말 것",
+    "season": "달력: 2027년 1분기(1~3월) 중 출시일 발표 당일 게시. 정확한 날짜 미발표"
+   },
+   {
+    "keyword": "기준중위소득 6.7% 인상 → 생계급여 새로 대상",
+    "hook": "작년에 생계급여 떨어졌어도 1월엔 다시 해볼 만해. 기준선이 역대 최대로 올랐거든",
+    "action": "복지로에서 '모의계산' 한 번 돌려보기 → 해당되면 주민센터나 복지로에서 신청",
+    "benefit": "2027년 1인 가구 생계급여 선정기준이자 최대 급여액은 월 87만 5,533원(4인 221만 7,563원). 기준중위소득 6.70% 인상, 역대 최대",
+    "why_unknown": "선정기준은 매년 바뀌는데, 한 번 탈락한 사람은 다시 확인을 안 함",
+    "sources": [
+     "https://www.newsis.com/view/NISX20260728_0003726285",
+     "https://mobile.newsis.com/view/NISX20260728_0003726406",
+     "https://news.tf.co.kr/read/life/2348054.htm",
+     "https://www.mohw.go.kr/menu.es?mid=a10708010900"
+    ],
+    "manual_quote": "(검색 요약 기준, 보건복지부 7.28. 발표 인용) '내년도 기준 중위소득을 역대 최대인 6.70% 인상하기로 결정' / '2027년 생계급여 선정기준 및 최대 급여액은 1인 가구 87만 5533원, 4인 가구 221만 7563원'",
+    "audience_signal": "SNS 반응 못 찾음. 언론은 '역대 최고 인상'을 제목으로 많이 보도",
+    "counter": "실제로 받는 돈은 87만 5,533원에서 내 소득인정액(소득+재산 환산액)을 뺀 금액이라 대부분 이보다 적음. 선정기준 비율은 32%로 그대로라 국정과제(35%)에는 못 미친다는 비판 있음. 재산·부양의무자 기준 때문에 여전히 탈락할 수 있음",
+    "affiliate": "없음",
+    "season": "달력: 2027-01-01 시행. 1월 첫 주 게시"
+   },
+   {
+    "keyword": "주거급여 기준 인상(중위소득 48%)",
+    "hook": "월세 내고 있으면 주거급여 기준표, 1월에 새로 바뀐 걸로 다시 봐",
+    "action": "복지로 모의계산에 가구원 수와 소득 넣어보기 → 해당되면 주민센터에서 신청",
+    "benefit": "선정기준은 기준중위소득의 48% 그대로인데 중위소득이 올라 기준선도 오름. 1인 가구 약 131만 3천원, 4인 가구 약 332만 6천원(복지부 발표 중위소득×48%로 계산한 값). 기준임대료도 급지·가구원 수별로 1만 2천원~5만원 오름(검색 요약 기준)",
+    "why_unknown": "주거급여는 기초수급자 전용이라고 생각하는 사람이 많은데, 생계급여보다 기준선이 높아서 따로 해당될 수 있음",
+    "sources": [
+     "https://www.newsis.com/view/NISX20260728_0003726285",
+     "https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=18946",
+     "https://kbthink.com/realestate/basics/housing-benefit.html"
+    ],
+    "manual_quote": "(검색 요약 기준) '의료급여 40%, 주거급여 48%, 교육급여 50%의 비율도 그대로' / 국토부 '2027년 주거급여 선정기준 및 최저보장수준'(고시 제2026-455호) 공고 존재 확인. 원문은 접속 차단으로 못 봄",
+    "audience_signal": "SNS 반응 못 찾음",
+    "counter": "131만 3천원·332만 6천원은 고시 원문이 아니라 직접 계산한 값이라, 게시 전에 국토부 고시 표로 맞춰봐야 함. 급지별 기준임대료 표는 확인하지 못함. 서울 1인 상한 38만 1천원이라는 수치는 블로그에서만 나와서 뺌. 재산 기준 때문에 탈락할 수 있음",
+    "affiliate": "없음",
+    "season": "달력: 2027-01-01 시행. 1월 첫 주 게시(생계급여 카드와 묶어도 됨)"
+   },
+   {
+    "keyword": "의료급여 선정기준 인상(중위소득 40%)",
+    "hook": "병원비 걱정하는 집이면 의료급여 기준선도 1월에 올라",
+    "action": "복지로 모의계산 → 주민센터에 신청",
+    "benefit": "선정기준은 기준중위소득의 40% 그대로. 1인 가구 약 109만 4천원(복지부 중위소득 273만 6,042원×40%로 계산한 값)",
+    "why_unknown": "의료급여를 생계급여와 같은 거라고 생각해서 따로 확인을 안 함",
+    "sources": [
+     "https://www.newsis.com/view/NISX20260728_0003726285",
+     "https://mobile.newsis.com/view/NISX20260728_0003726406"
+    ],
+    "manual_quote": "(검색 요약 기준) '1인 가구 기준도 256만 4238원에서 273만 6042원으로 오른다' / '의료급여 40%... 비율도 그대로'",
+    "audience_signal": "SNS 반응 못 찾음",
+    "counter": "109만 4천원은 직접 계산한 값이라 공식 표로 확인해야 함. 부양의무자 기준 완화(중증장애인 가구)는 2027년 하반기라 1분기 혜택이 아님. 생계급여 카드와 겹쳐서 따로 카드로 만들 가치는 낮을 수 있음",
+    "affiliate": "없음",
+    "season": "달력: 2027-01-01 시행. 단독 카드보다는 기초생활 묶음 카드로"
+   },
+   {
+    "keyword": "최저임금 시급 10,700원",
+    "hook": "1월 월급명세서, 시급 10,700원 넘는지 30초만 확인해봐",
+    "action": "1월 급여명세서 열고 '기본급 ÷ 유급시간'이 10,700원 넘는지 확인. 주 40시간이면 월 2,236,300원 이상인지 보기",
+    "benefit": "2027년 최저임금 시급 10,700원(2026년 10,320원보다 380원, 3.7% 인상). 주 40시간 기준 월 2,236,300원. 업종·사업장 규모 상관없이 전부 적용",
+    "why_unknown": "1월에 바로 오르는데 계약서를 다시 안 쓰거나 급여를 안 올려주는 경우를 모르고 넘어감",
+    "sources": [
+     "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659",
+     "https://www.segye.com/newsView/20260805506126",
+     "https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=4905"
+    ],
+    "manual_quote": "(검색 요약 기준, 고용노동부 8.5. 고시 인용) '2027년도 적용 최저임금을 시간급 1만700원으로 결정·고시' / 월 환산액 2,236,300원(주 40시간, 월 209시간 기준)",
+    "audience_signal": "SNS 반응 못 찾음. 언론 보도량은 많음",
+    "counter": "신청해서 받는 혜택이 아니라 원래 받아야 할 돈이라 '넛지 혜택'으로 보기엔 약함. 월 209시간에는 주휴수당이 포함돼 있어 단시간 근로자는 그대로 비교하면 안 됨. 이미 많이 알려진 소식이라 '몰랐던 정보'로서의 가치는 낮음",
+    "affiliate": "없음",
+    "season": "달력: 2027-01-01 시행. 1월 첫 월급날(1/10~1/25) 즈음 게시"
+   },
+   {
+    "keyword": "N잡러 고용보험 보수 합산 가입",
+    "hook": "알바 두 개 합쳐서 월 80만원 넘으면 이제 고용보험 들 수 있어",
+    "action": "1월부터 근로복지공단에 '복수사업장 피보험자격 보수합산신청서' 내기(시행령 확정 후 경로 확인)",
+    "benefit": "한 곳 월급이 80만원이 안 돼도 여러 곳 보수를 합쳐 월 80만원 이상이면 본인 신청으로 고용보험 가입 가능. 고용보험법 개정(법률 제21473호, 2026.3.17. 공포)",
+    "why_unknown": "30년 동안 '근로시간' 기준이라 단시간 알바 여러 개 하는 사람은 고용보험이 안 된다고 알고 있음",
+    "sources": [
+     "https://www.newsis.com/view/NISX20260212_0003514055",
+     "https://www.newsis.com/view/NISX20260710_0003703799",
+     "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18968",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148945572"
+    ],
+    "manual_quote": "(검색 요약 기준) '여러 사업장에서 발생한 보수를 합산해 월 80만원 이상일 경우 본인 신청 시 고용보험에 가입할 수 있도록' / '고용보험법이 개정(법률 제21473호, 2026. 3. 17. 공포, 2027. 1. 시행)'",
+    "audience_signal": "SNS 반응 못 찾음",
+    "counter": "시행일 해석이 엇갈림. 노동부 자료는 '구직급여는 2028.1.1, 나머지는 2027.1.1'이라 하고, 한 법률 해설은 '원칙은 2028.1.1, 보수 합산 가입 조항만 2027.1.1 먼저 시행'이라고 함. 신청 절차는 시행령이 나와야 확정. 보험료(본인 부담분)가 생기니 '혜택만 있다'고 쓰면 안 됨. 실업급여 계산 방식 변경은 2028년부터",
+    "affiliate": "없음",
+    "season": "달력: 2027-01-01 시행(보수 합산 조항). 시행령·근로복지공단 공지가 나온 날 게시"
+   },
+   {
+    "keyword": "아동기본수당(2027.1.1 이후 출생아)",
+    "hook": "1월 1일 이후에 태어난 아기는 수당이 두 배야",
+    "action": "출생신고할 때 복지로나 주민센터에서 아동수당·아동기본수당 같이 신청",
+    "benefit": "아동기본수당 월 20만원(기존 아동수당 월 10만원). 절반은 현금, 절반은 지역사랑상품권. 국회 예산 심사에서 '7월 이후 출생아'에서 '2027.1.1 이후 출생아 소급'으로 넓어짐(검색 요약 기준)",
+    "why_unknown": "정부안은 하반기 출생아부터였는데 국회에서 1월생부터로 바뀐 걸 모르는 사람이 많음",
+    "sources": [
+     "https://www.sidae.com/article/2026120314322429998",
+     "https://newneek.co/@newneek/article/49247",
+     "https://biz.sbs.co.kr/amp/article/20000331915",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148961693"
+    ],
+    "manual_quote": "(검색 요약 기준) '국회 합의에 따라 2027년 1월 1일 이후 태어난 아동부터 소급 적용된다' / '일반지역 거주 아동에게 매월 20만원'. 복지부 보도자료 원문은 못 봄",
+    "audience_signal": "SNS 반응 못 찾음. 뉴닉 '아동수당 월 10만→20만원, 내년 1월생부터' 기사 있음",
+    "counter": "예산은 12/2 확정됐지만 아동수당법 개정이 아직 끝나지 않아 '확정'이라고 단정하면 안 됨. 실제 지급 시작일·신청 창구 미발표(기본 시행은 7월, 1월생은 소급). 아이맞이지원금 금액은 기사마다 달라서 뺌. 지방우대지역 금액(30만원)은 지역 범위가 미확정",
+    "affiliate": "없음",
+    "season": "달력: 2027-01-01 출생아부터 해당. 법 개정 공포일이나 복지부 신청 안내가 나온 날 게시"
+   },
+   {
+    "keyword": "아동수당 10세 미만으로 확대",
+    "hook": "작년에 아동수당 끊긴 9살 아이, 올해 다시 받을 수 있어",
+    "action": "자격 생기는 날 복지로에서 아동수당 신청 여부 확인(기존 수급자는 자동 연장되는지 공지 확인)",
+    "benefit": "개정 아동수당법 일정상 지급 연령이 2026년 9세 미만 → 2027년 10세 미만 → 2030년 13세 미만으로 매년 한 살씩 오름",
+    "why_unknown": "한 번 끊긴 집은 다시 받을 수 있다는 걸 모름",
+    "sources": [
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148961693",
+     "https://www.newsis.com/view/NISX20260423_0003602912",
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309692_1114.html"
+    ],
+    "manual_quote": "(검색 요약 기준) '개정 아동수당법에 따른 단계적 확대 일정은 2027년 10세 미만, 2030년 13세 미만' / '2026년 9세를 시작으로, 2027년 10세... 매년 한 살씩 상향'",
+    "audience_signal": "SNS 반응 못 찾음",
+    "counter": "2027년 확대가 몇 월부터인지 확인 못 함(2026년에는 4월에 시행하고 1~3월분을 소급 지급함). 국회는 13세 미만 일괄 확대를 요구했지만 반영됐는지 확인 안 됨. 1분기 달력에 넣기엔 시점이 불확실",
+    "affiliate": "없음",
+    "season": "달력: 2027년 중(시행월 미확인). 복지부 시행 공지일에 게시"
+   },
+   {
+    "keyword": "청년 월세 세액공제 17%",
+    "hook": "34살 이하 월세살이면 올해 낸 월세부터 돌려받는 비율이 올라",
+    "action": "1월 월세부터 계좌이체로 내고 임대차계약서 주소로 전입신고 해두기 → 내년 연말정산 때 공제",
+    "benefit": "정부 세제개편안 기준으로 15~34세 청년은 총급여 구간 상관없이 공제율 17%(2027~2029년). 2027.1.1 이후 낸 월세부터 적용",
+    "why_unknown": "연봉 5,500만원 넘으면 15%라서 청년이 손해 보던 구간이 있었는데 이게 없어지는 걸 모름",
+    "sources": [
+     "https://www.newsis.com/view/NISX20260803_0003734275",
+     "https://www.nabo.go.kr/board/file/bulkDown.do?bid=68&idx=9590",
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1310205_1118.html"
+    ],
+    "manual_quote": "(검색 요약 기준, 세제개편안) '2027년 1월 1일 이후 지급하는 월세부터 적용하며 청년 우대 공제율은 2029년 말까지 운영' / 국회예산정책처: 12.2. 본회의에서 '소득세법 일부개정법률안(대안)' 등 11건 의결",
+    "audience_signal": "SNS 반응 못 찾음",
+    "counter": "소득세법은 12/2에 통과됐지만 월세 조항이 최종안에 그대로 들어갔는지는 확인 못 함. 한도(1,200만원이냐 1,400만원이냐)는 자료마다 달라서 숫자를 뺌. 실제 환급은 2028년 초 연말정산이라 '즉시 혜택'이 아님. 무주택·소득 요건이 있음",
+    "affiliate": "없음",
+    "season": "달력: 2027-01-01 지급분부터. 1월 첫 월세 내는 날 게시. 최종 조문 확인 전엔 보류"
+   },
+   {
+    "keyword": "모두의카드 반값 환급 1년 내내",
+    "hook": "작년 봄에만 있던 교통비 반값 환급, 올해는 1년 내내 할 수도 있어",
+    "action": "아직 안 만들었으면 K-패스(모두의카드) 카드 발급하고 앱에 등록",
+    "benefit": "국회 국토위가 대중교통비 환급 예산을 정부안보다 2,416억원 늘렸고, 이 중 2,022억원은 2026년 4~9월에만 했던 정액형 기준금액 50% 인하를 1년 내내 하는 데 쓰인다고 보도됨. 비수도권 시외·고속버스와 무궁화호를 환급 대상에 넣는 예산 193억원도 별도로 잡힘",
+    "why_unknown": "반값 혜택이 9월에 끝난 줄 알고 카드를 안 씀",
+    "sources": [
+     "https://supple.kr/news/cmwn803ek43qwkwp8a6p9wmwe",
+     "https://www.topstarnews.net/news/articleView.html?idxno=16281620",
+     "https://www.mt.co.kr/estate/2026/06/09/2026060910073275216",
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309064_1114.html"
+    ],
+    "manual_quote": "(검색 요약 기준) '정부안인 8651억5400만원에서 1조1067억6900만원으로 2416억1500만원 증액' / '구체적인 기준금액과 적용 기간 등은 정부의 최종 운영 방안에 따라 결정될 예정'",
+    "audience_signal": "SNS 반응 못 찾음. 2026-06 머니투데이 기사 제목이 '500만명 웃은 반값 모두의카드'(이용자 수 신호이지 SNS 반응은 아님)",
+    "counter": "상임위 증액분이 12/2 본회의 최종 예산에 그대로 남았는지 확인 못 함. 기준금액·적용 시작일은 국토부 운영 방안이 나와야 확정. 대중교통을 거의 안 타면 혜택 없음",
+    "affiliate": "카드 발급 제휴 가능성은 있으나 공공 환급 제도라 제휴 링크는 권하지 않음. 쓸 경우 대가성 표시 필수",
+    "season": "달력: 국토부 2027년 운영 방안 발표일에 게시(1월 예상, 미확정)"
+   },
+   {
+    "keyword": "청년미래보금자리론 출시",
+    "hook": "39살 이하 첫 집, 월세 내는 정도 부담으로 사는 대출이 1월에 나와",
+    "action": "출시일에 주택금융공사 앱이나 홈페이지에서 대상 조회",
+    "benefit": "만 39세 이하 생애최초 구입자가 전용 85㎡ 이하·4억원 이하 비아파트를 살 때 쓰는 대출. 연소득 7,000만원 이하(잠정). 법 개정·예산 확보 후 2027년 1월 출시 목표(8·13 대책)",
+    "why_unknown": "보금자리론은 신혼부부용이라고만 알고 있음",
+    "sources": [
+     "https://v.daum.net/v/20260813120253356",
+     "https://www.mt.co.kr/estate/2026/08/14/2026081322190771324",
+     "https://fsc.go.kr/no040101?cnId=3381"
+    ],
+    "manual_quote": "(검색 요약 기준) '법 개정과 예산 확보가 필요한 만큼 내년 1월 출시를 목표' / '구체적인 금리는 2027년도 예산안 등이 확정된 이후 발표할 계획'",
+    "audience_signal": "SNS 반응 못 찾음",
+    "counter": "아파트는 안 됨. 금리·LTV가 아직 확정 안 됨('연 3%대'는 계산 예시일 뿐). 빚을 내는 상품이라 '혜택이 즉시 온다'는 운영자 기준에 안 맞고 대상도 좁음. 1월 출시는 목표일 뿐",
+    "affiliate": "없음(대출 상품 제휴는 피할 것)",
+    "season": "달력: 2027년 1월 출시 목표. 확정 발표일에 게시"
+   },
+   {
+    "keyword": "교육급여 기준 인상(중위소득 50%)",
+    "hook": "초·중·고 자녀 있으면 교육급여 기준선도 올라서 새로 해당될 수 있어",
+    "action": "3월 신학기 집중 신청 기간에 복지로나 주민센터에서 교육급여 신청",
+    "benefit": "선정기준은 기준중위소득의 50% 그대로라 4인 가구 약 346만 5천원(복지부 중위소득 692만 9,885원×50%로 계산한 값)",
+    "why_unknown": "교육급여는 생계급여보다 기준이 넉넉한데 같은 거라고 생각해서 신청을 안 함",
+    "sources": [
+     "https://www.newsis.com/view/NISX20260728_0003726285",
+     "https://m.korea.kr/news/reporterView.do?newsId=148960705",
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309406_1114.html"
+    ],
+    "manual_quote": "(검색 요약 기준) '교육급여 50%의 비율도 그대로' / 2026년에는 교육부가 '3월 3일(화)부터 20일(금)까지 교육급여·교육비 집중 신청 기간' 운영",
+    "audience_signal": "SNS 반응 못 찾음",
+    "counter": "346만 5천원은 직접 계산한 값. 2027년 교육활동지원비(초 51만 3천원 등)는 표에 '(안)'이라고 돼 있어 숫자를 뺌. 2027년 3월 집중 신청 기간이 올해도 열리는지는 아직 발표 안 됨",
+    "affiliate": "없음",
+    "season": "달력: 2027년 3월 초(신학기 집중 신청 기간, 교육부 발표 확인 후) 게시"
+   }
+  ],
+  "verdicts": [
+   {
+    "keyword": "실손24 '미청구 보험금 찾기' 출시",
+    "keep": true,
+    "fact_check": "검색 요약 기준으로 확인됨. 금융위가 2027년 1분기 도입 발표. 실손24 앱에서 마이데이터 조회에 동의하면 카드 결제정보로 과거 3년 진료일을 확인하고, 신용정보원 청구·지급정보와 대조해 미청구 건을 안내함. 연계율 54.2%(11/18 기준), 연말 80~90% 목표. 현금 결제는 제외. 출시일 미정이고, 법령 개정이 필요해 늦어질 수 있음. 공식 원문(korea.kr)은 차단돼서 못 봄",
+    "already_common": "출시 발표 기사와 블로그 정리 글은 이미 여러 개 있음. 다만 서비스가 아직 출시 전이라 실제로 써 본 사람은 없고, 출시 당일에는 새 소식이 됨",
+    "instant_score": 7,
+    "hook_score": 8,
+    "need_score": 8,
+    "unknown_score": 7,
+    "positive_frame": true,
+    "risk": "출시일 미정이라 게시가 밀릴 수 있음. 1조원은 업계 전체 추정치라 개인이 받는 돈처럼 읽히면 안 됨. 앱은 진료 내역만 알려주고 금액은 안 알려줌. 연계 안 된 병원은 서류를 직접 떼야 해서 '버튼 하나로 끝'이라고 쓰면 과장임. 보험금 지급까지는 며칠 걸림. 마이데이터 동의에 따른 개인정보 우려를 반대 근거로 적을 것",
+    "fixed_hook": "병원 다녀와서 보험금 청구 깜빡한 거, 이제 앱이 3년 치를 찾아줘",
+    "fixed_benefit": "실손24 앱에서 조회 동의 한 번 하면 카드로 결제한 최근 3년 진료 중 청구 안 한 건이 뜸(현금 결제는 빠짐). 연계 병원이면 앱에서 바로 청구, 아니면 서류 발급 후 청구. 출시일이 공식 발표된 뒤에만 게시"
+   },
+   {
+    "keyword": "기준중위소득 6.7% 인상 → 생계급여 새로 대상",
+    "keep": false,
+    "fact_check": "검색 요약 기준으로 확인됨. 6.70% 인상, 1인 875,533원, 4인 2,217,563원, 선정기준 32% 유지가 여러 출처에서 일치. 실제 받는 돈은 보충급여라 선정기준에서 소득인정액을 뺀 금액",
+    "already_common": "흔함. '역대 최대 인상' 기사와 블로그 정리 글이 많이 나와 있음",
+    "instant_score": 2,
+    "hook_score": 5,
+    "need_score": 7,
+    "unknown_score": 3,
+    "positive_frame": true,
+    "risk": "신청 후 조사·결정까지 시간이 걸려 '즉시 혜택'이 아님. 87만원을 받는 돈처럼 쓰면 과장임. '작년에 떨어졌어도'는 민감한 처지를 건드림. 재산·부양의무자 기준으로 여전히 탈락할 수 있음",
+    "fixed_hook": "복지 기준선은 해마다 바뀌어. 1월엔 모의계산 한 번 다시 돌려봐",
+    "fixed_benefit": "2027년 1인 가구 생계급여 선정기준은 월 875,533원(검색 요약 기준). 실제 받는 돈은 여기서 소득인정액을 뺀 금액. 단독 카드 말고 기초생활 묶음 카드 1장 정도로만"
+   },
+   {
+    "keyword": "주거급여 기준 인상(중위소득 48%)",
+    "keep": false,
+    "fact_check": "48% 비율 유지는 검색 요약 기준으로 확인됨. 131만 3천원·332만 6천원은 고시 원문이 아니라 직접 계산한 값. 국토부 고시 원문과 급지별 기준임대료 표는 확인하지 못함",
+    "already_common": "중간 정도. 기준 인상 기사는 흔함. '생계급여 안 돼도 주거급여는 될 수 있다'는 각도는 상대적으로 덜 알려짐",
+    "instant_score": 2,
+    "hook_score": 5,
+    "need_score": 7,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "출처 없는 계산값을 그대로 쓰게 될 수 있음. 신청·조사 기간이 있어 즉시 혜택이 아님. 재산 기준으로 탈락할 수 있음",
+    "fixed_hook": "생계급여는 안 돼도 주거급여는 기준선이 더 높아",
+    "fixed_benefit": "주거급여 선정기준은 기준중위소득의 48%로 생계급여(32%)보다 높음. 정확한 금액은 국토부 고시 표를 확인한 뒤에 넣기. 기초생활 묶음 카드의 한 장으로만"
+   },
+   {
+    "keyword": "의료급여 선정기준 인상(중위소득 40%)",
+    "keep": false,
+    "fact_check": "40% 비율 유지는 검색 요약 기준으로 확인됨. 109만 4천원은 직접 계산한 값",
+    "already_common": "기준 인상 기사에 함께 실려서 흔함",
+    "instant_score": 1,
+    "hook_score": 3,
+    "need_score": 6,
+    "unknown_score": 3,
+    "positive_frame": true,
+    "risk": "생계급여 카드와 겹침. 계산값이 출처 없는 수치가 됨. 즉시 혜택 아님",
+    "fixed_hook": "병원비 걱정이면 의료급여 기준표도 같이 봐",
+    "fixed_benefit": "의료급여 선정기준은 기준중위소득의 40%. 금액은 공식 표 확인 후에. 단독 카드는 만들지 않음"
+   },
+   {
+    "keyword": "최저임금 시급 10,700원",
+    "keep": false,
+    "fact_check": "10,700원(3.7% 인상), 월 2,236,300원(209시간 기준)은 검색 요약 기준으로 고시 내용과 일치",
+    "already_common": "매우 흔함. 매년 1월 모든 매체가 다룸",
+    "instant_score": 2,
+    "hook_score": 4,
+    "need_score": 6,
+    "unknown_score": 1,
+    "positive_frame": false,
+    "risk": "신청해서 받는 혜택이 아니라 원래 받아야 할 돈이라 '못 받았다'는 손해 프레임이 됨. 209시간에는 주휴수당이 들어 있어 단시간 근로자가 그대로 비교하면 틀리게 계산함",
+    "fixed_hook": "1월 월급명세서, 시급 10,700원 맞는지 30초만 봐",
+    "fixed_benefit": "2027년 최저임금은 시급 10,700원, 주 40시간이면 월 2,236,300원. 운영자 기준(몰랐는데 좋은 소식)에 안 맞아서 제외"
+   },
+   {
+    "keyword": "N잡러 고용보험 보수 합산 가입",
+    "keep": false,
+    "fact_check": "법률 제21473호(2026.3.17. 공포), 합산 월 80만원 이상이면 본인 신청으로 가입은 검색 요약 기준으로 확인됨. 시행일 해석이 출처마다 갈림(2027.1.1 vs 원칙 2028.1.1에 일부 조항만 먼저 시행). 80만원 기준과 신청서 양식은 시행령안 기준이라 아직 확정 아님",
+    "already_common": "중간 정도. 법 개정 기사는 있지만 N잡러 본인 신청 가입은 잘 안 알려짐",
+    "instant_score": 2,
+    "hook_score": 6,
+    "need_score": 6,
+    "unknown_score": 7,
+    "positive_frame": true,
+    "risk": "시행령이 확정되지 않았고 시행일도 불확실함. 보험료(본인 부담분)가 새로 생김. 실업급여 계산 방식 변경은 2028년부터라 혜택이 바로 오지 않음",
+    "fixed_hook": "알바 두 개 합쳐서 월 80만원 넘으면 고용보험 들 수 있게 바뀌어",
+    "fixed_benefit": "시행령 공포와 근로복지공단 신청 공지가 나오기 전엔 보류. 보험료 부담도 같이 적을 것"
+   },
+   {
+    "keyword": "아동기본수당(2027.1.1 이후 출생아)",
+    "keep": false,
+    "fact_check": "검색 요약 기준으로 여러 매체가 '2027.1.1 이후 출생아 소급, 월 20만원'을 보도함. 시행은 2027년 7월. 지급 시작일·소급 방식·신청 방법은 공식 발표 없음. 아동수당법 개정 완료 여부는 확인 못 함. 정부 원문은 차단돼서 못 봄",
+    "already_common": "꽤 흔함. 뉴닉, 서울신문 등 여러 매체와 블로그가 '1월생부터'를 다룸",
+    "instant_score": 2,
+    "hook_score": 7,
+    "need_score": 6,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "법 개정 전에 '확정'처럼 단정할 위험. 실제 돈은 7월 이후에 소급으로 들어와서 즉시 혜택이 아님. 대상이 신생아 부모로 좁음",
+    "fixed_hook": "1월 1일 이후 태어난 아기는 아동수당이 바뀌어",
+    "fixed_benefit": "법 개정 공포와 복지부 신청 안내가 나온 뒤에만 게시. 금액은 공식 발표 숫자로"
+   },
+   {
+    "keyword": "아동수당 10세 미만으로 확대",
+    "keep": false,
+    "fact_check": "단계 확대 일정(2027년 10세 미만, 2030년 13세 미만)은 검색 요약 기준으로 보도됨. 2027년 시행월은 확인 못 함",
+    "already_common": "중간 정도",
+    "instant_score": 2,
+    "hook_score": 6,
+    "need_score": 6,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "시행 시점을 모름. 기존 수급자가 자동 연장되는지 신청해야 하는지 모름. 틀린 날짜를 안내할 위험",
+    "fixed_hook": "아동수당 끊긴 9살, 올해 다시 받을 수도 있어",
+    "fixed_benefit": "복지부 시행 공지가 나오기 전엔 보류"
+   },
+   {
+    "keyword": "청년 월세 세액공제 17%",
+    "keep": false,
+    "fact_check": "17% 상향은 정부 세제개편안 기준으로 확인됨. 국회 최종 조문에 그대로 들어갔는지는 확인 못 함(블로그에만 다른 버전이 있음). 한도도 자료마다 다름",
+    "already_common": "중간 정도. 세제개편 기사는 많음",
+    "instant_score": 1,
+    "hook_score": 5,
+    "need_score": 6,
+    "unknown_score": 4,
+    "positive_frame": true,
+    "risk": "최종 조문이 확인되지 않음. 실제 환급은 2028년 초 연말정산이라 즉시 혜택이 전혀 아님. 무주택·소득 요건이 있음",
+    "fixed_hook": "34살 이하 월세살이, 1월 월세부터 계좌이체로 남겨둬",
+    "fixed_benefit": "최종 조문을 확인하기 전엔 보류. 즉시성 기준에 맞지 않음"
+   },
+   {
+    "keyword": "모두의카드 반값 환급 1년 내내",
+    "keep": false,
+    "fact_check": "상임위 증액 보도는 있음(검색 요약 기준). 12/2 본회의 최종 예산에 연중 반값이 남았는지는 검색으로 확인되지 않음. 기존 반값은 2026년 9월 이용분까지라는 기사는 확인됨",
+    "already_common": "반값 시행 당시엔 흔했음(이용자 500만명 규모 보도). 연장 여부는 아직 소식이 없음",
+    "instant_score": 7,
+    "hook_score": 7,
+    "need_score": 7,
+    "unknown_score": 6,
+    "positive_frame": true,
+    "risk": "확정되지 않은 혜택을 안내하게 됨. 기준금액과 적용 시작일 미발표. 대중교통 이용이 적으면 혜택 없음. 카드 발급 제휴 링크는 넣지 말 것",
+    "fixed_hook": "교통비 반값 환급, 올해도 이어진대(국토부 발표 후)",
+    "fixed_benefit": "국토부 2027년 운영 방안이 발표되면 재검토할 1순위 후보. 확정되면 이미 카드가 있는 사람은 바로 혜택을 받음"
+   },
+   {
+    "keyword": "청년미래보금자리론 출시",
+    "keep": false,
+    "fact_check": "8·13 대책에서 2027년 1월 출시 '목표'로 발표(검색 요약 기준). 금리·LTV 미확정",
+    "already_common": "중간 정도",
+    "instant_score": 1,
+    "hook_score": 4,
+    "need_score": 4,
+    "unknown_score": 5,
+    "positive_frame": false,
+    "risk": "빚을 내는 상품이라 혜택 프레임에 안 맞음. 조건 미확정. 대출 권유로 읽힐 위험",
+    "fixed_hook": "해당 없음(제외)",
+    "fixed_benefit": "운영자 기준(작은 행동으로 즉시 혜택)에 안 맞아서 제외"
+   },
+   {
+    "keyword": "교육급여 기준 인상(중위소득 50%)",
+    "keep": false,
+    "fact_check": "50% 비율 유지는 검색 요약 기준으로 확인됨. 346만 5천원은 직접 계산한 값. 2027년 3월 집중 신청 기간은 아직 발표 안 됨",
+    "already_common": "중간 정도. 매년 3월 집중 신청 안내가 나옴",
+    "instant_score": 2,
+    "hook_score": 4,
+    "need_score": 6,
+    "unknown_score": 5,
+    "positive_frame": true,
+    "risk": "계산값을 출처 없이 쓰게 될 수 있음. 신청 기간 미발표. 즉시 혜택 아님",
+    "fixed_hook": "교육급여는 생계급여보다 기준선이 넉넉해",
+    "fixed_benefit": "교육부가 3월 신청 기간을 발표한 뒤 기초생활 묶음 카드의 한 장으로 재검토"
+   }
+  ]
+ }
+]
