@@ -233,7 +233,10 @@ def card_final(folder, key, fin):
     # CTA 알약: 한 줄에 34px 이상으로 들어가면 한 줄, 아니면 두 줄로 나눈다(화면 밖으로 넘치지 않게)
     cta = clean(fin["cta"])
     ft = fit(d, cta, XBODY, 42, W - 240, 34)
-    lines = [cta] if text_w(d, cta, ft) <= W - 240 else wrap_balanced(d, cta, f(XBODY, 34), W - 240)
+    if "|" in cta:
+        lines = wrap_balanced(d, cta, f(XBODY, 34), W - 240)
+    else:
+        lines = [cta] if text_w(d, cta, ft) <= W - 240 else wrap_balanced(d, cta, f(XBODY, 34), W - 240)
     if len(lines) > 1:
         ft = f(XBODY, 34)
     tw = max(text_w(d, ln, ft) for ln in lines)

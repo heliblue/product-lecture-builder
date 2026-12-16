@@ -12,7 +12,7 @@ python3 tools/compare.py $G/로스트볼_단가비교.csv --affiliate --ship-kno
 python3 tools/compare.py $G/새공_단가비교.csv --affiliate --ship-known
 python3 tools/compare.py $G/티_단가비교.csv --affiliate --ship-known \
   --note "소재·길이가 달라 같은 물건 비교는 아님. 같은 제품(미래티 83mm) 묶음 크기 비교만 성립"
-for d in G1_glove G2_winter G3_companion; do
+for d in G1_glove G2_winter G3_companion G4_shipping; do
   python3 tools/illustcard.py $G/$d/script.json
   python3 tools/threads.py $G/$d/script.json
   python3 tools/preflight.py $G/$d/script.json
