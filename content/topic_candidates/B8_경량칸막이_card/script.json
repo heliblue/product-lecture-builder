@@ -1,0 +1,68 @@
+{
+ "project": "topic_B8",
+ "title": "B8 경량칸막이 샘플(긍정형, 운영자 확인 전)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "베란다 옆집 쪽 그 얇은 벽",
+  "punch": "알고 보면|우리 집 비상문",
+  "src": "뉴시스 2023.12.27 · 경기일보 2023.9.14",
+  "scene": "두 집 베란다 사이에 선 벽 캐릭터",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute thin wall panel character with a face, no text, no letters, no numbers, no logos, simple cartoon style, wall character standing between two balconies"
+ },
+ "items": [
+  {
+   "n": 1,
+   "setup": "그 벽의 정식 이름은",
+   "punch": "경량칸막이|가벼운 칸막이벽",
+   "src": "뉴시스 2023.12.27",
+   "scene": "wall character pointing at itself",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute thin wall panel character with a face, no text, no letters, no numbers, no logos, simple cartoon style, wall character pointing at itself"
+  },
+  {
+   "n": 2,
+   "setup": "얇은 석고보드로 만들었다",
+   "punch": "비상시엔|부수고 지나가게",
+   "src": "뉴시스 2023.12.27 · 두께 약 9mm~1cm",
+   "scene": "hole at bottom of wall, green arrow passing",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute thin wall panel character with a face, no text, no letters, no numbers, no logos, simple cartoon style, hole at bottom of wall, green arrow passing"
+  },
+  {
+   "n": 3,
+   "setup": "현관 쪽이 막혔을 때",
+   "punch": "옆집으로 가는|대피 통로",
+   "src": "경기일보 2023.9.14",
+   "scene": "smoke on left, arrow to the right",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute thin wall panel character with a face, no text, no letters, no numbers, no logos, simple cartoon style, smoke on left, arrow to the right"
+  },
+  {
+   "n": 4,
+   "setup": "2005년 발코니 확장 뒤 신축은",
+   "punch": "대피공간이나|바닥 피난구로 바뀐 곳도",
+   "src": "한국화재소방학회 논문(KoreaScience 2015) · 집마다 다름",
+   "scene": "floor hatch ladder",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute thin wall panel character with a face, no text, no letters, no numbers, no logos, simple cartoon style, floor hatch ladder"
+  },
+  {
+   "n": 5,
+   "setup": "단, 앞이 막혀 있으면",
+   "punch": "비상문도|그냥 벽이 된다",
+   "src": "뉴시스 2023.12.27 '앞에 물건 쌓지 말아야'",
+   "scene": "boxes piled in front of the sad wall",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute thin wall panel character with a face, no text, no letters, no numbers, no logos, simple cartoon style, boxes piled in front of the sad wall"
+  }
+ ],
+ "final": {
+  "setup": "그 앞의 장롱·상자를 치우면",
+  "punch": "우리 집에|문이 하나 더 생긴다",
+  "aside": "설비가 없는 집도 있어요. 경량칸막이인지 대피공간·하향식 피난구인지 먼저 확인하세요",
+  "cta": "오늘 밤 베란다 한 번 나가 보세요",
+  "cta_style": "plain",
+  "src": "일반 안전 정보 · 우리 집 설비는 관리사무소·도면으로 확인",
+  "scene": "상자가 치워지고 활짝 웃는 벽",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute thin wall panel character with a face, no text, no letters, no numbers, no logos, simple cartoon style, wall character smiling widely, path cleared"
+ },
+ "caption": "베란다 옆집 쪽에 있는 얇은 벽, 정체를 아시나요?\n\n- 정식 이름은 경량칸막이. 비상시 부수고 옆집으로 대피하도록 얇은 석고보드로 만든 벽이에요(뉴시스 2023-12-27, 경기일보 2023-09-14)\n- 2005년 발코니 확장형 설계 이후 신축에는 거의 시공되지 않고, 대피공간·하향식 피난구 같은 다른 설비가 들어간 곳이 많아요(한국화재소방학회 논문, 2015)\n- 앞에 장롱·상자를 두면 비상시 쓸 수 없어요\n\n모든 집에 있는 설비가 아니에요. 우리 집에 무엇이 있는지 관리사무소나 도면으로 먼저 확인하세요. 평소에 일부러 부수지 마세요.\n\n출처: 뉴시스(2023-12-27), 경기일보(2023-09-14), KoreaScience 한국화재소방학회 논문(JAKO201522359515988)\n\n#경량칸막이 #아파트안전 #베란다 #생활상식 #다시쟀더니"
+}

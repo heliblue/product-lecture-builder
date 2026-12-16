@@ -1,0 +1,1174 @@
+[
+ {
+  "domain": "history",
+  "found": {
+   "topics": [
+    {
+     "title": "한국 시계는 30분 빠르다: 표준시가 네 번 바뀐 나라",
+     "cover_hook": "점심 12시, 해는 아직 정남이 아니다",
+     "items": [
+      {
+       "setup": "1908년 대한제국이 정한 기준",
+       "punch": "서울 기준 동경 127.5도",
+       "source": "Wikipedia 'Time in South Korea'(날짜 미확인) https://en.wikipedia.org/wiki/Time_in_South_Korea / 국가기록원 이달의 기록 2011년 3월 https://theme.archives.go.kr//next/monthly/viewMain.do?month=03&year=2011"
+      },
+      {
+       "setup": "1912년 1월 1일 총독부 고시",
+       "punch": "일본 도쿄 기준 135도로",
+       "source": "Wikipedia 'Time in South Korea'(조선총독부 관보 제367호 인용) https://en.wikipedia.org/wiki/Time_in_South_Korea"
+      },
+      {
+       "setup": "1954년 3월 21일 0시 30분",
+       "punch": "그 30분이 0시가 됐다",
+       "source": "서울신문 씨줄날줄 2015.08.08 https://www.seoul.co.kr/news/editOpinion/weft-column/2015/08/08/20150808023009"
+      },
+      {
+       "setup": "1961년 '표준자오선 변경법' 제정",
+       "punch": "다시 135도, 지금까지",
+       "source": "Wikipedia 'Time in South Korea'(1961.8.10 적용) https://en.wikipedia.org/wiki/Time_in_South_Korea"
+      },
+      {
+       "setup": "한국 중앙 경도는 약 127.5도",
+       "punch": "해는 12시 30분쯤 정남에",
+       "source": "한국천문연구원 천문우주지식정보 FAQ(작성일 미확인) https://astro.kasi.re.kr/community/post/faq/55763"
+      }
+     ],
+     "final_twist": "오늘 '12시 땡' 하고 먹은 점심, 해 기준으론 아직 11시 반이었다. 우리는 매일 30분 일찍 배고픈 척하는 셈.",
+     "twist_source": "한국천문연구원 FAQ: 표준시 정오가 아닌 대략 12시 30분경 남중(2000.7.14 서울 남중 12시 37분 55초 예시) https://astro.kasi.re.kr/community/post/faq/55763",
+     "counter": "135도 유지는 국제 표준(UTC+9) 정합·항공·통신 비용 등 실무 이유도 있어, '일제 잔재'로만 단정하면 안 된다. 날짜는 자료마다 1961.8.9/8.10, 1954.3.17(공포)/3.21(시행) 차이 있음.",
+     "who_cares": "직장인 점심 밈으로 공유, 역사·과학 잡학 저장층",
+     "affiliate_fit": "수면·생체리듬 관련(암막커튼, 수면안대, 일출 알람시계) — 효능 단정 없이 '빛 기준 생활' 소재로만. 스폰서형이면 시계·스마트워치 브랜드 패러디 도입 가능"
+    },
+    {
+     "title": "1895년, 조선에서 한 달 반이 사라졌다",
+     "cover_hook": "그 해 조선엔 12월이 없었다",
+     "items": [
+      {
+       "setup": "1895년 김홍집 내각의 조칙",
+       "punch": "음력 11월 17일 → 1월 1일",
+       "source": "한국민족문화대백과사전(건양, 작성일 미확인) https://encykorea.aks.ac.kr/Article/E0002006"
+      },
+      {
+       "setup": "같은 달 새 연호를 올렸다",
+       "punch": "'양력을 세운다' 건양",
+       "source": "한국민족문화대백과사전 https://encykorea.aks.ac.kr/Article/E0002006"
+      },
+      {
+       "setup": "배경은 명성황후 시해 직후",
+       "punch": "을미개혁의 하나였다",
+       "source": "서울신문 2016.01.14 https://seoul.co.kr/news/society/2016/01/14/20160114800188"
+      },
+      {
+       "setup": "하지만 반발은 거셌다",
+       "punch": "1896년 7월 음력 일부 환원",
+       "source": "조선왕조실록사전(양력) https://dh.aks.ac.kr/sillokwiki/index.php/%EC%96%91%EB%A0%A5(%E9%99%BD%E6%9B%86)"
+      },
+      {
+       "setup": "영국도 1752년에 겪었다",
+       "punch": "9월 3~13일이 통째로 삭제",
+       "source": "Wikipedia 'Adoption of the Gregorian calendar'(날짜 미확인) https://www.wikipedia.com/wiki/Adoption_of_Gregorian_calendar"
+      }
+     ],
+     "final_twist": "130년이 지났는데 아직도 생일은 음력, 회사는 양력. 그 '두 개의 달력'을 만든 하루가 바로 이 날이다. 당신 부모님 생일, 올해 양력으론 며칠인가?",
+     "twist_source": "양력 공식 채택 후에도 음력 환원 조치 기록(조선왕조실록사전) https://dh.aks.ac.kr/sillokwiki/index.php/%EC%96%91%EB%A0%A5(%E9%99%BD%E6%9B%86)",
+     "counter": "'날짜가 사라졌다'는 음력 날짜 체계 기준 표현이며 실제 시간이 사라진 것은 아님. 건양 제정일·광무 전환일(8.14/8.16)은 자료마다 다름 — 미확인 표기 필요.",
+     "who_cares": "부모님 음력 생일 챙기는 20~40대, 달력·다이어리 덕후",
+     "affiliate_fit": "음력 표기 탁상달력·다이어리, 효도 선물(연말 시즌)"
+    },
+    {
+     "title": "설날은 한때 '민속의 날'이었다",
+     "cover_hook": "할머니는 설을 '구정'이라 불렀다",
+     "items": [
+      {
+       "setup": "정부는 오랫동안 양력설을 밀었다",
+       "punch": "음력설은 공휴일 아니었다",
+       "source": "국가기록원 이달의 기록 2015년 2월 https://theme.archives.go.kr/next/pages/new_newsletter/2015/02/sub1.html"
+      },
+      {
+       "setup": "1985년 드디어 공휴일 지정",
+       "punch": "이름은 '민속의 날' 하루",
+       "source": "국가기록원 기록으로 보는 공휴일(날짜 미확인) https://theme.archives.go.kr/next/koreaOfRecord/holiday.do"
+      },
+      {
+       "setup": "검토 단계의 원안 이름",
+       "punch": "'조상의 날'이었다",
+       "source": "경인일보(작성일 미확인) https://www.kyeongin.com/article/1759149"
+      },
+      {
+       "setup": "1989년 규정 개정",
+       "punch": "'설날' 이름 되찾고 사흘",
+       "source": "국가기록원 이달의 기록 2015년 2월 https://theme.archives.go.kr/next/pages/new_newsletter/2015/02/sub1.html"
+      },
+      {
+       "setup": "반대로 양력설 연휴는",
+       "punch": "1999년부터 하루로",
+       "source": "전북일보 NIE 2011.02.09 https://www.jjan.kr/articleAmp/20110209385363"
+      }
+     ],
+     "final_twist": "우리가 당연하게 쓰는 '설 연휴 사흘', 생긴 지 아직 40년이 안 됐다. 어쩌면 당신보다 어린 명절.",
+     "twist_source": "1989년 '설날' 개칭·3일 공휴일(국가기록원) https://theme.archives.go.kr/next/pages/new_newsletter/2015/02/sub1.html",
+     "counter": "1985년 지정 날짜는 1.18 국무회의(언론)와 2.20(기록원 연표)로 엇갈림. '조상의 날' 원안은 단일 보도 기반이라 재확인 필요.",
+     "who_cares": "설 연휴 앞둔 시즌(1~2월) 직장인·가족 단톡 공유",
+     "affiliate_fit": "설 선물세트·차례용품·귀성용품 쿠팡 링크(대가성 표시 필수). 스폰서형이면 식품 브랜드 '민속의 날 세트' 패러디"
+    },
+    {
+     "title": "한글날은 원래 10월 9일이 아니었다",
+     "cover_hook": "첫 한글날은 11월에 열렸다",
+     "items": [
+      {
+       "setup": "1926년 조선어연구회가 정한 날",
+       "punch": "이름은 '가갸날'",
+       "source": "국가기록원 한글정책 '한글날 제정'(날짜 미확인) https://theme.archives.go.kr/next/hangeulPolicy/settleDay.do"
+      },
+      {
+       "setup": "근거는 세종실록 음력 9월 29일",
+       "punch": "그해 양력으론 11월 4일",
+       "source": "국립국어원 새국어소식(작성일 미확인) https://www.korean.go.kr/nkview/news/10/102.htm"
+      },
+      {
+       "setup": "양력 환산법을 고쳐 다시 계산",
+       "punch": "한동안 10월 28일",
+       "source": "국가기록원 한글정책 https://theme.archives.go.kr/next/hangeulPolicy/settleDay.do"
+      },
+      {
+       "setup": "1940년 훈민정음 해례본 발견",
+       "punch": "'9월 상한' 한 줄로 10월 9일",
+       "source": "국가기록원 한글정책 https://theme.archives.go.kr/next/hangeulPolicy/settleDay.do"
+      },
+      {
+       "setup": "1991년부터 쉬는 날에서 빠졌다",
+       "punch": "2013년에야 다시 공휴일",
+       "source": "이투데이(작성일 미확인) https://www.etoday.co.kr/news/view/1948487"
+      }
+     ],
+     "final_twist": "10월 9일은 '한글이 만들어진 날'도, 정확한 반포일도 아니다. 해례본의 '상순(1~10일)' 마지막 날을 고른 것. 우리가 기념하는 건 날짜가 아니라 '찾아낸 기록' 한 줄이다.",
+     "twist_source": "해례본 서문 '정통 11년 9월 상한' 기록 근거로 확정(국가기록원) https://theme.archives.go.kr/next/hangeulPolicy/settleDay.do",
+     "counter": "10월 9일 확정 시점은 1945년으로 보는 자료도 있고, 공휴일 제외 시점은 1990년 11월 개정/1991년 시행으로 표기가 갈림. 2026년이 한글날 100주년이라 이미 언론 노출 많음(차별화 필요).",
+     "who_cares": "국어·한글 좋아하는 층, 교사·학부모, 10월 시즌 공유",
+     "affiliate_fit": "한글 디자인 굿즈·문구, 필사 노트. 스폰서형이면 폰트·문구 브랜드"
+    },
+    {
+     "title": "성탄절이 부처님오신날보다 26년 먼저 쉬는 날이 된 이유",
+     "cover_hook": "크리스마스가 쉬는 날인 건 당연할까",
+     "items": [
+      {
+       "setup": "해방 직후 미군정 관공서 규정",
+       "punch": "쉬는 날에 12월 25일 포함",
+       "source": "국가기록원 기록으로 보는 성탄절(날짜 미확인) https://theme.archives.go.kr/next/koreaOfRecord/christmas.do"
+      },
+      {
+       "setup": "1949년 6월 4일 대통령령 제124호",
+       "punch": "이름은 '기독탄생일'",
+       "source": "위키문헌 관공서의공휴일에관한건(제124호) https://ko.wikisource.org/wiki/%EA%B4%80%EA%B3%B5%EC%84%9C%EC%9D%98%EA%B3%B5%ED%9C%B4%EC%9D%BC%EC%97%90%EA%B4%80%ED%95%9C%EA%B1%B4_(%EC%A0%9C124%ED%98%B8)"
+      },
+      {
+       "setup": "그럼 석가탄신일은 언제부터?",
+       "punch": "1975년, 26년 뒤",
+       "source": "국가기록원 오늘의 기록 1975.01.14 https://theme.archives.go.kr/next/daily/viewMain.do?selectDay=19750114"
+      },
+      {
+       "setup": "오래 쉬었지만 빠진 혜택",
+       "punch": "대체공휴일은 2023년부터",
+       "source": "Wikipedia 'Public holidays in South Korea'(날짜 미확인) https://en.wikipedia.com/wiki/Holidays_in_South_Korea"
+      },
+      {
+       "setup": "전 세계가 다 쉬는 것도 아니다",
+       "punch": "공휴일 아닌 나라도 있다",
+       "source": "아시아경제 2022.12.23 https://view.asiae.co.kr/en/article/2022122311292534826"
+      }
+     ],
+     "final_twist": "올해 25일, 당신이 쉬는 이유는 종교도 산타도 아닌 1949년의 대통령령 한 줄이다. 휴일은 '전통'이 아니라 '조문'에서 온다.",
+     "twist_source": "대통령령 제124호(1949.6.4 시행) 12월 25일 기독탄생일 규정(위키문헌·국가기록원 BA0200324)",
+     "counter": "1946년 미군정 규정 명칭·날짜는 2차 자료(블로그) 의존이라 미확인. 종교 간 비교로 읽히지 않게 '제도·날짜 사실'만 다룰 것. 1975년 석가탄신일 지정의 배경(소송 등)은 이번 검색에서 미확인.",
+     "who_cares": "12월 말 시즌 크리스마스 콘텐츠 소비층, 직장인 휴일 밈",
+     "affiliate_fit": "크리스마스 선물·파티용품(대가성 표시). 12/16 기준 게시 타이밍 최적"
+    },
+    {
+     "title": "거북선은 '철갑선'이라는 기록이 없다",
+     "cover_hook": "교과서 속 쇠로 덮인 거북선, 근거는?",
+     "items": [
+      {
+       "setup": "거북선 첫 기록은 이순신 이전",
+       "punch": "1413년 태종실록",
+       "source": "주간경향 2026.08 https://weekly.khan.co.kr/article/202608141447001"
+      },
+      {
+       "setup": "임진왜란 당대 기록 중 가장 상세",
+       "punch": "선조수정실록 정도뿐",
+       "source": "한국민족문화대백과사전 '거북선'(작성일 미확인) https://encykorea.aks.ac.kr/Article/E0001833"
+      },
+      {
+       "setup": "그림·치수가 있는 최고 문헌",
+       "punch": "1795년 이충무공전서",
+       "source": "한국민족문화대백과사전 https://encykorea.aks.ac.kr/Article/E0001833"
+      },
+      {
+       "setup": "1992년 원로학자 김재근의 결론",
+       "punch": "철장식 붙인 목선",
+       "source": "서울신문 1992.04.23 https://www.seoul.co.kr/news/1992/04/23/19920423010002"
+      },
+      {
+       "setup": "'세계 최초 잠수함'이란 말도",
+       "punch": "오역에서 시작된 신화",
+       "source": "주간경향 2026.08 https://weekly.khan.co.kr/article/202608141447001"
+      }
+     ],
+     "final_twist": "거북선이 대단한 건 쇠 때문이 아니다. 기록이 거의 없는데도 우리 머릿속엔 '철갑 거북선'이 또렷하다는 것, 그게 더 놀라운 일이다. 당신이 확신하는 그 이미지, 어디서 봤나?",
+     "twist_source": "주간경향 2026.08 \"'거북선=철갑선'이라는 증거는 어떤 사료에서도 찾아볼 수 없다\" https://weekly.khan.co.kr/article/202608141447001",
+     "counter": "한국민족문화대백과는 이칭에 '철갑병선'을 싣고 있고, 철판 일부 사용설을 지지하는 연구자도 있어 '철갑 아님'을 확정하면 안 된다. '확인된 기록 없음' 수준으로만 표현. 주간경향 본문은 네트워크 차단으로 직접 열람 못 함(검색 요약 기준).",
+     "who_cares": "역사 덕후, 아이 교과서 보는 학부모, 밀리터리 커뮤니티",
+     "affiliate_fit": "거북선 조립 모형·역사 보드게임·어린이 역사책"
+    }
+   ]
+  },
+  "verdicts": {
+   "verdicts": [
+    {
+     "title": "한국 시계는 30분 빠르다: 표준시가 네 번 바뀐 나라",
+     "status": "통과",
+     "problems": "사실관계는 맞다: 1908 동경 127.5도(UTC+8:30), 1912.1.1 동경 135도, 1954.3.21 다시 127.5도, 1961.8.10 다시 135도. 바뀐 횟수 네 번도 맞다. 한국천문연구원 FAQ의 서울 남중 12시 37분 예시와 반전도 맞아떨어진다. 약점은 두 가지다. (1) '12시 땡, 해 기준으론 11시 반'은 서울 기준 근사치다. 남중 시각은 지역(동해안 약 12:20~서해안 약 12:35)과 계절(균시차로 ±16분 안팎)에 따라 달라지니 '약'을 붙여야 한다. (2) '30분 빠른 한국 시간'은 잡학 콘텐츠에 이미 꽤 나온 소재라 반전 신선도는 중간이다. 반대 근거로, 135도 유지는 일제 잔재 문제라기보다 UTC+9 정합·국제 실무 이유라는 점을 본문에 남길 것.",
+     "twist_score": 7,
+     "hook_score": 7,
+     "fixed_cover": "점심 12시, 해는 아직 정남이 아니다",
+     "fixed_twist": "오늘 '12시 땡' 하고 먹은 점심, 해 기준으론 아직 11시 반쯤이었다. 우리는 매일 30분 일찍 배고픈 셈. (서울 기준, 계절마다 몇 분씩 다름)"
+    },
+    {
+     "title": "1895년, 조선에서 한 달 반이 사라졌다",
+     "status": "수정통과",
+     "problems": "뼈대는 맞다: 음력 1895.11.17을 1896.1.1로 삼음(한국민족문화대백과 '건양'), 건양 연호, 을미개혁, 영국 1752년 9월 3~13일 삭제. 문제는 세 가지다. (1) 표지 '그 해 조선엔 12월이 없었다'는 '음력 12월'이라고 써야 정확하다. 양력으로 보면 1896년 1월로 그냥 넘어간 것이다. (2) 항목 4 '1896년 7월 음력 일부 환원'은 조선왕조실록사전에 1896.7.24 환원 조치가 있었다는 서술은 있지만 무엇을 환원했는지(제사·궁중 행사 등)는 확인되지 않았다. '일부'로만 두고 대상은 미확인이라고 적을 것. (3) 반전의 '두 개의 달력을 만든 하루'는 과장이다. 음력 생일 관습은 그 전부터 있었고, 이 조치는 '공식 달력'만 바꿨다. 부모님 음력 생일을 묻는 마무리는 독자 행동으로 돌아오긴 하지만 뻔한 편이다.",
+     "twist_score": 5,
+     "hook_score": 7,
+     "fixed_cover": "1895년 조선엔 음력 12월이 오지 않았다",
+     "fixed_twist": "그날 나라는 양력으로 넘어갔는데, 130년 지난 지금도 부모님 생일은 음력이다. 법은 하루 만에 바뀌어도 집안 달력은 안 바뀐다. 올해 부모님 생일, 양력으로 며칠인지 바로 대답할 수 있나?"
+    },
+    {
+     "title": "설날은 한때 '민속의 날'이었다",
+     "status": "수정통과",
+     "problems": "1985 '민속의 날' 1일 공휴일, 1989 '설날' 개칭·3일 연휴, 양력설 1999년부터 하루는 국가기록원·전북일보로 확인된다. 수정할 점은 세 가지다. (1) 항목 3 '조상의 날 원안'은 단일 보도 말고는 확인되지 않아 빼야 한다. (2) counter의 '1985년 지정일 1.18 vs 2.20 엇갈림'은 오해다. 국무회의 의결은 1985년 1월 중순(동아일보 1985.1.19 보도 인용: 19일 정당 환영 성명)이고, 2월 20일은 그해 음력설 당일이다. 날짜가 충돌하는 게 아니다. (3) 표지 '할머니는 설을 구정이라 불렀다'는 약하다. 지금도 많이 쓰는 말이라 놀랍지 않다. 반전 '설 연휴 사흘은 당신보다 어린 명절(1989년, 37년)'은 사실 근거가 있고, 30~40대 독자 자신에게 돌아와 좋다.",
+     "twist_score": 8,
+     "hook_score": 5,
+     "fixed_cover": "설날이 공휴일이 아니던 시절이 있었다",
+     "fixed_twist": "우리가 당연하게 쓰는 '설 연휴 사흘'은 1989년에 생겼다. 1989년 이전에 태어났다면, 당신이 이 명절보다 형이다."
+    },
+    {
+     "title": "한글날은 원래 10월 9일이 아니었다",
+     "status": "수정통과",
+     "problems": "흐름은 맞다: 1926 가갸날(음력 9.29 → 그해 양력 11.4), 이후 율리우스력·그레고리력 환산으로 10.29/10.28, 1940 해례본 '9월 상한'을 근거로 10.9 확정(1945년부터 기념), 1991 공휴일 제외, 2013 재지정. 수정할 점은 세 가지다. (1) 표지 '첫 한글날은 11월'은 엄밀히는 '가갸날'이다. 이름도 반전 재료이니 표지에 넣을 것. (2) 항목 3 '한동안 10월 28일' 앞에 10월 29일 단계(율리우스력 환산)가 빠졌다. 단순화는 괜찮지만 '다시 계산'이 두 번이었다는 점은 메모에 남길 것. (3) 1991년 제외는 1990년 11월 개정·1991년 시행이니 '1991년부터'면 맞다. 반전 '10월 9일은 상순 마지막 날을 환산한 것, 기념하는 건 날짜가 아니라 찾아낸 기록 한 줄'은 사실에 근거하고 상식을 뒤집는 힘도 있다. 다만 '반포일도 아니다'는 단정이 세다. 해례본 완성 시점을 반포로 보는 것이 공식 해석이니 '정확한 날짜는 기록에 없다'로 낮출 것. 2026년이 가갸날 100주년(11.4)이라 시의성은 좋다.",
+     "twist_score": 8,
+     "hook_score": 7,
+     "fixed_cover": "첫 한글날의 이름은 '가갸날'이었다",
+     "fixed_twist": "10월 9일은 기록에 정확히 적힌 날이 아니다. 해례본의 '9월 상순' 한 줄에서 상순 마지막 날을 골라 양력으로 바꾼 날이다. 우리가 기념하는 건 날짜가 아니라, 1940년에 찾아낸 기록 한 줄이다."
+    },
+    {
+     "title": "성탄절이 부처님오신날보다 26년 먼저 쉬는 날이 된 이유",
+     "status": "수정통과",
+     "problems": "사실은 맞다: 1949.6.4 대통령령 제124호 '기독탄생일', 1975년 석가탄신일 공휴일(1975.1.14 국무회의), 1949→1975 = 26년, 2023년 대체공휴일 확대 때 성탄절·부처님오신날 포함. 문제는 세 가지다. (1) 제목이 두 종교를 서열화하는 구도라 종교 갈등 댓글을 부를 위험이 크다. 운영 지침의 '논란·단정 회피' 원칙과도 맞지 않는다. '먼저'를 빼고 제도 사실만 다룰 것. (2) 항목 5 '공휴일 아닌 나라도 있다'는 구체적 국가명도 출처 수치도 없어 약하다. 나라를 적거나 빼야 한다. (3) 1946년 미군정 규정은 미확인이다. 반전 '쉬는 이유는 산타가 아니라 대통령령 한 줄'은 깔끔하고 12월 시의성이 최고지만, '휴일은 조문에서 온다'는 다소 교훈조다.",
+     "twist_score": 6,
+     "hook_score": 6,
+     "fixed_cover": "크리스마스에 쉬는 진짜 근거, 한 줄이다",
+     "fixed_twist": "올해 25일 당신을 쉬게 해주는 건 산타가 아니라 1949년 대통령령 제124호다. 회사에 연차 안 쓰고 쉬는 날, 고마워할 대상은 따로 있었다."
+    },
+    {
+     "title": "거북선은 '철갑선'이라는 기록이 없다",
+     "status": "탈락",
+     "problems": "(1) 제목·표지의 '기록이 없다'는 사실과 다르다. 일본 측 문헌 『고려선전기(高麗船戰記)』가 철갑선설의 핵심 근거로 학계에서 인용된다(koreascience 논문 검색 요약). 내용의 신뢰도와 해석이 논쟁 중이라는 점은 있어도, 기록 자체가 없다고 하면 틀린다. (2) 항목 2 '임진왜란 당대 상세 기록은 선조수정실록 정도뿐'도 틀렸다. 이순신의 당포파왜병장(1592 장계), 이분의 「행록」, 선조실록 등 당대 기록이 더 있다. (3) 핵심 출처인 주간경향 2026.08 기사는 존재(제목 '거북선이 세계 최초의 잠수함?…오역이 부른 가짜뉴스')만 확인됐고 본문은 직접 열람하지 못했다. 남는 근거는 1919 임시정부 <한일관계사료집>의 '철갑잠함정' 표현 정도다. (4) 철갑선 논쟁은 이미 널리 알려져 있어 반전도 신선하지 않다. 굳이 살린다면 '철갑선인지는 아직 논쟁 중'과 '잠수함설은 1919년 사료집 표현에서 퍼졌다' 쪽으로 재구성해야 하지만, 효능 단정 금지에 준하는 사실 단정 위험이 커서 탈락한다.",
+     "twist_score": 4,
+     "hook_score": 6,
+     "fixed_cover": "",
+     "fixed_twist": ""
+    }
+   ]
+  }
+ },
+ {
+  "domain": "psych",
+  "found": {
+   "topics": [
+    {
+     "title": "파워포즈 2분이면 자신감이 생긴다? 그 연구의 뒷이야기",
+     "cover_hook": "면접 전 화장실 원더우먼 자세, 아직 하세요?",
+     "items": [
+      {
+       "setup": "원조 연구 참가자는",
+       "punch": "단 42명이었다",
+       "source": "Wikipedia 'Power posing'(2010 Carney·Cuddy·Yap 연구 요약), https://en.wikipedia.org/wiki/Power_posing — 원문 확인 권장"
+      },
+      {
+       "setup": "2015년 200명으로 다시 해보니",
+       "punch": "호르몬·행동 변화 없음",
+       "source": "Ranehill 외, Psychological Science 2015 'Assessing the Robustness of Power Posing', https://www.zne.uzh.ch/dam/jcr:e5fc4c3c-d50e-4aa9-96ab-4389e426d20d/Psychological%20Science-2015-Ranehill-0956797614553946.pdf"
+      },
+      {
+       "setup": "딱 하나 남은 효과는",
+       "punch": "'힘이 난다는 느낌'뿐",
+       "source": "같은 논문(Ranehill 외 2015): 자기보고 권력감만 유의, 같은 URL"
+      },
+      {
+       "setup": "2016년 제1저자 본인이",
+       "punch": "\"효과가 진짜라고 안 믿는다\"",
+       "source": "Dana Carney, 'My position on power poses'(2016.9), UC Berkeley Haas, https://faculty.haas.berkeley.edu/dana_carney/pdf_my%20position%20on%20power%20poses.pdf"
+      },
+      {
+       "setup": "지지 근거 33건을 재분석하니",
+       "punch": "효과 입증 못 한다는 결론",
+       "source": "Simmons & Simonsohn 2017, Psychological Science 'Power Posing: P-Curving the Evidence', https://faculty.wharton.upenn.edu/wp-content/uploads/2017/05/Simmons-Simonsohn-2017.pdf"
+      }
+     ],
+     "final_twist": "자세는 몸을 못 바꿨다. 그런데 '자신감 느낌'만은 진짜로 올랐다. 그동안 당신을 버티게 한 건 자세가 아니라, 버틸 수 있다고 믿은 그 2분이었다. 그럼 이 영상 저장한 당신은 이미 반쯤 된 셈.",
+     "twist_source": "Ranehill 외 2015(자기보고 권력감만 유의), 위 URL",
+     "counter": "원저자 측(Carney·Cuddy·Yap 2015 답변)은 33개 지지 연구와 조절변수 가능성을 제시했고, '느낌' 효과 자체는 재현에서도 관찰됨. 완전한 '거짓'이라고 단정하긴 어렵다.",
+     "who_cares": "취준생·이직 준비 20~30대, 발표 앞둔 직장인. '면접 팁' 폴더에 저장, 친구에게 공유하기 좋음",
+     "affiliate_fit": "약함. 억지로 붙이면 면접 정장·자세 관련 상품인데 효능 연결 위험 → 제휴 없이 계정 신뢰도용 콘텐츠로 권장"
+    },
+    {
+     "title": "의지력은 쓰면 닳는 배터리? 23개 실험실이 확인해본 결과",
+     "cover_hook": "퇴근 후 운동 못 가는 거, 의지력 고갈 탓이라고요?",
+     "items": [
+      {
+       "setup": "2010년 메타분석 198건",
+       "punch": "효과 크기 d=0.62, '중간'",
+       "source": "Hagger & Chatzisarantis 외 2016 초록에 인용된 2010 메타분석, PubMed https://www.pubmed.gov/27474142/"
+      },
+      {
+       "setup": "2016년 23개 실험실, 2,141명",
+       "punch": "효과 d=0.04, 거의 0",
+       "source": "Hagger 외, Perspectives on Psychological Science 2016 11(4):546-573, PubMed https://www.pubmed.gov/27474142/"
+      },
+      {
+       "setup": "신뢰구간을 보면",
+       "punch": "'0'이 들어 있었다",
+       "source": "같은 논문: 95% CI [-0.07, 0.15], https://www.pubmed.gov/27474142/"
+      },
+      {
+       "setup": "출판 편향 의심은",
+       "punch": "재현 전부터 제기됐다",
+       "source": "같은 논문 초록(이후 메타분석들이 효과 크기·존재와 편향 가능성 지적), https://www.pubmed.gov/27474142/"
+      },
+      {
+       "setup": "2021년 다른 방식 대규모 검증도",
+       "punch": "\"있다/없다\" 결론 못 냄",
+       "source": "Frontiers in Human Neuroscience 2021 논평(Vohs 외 2021 다기관 연구에 대해), https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8134656/"
+      }
+     ],
+     "final_twist": "'오늘은 의지력을 다 써서 못 해'라는 말, 과학적 근거처럼 써왔다. 23개 실험실이 찾은 건 바닥난 배터리가 아니었다. 그럼 오늘 운동 안 간 이유는 뭘까. 이 카드를 끝까지 넘긴 당신, 아직 배터리 남아 있다.",
+     "twist_source": "Hagger 외 2016, https://www.pubmed.gov/27474142/",
+     "counter": "2016 재현은 한 가지 과제 방식(Sripada 패러다임)만 검증. 2021 논평은 '자아고갈이 순전한 환상이라는 가정에도 의문'이라고 함. '없다'가 아니라 '확인 안 됨'이 정확.",
+     "who_cares": "자기계발·갓생 콘텐츠 소비하는 20~30대 직장인. '핑계 깨기' 류로 공유",
+     "affiliate_fit": "약함. 홈트 용품·습관 앱과 연결 가능하나 '의지력 향상' 효능 문구 금지. P2 집중력 패치와는 '효과 단정 경계' 맥락으로만 느슨히 연결"
+    },
+    {
+     "title": "마시멜로 참으면 성공한다? 다시 해보니 달라진 것",
+     "cover_hook": "우리 애 마시멜로 테스트, 해보셨어요?",
+     "items": [
+      {
+       "setup": "성공 예측 근거가 된 SAT 분석",
+       "punch": "표본은 35~89명",
+       "source": "Watts·Duncan·Quan 2018 재현 논문 PMC 판본(원 연구 비판), https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075"
+      },
+      {
+       "setup": "그 아이들은 대부분",
+       "punch": "스탠퍼드 대학 공동체 자녀",
+       "source": "같은 자료, https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075"
+      },
+      {
+       "setup": "2018년 900명 넘는 아이로 재검증",
+       "punch": "상관은 원래의 절반",
+       "source": "Watts 외, Psychological Science 2018 'Revisiting the Marshmallow Test', https://journals.sagepub.com/doi/abs/10.1177/0956797618761661"
+      },
+      {
+       "setup": "가정 배경을 통제하자",
+       "punch": "그마저 더 줄어들었다",
+       "source": "같은 논문, https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075 / APS 해설 https://www.psychologicalscience.org/publications/observer/obsonline/a-new-approach-to-the-marshmallow-test-yields-complex-findings.html"
+      },
+      {
+       "setup": "같은 데이터 다시 분석한 팀은",
+       "punch": "5개 중 3개는 유의",
+       "source": "Michaelson & Munakata 2020, Psychological Science(재분석), PMC https://pmc.ncbi.nlm.nih.gov/articles/PMC7197218"
+      }
+     ],
+     "final_twist": "아이의 인내심을 재는 줄 알았던 15분. 숫자를 걷어내자 그 안에 섞여 있던 건 집안 형편이었다. 그러니 오늘 밤 아이에게 '참아야 성공해'라고 말하기 전에, 아이가 '기다리면 진짜 준다'고 믿을 수 있는 집인지 먼저.",
+     "twist_source": "Watts 외 2018(가정 배경 통제 시 연관 감소), https://journals.sagepub.com/doi/abs/10.1177/0956797618761661",
+     "counter": "Michaelson·Munakata 2020과 Doebel 외 2019는 '부분적 성공 재현'으로 해석. 통제변수가 테스트가 잡는 분산을 흡수했을 수 있다는 반론. '아무 의미 없다'는 과장.",
+     "who_cares": "30~40대 육아 부모, 교육 관심층. 맘카페·육아 계정 공유력 높음",
+     "affiliate_fit": "중간. 유아 보드게임·자기조절 그림책 등 쿠팡 육아용품 가능하나 '인내심 키워줌' 효능 문구 금지, '함께 노는 시간' 수준으로만"
+    },
+    {
+     "title": "정직해지는 서명 위치 연구, 그 데이터의 정체",
+     "cover_hook": "서류 맨 위에 서명하면 거짓말이 줄어든다던 그 연구",
+     "items": [
+      {
+       "setup": "2012년 PNAS 논문 주장",
+       "punch": "서명을 맨 위에 하면 정직",
+       "source": "Shu 외 2012 PNAS(철회 공지에 원 논문 서지 포함), https://pmc.ncbi.nlm.nih.gov/articles/PMC8463784"
+      },
+      {
+       "setup": "핵심 근거는 보험사 고객",
+       "punch": "13,488명 현장 실험",
+       "source": "Reason/Volokh Conspiracy 2021, https://reason.com/?p=8128135 / Data Colada #98, https://datacolada.org/?p=6142"
+      },
+      {
+       "setup": "데이터를 뜯어보니",
+       "punch": "난수 생성기 같은 패턴",
+       "source": "Data Colada, https://datacolada.org/?p=6142"
+      },
+      {
+       "setup": "2021년 9월 13일",
+       "punch": "논문 공식 철회",
+       "source": "PNAS 철회 공지, PMC https://pmc.ncbi.nlm.nih.gov/articles/PMC8463784"
+      },
+      {
+       "setup": "공저자들은 원자료를",
+       "punch": "갖고 있지 않았다",
+       "source": "Many Co-Authors 프로젝트, https://manycoauthors.org/gino/100 / Data Colada https://datacolada.org/?p=7322"
+      }
+     ],
+     "final_twist": "정직을 끌어내는 방법을 증명했다던 연구. 정작 그 연구가 정직하지 않았다. 그리고 우리는 9년 동안 확인 없이 믿고, 회의 자료에 인용하고, 공유했다. 이 카드를 공유하기 전, 출처 한 번 눌러볼 사람?",
+     "twist_source": "PNAS 철회 공지 2021.9.13, https://pmc.ncbi.nlm.nih.gov/articles/PMC8463784",
+     "counter": "Data Colada는 위조 주체로 공저자 Shu·Gino·Mazar·Bazerman을 지목하지 않음. 특정 개인을 단정해 비난하면 명예훼손 위험 → '데이터 위조 정황으로 철회'까지만 서술.",
+     "who_cares": "직장인·대학원생·마케터('넛지' 사례 즐겨 인용하는 층). 업무 단톡방 공유용",
+     "affiliate_fit": "없음. 신뢰 자산형 콘텐츠로, 이후 제휴 비교 게시물의 '출처 확인하는 계정' 이미지 구축에 활용"
+    },
+    {
+     "title": "선택지가 많으면 못 고른다? 잼 실험의 반전",
+     "cover_hook": "쿠팡 장바구니에 3시간째 담아만 두는 이유",
+     "items": [
+      {
+       "setup": "잼 24종 vs 6종 시식대",
+       "punch": "멈춘 사람 60% vs 40%",
+       "source": "Iyengar & Lepper 2000, J. Personality and Social Psychology(원문 PDF), https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20&%20Lepper%20(2000).pdf"
+      },
+      {
+       "setup": "그런데 실제 구매는",
+       "punch": "3% vs 30%",
+       "source": "Chronicle of Higher Education, https://www.chronicle.com/article/The-Choice-Driven-Life-of/64587 (분모 정의는 원문 확인 필요)"
+      },
+      {
+       "setup": "이 실험이 낳은 법칙",
+       "punch": "'선택 과부하'",
+       "source": "Scheibehenne 외 2010, J. Consumer Research 37(3):409-425, https://abcwest.cogs.indiana.edu/pmwiki/pdf/scheibehenne.options.2010.pdf"
+      },
+      {
+       "setup": "50개 실험, 5,036명 모아보니",
+       "punch": "평균 효과 거의 0",
+       "source": "같은 메타분석, https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html"
+      },
+      {
+       "setup": "이미 원하는 게 있던 사람은",
+       "punch": "선택지 늘어도 덜 흔들림",
+       "source": "Psychology Today 2016 'Is Choice Overload a Real Thing?', https://www.psychologytoday.com/us/blog/pop-psych/201602/is-choice-overload-real-thing"
+      }
+     ],
+     "final_twist": "30분째 못 고르는 건 상품이 많아서가 아닐 수도 있다. 메타분석이 가리킨 변수는 '이미 선호가 있는가'. 다음 장바구니 앞에서 할 일: 비교하기 전에 내 조건 딱 하나 먼저 적기. (그 조건별 비교표는 프로필 링크에)",
+     "twist_source": "Scheibehenne 외 2010(사전 선호·전문성이 조절), https://abcwest.cogs.indiana.edu/pmwiki/pdf/scheibehenne.options.2010.pdf",
+     "counter": "평균은 0이지만 연구 간 편차가 큼. 특정 조건에선 과부하가 실제로 나타날 수 있음(충분조건은 못 찾음). '선택 과부하는 없다'는 단정 금지.",
+     "who_cares": "온라인 쇼핑 많이 하는 20~40대. 결정장애 공감형으로 저장·태그 공유",
+     "affiliate_fit": "강함. 마지막 장에서 '조건 하나 정하고 보는 비교표'로 자연스럽게 P1 발수코팅·P2 패치 비교 콘텐츠 + 쿠팡 링크 연결(대가성 표시 필수). 사용자 요청한 '광고인 줄 모르고 봤는데 인정할 만한' 구조에 가장 잘 맞음"
+    },
+    {
+     "title": "평범한 사람도 악마가 된다? 스탠퍼드 감옥 실험의 녹취록",
+     "cover_hook": "심리학 교과서 단골, 스탠퍼드 감옥 실험 기억나세요?",
+     "items": [
+      {
+       "setup": "교도관 역 학생들은",
+       "punch": "행동 방식을 지시받았다",
+       "source": "Le Texier 2019, American Psychologist 74(7):823-839, doi 10.1037/amp0000401 / 멜버른대 해설 https://findanexpert.unimelb.edu.au/news/98029-the-infamous-stanford-prison-experiment-was-flawed-%E2%80%93-so-why-is-it-still-so-influential-today%3F"
+      },
+      {
+       "setup": "정신적 고통으로 풀려난 죄수",
+       "punch": "5명 아닌 3명",
+       "source": "Le Texier 2019 요약, https://stafforini.com/works/le-texier-2019-debunking-stanford-prison/"
+      },
+      {
+       "setup": "그중 최소 1명은",
+       "punch": "고통을 연기했다",
+       "source": "같은 자료 및 멜버른대 해설, 위 URL"
+      },
+      {
+       "setup": "실험 설계도",
+       "punch": "3개월 전 수업 과제를 본뜸",
+       "source": "Le Texier 2019, APA 보충자료 https://supp.apa.org/psycarticles/supplemental/amp0000401/amp0000401_supp.html"
+      },
+      {
+       "setup": "근거는 미공개 영상·녹취·",
+       "punch": "참가자 인터뷰",
+       "source": "멜버른대 해설(The Conversation 재게재), 위 URL"
+      }
+     ],
+     "final_twist": "'상황이 사람을 악마로 만든다'를 증명한 실험. 다시 보니 가장 강하게 작동한 상황은 감옥이 아니라 '연구자가 원하는 답'이었다. 회의실에서 상사 눈치 보며 결론부터 맞춰본 적 있다면, 당신도 그 실험의 참가자다.",
+     "twist_source": "Le Texier 2019(교도관 코칭, 요구 특성), doi 10.1037/amp0000401",
+     "counter": "Zimbardo는 Le Texier 비판을 반박함(Wikipedia 2차 출처, 원문 미확인). 상황의 힘 자체를 다룬 다른 연구들이 있어 '상황 영향 전부 거짓'은 과장.",
+     "who_cares": "심리학 교양 좋아하는 20~30대, 직장인(조직문화 공감). 교양 저장용",
+     "affiliate_fit": "약함. 관련 도서(Le Texier 번역서 등) 쿠팡 도서 링크 정도. 국내 번역 출간 여부 미확인"
+    }
+   ]
+  },
+  "verdicts": {
+   "verdicts": [
+    {
+     "title": "파워포즈 2분이면 자신감이 생긴다? 그 연구의 뒷이야기",
+     "status": "수정통과",
+     "problems": "[수치 확인] 원조 42명, Ranehill 2015 200명에서 호르몬·행동 효과 없음·자기보고 권력감만 유의, Carney 2016 입장문, Simmons & Simonsohn 2017 33건 p-curve는 모두 출처와 맞음. 이번 실행에서는 검색으로 따로 확인하지 않았고, 기존 지식과 제시된 원문 URL을 기준으로 판단함. [반전 문제] '자신감 느낌만은 진짜로 올랐다'는 단정이 지나침. Carney 2016 입장문은 자기보고 권력감 결과도 여러 문항 중 골라낸 것일 수 있다고 인정함(같은 PDF). 느낌 효과는 피험자가 실험 의도를 짐작해 맞춰 답한 결과(요구 특성)일 가능성도 남아 있음. '이 영상 저장한 당신은 이미 반쯤'은 억지 마무리라 반전이 약해짐. 4번 '효과가 진짜라고 안 믿는다'는 원문 'I do not believe that power pose effects are real'에 가까워 사용 가능함. 제휴는 붙이지 않는 것이 맞음.",
+     "twist_score": 6,
+     "hook_score": 7,
+     "fixed_cover": "면접 전 화장실 원더우먼 자세, 아직 하세요?",
+     "fixed_twist": "2분 자세가 남긴 건 '힘이 나는 것 같다'는 응답 하나였다. 그마저 제1저자는 '여러 질문 중 골라낸 결과일 수 있다'고 털어놨다. 그래도 면접 전 화장실에 간 당신이 실제로 한 일은 있다. 떨리는 나에게 2분을 내준 것. 그 2분을 자세 말고 첫 문장 연습에 써볼 차례. (출처: Carney 2016 입장문 https://faculty.haas.berkeley.edu/dana_carney/pdf_my%20position%20on%20power%20poses.pdf)"
+    },
+    {
+     "title": "의지력은 쓰면 닳는 배터리? 23개 실험실이 확인해본 결과",
+     "status": "수정통과",
+     "problems": "[수치 확인] 2010 메타분석 198건 d=0.62, 2016 RRR 23개 실험실 2,141명 d=0.04, 95% CI [-0.07, 0.15]는 맞음(PubMed 27474142). [오류] 5번 '있다/없다 결론 못 냄'은 Vohs 외 2021을 축소한 표현임. 이 연구는 36개 실험실, 3,531명을 대상으로 사전등록 확증 분석을 했고 결과는 d=0.06(비유의)이었음. 베이즈 분석으로는 '효과 없음' 쪽이 4배 더 그럴듯했음(Psychological Science 2021 32:1566-1581, PubMed https://pubmed.ncbi.nlm.nih.gov/34520296/). 출처도 논평이 아닌 원논문으로 바꿔야 함. [출처 약함] 4번 '출판 편향 의심'은 Hagger 초록만 근거로 들어 근거가 약함. Carter & McCullough 2014 등 원 메타분석을 찾아 붙이기 전까지는 '미확인'으로 둠. [반전] '끝까지 넘긴 당신, 배터리 남아 있다'는 뻔함. Vohs 2021 탐색 분석의 '피곤하다고 답한 사람에게서 효과가 조금 컸다'를 쓰면 독자 행동으로 돌아오는 반전이 됨. 단, 탐색 결과라고 표시해야 함. 표지의 '~탓이라고요?' 의문형은 무난하나 약함.",
+     "twist_score": 6,
+     "hook_score": 6,
+     "fixed_cover": "\"오늘은 의지력 다 써서 못 해\" 이 말, 근거 있을까?",
+     "fixed_twist": "5,600명 넘게 실험해도 '닳는 배터리'는 나오지 않았다. 딱 하나 걸린 건 '피곤하다'고 답한 사람에게서 효과가 조금 컸다는 탐색 결과. 오늘 운동 못 간 이유를 '의지력'이 아니라 '피곤'이라고 부르면, 해결책도 달라진다. 할 일은 의지 충전보다 잠. (출처: Vohs 외 2021 Psychological Science, https://pubmed.ncbi.nlm.nih.gov/34520296/ — 피로 조절효과는 탐색 분석이라 확정 아님)"
+    },
+    {
+     "title": "마시멜로 참으면 성공한다? 다시 해보니 달라진 것",
+     "status": "수정통과",
+     "problems": "[수치 확인] Watts 2018의 900명 이상(NICHD SECCYD), '상관이 원래의 절반', 배경 통제 시 추가 감소는 맞음. Michaelson & Munakata 2020의 '5개 중 3개 유의'도 확인됨(PMC7197218). [미확인] 1번 'SAT 분석 표본 35~89명'은 이번 검색에서 확인되지 않음. Watts 원문(PMC6050075)에서 직접 확인하기 전까지 게시 보류. 확인이 안 되면 '100명이 안 됐다' 같은 표현도 쓰지 말 것. [반전 문제] '그 안에 섞여 있던 건 집안 형편'은 과장임. Watts가 통제한 변수는 가정 배경, 초기 인지능력, 가정환경을 합친 것이라 '형편' 하나로 돌릴 수 없음. '기다리면 진짜 준다고 믿을 수 있는 집'이라는 발상은 Watts가 아니라 Kidd 외 2013(Cognition, 로체스터대)의 '환경 신뢰도' 실험에서 나옴. 출처를 따로 달고 Kidd 연구의 표본이 작다는 점도 반대 근거로 적어야 함. 저소득 가정을 탓하는 것처럼 읽히지 않게 톤을 조절해야 함. Doebel 외의 '부분적 재현'이라는 반론도 함께 적을 것.",
+     "twist_score": 8,
+     "hook_score": 6,
+     "fixed_cover": "마시멜로 15분 참은 아이, 정말 더 성공했을까",
+     "fixed_twist": "아이가 참는지 못 참는지보다 먼저 볼 것이 있었다. 어른이 약속을 지켰던 아이들은 더 오래 기다렸다는 실험이 있다(Kidd 외 2013, 소규모). 그러니 '참아야 성공해'라고 말하기 전에, 지난주 아이에게 '이따 해줄게' 하고 안 지킨 약속부터 세어보기. (출처: Watts 외 2018 https://journals.sagepub.com/doi/abs/10.1177/0956797618761661 / Kidd 외 2013 Cognition, 원문 URL 별도 확인 필요)"
+    },
+    {
+     "title": "정직해지는 서명 위치 연구, 그 데이터의 정체",
+     "status": "수정통과",
+     "problems": "[수치 확인] PNAS 2012(2012.8.27 출판), 보험사 현장 실험 N=13,488, Data Colada #98이 지적한 '1차 주행거리엔 반올림 값이 많고 2차엔 없음 = 난수 생성 정황', 2021.9.13 철회는 모두 확인됨(PMC8463784, datacolada.org/?p=6142). [오류·출처 부적합] 5번 '공저자들은 원자료를 갖고 있지 않았다'는 근거로 든 manycoauthors.org/gino/100이 이 건과 직접 관련 없음. 문장 자체도 모호해 특정인을 가리키는 것처럼 읽힐 위험이 있음. 대신 '2020년 원저자들이 직접 다시 실험하니 효과 없음'(Kristal 외 2020 PNAS 'Signing at the beginning versus at the end does not decrease dishonesty')으로 바꾸면 사실이 확실하고 반전도 더 강해짐. [주의] 위조 주체로 특정 개인 이름을 쓰지 말 것. '위조 정황으로 철회'까지만 서술. 반전(정직 연구가 정직하지 않았다 → 공유 전에 출처 눌러보기)은 사실에 근거하고 독자 행동으로 돌아와 강함. 9년(2012→2021)도 맞음.",
+     "twist_score": 9,
+     "hook_score": 7,
+     "fixed_cover": "서류 맨 위에 서명하면 거짓말이 줄어든다던 그 연구",
+     "fixed_twist": "정직하게 만드는 법을 증명했다던 연구. 정작 그 연구의 데이터가 정직하지 않았다. 우리는 9년 동안 확인 없이 믿고, 발표 자료에 넣고, 공유했다. 이 카드도 예외는 아니다. 공유 버튼보다 출처 링크를 먼저 눌러볼 사람? (출처: PNAS 철회 공지 2021.9.13 https://pmc.ncbi.nlm.nih.gov/articles/PMC8463784 / Data Colada #98 https://datacolada.org/?p=6142)"
+    },
+    {
+     "title": "선택지가 많으면 못 고른다? 잼 실험의 반전",
+     "status": "수정통과",
+     "problems": "[수치 확인] 60% vs 40%, 3% vs 30%는 Iyengar & Lepper 2000 원문과 맞음. 30%와 3%는 시식대에 멈춘 사람 중 구매한 비율임. 분모를 밝히고, Chronicle 대신 원문 PDF를 출처로 달 것. Scheibehenne 2010의 50개 실험, 5,036명, 평균 효과 거의 0도 맞음. [출처 약함] 5번 Psychology Today 블로그는 2차 자료임. Chernev·Böckenholt·Goodman 2015(J. Consumer Psychology 25(2):333-358, 99개 관측·7,202명)로 바꿀 것. 이 메타분석은 '선호 불확실성' 등 조절변수 4개를 반영하면 과부하 효과가 유의하다고 봄. 이 결과는 4번 '평균 0'에 대한 반대 근거로도 함께 적어야 함(Kellogg 요약 https://www.kellogg.northwestern.edu/faculty/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual). [불일치] 표지는 '3시간째', 반전은 '30분째'로 시간이 다름. 하나로 통일할 것. [반전] 실용적이고 제휴로 이어지기 좋지만 다소 뻔함. 마지막 장에 비교표·쿠팡 링크를 붙이면 대가성 표시 문구가 필수이고, 게시는 운영자 확인 후에만 진행함.",
+     "twist_score": 7,
+     "hook_score": 8,
+     "fixed_cover": "쿠팡 장바구니에 3시간째 담아만 두는 이유",
+     "fixed_twist": "3시간째 못 고르는 이유가 상품 개수만은 아닐 수 있다. 메타분석이 짚은 변수는 '내가 뭘 원하는지 아직 모르는 상태'. 다음 장바구니 앞에서는 비교부터 하지 말고 내 조건 하나를 먼저 적기. 예: '하루 1장, 장당 500원 이하'. (조건별 비교표는 프로필 링크에 · 제휴 링크 포함, 구매 시 수수료를 받을 수 있음) (출처: Chernev 외 2015 J. Consumer Psychology 25(2):333-358)"
+    },
+    {
+     "title": "평범한 사람도 악마가 된다? 스탠퍼드 감옥 실험의 녹취록",
+     "status": "수정통과",
+     "problems": "[수치 확인] '정신적 고통으로 풀려난 죄수는 5명이 아니라 3명이고, 그중 최소 1명은 연기했다'는 멜버른대(The Conversation) 해설에서 확인됨. 연기한 참가자 Douglas Korpi는 시험공부를 하려고 고통을 연기했다고 직접 말함(Live Science https://www.livescience.com/62832-stanford-prison-experiment-flawed.html). [수정 필요] 4번 '3개월 전 수업 과제'는 확인된 수치가 아님. 2차 자료(Camosun Journal of Psychology 2025)는 Zimbardo의 학부생 David Jaffe가 진행한 Toyon Hall 실험이 '약 4개월 전'이었다고 씀. Le Texier 원문에서 확인하기 전까지는 '몇 달 전 학생 과제'로 바꿀 것. [주의] Zimbardo의 반박과 '상황의 힘' 전반을 다룬 다른 연구를 반대 근거로 유지할 것. '사기'라는 단정도 피할 것. 반전(연구자가 원하는 답 → 회의실 눈치)은 Le Texier의 요구 특성 논지에 근거하고 독자 행동으로 돌아와 좋음. 표지 '기억나세요?'는 약함. 국내 번역서 출간 여부는 미확인.",
+     "twist_score": 8,
+     "hook_score": 6,
+     "fixed_cover": "교과서 속 스탠퍼드 감옥 실험, 미공개 녹취록이 말해준 것",
+     "fixed_twist": "'상황이 사람을 악마로 만든다'를 증명했다던 실험. 녹취록을 다시 보니 가장 세게 작동한 상황은 감옥이 아니었다. '연구자가 원하는 답'이었다. 회의실에서 팀장 표정부터 살피고 결론을 맞춰본 적 있다면, 당신도 그 실험에 참가한 적이 있는 셈이다. (출처: Le Texier 2019 American Psychologist 74(7):823-839, doi 10.1037/amp0000401)"
+    }
+   ]
+  }
+ },
+ {
+  "domain": "food",
+  "found": {
+   "topics": [
+    {
+     "title": "'국내산' 소고기, 태어난 곳은 외국일 수 있다",
+     "cover_hook": "메뉴판 '국내산', 어디서 태어났을까",
+     "items": [
+      {
+       "setup": "식당 메뉴판의 '국내산' 소고기",
+       "punch": "외국에서 태어난 소도 포함된다",
+       "source": "서울시 미디어허브 '쇠고기 국내산과 수입산만 구별하셨나요?'(날짜 미확인) https://mediahub.seoul.go.kr/archives/186845"
+      },
+      {
+       "setup": "살아 있는 채로 수입한 소",
+       "punch": "국내에서 6개월 키우면 국내산",
+       "source": "찾기쉬운 생활법령정보(법제처) 농수산물 원산지 표시(날짜 미확인) https://www.easylaw.go.kr/CSA/template/hwp/csm/302/4-4-1-30/parsed/content.view.html"
+      },
+      {
+       "setup": "돼지는 그 기준이 더 짧다",
+       "punch": "국내에서 2개월 키우면 국내산",
+       "source": "찾기쉬운 생활법령정보(법제처)(날짜 미확인) https://www.easylaw.go.kr/CSA/template/hwp/csm/302/4-4-1-30/parsed/content.view.html"
+      },
+      {
+       "setup": "닭 같은 다른 가축은",
+       "punch": "국내에서 1개월이면 충분하다",
+       "source": "찾기쉬운 생활법령정보(법제처)(날짜 미확인) https://www.easylaw.go.kr/CSA/template/hwp/csm/302/4-4-1-30/parsed/content.view.html"
+      },
+      {
+       "setup": "그래서 표시 방법이 정해져 있다",
+       "punch": "'국내산(돼지 ○○산)' 괄호 병기",
+       "source": "찾기쉬운 생활법령정보(법제처)(날짜 미확인) https://www.easylaw.go.kr/CSA/template/hwp/csm/302/4-4-1-30/parsed/content.view.html"
+      },
+      {
+       "setup": "국내산 소고기도 세 종류로 나뉜다",
+       "punch": "한우·육우·젖소, 같은 국내산 아님",
+       "source": "서울시 미디어허브(날짜 미확인) https://mediahub.seoul.go.kr/archives/186845"
+      }
+     ],
+     "final_twist": "법은 이미 괄호 안에 다 적어 두었습니다. 지금까지 '국내산' 세 글자만 읽고 괄호는 건너뛴 건 우리였습니다. 다음 회식 메뉴판에서 괄호부터 보세요.",
+     "twist_source": "찾기쉬운 생활법령정보(법제처) 원산지 표시(날짜 미확인) https://www.easylaw.go.kr/CSA/template/hwp/csm/302/4-4-1-30/parsed/content.view.html",
+     "counter": "제가 찾은 자료는 대부분 2006~2014년 문서여서, 지금도 이 기간 기준이 그대로인지는 농식품부 고시 원문으로 다시 확인해야 합니다. 괄호 병기는 표시 위반이 아니라 법에 정해진 정상 표시이므로, 식당이 속인다는 식으로 쓰면 안 됩니다.",
+     "who_cares": "회식·외식이 잦은 20~40대 직장인과 장보기를 맡은 사람. '메뉴판 읽는 법'이라 저장해 둘 이유가 있습니다.",
+     "affiliate_fit": "한우·국내산 정육 선물세트(원산지·등급 표시를 비교하는 콘텐츠로 연결). 이 주제만으로 붙일 상품은 약함"
+    },
+    {
+     "title": "투뿔(1++) 한우, 기준이 낮아진 적이 있다",
+     "cover_hook": "그 투뿔, 예전 투뿔과 같을까",
+     "items": [
+      {
+       "setup": "소고기 1++ 등급의 핵심 기준",
+       "punch": "근내지방, 즉 마블링 양",
+       "source": "농림축산식품부 '12월 1일부터 쇠고기 등급 기준 개편'(2019.11) https://www.mafra.go.kr/bbs/mafra/68/322105/artclView.do"
+      },
+      {
+       "setup": "2019년 12월 이전 1++ 기준",
+       "punch": "지방함량 17% 이상(8·9번)",
+       "source": "농림축산식품부 보도자료(2019.11) https://www.mafra.go.kr/bbs/mafra/68/322105/artclView.do"
+      },
+      {
+       "setup": "2019년 12월 이후 1++ 기준",
+       "punch": "15.6% 이상(7·8·9번)으로 완화",
+       "source": "농림축산식품부 보도자료(2019.11) https://www.mafra.go.kr/bbs/mafra/68/322105/artclView.do"
+      },
+      {
+       "setup": "정부가 예상한 1++ 출현율",
+       "punch": "12.2%에서 20.1%로 증가",
+       "source": "농림축산식품부 '수요자 중심의 쇠고기 등급제 개편'(2019) https://www.mafra.go.kr/bbs/mafra/69/322118/artclView.do"
+      },
+      {
+       "setup": "그래서 포장에 숫자가 붙는다",
+       "punch": "1++(7)인지 1++(9)인지 표기",
+       "source": "농림축산식품부 '소고기 1++등급 근내지방도 번호 구분 표기' https://www.mafra.go.kr/bbs/mafra/69/322199/artclView.do"
+      },
+      {
+       "setup": "당시 언론의 비판",
+       "punch": "마블링 줄어도 투뿔, 값만 오를라",
+       "source": "서울신문(2019.11.25) https://www.seoul.co.kr/news/2019/11/25/20191125500158"
+      }
+     ],
+     "final_twist": "등급표에 '맛'이라는 항목은 없습니다. 근내지방·육색·조직감·지방색을 보는 외관 판정입니다. 명절에 투뿔 샀다고 자랑했다면, 그 괄호 안 숫자는 확인했나요?",
+     "twist_source": "농림축산식품부 보도자료(2019.11) https://www.mafra.go.kr/bbs/mafra/68/322105/artclView.do",
+     "counter": "정부는 개편 이유로 건강을 중시하는 소비 흐름과 사육 기간 단축에 따른 생산비 절감을 들었습니다. 그러니 '기준이 낮아졌다'를 '품질이 떨어졌다'로 단정하면 안 됩니다. 2019년 이후 추가 개정이 있었는지는 확인하지 못했습니다.",
+     "who_cares": "명절 선물을 사는 30~40대, 고깃집을 고르는 사람. 연말·설 시즌에 저장·공유가 몰립니다.",
+     "affiliate_fit": "한우 선물세트(쿠팡 링크). 1++(7)/(9) 표기를 비교하는 정보형 광고로 자연스럽게 연결됨"
+    },
+    {
+     "title": "달걀 껍데기 숫자는 '품질'이 아니라 '닭의 집'",
+     "cover_hook": "비싼 1번 달걀, 뭐가 1등일까",
+     "items": [
+      {
+       "setup": "달걀 껍데기에 찍힌 10자리",
+       "punch": "산란일4+농장5+사육환경1",
+       "source": "농림축산식품부 '계란 껍데기 표시정보로 이력정보 확인하세요' https://www.mafra.go.kr/bbs/mafra/68/329424/artclView.do"
+      },
+      {
+       "setup": "맨 끝자리 숫자의 정체",
+       "punch": "1방사·2평사·3·4는 케이지",
+       "source": "농림축산식품부 https://www.mafra.go.kr/bbs/mafra/68/329424/artclView.do"
+      },
+      {
+       "setup": "4번 기존 케이지의 면적",
+       "punch": "닭 한 마리당 0.05㎡",
+       "source": "농림축산식품부 https://www.mafra.go.kr/bbs/mafra/68/329424/artclView.do"
+      },
+      {
+       "setup": "앞 네 자리는 유통기한일까",
+       "punch": "닭이 알을 낳은 날짜다",
+       "source": "농림축산식품부 '닭이 알을 낳은 날짜 확인하고 구입하세요' https://www.mafra.go.kr/bbs/mafra/68/319933/artclView.do"
+      },
+      {
+       "setup": "품질 등급(1+·1·2)은 따로 있다",
+       "punch": "등급 판정받은 계란은 8.3%뿐",
+       "source": "[팩트체크] 난각번호 따라 품질 다르다?(2025.11.24, 다음뉴스) https://v.daum.net/v/20251124063135897"
+      },
+      {
+       "setup": "동물복지 인증 산란계 농가 비중",
+       "punch": "27.6%까지 늘었다",
+       "source": "한국경제(2026.3.30) https://www.hankyung.com/amp/202603304320Y"
+      }
+     ],
+     "final_twist": "1번은 닭이 사는 환경이 1번이라는 뜻이지, 달걀이 1등이라는 뜻은 아닙니다. 우리가 1번 달걀에 더 낸 돈은 '더 좋은 달걀'을 산 게 아니라 '닭의 넓은 집'에 투표한 것입니다.",
+     "twist_source": "[팩트체크] 난각번호 따라 품질 다르다?(2025.11.24) https://v.daum.net/v/20251124063135897",
+     "counter": "사육환경이 맛이나 신선도와 관련이 있다는 주장도 있습니다. 하지만 영양이 같다 또는 다르다는 결론은 제가 1차 자료로 확인하지 못했으므로 단정하지 않습니다. 산란일자 표시제 시행일(2019년)도 공식 공지 원문으로 다시 확인해야 합니다.",
+     "who_cares": "장보는 20~40대, 동물복지에 관심 있는 사람. '마트에서 바로 써먹는 정보'라 저장률이 높은 유형입니다.",
+     "affiliate_fit": "동물복지·방사 유정란 정기배송(쿠팡). 효능 말고 난각번호·가격만 비교해야 함"
+    },
+    {
+     "title": "'제로슈거'의 제로는 진짜 0일까",
+     "cover_hook": "제로 음료, 정말 당이 0일까",
+     "items": [
+      {
+       "setup": "'제로슈거'를 붙일 수 있는 법적 기준",
+       "punch": "100㎖당 당류 0.5g 미만",
+       "source": "식품안전나라(식약처) 영양표시 FAQ https://foodsafetykorea.go.kr/upload/20180629/nutrition/content/3_2_FAQ.pdf"
+      },
+      {
+       "setup": "무설탕·sugar free도",
+       "punch": "모두 '무당'과 같은 기준이다",
+       "source": "식품안전나라(식약처) 영양표시 FAQ https://foodsafetykorea.go.kr/upload/20180629/nutrition/content/3_2_FAQ.pdf"
+      },
+      {
+       "setup": "단맛은 어디서 오는가",
+       "punch": "당 대신 감미료를 쓴 경우가 많다",
+       "source": "뉴시스 '제로슈거에 속았다 더이상 없도록'(2024.7.26) https://www.newsis.com/view/NISX20240726_0002827088"
+      },
+      {
+       "setup": "2026년 1월 1일부터 바뀐 점",
+       "punch": "'제로' 옆에 감미료·열량 표시",
+       "source": "식품의약품안전처 https://www.mfds.go.kr/brd/m_61/view.do?seq=54457"
+      },
+      {
+       "setup": "열량을 함께 써야 하는 경우",
+       "punch": "저열량 기준을 못 맞출 때",
+       "source": "연수구 '2026년 영양표시 제도 주요 변경사항' https://www.yeonsu.go.kr/UpFiles/board_1/2026년_영양표시_제도_주요_변경사항_알림.pdf"
+      }
+     ],
+     "final_twist": "법이 바뀐 이유는 기업이 숨겨서라기보다, 소비자가 '제로'를 '칼로리 0'으로 읽어 왔기 때문입니다. 법은 처음부터 '당'만 말했습니다. 오늘 마신 제로 음료의 열량 칸, 본 적 있나요?",
+     "twist_source": "뉴시스(2024.7.26) https://www.newsis.com/view/NISX20240726_0002827088",
+     "counter": "0.5g 미만이면 실제로 당 섭취는 아주 적어서, 이 기준을 '속임수'로 몰면 과장입니다. 감미료가 건강에 좋다거나 나쁘다는 것은 이 콘텐츠에서 판단하지 않습니다. 용량별로 환산한 값(예: 350㎖ 1.75g)은 2차 자료의 계산이라 쓰지 않았습니다.",
+     "who_cares": "다이어트·홈트 하는 20~30대, 편의점을 자주 쓰는 직장인. 공유하면서 '너도 속았지' 태그가 붙는 유형입니다.",
+     "affiliate_fit": "제로 음료 박스 구매(쿠팡). 열량·감미료 종류·100㎖당 가격 비교표로 연결하고 효능 표현은 금지"
+    },
+    {
+     "title": "요리에 넣은 술, 끓이면 다 날아갈까",
+     "cover_hook": "술 넣은 요리, 애들 먹여도 될까",
+     "items": [
+      {
+       "setup": "'끓이면 알코올은 다 날아간다'",
+       "punch": "미국 농무부(USDA) 표는 다르게 말한다",
+       "source": "USDA Table of Nutrient Retention Factors, Release 6(2007), data.gov https://catalog.data.gov/dataset/usda-table-of-nutrient-retention-factors-release-6-2007"
+      },
+      {
+       "setup": "불을 붙이는 플람베",
+       "punch": "약 75%가 그대로 남는다",
+       "source": "Idaho State University News(2019 가을, USDA 데이터 인용) https://isu.edu/news/2019-fall/no-worries-the-alcohol-burns-off-during-cookingbut-does-it-really.html"
+      },
+      {
+       "setup": "15분 동안 굽거나 끓이면",
+       "punch": "약 40%가 남아 있다",
+       "source": "Idaho State University News(2019) https://isu.edu/news/2019-fall/no-worries-the-alcohol-burns-off-during-cookingbut-does-it-really.html"
+      },
+      {
+       "setup": "1시간 동안 끓이면",
+       "punch": "여전히 약 25%가 남는다",
+       "source": "Idaho State University News(2019) https://isu.edu/news/2019-fall/no-worries-the-alcohol-burns-off-during-cookingbut-does-it-really.html"
+      },
+      {
+       "setup": "2시간 반을 끓여도",
+       "punch": "약 5%는 남는다",
+       "source": "Idaho State University News(2019) https://isu.edu/news/2019-fall/no-worries-the-alcohol-burns-off-during-cookingbut-does-it-really.html"
+      },
+      {
+       "setup": "이 수치의 원래 출처",
+       "punch": "1992년 미국영양사협회지 연구",
+       "source": "Augustin et al., J Am Diet Assoc(1992), PubMed https://pubmed.ncbi.nlm.nih.gov/1556354/"
+      }
+     ],
+     "final_twist": "불꽃이 클수록 술이 다 탄다고 느끼지만, 화려한 플람베가 가장 많이 남깁니다. 연말에 뱅쇼나 술찜을 아이와 나눠 먹을 계획이라면, 오래 끓였다는 사실만으로 안심할 수는 없습니다.",
+     "twist_source": "Idaho State University News(2019 가을) https://isu.edu/news/2019-fall/no-worries-the-alcohol-burns-off-during-cookingbut-does-it-really.html",
+     "counter": "남는 양은 냄비 크기나 다른 재료 같은 조건에 따라 크게 달라지고, 요리에 넣는 술 자체가 적으면 실제로 섭취하는 양도 적습니다. 저는 USDA 표 원문을 직접 열어 보지 못했고 2차 요약 자료를 통해 수치를 확인했습니다. 한국 요리(맛술, 소주 넣은 수육)에 대한 국내 실측 자료는 미확인입니다.",
+     "who_cares": "아이를 키우는 30~40대 부모, 홈파티를 준비하는 20~30대. 연말 시즌과 잘 맞아 공유가 많이 될 주제입니다.",
+     "affiliate_fit": "무알코올 와인·무알코올 맛술(쿠팡). '알코올 함량 표시' 비교로 연결하고 건강 효과는 단정하지 않음"
+    },
+    {
+     "title": "'짜장면'은 2011년까지 틀린 말이었다",
+     "cover_hook": "방송에서 '자장면'이라 한 이유",
+     "items": [
+      {
+       "setup": "2011년 8월 이전 표준어",
+       "punch": "'자장면'만 맞는 말이었다",
+       "source": "국립국어원 「새국어생활」 2011년 4호 https://www.korean.go.kr/nkview/nklife/2011_4/2011_0409.pdf"
+      },
+      {
+       "setup": "2011년 8월 31일 국립국어원",
+       "punch": "'짜장면'을 복수 표준어로 인정",
+       "source": "국립국어원 「새국어생활」 2011년 4호 https://www.korean.go.kr/nkview/nklife/2011_4/2011_0409.pdf"
+      },
+      {
+       "setup": "그날 함께 인정된 말",
+       "punch": "모두 39개 항목",
+       "source": "동해신문 '짜장면 등 39항목 표준어로 인정'(날짜 미확인) https://dhnews.co.kr/news/view/179511089496852"
+      },
+      {
+       "setup": "'먹을거리'만 표준어였던 시절",
+       "punch": "'먹거리'도 이때 인정됐다",
+       "source": "국립국어원 「새국어생활」 2011년 4호 https://www.korean.go.kr/nkview/nklife/2011_4/2011_0405.pdf"
+      },
+      {
+       "setup": "'맨날'도 그 전엔",
+       "punch": "표준어가 아니었다",
+       "source": "경남신문(날짜 미확인) https://knnews.co.kr/news/articleView.php?idxno=997771"
+      },
+      {
+       "setup": "1988년 표준어 규정 이후",
+       "punch": "사람들이 쓰는 말을 반영한 첫 추가",
+       "source": "국립국어원 「새국어생활」 2011년 4호 https://www.korean.go.kr/nkview/nklife/2011_4/2011_0409.pdf"
+      }
+     ],
+     "final_twist": "규칙이 말을 바꾼 게 아니라, 수십 년 동안 '짜장면'이라고 부른 우리가 규칙을 바꿨습니다. 오늘 '맨날 먹거리 고민'이라고 쓴 당신도, 2011년 전에는 맞춤법을 틀린 사람이었습니다.",
+     "twist_source": "국립국어원 「새국어생활」 2011년 4호 https://www.korean.go.kr/nkview/nklife/2011_4/2011_0409.pdf",
+     "counter": "'자장면'이 틀린 말이 된 것은 아니고 지금도 표준어입니다(복수 표준어). 39개 전체 목록은 국립국어원 보도자료 원문을 확인하지 못했으므로, 여기 쓴 단어 외에는 예로 들지 않습니다.",
+     "who_cares": "20~30대 맞춤법·잡학 콘텐츠 소비층. '너 이거 알았어?' 식으로 친구를 태그하기 좋은 주제입니다.",
+     "affiliate_fit": "짜장라면·간편 짜장 밀키트 비교(쿠팡). 충주맨식 '자장면 vs 짜장면' 패러디로 시작해 제품 비교로 넘어가기에 가장 적합함"
+    }
+   ]
+  },
+  "verdicts": {
+   "verdicts": [
+    {
+     "title": "'국내산' 소고기, 태어난 곳은 외국일 수 있다",
+     "status": "탈락",
+     "problems": "1) 돼지 2개월, 닭 1개월 기준은 다시 확인하지 못했다. 웹 검색에 해당 수치가 나오지 않았고, 법제처 easylaw 페이지는 이 세션 네트워크에서 열리지 않았다. 소 6개월 기준만 easylaw 검색 결과 요약과 서울신문(2001.1.29, https://www.seoul.co.kr/news/2001/01/29/20010129009001)으로 확인했다. 2) 근거 자료가 대부분 2006~2014년 문서다. 현행 「농수산물의 원산지표시 요령」 원문은 미확인이다. 3) 표지와 2번 장이 '외국에서 태어난 소'를 핵심 놀라움으로 쓰지만, 지금 실제로 살아 있는 소를 수입하는 물량이 있는지는 확인하지 못했다(생우 수입 현황 미확인). 실제로는 거의 없는 경우를 흔한 일처럼 보이게 할 위험이 크다. 4) '국내산(돼지 ○○산)'이라는 괄호 표기 문구도 원문 확인이 안 됐다. 5) 반전인 '괄호를 건너뛴 건 우리'는 구조는 좋지만, 그 괄호에 실제로 출생국이 적힌 메뉴판을 독자가 볼 가능성이 낮아 손에 잡히지 않는다. 대안: 한우·육우·젖소 구분 쪽으로 바꿔 법제처 고시 원문을 확인한 뒤 다시 제출할 것.",
+     "twist_score": 4,
+     "hook_score": 6,
+     "fixed_cover": "",
+     "fixed_twist": ""
+    },
+    {
+     "title": "투뿔(1++) 한우, 기준이 낮아진 적이 있다",
+     "status": "수정통과",
+     "problems": "수치는 모두 확인됐다. 17%→15.6%, 8·9번→7·8·9번, 2019.12.1 시행(농림축산식품부, 2019.11, https://www.mafra.go.kr/bbs/mafra/68/322105/artclView.do). 출현율 12.2%→20.1%도 확인했는데, 정부가 미리 내놓은 '예상치'이지 실측치가 아니다(농식품부 '수요자 중심의 쇠고기 등급제 개편', https://www.mafra.go.kr/bbs/mafra/69/322118/artclView.do). 카드에 '예상'이라는 말을 반드시 넣어야 한다. 시행 이후 실제 출현율은 미확인(축산물품질평가원 통계연보로 확인 필요). 개편 때 '최저등급제'도 함께 들어왔다. 즉 다른 항목 중 가장 낮은 등급을 적용하는 방식이라 '완화만 했다'고 쓰면 한쪽만 보여 주는 것이다. 이 내용을 반대 근거에 넣어야 한다. 반전 '등급표에 맛 항목은 없다'는 육질등급 자체가 맛을 대신 재는 지표라는 반론에 약하고 조금 뻔하다. 7번은 개편 전 기준으로 1+였다는 사실을 쓰면 더 날카롭고 사실에 근거한 반전이 된다. 이는 개편 전 1++ 기준이 8·9번이었다는 1차 자료에서 바로 나온다.",
+     "twist_score": 7,
+     "hook_score": 7,
+     "fixed_cover": "명절에 받은 투뿔, 5년 전엔 원뿔?",
+     "fixed_twist": "포장지에 1++(7)이 찍혀 있다면, 2019년 11월까지의 기준으로는 1+였던 고기입니다. 등급은 그대로 읽히지만 기준선이 내려왔습니다. 올해 선물세트를 고를 땐 '1++'보다 괄호 안 숫자를 먼저 보세요. (근거: 농식품부 2019.11 보도자료, 개편 전 1++ = 근내지방도 8·9번)"
+    },
+    {
+     "title": "달걀 껍데기 숫자는 '품질'이 아니라 '닭의 집'",
+     "status": "수정통과",
+     "problems": "확인된 사실: 10자리 구성, 끝자리 1~4 사육환경, 등급판정 8.3%(축산물품질평가원 '2025 축산물등급판정 통계연보', 다음/연합 팩트체크 2025.11.24, https://v.daum.net/v/20251124063135897), 동물복지 인증 산란계 농가 27.6%(한국경제 2026.3.30, https://www.hankyung.com/amp/202603304320Y). 다만 27.6%가 몇 년도 수치인지는 기사에 분명히 나와 있지 않다. 문제: 1) '4번 기존 케이지 0.05㎡'는 계속 바뀌는 중인 사실이다. 2025년 9월부터 새로 들이는 닭은 0.075㎡가 적용되고, 기존 농가 전면 적용은 2027년 9월로 유예됐다(농식품부, https://www.mafra.go.kr/bbs/home/792/578787/artclView.do ; 뉴시스 2026.5.14, https://www.newsis.com/view/NISX20260514_0003628671). '0.05㎡, 2027년 9월부터 0.075㎡로 상향 예정'처럼 맥락을 붙여야 한다. 2) '난각번호 1번≠1등'은 2024~2026년에 언론이 이미 여러 번 다룬 주제라 신선도가 낮다(뉴시스 2024.11.6, 다음 맛잘알X파일 2026.7.26, 아시아경제 2026.7.21 등). 3) '닭의 집에 투표했다'는 반전은 좋지만 가치판단이 섞여 있다. 영양 차이가 없다는 주장은 양계협회 관계자 발언이라 1차 연구가 아니다. 영양에 대한 말은 계속 쓰지 않는 게 맞다.",
+     "twist_score": 7,
+     "hook_score": 5,
+     "fixed_cover": "냉장고 달걀 끝자리, 지금 확인해보세요",
+     "fixed_twist": "1번 달걀에 더 낸 돈은 '1등 달걀' 값이 아니라 '닭의 넓은 집' 값입니다. 진짜 품질 등급(1+·1·2)은 따로 있는데, 작년에 그 등급을 받은 달걀은 8.3%뿐이었습니다. 우리는 집 주소를 보고 성적표를 봤다고 믿어 온 셈입니다."
+    },
+    {
+     "title": "'제로슈거'의 제로는 진짜 0일까",
+     "status": "수정통과",
+     "problems": "확인됨: 2026.1.1부터 감미료를 쓴 제품에 제로슈거·무당 같은 강조 표시를 하면 감미료 함유와 열량을 그 옆에 함께 적어야 한다. 근거는 총리령 제2004호(2024.12.30)에 따른 시행규칙·표시기준 개정이다(식약처 https://www.mfds.go.kr/brd/m_61/view.do?seq=54457 ; 뉴시스 2024.7.26). '100㎖당 0.5g 미만'은 식약처 FAQ PDF가 출처이지만, 이번 검색에서는 2차 자료로만 다시 확인했다. 원문 대조를 권한다. '저열량 기준을 못 맞출 때 열량 병기'라는 세부 조건은 연수구 안내문 하나에만 기대고 있어 원문 대조가 필요하다. 2026년 1월부터 이미 시행 중이라 '바뀐 점'이라는 뉴스 가치는 줄었다. 표지 '정말 당이 0일까'는 흔한 질문형이라 약하다. 반전은 '소비자가 칼로리 0으로 오독했다'는 쪽이 독자 자신에게 돌아와서 좋다. 다만 '기업이 숨겼다기보다'는 평가성 문장이라 빼는 게 안전하다. 2028.1.1부터 시행되는 '혈당 상승 억제' 표시 금지(SBS Biz, https://biz.sbs.co.kr/amp/article/20000342160)는 효능 표현과 엮이므로 쓰지 말 것.",
+     "twist_score": 6,
+     "hook_score": 5,
+     "fixed_cover": "제로 콜라 캔에 올해 생긴 작은 글씨",
+     "fixed_twist": "법은 처음부터 '당'만 0이라고 했지, '칼로리'가 0이라고 한 적은 없습니다. 올해부터 그 옆에 열량을 같이 쓰게 된 건, 우리가 그동안 '제로' 두 글자만 읽어 왔기 때문입니다. 지금 손에 든 캔의 열량 칸, 확인해 보세요."
+    },
+    {
+     "title": "요리에 넣은 술, 끓이면 다 날아갈까",
+     "status": "수정통과",
+     "problems": "수치(플람베 75%, 15분 40%, 1시간 25%, 2.5시간 5%)와 Augustin et al. 1992 출처는 2차 자료로 확인했다(ISU 2019, Colorado State 2010 칼럼 https://newsmediarelations.colostate.edu/2010/12/15/perryman-nutrition-column-be-savvy-when-cooking-with-alcohol/ , Wikipedia가 USDA Retention Factors R6 2007 인용). USDA 표 원문은 직접 열지 못했다. 반전에 사실 오류가 있다: '화려한 플람베가 가장 많이 남깁니다'는 틀렸다. 같은 표에서 '끓는 액체에 넣고 바로 불을 끈 경우'가 85%로 플람베(75%)보다 높고, '가열 없이 하룻밤 보관'도 70%다. 반전은 '불꽃이 크다고 더 날아가는 건 아니다' 수준으로 고쳐야 한다. 표지 '애들 먹여도 될까'는 안전 여부를 판정해 주겠다는 뜻으로 읽혀 효능·안전 단정 금지 원칙과 부딪힌다. 이 콘텐츠는 그 답을 줄 수 없다(섭취 안전 기준 미확인). 한국 요리 실측 자료도 미확인이다.",
+     "twist_score": 7,
+     "hook_score": 7,
+     "fixed_cover": "불 붙인 술, 다 타버린 걸까",
+     "fixed_twist": "불꽃이 클수록 술이 다 탄다고 느끼지만, 불을 붙여도 약 75%가 남습니다. 끓는 국물에 붓고 바로 불을 끄면 85%가 남습니다. '날아갔겠지'는 눈으로 본 불꽃에서 나온 믿음이지 측정값이 아니었습니다. 오늘 저녁 맛술 넣은 그 요리, 몇 분 끓였나요?"
+    },
+    {
+     "title": "'짜장면'은 2011년까지 틀린 말이었다",
+     "status": "통과",
+     "problems": "확인됨: 2011.8.31 국립국어원이 짜장면·먹거리·맨날 등 39개 항목을 표준어로 인정했다. 1988년 표준어 규정 이후 실제 언어 사용을 반영해 표준어를 추가한 첫 사례다(국립국어원 「새국어생활」 2011년 4호 https://www.korean.go.kr/nkview/nklife/2011_4/2011_0409.pdf ; 문체부 보도자료 https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pSeq=11628). 확정 회의는 8.22 국어심의회, 발표는 8.31이라 날짜를 구분해 쓰면 정확하다. 약점: 2011년에 크게 화제가 된 잡학이라 30대 이상에게는 뻔할 수 있다. 음식 분야라기보다 언어 주제이고, 제휴 상품과의 연결도 패러디용으로만 이어진다. '맨날'이 표준어가 아니었다는 장은 경남신문만 출처로 달려 있으니 국립국어원 자료로 바꾸는 편이 낫다. 반전 '우리가 규칙을 바꿨다'는 독자 행동으로 돌아오는 구조라 운영자 취향에 잘 맞는다.",
+     "twist_score": 7,
+     "hook_score": 7,
+     "fixed_cover": "",
+     "fixed_twist": ""
+    }
+   ]
+  }
+ },
+ {
+  "domain": "city",
+  "found": {
+   "topics": [
+    {
+     "title": "고속도로 분홍·초록 유도선은 '불법 낙서'에서 시작됐다",
+     "cover_hook": "그 분홍선, 원래 불법이었다",
+     "items": [
+      {
+       "setup": "분기점 바닥의 분홍·초록 선",
+       "punch": "공무원 1명의 아이디어였다",
+       "source": "아주경제, 2020-06-25, https://www.ajunews.com/view/20200625163537811"
+      },
+      {
+       "setup": "시작은 2011년 안산분기점",
+       "punch": "그 직전 사망사고가 있었다",
+       "source": "아주경제, 2020-06-25, https://www.ajunews.com/view/20200625163537811"
+      },
+      {
+       "setup": "요구 조건은 단 하나",
+       "punch": "'초등학생도 알아볼 것'",
+       "source": "아주경제, 2020-06-25, https://www.ajunews.com/view/20200625163537811"
+      },
+      {
+       "setup": "한 해 사고 25건이던 곳",
+       "punch": "이듬해 3건으로 줄었다는 보도",
+       "source": "다음뉴스(아시아경제 '아·시·발'), 2024-05-14, https://v.daum.net/v/20240514070146141"
+      },
+      {
+       "setup": "그런데 법에는 없던 선",
+       "punch": "정식 법제화는 한참 뒤였다(2017 확대·2021 법 개정 보도, 연도 매체별 상이)",
+       "source": "모빌리티TV/위키트리 등 보도 종합, https://car.withnews.kr/info/highway-color-guides / https://www.wikitree.co.kr/articles/1076900"
+      },
+      {
+       "setup": "13년 뒤 개발자는",
+       "punch": "국민훈장 모란장을 받았다",
+       "source": "국민일보(쿠키뉴스), 2024-05-08, https://www.kukinews.com/article/view/kuk202405080013"
+      }
+     ],
+     "final_twist": "규정대로였다면 이 선은 없었다. 당신을 살린 건 '규칙'이 아니라 규칙을 어긴 한 사람이었다. 그리고 분홍과 초록, 둘 중 어느 쪽이 어디로 가는지 지금 바로 답할 수 있나?",
+     "twist_source": "위키트리, '녹색 분홍색 유도선 차이점', https://www.wikitree.co.kr/articles/1076900 (도입 장소·날짜·설치 개수는 매체별로 다름: 676곳 vs 900여 개 → 도로공사 공식 수치 미확인)",
+     "counter": "사고 감소(25→3건)는 단일 분기점 전후 비교라 다른 요인(단속·교통량 변화) 통제 없음. 도입 날짜(2011년 5월/6월)·법제화 연도(2017/2021)가 기사마다 달라 카드에는 '보도에 따르면'으로 표기해야 함.",
+     "who_cares": "운전 초보, 명절 귀성 앞둔 20~40대 운전자. '우리 아빠도 몰랐던' 류로 가족 단톡 공유",
+     "affiliate_fit": "블랙박스·HUD·차량용 거치대(운전 안전 소재로 자연스러움). 효능 단정 없이 '분기점에서 화면 보기 쉬운 위치' 정도만"
+    },
+    {
+     "title": "우리 집 베란다엔 '발로 차라고 만든 벽'이 있다",
+     "cover_hook": "베란다 그 벽, 차도 됩니다",
+     "items": [
+      {
+       "setup": "베란다 옆집 쪽 얇은 벽",
+       "punch": "정식 이름은 '경량칸막이'",
+       "source": "뉴시스, 2023-12-27, https://www.newsis.com/view/NISX20231227_0002572780"
+      },
+      {
+       "setup": "재질은 약 1cm 석고보드",
+       "punch": "손·발로 부수라고 만든 것",
+       "source": "뉴시스, 2023-12-27, https://www.newsis.com/view/NISX20231227_0002572780"
+      },
+      {
+       "setup": "불나면 현관이 막혔을 때",
+       "punch": "옆집으로 넘어가는 비상구",
+       "source": "경기일보, 2023-09-14, https://kyeonggi.com/article/20230914580152"
+      },
+      {
+       "setup": "1992년 규정에서 시작",
+       "punch": "92년 이전 아파트엔 없을 수 있다",
+       "source": "한국화재소방학회 논문(KoreaScience), https://koreascience.kr/article/JAKO201825677811046.pdf"
+      },
+      {
+       "setup": "주로 1992~2005년 건축분",
+       "punch": "그 뒤엔 '대피공간' 등으로 바뀜",
+       "source": "뉴시스, 2023-12-27, https://www.newsis.com/view/NISX20231227_0002572780"
+      },
+      {
+       "setup": "2005년 발코니 확장 합법화 후",
+       "punch": "칸막이 공간 확보가 어려워졌다",
+       "source": "KoreaScience 논문, https://koreascience.kr/article/JAKO201522359515988.pdf"
+      }
+     ],
+     "final_twist": "그 벽 앞에 지금 뭐가 있나? 붙박이장, 김치냉장고, 택배 상자. 우리 집 비상구는 내가 직접 막아두고 있었다. 오늘 밤 베란다에 한 번 나가보자.",
+     "twist_source": "뉴시스, 2023-12-27 '경량칸막이 앞에 물건 쌓지 말아야', https://www.newsis.com/view/NISX20231227_0002572780",
+     "counter": "근거 법령 명칭이 자료마다 '건축법 시행령' vs '주택건설기준 등에 관한 규정'으로 다름 → 카드에서 법령명 생략 또는 '1992년 규정'으로만 표기. 모든 아파트에 있는 게 아니고(준공연도·확장 여부), 하향식 피난구·대피공간 등 대체 설비도 있음. '무조건 차라'는 문구는 위험할 수 있어 '우리 집 설비부터 확인' 톤 필요.",
+     "who_cares": "아파트 거주 30~40대, 아이 있는 집. 관리사무소·입주민 단톡에 공유될 가능성 높음 (저장률 높은 '생존 정보')",
+     "affiliate_fit": "가정용 소화기·연기감지기·완강기 등 소방용품, 수납 정리함(칸막이 앞 비우기 연결). 효능 단정 금지 준수"
+    },
+    {
+     "title": "집집마다 콘센트를 바꾸는 데 32년 걸렸다",
+     "cover_hook": "할머니 집 '돼지코'의 정체",
+     "items": [
+      {
+       "setup": "옛날 집 변압기 '돼지코'",
+       "punch": "110V 시절의 흔적이다",
+       "source": "서울신문, 1990-06-25, https://www.seoul.co.kr/news/1990/06/25/19900625013001"
+      },
+      {
+       "setup": "220V 승압 시작은 1973년 10월",
+       "punch": "끝난 건 2005년이었다",
+       "source": "경향신문, 2005-11-03, https://www.khan.co.kr/article/200511031803461"
+      },
+      {
+       "setup": "걸린 시간 32년",
+       "punch": "투입 인원 연 757만 명",
+       "source": "에너지경제신문, https://m.ekn.kr/view.php?key=29819 / 경향신문 2005-11-03"
+      },
+      {
+       "setup": "총 투자비 명목 1조4천억 원",
+       "punch": "현재가치 약 3조4천억 원(보도)",
+       "source": "경향신문, 2005-11-03, https://www.khan.co.kr/article/200511031803461"
+      },
+      {
+       "setup": "왜 굳이 전압을 올렸나",
+       "punch": "같은 전선으로 더 많이 보내려고",
+       "source": "서울신문, 1990-06-25 '고전압의 필요성·실태' https://m.seoul.co.kr/news/1990/06/25/19900625013001"
+      }
+     ],
+     "final_twist": "한국은 '빨리빨리'의 나라라지만, 지금 당신이 아무 생각 없이 꽂는 충전기 하나 뒤에는 한 세대가 걸린 공사가 있었다. 그런데 해외여행 갈 때 챙기는 그 '멀티어댑터'—사실 우리가 바꾼 쪽이 소수일까 다수일까? (국가별 전압 비중은 미확인, 확인 후 사용)",
+     "twist_source": "경향신문 2005-11-03 / 학술자료는 완료 시점을 2005년 9월로 기재(KoreaScience, https://koreascience.or.kr/article/JAKO200571936010465.pdf)",
+     "counter": "완료 시점이 9월(학술)과 11월(기념식)로 다름. 승압 이유의 정량 수치(손실 감소율 등)는 이번 조사에서 미확인 → 카드에 숫자 넣지 말 것. 마지막 장의 해외 전압 비교는 별도 출처 확보 전 사용 금지.",
+     "who_cares": "해외여행 준비하는 20~30대, 레트로·옛날 물건 좋아하는 계정 팔로워",
+     "affiliate_fit": "멀티어댑터·여행용 변압기·멀티탭(쿠팡 링크 자연스러움). 성능 단정 없이 '지원 전압·규격' 비교만"
+    },
+    {
+     "title": "터널 입구가 유독 밝은 건 '당신 눈' 때문이다",
+     "cover_hook": "터널 들어갈 때 1초 깜깜했죠",
+     "items": [
+      {
+       "setup": "낮에 터널 들어가는 순간",
+       "punch": "눈은 아직 바깥 햇빛 모드",
+       "source": "KoreaScience 논문(터널 입구 블랙홀 현상 완화), https://koreascience.kr/article/JAKO201625058595814.pdf"
+      },
+      {
+       "setup": "이 순간 앞이 안 보이는 걸",
+       "punch": "'블랙홀 현상'이라 부른다",
+       "source": "KoreaScience 논문, https://koreascience.kr/article/JAKO201625058595814.pub?lang=ko"
+      },
+      {
+       "setup": "그래서 국내 터널 조명 규격은",
+       "punch": "입구를 가장 밝게 하도록 제안",
+       "source": "KoreaScience 논문, https://koreascience.kr/article/JAKO201625058595814.pdf"
+      },
+      {
+       "setup": "안으로 갈수록 조명은",
+       "punch": "점점 어두워지게 설계된다",
+       "source": "KoreaScience 논문(국제 규격 언급), https://koreascience.kr/article/JAKO201625058595814.pdf"
+      },
+      {
+       "setup": "출구에선 반대 현상",
+       "punch": "밝은 바깥에 눈이 부신다",
+       "source": "Int J Environ Res Public Health(PMC), 2019, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6616884/"
+      },
+      {
+       "setup": "입구 조명은 돈이 많이 든다",
+       "punch": "그래서 차광시설 연구도 진행 중",
+       "source": "KoreaScience 논문 / PMC6616884"
+      }
+     ],
+     "final_twist": "터널은 운전자 눈에 맞춰 밤낮으로 밝기를 바꾼다. 그런데 정작 우리는? 터널 입구에서 선글라스를 그대로 쓰고 들어간다. 도로는 내 눈을 배려하는데, 내가 내 눈을 방해하고 있었다.",
+     "twist_source": "KoreaScience, '터널 입구에서의 블랙홀 현상 완화…', https://koreascience.kr/article/JAKO201625058595814.pub?lang=ko (선글라스 착용 위험 자체에 대한 공식 통계는 미확인 → 행동 제안으로만 표현)",
+     "counter": "구체 조도 수치(lx)와 현행 국내 규격 조항은 원문 미확인 → 숫자 사용 금지. 최근 LED·자동 조광으로 체감 차이가 줄었을 수 있음. 선글라스 위험은 상식적 추론이지 출처 있는 통계 아님.",
+     "who_cares": "장거리 운전자, 강원·경북 터널 많은 지역 여행자. '몰랐는데 진짜네' 반응형 공유",
+     "affiliate_fit": "클립형/플립형 운전용 선글라스, 차량용 선바이저. '시야가 좋아진다' 같은 효능 단정 금지, 형태·가격 비교만"
+    },
+    {
+     "title": "우편번호가 5자리로 줄어든 진짜 이유",
+     "cover_hook": "우편번호, 외운 적 있나요",
+     "items": [
+      {
+       "setup": "2015년 8월 1일부터",
+       "punch": "6자리가 5자리로 바뀌었다",
+       "source": "서울특별시 행정 누리집, https://news.seoul.go.kr/gov/archives/81046"
+      },
+      {
+       "setup": "옛 6자리 번호의 기준은",
+       "punch": "'집배원'별 구역이었다",
+       "source": "서울특별시 행정 누리집, https://news.seoul.go.kr/gov/archives/81046"
+      },
+      {
+       "setup": "새 번호의 경계선은",
+       "punch": "도로·하천·철도처럼 안 변하는 것",
+       "source": "주간경향 '우정이야기', 2015-01-12, https://weekly.khan.co.kr/article/201501121604341"
+      },
+      {
+       "setup": "앞 3자리는 시·군·구",
+       "punch": "뒤 2자리는 그냥 일련번호",
+       "source": "주간경향, 2015-01-12, https://weekly.khan.co.kr/article/201501121604341"
+      },
+      {
+       "setup": "전국 새 우편번호는",
+       "punch": "총 3만4349개",
+       "source": "서울신문, 2014-11-30, https://m.go.seoul.co.kr/news/2014/11/30/20141130800050"
+      },
+      {
+       "setup": "시행 1년 뒤 우편물 100통 중",
+       "punch": "96통이 새 번호를 썼다",
+       "source": "주간경향, 2016-08-16, https://weekly.khan.co.kr/article/201608161714581"
+      }
+     ],
+     "final_twist": "우편번호는 이제 '사람'이 아니라 '땅'을 기준으로 한다. 집배원이 바뀌어도, 내가 이사 가도 번호는 그 자리에 남는다. 그리고 솔직히—쇼핑앱 주소 검색이 대신 채워줘서 우리는 그게 바뀐 줄도 몰랐다.",
+     "twist_source": "서울특별시 행정 누리집(국가기초구역 기준 안내), https://news.seoul.go.kr/gov/archives/81046",
+     "counter": "자료가 2014~2016년 보도 위주라 현재 번호 개수 등은 변동 가능(최신 수치 미확인). '5자리로 줄여서 편해졌다'는 체감 효과는 출처 없음. 소재 자체가 다소 밋밋해 마지막 반전 힘이 6개 중 가장 약함.",
+     "who_cares": "자취·이사 준비 20~30대, 택배 많이 받는 쇼핑족",
+     "affiliate_fit": "택배 보관함·주소 라벨 프린터·이사용품. 연결 약함 → 순수 정보형(모객용)으로 쓰는 편이 나음"
+    },
+    {
+     "title": "우리 아파트 수돗물은 '물탱크'를 한 번 거쳐 온다",
+     "cover_hook": "아파트 수돗물, 바로 오는 거 아님",
+     "items": [
+      {
+       "setup": "많은 아파트 수돗물은",
+       "punch": "저수조(물탱크)에 모였다 내려온다",
+       "source": "서울시 내 손안에 서울, '아파트 물탱크 관리는 잘 되고 있는 걸까?', https://mediahub.seoul.go.kr/archives/195393"
+      },
+      {
+       "setup": "그래서 법이 정한 청소 주기",
+       "punch": "반기 1회 이상(연 2회)",
+       "source": "찾기쉬운 생활법령정보(법제처), https://www.easylaw.go.kr/CSA/template/hwp/csm/1451/3-2-3-9/parsed/content.view.html"
+      },
+      {
+       "setup": "위생 점검은 그보다 더 자주",
+       "punch": "월 1회 이상",
+       "source": "찾기쉬운 생활법령정보, https://www.easylaw.go.kr/CSA/template/hwp/csm/1451/3-2-3-9/parsed/content.view.html"
+      },
+      {
+       "setup": "청소 후 수질검사 항목엔",
+       "punch": "대장균군·잔류염소 등이 있다",
+       "source": "인천광역시 상수도사업본부, https://www.incheon.go.kr/water/WA031002"
+      },
+      {
+       "setup": "기록은 2년간 보관 의무",
+       "punch": "안 지키면 형사처벌 대상",
+       "source": "찾기쉬운 생활법령정보(수도법 제83조 인용), https://www.easylaw.go.kr/CSA/template/hwp/csm/1451/3-2-3-9/parsed/content.view.html"
+      },
+      {
+       "setup": "요즘은 물탱크를 안 거치는",
+       "punch": "'직결급수' 전환 단지도 있다",
+       "source": "서울시 내 손안에 서울, https://mediahub.seoul.go.kr/archives/934118"
+      }
+     ],
+     "final_twist": "정수기·필터 고르느라 성분표는 꼼꼼히 보면서, 우리 아파트 물탱크 마지막 청소일은 본 적 있나? 그 기록, 관리사무소에 2년치가 보관돼 있다. 물어볼 권리는 우리에게 있다.",
+     "twist_source": "찾기쉬운 생활법령정보 '저수조 청소 방법 및 관리 내용'(결과 2년 보관), https://www.easylaw.go.kr/CSA/template/hwp/csm/1451/3-2-3-9/parsed/content.view.html",
+     "counter": "저수조 위생조치 대상은 연면적 등 기준을 충족하는 건물에 한정(모든 아파트 아님). 입주민이 기록 열람을 요구할 법적 권리가 명시돼 있는지는 미확인 → '물어보자' 정도로 표현. '물탱크 물은 더럽다'는 공포 마케팅은 근거 없음, 금지.",
+     "who_cares": "아파트 거주 30~40대, 아기 분유물·정수기 고민하는 부모",
+     "affiliate_fit": "샤워기 필터·정수기·수질 테스트 키트. 단 '물이 깨끗해진다' 단정 금지, 필터 규격·교체주기·가격 비교만. 공포 조장 없이 정보형으로"
+    }
+   ]
+  },
+  "verdicts": {
+   "verdicts": [
+    {
+     "title": "고속도로 분홍·초록 유도선은 '불법 낙서'에서 시작됐다",
+     "status": "수정통과",
+     "problems": "[확인됨] 고안자 윤석덕 한국도로공사 차장, 2011년 안산분기점 최초 설치, 2024년 국민훈장 모란장(쿠키뉴스 2024-05-08). 당시 흰색·노란색·청색·적색 외의 색은 도로교통법 위반이었다는 점(withnews, 아주경제 2020-06-25). 법제화는 2021년 5월 도로교통법 시행규칙 개정으로 보도됨(withnews 등). 25건에서 3건(머니투데이/다음 2024-05-14, '사고율 88%↓'). [오류·과장] (1) '공무원 1명'은 틀림: 한국도로공사는 공기업이라 '도로공사 직원'으로 써야 함. (2) '불법 낙서'는 과장: 적극행정면책제도로 경찰 승인을 받아 설치함(withnews). '규정에 없던 색'이 정확함. (3) '직전 사망사고'는 미확인: 2011년 3월 둔대분기점(안산분기점 인근) 사고 증언만 있고 사망 여부는 확인 안 됨. '사고가 있었다'로만 써야 함. (4) 감소 효과는 매체마다 다름: 프레시안은 76개 지점 평균 27%로 보도. 단일 분기점 수치인 25→3은 '보도에 따르면'으로 표기 필수. (5) 원래 반전 '규칙이 아니라 한 사람'은 운영자가 약하다고 한 'A가 아니라 B' 공식이고, 승인 절차를 거친 사실과 달리 규칙 위반을 미화함. 분홍·초록 방향 질문은 방향 규칙 출처가 없어 미확인.",
+     "twist_score": 6,
+     "hook_score": 8,
+     "fixed_cover": "그 분홍선, 원래 규정 위반이었다",
+     "fixed_twist": "그는 칭찬보다 '사고 나면 당신이 다 배상해야 할지도 모른다'는 말을 먼저 들었다(withnews 인용). 훈장은 13년 뒤에 왔다. 오늘 퇴근길에 그 선을 따라 분기점을 빠져나왔다면, 당신도 그 13년짜리 '규정 밖 선'의 덕을 본 사람이다."
+    },
+    {
+     "title": "우리 집 베란다엔 '발로 차라고 만든 벽'이 있다",
+     "status": "수정통과",
+     "problems": "[확인됨] 경량칸막이는 비상시 부수고 옆집으로 대피하도록 만든 얇은 석고보드 벽. 두께는 '약 9mm'로 나온 자료가 있어 '약 1cm'는 허용 범위. 2005년 발코니 확장형 설계 이후 일부 복도식을 빼면 거의 시공되지 않는다는 점(KoreaScience 2015 논문 JAKO201522359515988). [미확인·문제] (1) '1992년 규정에서 시작'은 이번 검색에서 확인 안 됨. 1992년 6월 1일은 발코니 하중기준이 바뀐 날짜로만 나옴. 해당 카드는 빼거나 '1990년대부터'로 낮추고, 법령명은 쓰지 말 것. (2) '주로 1992~2005년 건축분'도 같은 이유로 미확인. '2005년 이후 신축엔 거의 없다'(논문)로 바꿀 것. (3) 표지 '차도 됩니다'는 우리 집에 벽이 없거나 대체 설비(하향식 피난구·대피공간)인 경우 위험한 오해를 줄 수 있음. 반전은 독자 행동으로 돌아오는 구조라 강함. 수납 정리함 제휴도 자연스러움.",
+     "twist_score": 8,
+     "hook_score": 8,
+     "fixed_cover": "베란다 옆집 쪽 그 얇은 벽, 정체가 뭘까",
+     "fixed_twist": "그 벽 앞에 지금 뭐가 있나? 붙박이장, 김치냉장고, 택배 상자. 비상구를 막은 건 다른 사람이 아니었다. 오늘 밤 베란다에 나가 우리 집에 이 벽이 있는지, 그 앞이 비어 있는지부터 확인해 보자(설비가 없는 집도 있다)."
+    },
+    {
+     "title": "집집마다 콘센트를 바꾸는 데 32년 걸렸다",
+     "status": "수정통과",
+     "problems": "[확인됨] 1973년 10월 강원 명주·삼척 3,000호에서 시작, 2005년 완료, 32년, 연인원 757만 명, 투자비 1조4천억 원, 현재가치 3조4천억 원(경향신문 2005-11-03, 에너지경제, KoreaScience). 완료 시점은 9월(학술자료)과 11월 4일 기념식으로 다름. [오류] (1) 1번 카드의 '변압기 돼지코'는 틀릴 가능성이 큼: 흔히 '돼지코'라 부르는 것은 플러그 모양만 바꾸는 변환 어댑터이고 전압은 바꾸지 않음. 다만 이 사실의 출처는 이번에 확보하지 못함(미확인). 카드에 넣기 전에 출처를 확보해야 함. (2) 원래 반전은 '빨리빨리' 클리셰에 기대고, 국가별 전압 비중이 미확인인 질문으로 끝나 쓸 수 없음. (3) '승압 이유: 같은 전선으로 더 많이' 문장은 1990년 서울신문만 출처라 정량 수치는 넣지 말 것. 반전은 '돼지코' 착각을 활용하면 상식 뒤집기와 독자 행동을 함께 살릴 수 있음. 단 출처 확보가 조건.",
+     "twist_score": 6,
+     "hook_score": 7,
+     "fixed_cover": "할머니 집 '돼지코', 뭘 바꾸는 물건일까",
+     "fixed_twist": "돼지코는 콘센트 모양만 바꾼다. 전압은 그대로다(출처 확보 후 사용). 해외여행 때 챙기는 멀티어댑터도 마찬가지다. 짐 싸기 전에 봐야 할 건 어댑터 포장이 아니다. 내 충전기 뒷면에 적힌 '입력 전압' 표기다."
+    },
+    {
+     "title": "터널 입구가 유독 밝은 건 '당신 눈' 때문이다",
+     "status": "수정통과",
+     "problems": "[확인됨] 블랙홀 현상(주간 외부 휘도 때문에 입구에서 시인성이 떨어짐), KS C 3703이 터널을 입구부·기본부·출구부로 나누는 점, 입구부 조명의 설치비·전력비 부담과 자연광 제어시설 연구(KoreaScience JAKO201625058595814, JAKO200707341637944), 출구의 화이트홀 현상(PMC6616884). [문제] (1) 3번 카드 '국내 규격은 입구를 가장 밝게 하도록 제안'은 표현이 모호함. 'KS 기준은 입구부 밝기를 바깥 밝기·설계속도로 정한다'가 정확함. (2) 원래 반전의 선글라스 위험은 출처 없는 추론이고 안전 조언을 단정하는 꼴이라 탈락 사유에 가까움. (3) '밤낮으로 밝기를 바꾼다'는 외부 휘도 기준 제어 연구로만 뒷받침됨. 소재가 다소 건조해 훅 점수는 중간.",
+     "twist_score": 5,
+     "hook_score": 7,
+     "fixed_cover": "터널 들어가는 순간, 1초 깜깜했죠",
+     "fixed_twist": "터널은 당신 눈이 적응할 시간을 벌려고 입구에 조명을 몰아넣었다. 그 밝기는 '설계속도'까지 계산해 정한다(KS C 3703 관련 논문). 터널이 가정한 속도보다 빨리 들어가면 그 계산은 당신 몫이 아니게 된다."
+    },
+    {
+     "title": "우편번호가 5자리로 줄어든 진짜 이유",
+     "status": "탈락",
+     "problems": "[확인됨] 2015년 8월 1일 시행, 국가기초구역(도로·하천·철도 경계), 앞 3자리는 시·군·구, 뒤 2자리는 일련번호, 시행 1년 뒤 100통 중 96통(주간경향 2016-08-16). [문제] (1) 전국 번호 수가 서울신문 '3만4349개'와 2015년 보도 '3만5000여 개'로 다르고 현재 수치는 미확인. (2) 옛 6자리가 '집배원별 구역' 기준이었다는 표현은 단순화일 수 있음(집배구·행정구역 기준). (3) 제목의 '진짜 이유'는 낚시성이고, 반전 '쇼핑앱이 대신 채워줘서 몰랐다'는 뻔함. 작성자도 6개 중 가장 약하다고 인정함. (4) 제휴 연결이 약하고 저장·공유 동기가 낮음.",
+     "twist_score": 3,
+     "hook_score": 4
+    },
+    {
+     "title": "우리 아파트 수돗물은 '물탱크'를 한 번 거쳐 온다",
+     "status": "수정통과",
+     "problems": "[확인됨] 저수조 청소 반기 1회 이상, 위생점검 월 1회 이상(법제처 찾기쉬운 생활법령). 기록 2년 보관(인천시 상수도사업본부). 대상은 연면적 5천㎡ 이상 건축물 등으로 한정되며, 부산시 안내는 5층 이상 아파트도 포함(지자체마다 범위 다름). 대형건축물은 연 1회 수질검사. [오류·과장] (1) 5번 카드의 '기록 안 지키면 형사처벌'은 연결이 잘못됨: 수도법 제83조 벌칙은 위생조치 위반에 관한 것이고, 기록 보관 위반만 따로 형사처벌인지는 미확인. 벌칙 수위도 쉬운법령은 '2천만 원 이하 벌금', 서울시는 '1천만 원 이하'로 엇갈림. 카드에서 빼야 함. (2) 1번 카드 '많은 아파트'는 대상 기준(연면적 등)을 같이 밝혀야 함. (3) 반전의 '물어볼 권리'는 법적 열람권이 미확인이라 단정하면 안 됨. (4) 샤워기 필터·정수기 제휴는 공포 마케팅으로 읽힐 위험이 있으니 수질 테스트 키트·정보형 위주로. 반전은 독자 행동으로 돌아와서 괜찮은 편.",
+     "twist_score": 6,
+     "hook_score": 6,
+     "fixed_cover": "우리 집 수돗물, 옥상을 한 번 들렀다 온다?",
+     "fixed_twist": "정수기 필터 교체일은 달력에 적어두면서, 우리 단지 물탱크 마지막 청소일은 본 적 있나? 청소·점검 기록은 2년간 보관하게 돼 있다(인천시 상수도사업본부). 관리사무소에 한 번 물어보는 데는 1분이면 된다."
+    }
+   ]
+  }
+ }
+]
