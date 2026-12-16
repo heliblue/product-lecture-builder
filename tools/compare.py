@@ -192,10 +192,16 @@ def main():
     ap.add_argument("--theme", default="light", choices=list(THEMES))
     ap.add_argument("--handle", default="")
     ap.add_argument("--affiliate", action="store_true", help="제휴 링크 게시물 → 대가성 문구 삽입")
+    ap.add_argument("--ship-known", action="store_true", help="배송비를 확인한 제품만 비교(미확인 행 제외)")
     ap.add_argument("--out", type=Path, help="출력 파일 이름 앞부분 (기본: CSV와 같은 위치·이름)")
     a = ap.parse_args()
 
     rows = load(a.csv)
+    if a.ship_known:
+        dropped = [r["제품명"] for r in rows if r.get("배송비열") and r["배송비"] is None]
+        rows = [r for r in rows if not (r.get("배송비열") and r["배송비"] is None)]
+        if dropped:
+            print(f"배송비 미확인 {len(dropped)}개 제외: {', '.join(dropped)}", file=sys.stderr)
     if not rows:
         raise SystemExit("제품 행이 없습니다")
     title = a.title or a.csv.stem.replace("_", " ")

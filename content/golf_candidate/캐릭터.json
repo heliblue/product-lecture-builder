@@ -1,0 +1,12 @@
+{
+ "name": "곰사장",
+ "persona": "동네 실내 연습장 사장님 곰사장(가상)",
+ "boss_en": "a fictional chubby middle-aged Korean driving-range owner nicknamed Bear Boss, round face, small round glasses, mustard knit beanie, brown fleece vest with a white towel around his neck, arms often crossed behind a wooden counter",
+ "customer": "김프로(가상 입문자)",
+ "customer_en": "a fictional cheerful middle-aged beginner golfer with a round face, a fresh green polo shirt and a brand-new golf bag",
+ "rules": [
+  "실화 주장 금지",
+  "결과 약속 금지",
+  "입버릇: 차에 다녀와요"
+ ]
+}

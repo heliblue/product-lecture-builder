@@ -282,6 +282,13 @@ def render(script_path):
           "분할 카드는 `<번호>a`, `<번호>b`로 저장합니다.", ""]
     if minimal:
         prompts = [p for p in prompts if p[0].startswith(("00", "99"))]
+    if s.get("characters_en"):
+        # 캐릭터가 장마다 달라지지 않도록 먼저 기준 시트를 만들고, 각 장을 만들 때 그 이미지를 참고로 함께 넣는다
+        sheet = ("Character reference sheet, hand-drawn colored pencil style with warm crayon hatching, soft brown outlines. "
+                 f"Characters: {s['characters_en']}. For each character: front view, side view, and three expressions "
+                 "(neutral, surprised with yellow lines, blue sweat drop). Same outfit in every view. Plain white background, "
+                 "no text, no letters, no numbers, no logos.")
+        prompts.insert(0, ("캐릭터 시트(먼저 1장)", "등장인물 기준 그림. 이후 모든 장에 참고 이미지로 함께 넣는다", sheet))
     for key, scene, prompt in prompts:
         md += [f"## {key}", f"- 장면: {scene}", "", "```", prompt, "```", ""]
     (out / "prompts.md").write_text("\n".join(md), encoding="utf-8")

@@ -85,3 +85,23 @@ class IllustCardTest(unittest.TestCase):
                 self.assertEqual(illustcard.render(p), pages)
                 self.assertTrue((Path(d) / "prompts.md").exists())
         self.assertEqual(illustcard.clean("a·b…"), "a, b...")
+
+
+class CompareShippingTest(unittest.TestCase):
+    def test_shipping_included_and_unknown(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "a.csv"
+            p.write_text("제품명,주요성분,가격,배송비,수량,단위,판매처,확인일,비고\n"
+                         "A,x,4500,3000,1,장,s,2026-12-16,\n"
+                         "B,x,15300,,5,장,s,2026-12-16,\n"
+                         "C,x,8900,0,1,장,s,2026-12-16,\n", encoding="utf-8-sig")
+            rows = {r["제품명"]: r for r in compare.load(p)}
+            self.assertEqual(rows["A"]["단가"], 7500)
+            self.assertIsNone(rows["B"]["배송비"])
+            self.assertEqual(rows["B"]["단가"], 3060)
+            self.assertEqual(rows["C"]["배송비"], 0)
+            md = compare.to_markdown(list(rows.values()), "t")
+            self.assertIn("미확인(제외)", md)
+            self.assertIn("무료", md)
