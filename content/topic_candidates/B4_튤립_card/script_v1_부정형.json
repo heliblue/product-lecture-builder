@@ -1,0 +1,68 @@
+{
+ "project": "B4_튤립",
+ "title": "B4_튤립 원고 샘플(그림 미정, 운영자 확인 전)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "튤립 한 뿌리에 집 한 채, 그러다 다 망했다던데?",
+  "punch": "망한 사람을|찾지 못했다",
+  "src": "Anne Goldgar, Tulipmania (2007) / Smithsonian 2017",
+  "scene": "주인공 튤립 구근이 돋보기를 들고 낡은 장부 더미 위를 뒤지고 있다. 장부 칸은 텅 비어 있고 구근은 고개를 갸웃한다. 손그림 펜 선, 빈 장부와 구근만 강조.",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 주인공 튤립 구근이 돋보기를 들고 낡은 장부 더미 위를 뒤지고 있다. 장부 칸은 텅 비어 있고 구근은 고개를 갸웃한다. 손그림 펜 선, 빈 장부와 구근만 강조."
+ },
+ "items": [
+  {
+   "setup": "버블 얘기엔 튤립이 먼저 나온다",
+   "punch": "1637년 2월|값이 꺾였다",
+   "src": "History Today, 'Tulipmania: An Overblown Crisis?' / Goldgar 2007",
+   "scene": "튤립 구근이 꼭대기에서 미끄럼틀을 타고 내려오는 모습. 미끄럼틀 옆에 풍차가 서 있다. 숫자나 글자 없이 하강 곡선만 미끄럼틀 모양으로 표현.",
+   "n": 1,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 튤립 구근이 꼭대기에서 미끄럼틀을 타고 내려오는 모습. 미끄럼틀 옆에 풍차가 서 있다. 숫자나 글자 없이 하강 곡선만 미끄럼틀 모양으로 표현."
+  },
+  {
+   "setup": "알뿌리를 양파로 먹은 선원",
+   "punch": "이 일화는|1841년 책에 실렸다",
+   "src": "Charles Mackay(1841) / 레스터대 특별장서 블로그 / Smithsonian 2017",
+   "scene": "선원이 청어 접시 옆에 튤립 구근을 양파처럼 들고 있고, 구근 캐릭터는 놀라 땀을 흘린다. 배경에 두꺼운 고서 한 권이 펼쳐져 있다.",
+   "n": 2,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 선원이 청어 접시 옆에 튤립 구근을 양파처럼 들고 있고, 구근 캐릭터는 놀라 땀을 흘린다. 배경에 두꺼운 고서 한 권이 펼쳐져 있다."
+  },
+  {
+   "setup": "역사학자가 기록을 직접 뒤졌다",
+   "punch": "튤립 파산자를|한 명도 못 찾았다",
+   "src": "Goldgar 인터뷰, Smithsonian 2017(Boissoneault)",
+   "scene": "학자 실루엣이 문서 보관소 서랍을 열어 보고, 튤립 구근이 서랍 안을 같이 들여다본다. 서랍마다 비어 있다.",
+   "n": 3,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 학자 실루엣이 문서 보관소 서랍을 열어 보고, 튤립 구근이 서랍 안을 같이 들여다본다. 서랍마다 비어 있다."
+  },
+  {
+   "setup": "터무니없는 값은 어디서 왔나",
+   "punch": "상당 부분이|풍자 팸플릿에서",
+   "src": "Reviews in History(IHR) Goldgar 서평, 2008.4",
+   "scene": "얇은 팸플릿 한 장에서 화살표처럼 소문 말풍선 여러 개가 퍼져 나간다. 말풍선 안은 비어 있고, 튤립 구근이 팸플릿 위에 앉아 있다.",
+   "n": 4,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 얇은 팸플릿 한 장에서 화살표처럼 소문 말풍선 여러 개가 퍼져 나간다. 말풍선 안은 비어 있고, 튤립 구근이 팸플릿 위에 앉아 있다."
+  },
+  {
+   "setup": "대표작은 대화형 풍자물이었다",
+   "punch": "참말과 탐욕이|주고받는 훈계",
+   "src": "Samen-spraeck tusschen Waermondt ende Gaergoedt(하를럼, 1637) / 시카고대 Encyclopaedia Romana",
+   "scene": "인형극 무대 위에서 착한 얼굴 인형과 욕심쟁이 얼굴 인형이 마주 보고 말한다. 튤립 구근은 객석 맨 앞에서 구경한다.",
+   "n": 5,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 인형극 무대 위에서 착한 얼굴 인형과 욕심쟁이 얼굴 인형이 마주 보고 말한다. 튤립 구근은 객석 맨 앞에서 구경한다."
+  }
+ ],
+ "final": {
+  "setup": "맥케이는 그 풍자를 사실처럼 옮겼다",
+  "punch": "180년 넘게 속은 건|읽는 우리였다",
+  "aside": "단서: 1637년 가격 급락과 계약 분쟁 소송은 실제로 있었다. 피해가 작았다는 판단은 남은 기록에 기댄 해석이다.",
+  "cta": "여러분이 확인 없이 믿어 온 역사 상식이 있다면 댓글로 알려주세요.",
+  "src": "Goldgar 2007 / Reviews in History 2008 / Smithsonian 2017",
+  "scene": "튤립 구근이 거울 앞에 서 있는데, 거울 속에는 풍선처럼 크게 부푼 구근이 비친다. 실제 구근은 작고 담담한 표정. 거울 밖으로 소문 말풍선이 떠다닌다.",
+  "cta_style": "plain",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 튤립 구근이 거울 앞에 서 있는데, 거울 속에는 풍선처럼 크게 부푼 구근이 비친다. 실제 구근은 작고 담담한 표정. 거울 밖으로 소문 말풍선이 떠다닌다."
+ },
+ "caption": "튤립 버블, 망한 사람은 어디 있었나\n\n'광기의 대명사' 튤립 버블. 그런데 역사학자 앤 골드가는 튤립 폭락 뒤 파산한 개인을 한 명도 찾지 못했다고 말했다. 엄청난 가격 이야기는 상당 부분이 1637년의 풍자 팸플릿에서 나왔고, 1841년 찰스 맥케이의 책이 이를 사실처럼 옮기며 널리 퍼졌다.\n\n반대 근거\n- 1637년 2월 가격 급락 자체는 실제로 있었다.\n- 다른 서평은 튤립 때문만이라고 볼 수 있는 파산이 '아주 적다'고 표현한다. '0명'이 아니라 '찾지 못했다'는 뜻으로 읽어야 한다.\n- 피해가 작았다는 결론도 남은 기록의 범위에 기댄 해석이다.\n\n출처\n- Anne Goldgar, Tulipmania: Money, Honour, and Knowledge in the Dutch Golden Age (University of Chicago Press, 2007)\n- Reviews in History(Institute of Historical Research), Goldgar 서평, 2008.4.30\n- Smithsonian Magazine, Lorraine Boissoneault, 'There Never Was a Real Tulip Fever', 2017.9\n- History Today, 'Tulipmania: An Overblown Crisis?'\n- Charles Mackay, Extraordinary Popular Delusions and the Madness of Crowds (1841)\n- University of Leicester Special Collections 블로그(맥케이의 선원 일화)\n- University of Chicago, Encyclopaedia Romana 'Tulipomania'(1637 팸플릿 Samen-spraeck tusschen Waermondt ende Gaergoedt)\n\n#튤립버블 #경제사 #역사상식 #팩트체크 #네덜란드황금시대"
+}

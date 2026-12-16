@@ -1,0 +1,68 @@
+{
+ "project": "topic_S4",
+ "title": "S4 단위가격 샘플 v2(검수 반영, 운영자 확인 전, 형식 저장 안 함)",
+ "character_note": "",
+ "cover": {
+  "line1": "많이 사면 싸다?",
+  "punch": "즉석밥 24개 묶음이|18개보다 비쌌다",
+  "scene": "큰 묶음 상자 더미 밑에 깔린 작은 가격표 캐릭터가 손만 내밀고 있다",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a tiny cute price-tag character with a round face and stick arms, no text, no letters, no logos, simple cartoon style, tiny tag squashed under a big stack of boxes",
+  "src": "100g당 기준 · 2024.12 소비자단체 온라인몰 모니터링 · 일부 제품"
+ },
+ "items": [
+  {
+   "n": 1,
+   "setup": "즉석밥 210g, 묶음 크기만 다를 때",
+   "punch": "24개 100g당 573원|18개는 494원",
+   "scene": "높은 묶음 더미와 낮은 묶음 더미, 캐릭터가 낮은 쪽을 가리킨다",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a tiny cute price-tag character with a round face and stick arms, no text, no letters, no logos, simple cartoon style, 높은 묶음 더미와 낮은 묶음 더미, 캐릭터가 낮은 쪽을 가리킨다",
+   "src": "한국소비자단체협의회 2024.12 모니터링(2025.4 보도)"
+  },
+  {
+   "n": 8,
+   "setup": "2025 추석 선물세트, 공식몰 43종",
+   "punch": "36종이|낱개 합계보다 비쌌다",
+   "scene": "리본 선물상자와 줄 세운 낱개 상품",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a tiny cute price-tag character with a round face and stick arms, no text, no letters, no logos, simple cartoon style, 리본 선물상자와 줄 세운 낱개 상품",
+   "src": "포장비 포함 · 한국소비자원 2025.9"
+  },
+  {
+   "n": 3,
+   "setup": "다른 즉석밥 200g, 옵션만 바꿨더니",
+   "punch": "6개 100g당 682원|10개는 729원",
+   "scene": "버튼 두 개 사이에서 캐릭터가 뛰어오른다",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a tiny cute price-tag character with a round face and stick arms, no text, no letters, no logos, simple cartoon style, 버튼 두 개 사이에서 캐릭터가 뛰어오른다",
+   "src": "한국소비자단체협의회 2024.12 모니터링"
+  },
+  {
+   "n": 6,
+   "setup": "대형마트·SSM 자체상품 표본 36개",
+   "punch": "17개는 g당 가격이|없거나 틀렸다",
+   "scene": "캐릭터 자리에 물음표, 캐릭터는 휴대폰 카메라",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a tiny cute price-tag character with a round face and stick arms, no text, no letters, no logos, simple cartoon style, 캐릭터 자리에 물음표, 캐릭터는 휴대폰 카메라",
+   "src": "한국소비자원 2024.11 · 이상하면 1372"
+  },
+  {
+   "n": 5,
+   "setup": "가격표에 g당 가격이 없으면",
+   "punch": "가격÷g×100|= 100g당 가격",
+   "scene": "빈 가격표 자리, 캐릭터가 계산기를 들고 나간다",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a tiny cute price-tag character with a round face and stick arms, no text, no letters, no logos, simple cartoon style, 빈 가격표 자리, 캐릭터가 계산기를 들고 나간다",
+   "src": "개수로 파는 상품은 가격÷개수"
+  }
+ ],
+ "final": {
+  "setup": "근데 이 글의 숫자도",
+  "punch": "벌써 2년 전|가격이다",
+  "aside": "지금 가격은 다를 수 있고, 묶음이 더 싼 경우도 많아요",
+  "cta": "그러니까 담기 전에 직접 나눠 보세요",
+  "cta_style": "plain",
+  "src": "그림 속 가격표는 가상 캐릭터 · 2026.4.7부터 연 거래 10조 원 이상 온라인몰 114개 품목 표시 의무",
+  "scene": "가격표 캐릭터가 자기 숫자를 지우개로 지우며 윙크",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a tiny cute price-tag character with a round face and stick arms, no text, no letters, no logos, simple cartoon style, the tag character erasing its own price with a big eraser and winking"
+ },
+ "caption": "묶음 개수보다 가격표 구석의 작은 숫자를 먼저 보세요.\n\n- 즉석밥 24개 묶음은 100g당 573원, 18개 묶음은 494원 (2024년 12월 소비자단체 조사 당시)\n- 대형마트·SSM 자체상품 36개 중 17개가 단위가격 미표시 또는 오류 (한국소비자원, 2024년 11월)\n- 추석 선물세트 43종 중 36종이 낱개 합계보다 비쌌음 (한국소비자원, 2025년 9월)\n- 2026년 4월 7일부터 대규모 온라인몰(연 거래 10조 원 이상) 114개 품목 단위가격 표시 의무\n\n수치는 조사 당시 가격이고 지금 가격과 다를 수 있습니다. 쿠폰·배송비·일시 할인은 반영되지 않았습니다. 묶음이 더 싼 경우도 많습니다.\n표시가 이상하면 1372 소비자상담센터에 문의하세요.\n\n*등장 화자는 가상 캐릭터입니다.\n[대가성 표시 문구 자리: 제휴 링크를 넣는 경우에만, 문구를 확정한 뒤 기입]\n\n출처: 한국소비자단체협의회 온라인몰 단위가격 모니터링(2025-04 보도), 한국소비자원 PB 상품 조사(2024-11), 한국소비자원 추석 선물세트 조사(2025-09), 산업통상자원부 온라인 단위가격표시제 시행(2026-04) 보도\n\n#단위가격 #장보기 #묶음상품 #100g당가격 #생활정보",
+ "affiliate": false,
+ "split": [],
+ "no_numbers": true
+}

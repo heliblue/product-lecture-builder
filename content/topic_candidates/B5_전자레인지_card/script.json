@@ -1,13 +1,13 @@
 {
  "project": "B5_전자레인지",
- "title": "B5_전자레인지 원고 샘플(그림 미정, 운영자 확인 전)",
+ "title": "B5_전자레인지 원고 샘플(긍정형)(그림 미정, 운영자 확인 전)",
  "character_note": "",
  "no_numbers": true,
  "affiliate": false,
  "split": [],
  "cover": {
-  "line1": "전자레인지만 돌리면 영상이 멈춘다?",
-  "punch": "\"범인이 부엌에|있을 수도 있다\"",
+  "line1": "와이파이에 숨은 배려",
+  "punch": "레인지 쉬는 틈에|데이터를 보낸다",
   "src": "출처: 위키백과 '2.4 GHz radio use', 미국 FDA 'Microwave Ovens' (2026.12 확인)",
   "scene": "부엌 전자레인지가 돌아가는 동안 옆 식탁의 노트북 화면에 로딩 원이 빙글빙글 도는 장면, 전자레인지 캐릭터가 머쓱한 표정으로 곁눈질",
   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 부엌 전자레인지가 돌아가는 동안 옆 식탁의 노트북 화면에 로딩 원이 빙글빙글 도는 장면, 전자레인지 캐릭터가 머쓱한 표정으로 곁눈질"
@@ -55,8 +55,8 @@
   }
  ],
  "final": {
-  "setup": "끊길 때마다 공유기를 껐다 켰다",
-  "punch": "범인은 방금|내가 누른 버튼일지도",
+  "setup": "끊길 듯 말 듯 버틴 영상",
+  "punch": "표준이 미리|틈을 계산해 둔 덕분",
   "aside": "단서: 5GHz는 벽에 약하고 닿는 거리가 짧다. 영국 조사(75%가 간섭을 모름)는 한국 수치가 아니고, 모든 끊김이 전자레인지 탓도 아니다.",
   "cta": "집 와이파이 목록에 5G가 붙은 이름이 있는지 한번 확인해 보세요.",
   "src": "ISPreview 2021.6.30(영국 2,014명 조사) · 위키백과 '2.4 GHz radio use'",

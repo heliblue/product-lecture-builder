@@ -1,13 +1,13 @@
 {
  "project": "topic_B2",
- "title": "B2 고향사랑기부 샘플(운영자 확인 전, 형식 저장 안 함)",
+ "title": "B2 고향사랑기부 샘플(긍정형)(운영자 확인 전, 형식 저장 안 함)",
  "character_note": "",
  "no_numbers": true,
  "affiliate": false,
  "split": [],
  "cover": {
-  "line1": "고향사랑기부, 딱 10만원만?",
-  "punch": "10만~20만원 구간|공제가 2.7배 됐다",
+  "line1": "고향사랑기부 좋은 소식",
+  "punch": "두 번째 10만원|공제율이 44%로",
   "src": "16.5%→44% · 조세특례제한법 제58조(2026.1.1 시행)",
   "scene": "봉투가 동전을 보내는데 동전이 되돌아온다",
   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, envelope sending coins away and coins flying back"

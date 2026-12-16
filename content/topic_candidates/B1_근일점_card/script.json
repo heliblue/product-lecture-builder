@@ -1,13 +1,13 @@
 {
  "project": "topic_B1",
- "title": "B1 근일점 샘플(운영자 확인 전, 형식 저장 안 함)",
+ "title": "B1 근일점 샘플(긍정형)(운영자 확인 전, 형식 저장 안 함)",
  "character_note": "",
  "no_numbers": true,
  "affiliate": false,
  "split": [],
  "cover": {
-  "line1": "패딩 꺼낸 그날",
-  "punch": "지구는 태양에|가장 가깝다",
+  "line1": "추운 날의 반가운 비밀",
+  "punch": "한겨울 지구는|태양 품에 제일 가깝다",
   "src": "NASA APOD 'Welcome to Perihelion' 2025.1.4",
   "scene": "목도리 두른 지구가 떨고 있고 바로 옆에 큰 태양",
   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute round Earth character with simple face, no text, no letters, no numbers, no logos, simple cartoon style, shivering Earth wearing a red scarf right next to a big sun"
@@ -32,7 +32,7 @@
   {
    "n": 3,
    "setup": "그럼 겨울은 왜 추울까",
-   "punch": "범인은|기울어진 자전축",
+   "punch": "답은|기울어진 자전축",
    "src": "NASA APOD 2025.1.4 · Space.com 2018",
    "scene": "tilted Earth with slanted sun rays",
    "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute round Earth character with simple face, no text, no letters, no numbers, no logos, simple cartoon style, tilted Earth with slanted sun rays"
@@ -55,8 +55,8 @@
   }
  ],
  "final": {
-  "setup": "일요일 아침, 이불 밖이 춥다면",
-  "punch": "그때가 태양과|제일 가까운 순간",
+  "setup": "이불 속에서 투덜대던 그 아침",
+  "punch": "태양은 1년 중|가장 가까이 와 있었다",
   "aside": "다음 근일점: 2027년 1월 3일 오전 11시 33분(한국시간)",
   "cta": "그날 아침에 다시 꺼내 보세요",
   "cta_style": "plain",

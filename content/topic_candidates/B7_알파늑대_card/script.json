@@ -1,13 +1,13 @@
 {
  "project": "B7_알파늑대",
- "title": "B7_알파늑대 원고 샘플(그림 미정, 운영자 확인 전)",
+ "title": "B7_알파늑대 원고 샘플(긍정형)(그림 미정, 운영자 확인 전)",
  "character_note": "",
  "no_numbers": true,
  "affiliate": false,
  "split": [],
  "cover": {
-  "line1": "알파 늑대 얘기, 아직 믿고 있어?",
-  "punch": "퍼뜨린 사람이|직접 정정했다",
+  "line1": "알파 늑대 얘기의 반전 결말",
+  "punch": "퍼뜨린 사람이|직접 고쳐 말했다",
   "src": "L. D. Mech, Canadian Journal of Zoology 77(8), 1999",
   "scene": "새끼 늑대가 '대장 늑대' 그림이 그려진 낡은 책을 앞발로 덮으며 고개를 갸웃하는 손그림, 뒤로 늑대 가족 실루엣",
   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 새끼 늑대가 '대장 늑대' 그림이 그려진 낡은 책을 앞발로 덮으며 고개를 갸웃하는 손그림, 뒤로 늑대 가족 실루엣"
@@ -55,8 +55,8 @@
   }
  ],
  "final": {
-  "setup": "그래도 책은 2020년에도 팔렸다",
-  "punch": "정정은 1999년인데|네 상식은 1970년이다",
+  "setup": "부르는 말부터 '부모'로 바꿨다",
+  "punch": "알파의 진짜 이름은|엄마 아빠였다",
   "aside": "다만 사육 늑대 무리에선 서열 행동이 실제로 관찰됐고, Schenkel도 1947년에 야생 무리는 가족일 수 있다고 적었다. 틀린 건 사육 관찰을 야생 전체로 넓힌 해석이다.",
   "cta": "주변에 '알파 늑대' 얘기하는 분께 공유해 주세요.",
   "src": "International Wolf Center, International Wolf 2020 여름호 / Mech 1999",

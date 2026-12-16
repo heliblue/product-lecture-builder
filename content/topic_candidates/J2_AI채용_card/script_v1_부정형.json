@@ -1,0 +1,68 @@
+{
+ "project": "J2_AI채용",
+ "title": "J2_AI채용 원고 샘플(그림 미정, 운영자 확인 전)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "지난번 본 역량검사, 채점은 누가 했을까?",
+  "punch": "AI가 봤다는 걸|미리 들었어?",
+  "src": "고용노동부·한국고용정보원, 2025년 기업채용동향조사(2025.11.28 발표)",
+  "scene": "책상 위 노트북 화면 속 면접 창, 그 화면 뒤에서 작은 로봇 눈이 몰래 빼꼼 내다보는 손그림. 노트북 앞에는 긴장한 듯 땀방울 흘리는 이력서 종이 캐릭터",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 책상 위 노트북 화면 속 면접 창, 그 화면 뒤에서 작은 로봇 눈이 몰래 빼꼼 내다보는 손그림. 노트북 앞에는 긴장한 듯 땀방울 흘리는 이력서 종이 캐릭터"
+ },
+ "items": [
+  {
+   "setup": "500대 기업에 물었다",
+   "punch": "응답 396곳 중|86.7%가 인사에 AI",
+   "src": "고용노동부·한국고용정보원, 2025년 기업채용동향조사(2025.11.28), 공식·비공식 사용 포함",
+   "scene": "빌딩 396채가 줄지어 선 거리, 대부분의 창문마다 작은 로봇 머리가 보이는 손그림. 이력서 종이 캐릭터가 고개를 들어 올려다봄",
+   "n": 1,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 빌딩 396채가 줄지어 선 거리, 대부분의 창문마다 작은 로봇 머리가 보이는 손그림. 이력서 종이 캐릭터가 고개를 들어 올려다봄"
+  },
+  {
+   "setup": "채용 절차에 쓴 곳만 보면",
+   "punch": "396곳 중 86곳|21.7%였다",
+   "src": "고용노동부·한국고용정보원, 2025년 기업채용동향조사(2025.11.28)",
+   "scene": "큰 원형 파이를 이력서 종이 캐릭터가 칼로 작게 한 조각 잘라 들고 있는 손그림, 조각 위에 작은 로봇 깃발",
+   "n": 2,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 큰 원형 파이를 이력서 종이 캐릭터가 칼로 작게 한 조각 잘라 들고 있는 손그림, 조각 위에 작은 로봇 깃발"
+  },
+  {
+   "setup": "그 86곳이 제일 많이 쓴 건",
+   "punch": "AI 역량검사|69.8%로 1위",
+   "src": "고용노동부·한국고용정보원, 2025년 기업채용동향조사(2025.11.28), 분모=채용에 AI 쓰는 86곳",
+   "scene": "시험지 앞에 앉은 이력서 종이 캐릭터, 감독관 자리에 로봇이 안경 쓰고 앉아 있는 손그림",
+   "n": 3,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 시험지 앞에 앉은 이력서 종이 캐릭터, 감독관 자리에 로봇이 안경 쓰고 앉아 있는 손그림"
+  },
+  {
+   "setup": "지원자에게 미리 알린 곳",
+   "punch": "86곳 중 57.0%만|알린다고 답했다",
+   "src": "고용노동부·한국고용정보원, 2025년 기업채용동향조사(2025.11.28), 분모=채용에 AI 쓰는 86곳",
+   "scene": "문 10개 중 6개에만 '안내' 종이가 붙어 있고 나머지 문은 닫혀 있는 복도, 이력서 종이 캐릭터가 갸웃하는 손그림",
+   "n": 4,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 문 10개 중 6개에만 '안내' 종이가 붙어 있고 나머지 문은 닫혀 있는 복도, 이력서 종이 캐릭터가 갸웃하는 손그림"
+  },
+  {
+   "setup": "법은 뭐라고 했을까",
+   "punch": "채용절차법엔 지금도|AI 고지 의무가 없다",
+   "src": "채용절차의 공정화에 관한 법률 현행 조문, 디지털데일리 보도(2026.8.7) 기준",
+   "scene": "두꺼운 법전을 펼친 이력서 종이 캐릭터, 돋보기로 봐도 빈 페이지만 보이는 손그림",
+   "n": 5,
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 두꺼운 법전을 펼친 이력서 종이 캐릭터, 돋보기로 봐도 빈 페이지만 보이는 손그림"
+  }
+ ],
+ "final": {
+  "setup": "청년 42.3%도 취준에 AI를 썼다",
+  "punch": "AI로 쓴 자소서,|AI가 읽었을지도",
+  "aside": "단, 기업 수치는 인사담당자 자기응답이고, 노동부는 AI 채용 사전고지를 담은 채용절차법 정비를 추진하겠다고 밝혔다.",
+  "cta": "지원할 때 AI 평가 여부를 확인해 보신 적 있나요?",
+  "src": "고용노동부·한국고용정보원 2025 기업채용동향조사(2025.11.28) · 청년 재직자 3,093명",
+  "scene": "거울 앞의 이력서 종이 캐릭터, 거울 속 자기 손에도 작은 로봇이 들려 있는 걸 보고 놀라는 손그림",
+  "cta_style": "plain",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 거울 앞의 이력서 종이 캐릭터, 거울 속 자기 손에도 작은 로봇이 들려 있는 걸 보고 놀라는 손그림"
+ },
+ "caption": "AI가 채점한 걸, 지원자는 알고 있었을까.\n\n2025년 기업채용동향조사(고용노동부·한국고용정보원, 2025.11.28 발표) 결과다.\n- 매출 상위 500대 기업 중 응답 396곳의 86.7%가 인사업무에 AI 도구를 쓴다(공식·비공식 포함)\n- 채용 절차에 AI를 쓰는 곳은 396곳 중 86곳(21.7%)\n- 그 86곳 중 69.8%가 AI 기반 인·적성/역량검사를 쓴다(1위)\n- 그 86곳 중 사전 고지한다고 답한 곳은 57.0%\n- 조사 시점에 채용절차법에는 AI 사용 고지 조항이 없었다\n- 같은 발표에서 청년 재직자 3,093명 중 42%가 취업 준비 때 AI를 썼다고 답했다\n\n반대 근거·단서\n- 기업 수치는 인사담당자 자기응답이다. 실제 운영과 다를 수 있다\n- '고지한다'고 답하지 않은 43%가 모두 숨겼다는 뜻은 아니다. 응답 방식에 따라 달라질 수 있다\n- 개인정보 보호 쪽 법에는 자동화된 결정에 대한 설명 요구 장치가 있다는 보도도 있다. 다만 평가받은 사실을 알아야 쓸 수 있다\n- 500대 기업 대상 조사라서 중소기업 채용과는 다를 수 있다\n\n출처: 고용노동부 보도자료(2025.11.28), 뉴시스·SBS Biz·이투데이 보도(2025.11.28)\n\n#AI채용 #AI역량검사 #채용절차법 #취업준비 #기업채용동향조사"
+}

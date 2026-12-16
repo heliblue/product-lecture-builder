@@ -1,13 +1,13 @@
 {
  "project": "topic_J1",
- "title": "J1 수습 90% 샘플(운영자 확인 전, 형식 저장 안 함)",
+ "title": "J1 수습 90% 샘플(긍정형)(운영자 확인 전, 형식 저장 안 함)",
  "character_note": "",
  "no_numbers": true,
  "affiliate": false,
  "split": [],
  "cover": {
-  "line1": "\"수습이니까 90%만 줄게\"",
-  "punch": "조건 3개 중 하나만|빠져도 최저임금 위반",
+  "line1": "수습이라 90%만 받는다고?",
+  "punch": "하나만 해당돼도|전액 받는다",
   "src": "최저임금법 제5조 제2항 · 최저임금 수준 급여일 때 · 일반 정보",
   "scene": "계약서 캐릭터가 꼭대기가 잘려 나간 동전 더미 옆에서 놀라 외친다",
   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, coin stack with top slice cut off, contract character shouting in surprise"
@@ -32,7 +32,7 @@
   {
    "n": 3,
    "setup": "조건 1. 계약 기간",
-   "punch": "1년 미만 계약이면|깎을 수 없다",
+   "punch": "1년 미만 계약이면|전액 그대로",
    "src": "최저임금법 제5조 제2항 · 기간 정함 없는 계약은 해당",
    "scene": "a 12-box calendar fully colored",
    "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, a 12-box calendar fully colored"
@@ -48,15 +48,15 @@
   {
    "n": 5,
    "setup": "조건 3. 하는 일",
-   "punch": "단순노무 업무면|깎을 수 없다",
+   "punch": "단순노무 업무면|전액 그대로",
    "src": "최저임금법 시행령 · 고용노동부 고시 단순노무업무",
    "scene": "stack of boxes, contract character raising palm to say stop",
    "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, stack of boxes, contract character raising palm to say stop"
   }
  ],
  "final": {
-  "setup": "근데 '6개월 90%'에 이미 사인했다면?",
-  "punch": "4개월째부턴 전액",
+  "setup": "'6개월 90%'에 사인했어도 괜찮다",
+  "punch": "넉 달째부터는|전액이 네 몫",
   "aside": "최저임금에 못 미치는 약정은 그 부분만 무효(최저임금법 제6조)",
   "cta": "계약서 쓰기 전에 저장해 두세요",
   "cta_style": "plain",

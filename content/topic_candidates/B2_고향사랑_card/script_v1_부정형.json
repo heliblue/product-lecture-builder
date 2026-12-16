@@ -1,0 +1,68 @@
+{
+ "project": "topic_B2",
+ "title": "B2 고향사랑기부 샘플(운영자 확인 전, 형식 저장 안 함)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "고향사랑기부, 딱 10만원만?",
+  "punch": "10만~20만원 구간|공제가 2.7배 됐다",
+  "src": "16.5%→44% · 조세특례제한법 제58조(2026.1.1 시행)",
+  "scene": "봉투가 동전을 보내는데 동전이 되돌아온다",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, envelope sending coins away and coins flying back"
+ },
+ "items": [
+  {
+   "n": 1,
+   "setup": "사는 곳 말고 다른 지역에 10만원",
+   "punch": "10만원까지는|전액 세액공제",
+   "src": "행정안전부·서울시 고향사랑기부제 안내 · 결정세액 범위 안에서",
+   "scene": "envelope pointing at a distant village",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, envelope pointing at a distant village"
+  },
+  {
+   "n": 2,
+   "setup": "기부한 지역이 답례품도 준다",
+   "punch": "기부액의|30% 이내",
+   "src": "고향사랑기부금법 · 품목은 지역마다 다름",
+   "scene": "envelope receiving a gift box",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, envelope receiving a gift box"
+  },
+  {
+   "n": 3,
+   "setup": "10만~20만원 구간 공제율",
+   "punch": "작년 16.5%|올해 44%",
+   "src": "조세특례제한법 제58조 2025.12 개정 · 지방소득세 포함",
+   "scene": "two coin stacks, right one much taller",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, two coin stacks, right one much taller"
+  },
+  {
+   "n": 4,
+   "setup": "그래서 20만원을 내면",
+   "punch": "더 낸 10만원의|실제 부담 약 2.6만원",
+   "src": "10만원−공제 4.4만−답례품 3만 · 답례품 최대 기준 계산값",
+   "scene": "most coins fly back, small stack remains",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, most coins fly back, small stack remains"
+  },
+  {
+   "n": 5,
+   "setup": "작년 모금액 1,515억 원",
+   "punch": "절반이|12월에 몰렸다",
+   "src": "행정안전부 2026.1.29 발표(잠정) · 12월 50.9%",
+   "scene": "calendar with the last box stuffed with envelopes",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, calendar with the last box stuffed with envelopes"
+  }
+ ],
+ "final": {
+  "setup": "근데 남는 돈만 계산하면",
+  "punch": "지금도|10만원이 제일 남는다",
+  "aside": "10만원 +3만원 · 20만원 +0.4만원 (공제 전액·답례품 30% 기준)",
+  "cta": "12월 31일 결제분까지 올해 연말정산에 들어가요",
+  "cta_style": "plain",
+  "src": "계산값 · 낸 소득세(결정세액)가 적으면 공제가 줄어요 · 개인 상황은 국세청 126",
+  "scene": "큰 봉투가 동전 하나를 들고 웃는다",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute envelope character with a heart seal, no text, no letters, no numbers, no logos, simple cartoon style, big envelope character smiling, a single coin nearby"
+ },
+ "caption": "고향사랑기부, 올해 바뀐 점이에요.\n\n- 10만원까지 전액 세액공제(행정안전부 안내, 결정세액 범위 안)\n- 10만 초과~20만원 이하 구간 공제율 16.5% → 44%(지방소득세 포함, 조세특례제한법 제58조 개정, 2026년 1월 1일 시행)\n- 답례품은 기부액의 30% 이내\n- 2025년 모금액 1,515억 원(잠정), 그중 50.9%가 12월(행정안전부, 2026-01-29)\n\n계산(공제 전액·답례품 30%를 모두 받는다고 가정):\n- 10만원 기부: 공제 10만 + 답례품 3만 → +3만원\n- 20만원 기부: 공제 14.4만 + 답례품 6만 → +0.4만원\n남는 돈은 10만원이 가장 크고, 20만원은 지역에 가는 돈이 2배인 대신 실제 부담이 거의 없어요.\n\n낸 소득세(결정세액)가 적거나 다른 공제가 많으면 공제를 다 못 받아요. 답례품 실제 가치는 지역·품목마다 달라요. 2027년 이후 공제율 변경안은 확정되지 않았어요.\n\n출처: 행정안전부 고향사랑기부제 안내, 서울시 행정분야 안내, 조세특례제한법 제58조(2025-12-23 개정), 행정안전부 2025년 모금 실적 발표(2026-01-29, 뉴시스 보도)\n\n#고향사랑기부제 #연말정산 #세액공제 #몰라서손해"
+}

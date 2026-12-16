@@ -1,0 +1,68 @@
+{
+ "project": "topic_J1",
+ "title": "J1 수습 90% 샘플(운영자 확인 전, 형식 저장 안 함)",
+ "character_note": "",
+ "no_numbers": true,
+ "affiliate": false,
+ "split": [],
+ "cover": {
+  "line1": "\"수습이니까 90%만 줄게\"",
+  "punch": "조건 3개 중 하나만|빠져도 최저임금 위반",
+  "src": "최저임금법 제5조 제2항 · 최저임금 수준 급여일 때 · 일반 정보",
+  "scene": "계약서 캐릭터가 꼭대기가 잘려 나간 동전 더미 옆에서 놀라 외친다",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, coin stack with top slice cut off, contract character shouting in surprise"
+ },
+ "items": [
+  {
+   "n": 1,
+   "setup": "2027년 1월부터 최저시급",
+   "punch": "10,700원|월 2,236,300원",
+   "src": "고용노동부 2026.8.5 고시 · 주 40시간(월 209시간) 기준",
+   "scene": "two coin stacks, right slightly taller",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, two coin stacks, right slightly taller"
+  },
+  {
+   "n": 2,
+   "setup": "수습이라고 90%로 깎으면",
+   "punch": "시급 9,630원|월 약 201만 원",
+   "src": "10,700원×0.9, 월 209시간 기준 직접 계산",
+   "scene": "coin stack with top slice cut by red dashed line",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, coin stack with top slice cut by red dashed line"
+  },
+  {
+   "n": 3,
+   "setup": "조건 1. 계약 기간",
+   "punch": "1년 미만 계약이면|깎을 수 없다",
+   "src": "최저임금법 제5조 제2항 · 기간 정함 없는 계약은 해당",
+   "scene": "a 12-box calendar fully colored",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, a 12-box calendar fully colored"
+  },
+  {
+   "n": 4,
+   "setup": "조건 2. 깎는 기간",
+   "punch": "수습 시작 후|3개월까지만",
+   "src": "최저임금법 제5조 제2항",
+   "scene": "a 12-box calendar with only 3 boxes colored",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, a 12-box calendar with only 3 boxes colored"
+  },
+  {
+   "n": 5,
+   "setup": "조건 3. 하는 일",
+   "punch": "단순노무 업무면|깎을 수 없다",
+   "src": "최저임금법 시행령 · 고용노동부 고시 단순노무업무",
+   "scene": "stack of boxes, contract character raising palm to say stop",
+   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, stack of boxes, contract character raising palm to say stop"
+  }
+ ],
+ "final": {
+  "setup": "근데 '6개월 90%'에 이미 사인했다면?",
+  "punch": "4개월째부턴 전액",
+  "aside": "최저임금에 못 미치는 약정은 그 부분만 무효(최저임금법 제6조)",
+  "cta": "계약서 쓰기 전에 저장해 두세요",
+  "cta_style": "plain",
+  "src": "일반 정보예요 · 최저임금보다 많이 받으면 해당 없음 · 개별 상황은 고용노동부 1350",
+  "scene": "큰 계약서 캐릭터, 한 줄에 빨간 취소선",
+  "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, a cute paper contract character with folded corner, round eyes and stick arms, no text, no letters, no numbers, no logos, simple cartoon style, big contract character with one line crossed out in red, smiling"
+ },
+ "caption": "\"수습 기간이니까 90%\", 조건이 맞을 때만 가능해요.\n\n- 2027년 최저시급 10,700원, 월 2,236,300원(주 40시간, 고용노동부 2026년 8월 5일 고시)\n- 수습 90%면 시급 9,630원(직접 계산)\n- 감액 조건: ①1년 이상(또는 기간 정함 없는) 계약 ②수습 시작 후 3개월 이내 ③단순노무 업무가 아닐 것 (최저임금법 제5조 제2항)\n- 최저임금에 못 미치는 약정은 그 부분이 무효 (최저임금법 제6조)\n\n최저임금 수준 급여일 때 이야기예요. 그보다 많이 받는다면 계약 내용 문제라 이 공식이 그대로 적용되지 않아요. 단순노무 업무의 범위는 고용노동부 고시로 확인하세요.\n일반 정보이고 법률 자문이 아닙니다. 개별 상황은 고용노동부 고객상담센터 1350.\n\n출처: 고용노동부 2027년 최저임금 고시(2026-08-05), 최저임금법 제5조·제6조, 같은 법 시행령 제3조\n\n#수습기간 #최저임금 #근로계약서 #사회초년생 #취준생"
+}

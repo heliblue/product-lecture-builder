@@ -1,13 +1,13 @@
 {
  "project": "B4_튤립",
- "title": "B4_튤립 원고 샘플(그림 미정, 운영자 확인 전)",
+ "title": "B4_튤립 원고 샘플(긍정형)(그림 미정, 운영자 확인 전)",
  "character_note": "",
  "no_numbers": true,
  "affiliate": false,
  "split": [],
  "cover": {
-  "line1": "튤립 한 뿌리에 집 한 채, 그러다 다 망했다던데?",
-  "punch": "망한 사람을|찾지 못했다",
+  "line1": "튤립 버블, 반가운 반전",
+  "punch": "파산한 사람을|한 명도 못 찾았다",
   "src": "Anne Goldgar, Tulipmania (2007) / Smithsonian 2017",
   "scene": "주인공 튤립 구근이 돋보기를 들고 낡은 장부 더미 위를 뒤지고 있다. 장부 칸은 텅 비어 있고 구근은 고개를 갸웃한다. 손그림 펜 선, 빈 장부와 구근만 강조.",
   "image_prompt": "Hand-drawn colored pencil doodle, visible hatching, warm cream paper, simple cute object character, no text, no letters, no numbers, no logos, simple cartoon style, 주인공 튤립 구근이 돋보기를 들고 낡은 장부 더미 위를 뒤지고 있다. 장부 칸은 텅 비어 있고 구근은 고개를 갸웃한다. 손그림 펜 선, 빈 장부와 구근만 강조."
@@ -55,8 +55,8 @@
   }
  ],
  "final": {
-  "setup": "맥케이는 그 풍자를 사실처럼 옮겼다",
-  "punch": "180년 넘게 속은 건|읽는 우리였다",
+  "setup": "1841년 책이 퍼뜨린 이야기",
+  "punch": "기록을 직접 뒤진|한 사람이 바로잡았다",
   "aside": "단서: 1637년 가격 급락과 계약 분쟁 소송은 실제로 있었다. 피해가 작았다는 판단은 남은 기록에 기댄 해석이다.",
   "cta": "여러분이 확인 없이 믿어 온 역사 상식이 있다면 댓글로 알려주세요.",
   "src": "Goldgar 2007 / Reviews in History 2008 / Smithsonian 2017",
