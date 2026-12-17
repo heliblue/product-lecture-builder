@@ -1,0 +1,171 @@
+{
+ "round": 91,
+ "zone": 2,
+ "method": "M5",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "갤럭시 모션 부드러움을 표준으로",
+   "myth": "배터리 빨리 닳는 건 폰이 낡아서",
+   "fact": "주사율 설정이 '높음'이면 배터리를 더 씀(설정→디스플레이)",
+   "action": "설정에서 모션 부드러움 '표준'",
+   "benefit": "숫자 없음",
+   "hook": "폰 배터리 몰래 먹는 설정",
+   "hook_type": "비밀형",
+   "target": "갤럭시 사용자",
+   "urls": [
+    "https://tilnote.io/en/pages/6b0f5663e964421aa77cc0bf",
+    "https://www.asurion.com/connect/tech-tips/samsung-galaxy-default-settings-you-should-change/"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0,
+    1
+   ],
+   "dup": true,
+   "dup_of": "T-0037",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "T-0037 주사율 소재와 같음",
+   "memo": "불만(배터리 빨리 닳음)은 많지만 절감 숫자 없음"
+  },
+  {
+   "tmp": "c02",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "앱별 백그라운드 사용 제한",
+   "myth": "앱은 닫으면 꺼진다",
+   "fact": "안드로이드는 앱별 백그라운드 모드 기본값을 대부분 안 바꿈(구글 고객센터)",
+   "action": "배터리 사용량 상위 앱 1개 '제한'",
+   "benefit": "숫자 없음",
+   "hook": "닫아도 도는 앱",
+   "hook_type": "비밀형",
+   "target": "안드로이드 사용자",
+   "urls": [
+    "https://support.google.com/android/answer/7664692",
+    "https://tilnote.io/en/pages/6b0f5663e964421aa77cc0bf"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0,
+    1
+   ],
+   "dup": true,
+   "dup_of": "T-0110",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "백그라운드 소재 장부에 4건",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "세탁기 온수 대신 찬물 코스",
+   "myth": "따뜻한 물이라야 잘 빨린다",
+   "fact": "온수 세탁 월 약 8,400원 vs 냉수 약 900원이라는 계산(블로그, 공식 아님)",
+   "action": "세탁 코스 물 온도 '냉수'",
+   "benefit": "월 약 7,500원(미확인)",
+   "hook": "찬물이 전기료 9분의 1",
+   "hook_type": "잭팟형",
+   "target": "세탁기 사용 가구",
+   "urls": [
+    "https://gdonif.com/contents/gdonpedia/dryer-electricity-truth"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1
+   ],
+   "dup": true,
+   "dup_of": "T-0025",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "온수 세탁 소재 장부에 18건",
+   "memo": "월 금액은 블로그 계산뿐(D-A4 위험)"
+  },
+  {
+   "tmp": "c04",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "계정 동기화 항목 끄기",
+   "myth": "동기화는 켜 둬야 안전",
+   "fact": "안 쓰는 동기화 항목이 배터리·데이터를 씀(Asurion)",
+   "action": "설정→계정→안 쓰는 항목 끄기",
+   "benefit": "숫자 없음",
+   "hook": "몰래 쓰는 데이터",
+   "hook_type": "비밀형",
+   "target": "스마트폰 사용자",
+   "urls": [
+    "https://www.asurion.com/connect/tech-tips/samsung-galaxy-default-settings-you-should-change/"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0,
+    1
+   ],
+   "dup": true,
+   "dup_of": "T-0043",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "동기화 소재 장부에 2건",
+   "memo": ""
+  },
+  {
+   "tmp": "c05",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "세탁건조기 원스톱 코스 전기요금 비교",
+   "myth": "세탁건조기는 다 비슷",
+   "fact": "소비자원 시험: 연간 전기요금 약 3.9만 vs 4.8만 원",
+   "action": "-",
+   "benefit": "연 9천 원",
+   "hook": "같은 코스, 연 9천 원 차이",
+   "hook_type": "잭팟형",
+   "target": "세탁건조기 구매 예정자",
+   "urls": [
+    "https://www.kca.go.kr/webzine/board/view?menuId=MENU00307&linkId=823&div=kca_2504"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": true,
+   "code": "D-EXC",
+   "reason": "소비자원 제품 시험 재가공 제외",
+   "memo": "구매해야 의미, 트랙B 성격"
+  }
+ ],
+ "attack": [],
+ "review": false
+}
