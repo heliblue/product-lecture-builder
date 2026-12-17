@@ -1,0 +1,133 @@
+{
+ "round": 112,
+ "rule": "v3",
+ "zone": 11,
+ "method": "M6",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "잠 안 오는 밤엔 20분 뒤 침대에서 나오기",
+   "myth": "잠 안 와도 누워 있으면 언젠가 잔다",
+   "fact": "불면 인지행동치료의 '자극 조절'(펜실베이니아대·미 보훈부·스탠퍼드 안내): 15~20분 안에 못 자면 다른 방에서 조용한 일, 졸릴 때만 다시 눕기. 시계는 보지 않기",
+   "action": "약 20분 지나면 일어나 다른 방에서 불 낮추고 책",
+   "benefit": "오늘 밤 바로",
+   "hook": "잠 안 오면 누워 있지 마세요",
+   "hook_type": "긍정반전형",
+   "target": "잠 안 오는 밤이 있는 사람",
+   "urls": [
+    "https://stanfordhealthcare.org/medical-treatments/c/cognitive-behavioral-therapy-insomnia/procedures/stimulus-control.html",
+    "https://www.veterantraining.va.gov/apps/insomnia/resources/documents/working/MM_4_Summary.pdf"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "새해 결심은 1월 1일만이 아니라 '시작점'마다",
+   "myth": "결심은 1월 1일에 한 번",
+   "fact": "Dai·Milkman·Riis 2014(Management Science): 새해·새 달·월요일·학기 시작·생일 뒤 '다이어트' 검색·헬스장 방문·목표 약정이 늘어남(시간 이정표 효과)",
+   "action": "놓친 결심은 다음 월요일·1일·생일로 다시 시작",
+   "benefit": "이번 주 바로",
+   "hook": "결심 놓쳤다면 다음 월요일에",
+   "hook_type": "긍정반전형",
+   "target": "새해 결심하는 사람",
+   "urls": [
+    "https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf",
+    "https://knowledge.wharton.upenn.edu/article/need-fresh-start-heres-begin/"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 성인 대부분 겪음. A2 국내 노출 적음. A3 해 없음, 단 '몇 주 넘게 계속되면 수면 클리닉' 문구 필수(진료 대체 금지). A4 스탠퍼드·VA 원문, AASM 가이드라인 직접 확인은 못함 → AASM 이름 쓰지 않음. '바로 잠든다' 단정 금지, '치료에서 쓰는 방법'까지만.",
+   "a1": "성인 대부분",
+   "a2": "국내 노출 적음",
+   "a3": "장기 불면 진료 문구",
+   "a4": "Stanford, VA",
+   "verify": "원문확인",
+   "target": "잠 안 오는 밤이 있는 사람",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "누구나 겪는 밤, 통념 정면 반전",
+   "compressed": "누워 있으면 잔다 → 20분 뒤 다른 방 → 불면 치료의 자극 조절",
+   "win_line": "가장 흔한 버티기 습관을 치료법이 뒤집음"
+  },
+  {
+   "tmp": "c02",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 결심하는 성인. A2 '새해 결심'은 흔하나 '월요일·생일도 시작점'은 새로움(G1=1). A3 해 없음. A4 논문 원문 PDF·와튼. 측정은 '시작' 증가이지 성공률이 아님 → '성공한다' 단정 금지. 반대 근거: 21세 생일은 예외, 대학생 표본.",
+   "a1": "결심하는 성인",
+   "a2": "일부 알려짐",
+   "a3": "해 없음",
+   "a4": "Management Science 2014",
+   "verify": "원문확인",
+   "target": "새해 결심하는 사람",
+   "breadth": 3,
+   "hook_strength": 2,
+   "keep_code": "K-V3",
+   "keep_reason": "연말연시 시의성",
+   "compressed": "결심은 1/1 한 번 → 다음 월요일·1일·생일에 재시작 → 이정표 뒤 시작 행동 증가",
+   "win_line": "1월 둘째 주 포기자에게 두 번째 기회"
+  }
+ ],
+ "review": false
+}
