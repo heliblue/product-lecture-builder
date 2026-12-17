@@ -33,7 +33,7 @@ def cards(s):
     out = [dict(slot="cover", pic="cover", badge=COVER_BADGES[s["cover_badge"]], title=COVER_TITLES[s["cover_title"]], body=COVER_SUBS[s["cover_sub"]], source="", sub="")]
     for k in ORDER[1:]:
         if k == "sum" and not s["use_sum"]: continue
-        pic, vs = SLOTS[k]; t, b, src, sub = vs[0 if k == "sum" else s["slots"][k]]
+        pic, vs = SLOTS[k]; t, b, src, sub = vs[s["slots"].get(k, 0)]
         if k == "cat" and not s["use_cat_sub"]: sub = ""
         if k == "cta" and not s["use_cta_sub"]: sub = ""
         out.append(dict(slot=k, pic=pic, badge="저장" if k in ("cta",) else "", title=t, body=b, source=src, sub=sub))
@@ -46,17 +46,18 @@ def caption(s):
 def clen(x): return len(re.sub(r"[\s|·,?!.→①②③()'’]", "", x))
 JARGON = ["가속도", "PNAS", "G "]
 ENDS = ("야", "어", "래", "봐", "까?", "지?", "줘", "아", "와", "자", "거든", "해", "대", "톡", "꺽", "석", "배", "쑥")
+CRIT = dict(t13=13, t14=(9, 14), card=40, line=15, white=0.70, contrast=7, sub_min=0, sub_check=False)
 def score(s):
     cs = cards(s); n = len(cs); P = PALETTES[s["palette"]]; bg, fg, ac = P; r = {}
     cov = cs[0]; title = cov["title"]
     # ② 첫 장 훅
-    r[13] = clen(title) <= 13 and s["cover_title_size"] >= 120
-    r[14] = 9 <= clen(title) <= 14
+    r[13] = clen(title) <= CRIT["t13"] and s["cover_title_size"] >= 120
+    r[14] = CRIT["t14"][0] <= clen(title) <= CRIT["t14"][1]
     r[15] = bool(re.search(r"\d", title + cov["body"]))
     r[16] = any(w in title + cov["badge"] for w in ("견주", "강아지 키우면", "우리 개", "우리 강아지"))
     r[18] = title.endswith("?") or "이유" in title
     r[19] = not any(w in title + cov["body"] for w in ("탁", "물기둥", "덥석"))
-    r[20] = s["cover_title_size"] >= 120
+    r[20] = s["cover_title_size"] >= 120 and s["cover_title_size"] * 0.62 >= CRIT["sub_min"]
     r[21] = bg != (255,255,255) and contrast(ac, REF_BLUE) > 1.5
     r[24] = cs[1]["title"].endswith("?") or "너네" in cs[1]["title"]
     # ③ 구성·흐름
@@ -69,8 +70,8 @@ def score(s):
     r[33] = s["use_sum"] and cs[-2]["slot"] == "sum"
     r[35] = not any(j in c["title"] + c["body"] for c in cs for j in JARGON)
     # ④ 문장
-    r[37] = all(clen(c["title"] + c["body"] + c["sub"]) <= 40 for c in cs)
-    r[38] = all(clen(x) <= 15 for c in cs for x in [c["title"]] + c["body"].split("|"))
+    r[37] = all(clen(c["title"] + c["body"] + c["sub"]) <= CRIT["card"] for c in cs)
+    r[38] = all(clen(x) <= CRIT["line"] for c in cs for x in [c["title"]] + c["body"].split("|") + ([c["sub"]] if CRIT["sub_check"] and c["sub"] else []))
     r[39] = all(x.rstrip("?!.").endswith(ENDS) or x.endswith("?") for c in cs[1:] for x in [c["body"].split("|")[-1]])
     r[41] = any(re.search(r"(초|분|시간|원)", c["body"]) for c in cs)
     r[42] = any("너" in c["title"] + c["body"] for c in cs)
@@ -78,13 +79,13 @@ def score(s):
     # ⑤ 디자인
     colors = {bg, fg, ac} | (set() if s["illus_mono"] else {(95,150,215), (250,247,240)}) | ({(255,236,140)} if s["hl"] else set())
     r[48] = s["body_size"] >= 90 and s["title_size"] >= 60 and s["src_size"] >= 28
-    r[49] = contrast(fg, bg) >= 7 and contrast(ac, bg) >= 3
+    r[49] = contrast(fg, bg) >= CRIT["contrast"] and contrast(ac, bg) >= 3
     r[50] = len(colors) <= 3
     head = 110 if s["header"] else 0; foot = 80 if s["footer"] else 0
     text_h = s["title_size"] * 1.3 + s["body_size"] * 1.3 * 2 + 60
     ill_h = 620 * s["illus_scale"]
     used = head + foot + text_h + ill_h; avail = 1350 - 2 * s["margin"]
-    r[52] = (ill_h * 760 * s["illus_scale"] + text_h * 900 + (head + foot) * 1080) / (1080 * 1350) <= 0.70
+    r[52] = (ill_h * 760 * s["illus_scale"] + text_h * 900 + (head + foot) * 1080) / (1080 * 1350) <= CRIT["white"]
     r[53] = s["margin"] >= 64
     r[54] = s["margin"] >= 40 and (s["align"] == "center" or s["margin"] >= 64)
     r[55] = s["header"] and s["footer"] and s["pagenum"]
@@ -117,7 +118,8 @@ def soft(s):
     slack = (1350 - 2 * s["margin"]) - (head + foot + s["title_size"] * 1.3 + s["body_size"] * 1.3 * 2 + 60 + 620 * s["illus_scale"])
     text_h = s["title_size"] * 1.3 + s["body_size"] * 1.3 * 2 + 60
     ratio = (620 * s["illus_scale"] * 760 * s["illus_scale"] + text_h * 900 + (head + foot) * 1080) / (1080 * 1350)
-    return -len(colors) + (s["header"] + s["footer"] + s["pagenum"]) / 3 + nxt + min(max(slack, -300), 120) / 1000 - max(0, ratio - 0.62)
+    fit = sum(clen(c["title"] + c["body"] + c["sub"]) <= CRIT["card"] for c in cs) / len(cs) + sum(all(clen(x) <= CRIT["line"] for x in [c["title"]] + c["body"].split("|") + ([c["sub"]] if CRIT["sub_check"] and c["sub"] else [])) for c in cs) / len(cs)
+    return -len(colors) + (s["header"] + s["footer"] + s["pagenum"]) / 3 + nxt + fit + min(max(slack, -300), 120) / 1000 - max(0, ratio - 0.62)
 # 변수 1개씩 바꾸는 연산(단계별)
 def ops_for(phase):
     O = []
@@ -126,7 +128,7 @@ def ops_for(phase):
               ("margin", [40, 50, 64, 80, 96]), ("cover_title_size", [104, 120, 136, 150]), ("title_size", [56, 64, 70, 80]),
               ("body_size", [80, 96, 110, 120]), ("src_size", [24, 28, 32]), ("alt_text", [True, False])]
     if phase == "페이지 문구":
-        O += [(f"slots.{k}", list(range(len(SLOTS[k][1])))) for k in SLOTS if k != "sum"]
+        O += [(f"slots.{k}", list(range(len(SLOTS[k][1])))) for k in SLOTS if len(SLOTS[k][1]) > 1]
         O += [("use_sum", [True, False]), ("use_cat_sub", [True, False]), ("use_cta_sub", [True, False]),
               ("cap_first", [0, 1]), ("cap_tags", [0, 1, 2]), ("cap_q", [0, 1]), ("cap_op", [0, 1])]
     if phase == "훅":
@@ -137,7 +139,7 @@ def ops_for(phase):
     if phase == "구도":
         O += [("text_pos", ["bottom", "top"]), ("align", ["center", "left"]), ("illus_scale", [0.7, 0.8, 0.9, 1.0]), ("margin", [64, 80, 96]), ("header", [True, False])]
     return O
-def get(s, k): return s["slots"][k[6:]] if k.startswith("slots.") else s[k]
+def get(s, k): return s["slots"].get(k[6:], 0) if k.startswith("slots.") else s[k]
 def put(s, k, v):
     if k.startswith("slots."): s["slots"][k[6:]] = v
     else: s[k] = v
@@ -156,11 +158,11 @@ def show(k, v):
     if k == "cap_q": return CAP_Q[v] or "(없음)"
     if k == "cap_op": return CAP_OPINION[v] or "(없음)"
     return str(v)
-def label(k): return LABEL.get(k, {"slots.alt":"2장(대체 훅) 문구","slots.col":"원리 장 문구","slots.speed":"재훅(속도) 장 문구","slots.bite":"결정적 순간 장 문구","slots.cat":"고양이 비교 장 문구","slots.note":"반대 근거 장 문구","slots.cta":"마지막 장 문구"}.get(k, k))
+def label(k): return LABEL.get(k, {"slots.alt":"2장(대체 훅) 문구","slots.col":"원리 장 문구","slots.speed":"재훅(속도) 장 문구","slots.bite":"결정적 순간 장 문구","slots.cat":"고양이 비교 장 문구","slots.note":"반대 근거 장 문구","slots.cta":"마지막 장 문구","slots.sum":"요약 장 문구"}.get(k, k))
 def run(N=1000, seed=7, start=None, offset=0):
     rng = random.Random(seed); s = copy.deepcopy(start or START); r = score(s); cur = total(r); log = []; snaps = {0: copy.deepcopy(s)}
     for n in range(1, N + 1):
-        ph = phase_of(n - offset); k, vals = rng.choice(ops_for(ph)); old = get(s, k)
+        ph = phase_of(n); k, vals = rng.choice(ops_for(ph)); old = get(s, k)
         cand = [v for v in vals if v != old]; v = rng.choice(cand)
         t = copy.deepcopy(s); put(t, k, v); r2 = score(t); new = total(r2)
         gained = sorted(i for i in r2 if r2[i] and not r[i]); lost = sorted(i for i in r2 if r[i] and not r2[i])
