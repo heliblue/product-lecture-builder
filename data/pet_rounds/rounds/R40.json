@@ -1,0 +1,10 @@
+{
+ "round": 40, "rule": "v3", "zone": 3, "method": "M3",
+ "candidates": [
+  {"tmp":"c01","origin":"통계:검색","track":"A","topic":"2kg 강아지 간식 한도는 하루 14kcal, 간식 하나로 넘을 수도","myth":"간식 몇 개쯤은 괜찮다","fact":"WSAVA 간식 안내문(개): 체중별 하루 간식 최대 열량 2kg 14kcal·20kg 79kcal, 간식 하나로 한도를 넘을 수 있음. WSAVA 고양이 2025: 하루 열량 10% 이하, 2.5kg 18kcal~7kg 28kcal. AAHA: 간식·사람 음식 합쳐 10% 이하","action":"간식 봉투 뒷면 kcal 보고 하루 몇 개인지 정하기","benefit":"0원(봉투 확인)","hook":"우리 개 간식, 하루 한 개면 끝이라고?","hook_type":"긍정반전형","target":"간식 주는 반려 가구","urls":["https://wsava.org/wp-content/uploads/2024/06/Feeding-treats-to-your-dog-v2.pdf","https://wsava.org/wp-content/uploads/2025/11/WSAVA_GuidetoTreats_Cats_251107.pdf","https://www.aaha.org/guidelines/weight-management"],"verify":"원문확인","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] 표 수치는 이상 체형 성견·성묘 평균 → '우리 아이 적정량은 병원에서' 문구 필수. 간식 줄여 사료까지 줄이면 영양 부족 우려(PMC 연구)"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 간식 주는 가구 대부분. A2 10% 규칙은 알아도 kcal 숫자는 모름. A3 효능 단정 없음, 개체별 차이·병원 상담 문구. A4 WSAVA PDF·AAHA 원문 일치(개 10% 문장은 AAHA로).","a1":"간식 가구","a2":"kcal 숫자","a3":"병원 상담 문구","a4":"WSAVA·AAHA 원문","verify":"원문확인","target":"간식 주는 반려 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"숫자 하나(14kcal)로 바로 체감, 봉투 확인 행동","compressed":"2kg 개 하루 14kcal → 봉투 kcal 확인 → WSAVA","win_line":"간식 한도 숫자"}
+ ],
+ "review": false
+}
