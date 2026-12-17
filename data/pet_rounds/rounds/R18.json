@@ -1,0 +1,12 @@
+{
+ "round": 18, "rule": "v3", "zone": 9, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"강아지 귤, 껍질·씨 빼면 한두 쪽은 괜찮다","myth":"귤은 강아지에게 무조건 안 된다","fact":"AKC: 개는 오렌지·귤을 소량 먹을 수 있음(하루 한두 쪽, 간식은 하루 열량 10% 이하), 껍질·씨는 빼기. ASPCA 오렌지 항목: 과육은 먹을 수 있고 껍질·식물 부분이 문제(정유). 당 많아 비만·당뇨 개는 피함","action":"귤 줄 땐 껍질·씨 빼고 한 쪽만","benefit":"그 자리에서 양·손질 확인","hook":"귤, 껍질만 빼면 한 쪽은 OK","hook_type":"긍정반전형","target":"겨울 귤 먹는 반려견 가구","urls":["https://www.akc.org/expert-advice/nutrition/can-dogs-eat-oranges/","https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/orange"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람(겨울 시점)] 비타민·건강 효과 표현 금지, 고양이는 제외, 비만·당뇨·어린 개는 수의사 확인"},
+  {"tmp":"c02","origin":"FAQ:검색","track":"A","topic":"고양이에겐 귤 주지 않기","myth":"고양이도 귤 조금은 괜찮다","fact":"ASPCA: 감귤류는 고양이에게 독성 표시(정유·소랄렌), 구토·설사","action":"고양이 근처에 귤 껍질 두지 않기","benefit":"금지형","hook":"고양이는 귤 냄새부터 싫어해","hook_type":"금지형","target":"반려묘 가구","urls":["https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/orange"],"verify":"원문확인","gates":[2,1,1,2,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"합계 9<12, 금지형","memo":"[축:사전알람]"},
+  {"tmp":"c03","origin":"FAQ:검색","track":"A","topic":"귤 껍질은 개에게 소화가 어렵다","myth":"껍질은 상관없다","fact":"ASPCA·PetMD: 껍질·씨는 피함(정유, 소화 부담)","action":"c01과 같음","benefit":"c01과 같음","hook":"c01과 같음","hook_type":"사전알람형","target":"반려견 가구","urls":["https://petmd.com/dog/nutrition/can-dogs-eat-oranges"],"verify":"원문확인","gates":[2,1,1,2,2,1,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01에 합침","memo":"[축:사전알람]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 겨울 귤 먹는 반려견 가구, 고양이 제외. A2 '강아지 귤'은 국내 질문 많고 답도 많음 → G2 1. A3 과다 급여·당 → '한 쪽만, 비만·당뇨면 수의사' 필수. A4 AKC·ASPCA 일치(ASPCA는 식물 전체를 독성 목록에 올림 → '과육 소량' 범위만 말함). A5 비타민C 등 효능 표현 금지.","a1":"귤철 반려견 가구","a2":"국내 질문 많음","a3":"양 제한 필수","a4":"AKC·ASPCA","verify":"원문확인","target":"겨울 귤 먹는 반려견 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"지금 시점(귤철), 손질 한 번","compressed":"귤 절대 금지 → 껍질·씨 빼고 한 쪽 → AKC·ASPCA","win_line":"겨울 시점과 맞는 긍정 반전"}
+ ],
+ "review": false
+}
