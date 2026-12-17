@@ -1,0 +1,16 @@
+{
+ "round": 17, "rule": "v3", "zone": 7, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"강아지 발 '꼬순내'는 정상인 피부 세균 냄새","myth":"발에서 냄새나면 씻겨야 할 이상","fact":"AKC 수석 수의사 Jerry Klein: 발의 Pseudomonas·Proteus 세균이 옥수수칩 같은 냄새를 냄. 코넬 수의사(Chewy 인용): 세균·효모·땀의 혼합. 붓기·발적·계속 핥기·곰팡이 치즈 냄새로 바뀌면 수의사","action":"발 냄새 맡아 보고, 발가락 사이가 빨갛지 않은지 10초 보기","benefit":"그 자리에서 정상 냄새인지 확인(진단 아님)","hook":"발 꼬순내, 세균 덕분이래","hook_type":"와진짜형","target":"반려견 가구","urls":["https://www.akc.org/expert-advice/health/why-do-my-dogs-feet-smell-like-fritos/","https://www.chewy.com/education/dog/health-and-wellness/why-do-dogs-feet-smell-like-fritos"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] 효능·진단 단정 금지"},
+  {"tmp":"c02","origin":"FAQ:검색","track":"A","topic":"고양이 꾹꾹이는 정상, 혼내면 안 된다","myth":"꾹꾹이는 버릇이라 고쳐야 한다","fact":"AAHA·VCA: 새끼 때 젖을 먹으며 하던 행동이 평생 이어짐, 대부분 고양이가 함. 벌주면 관계가 상할 수 있음","action":"혼내지 않기(행동 아님)","benefit":"지식만","hook":"꾹꾹이, 혼내지 마","hook_type":"금지형","target":"반려묘 가구","urls":["https://www.aaha.org/resources/is-my-cats-kneading-normal/","https://vcahospitals.com/resources/behavior-cat/true-or-false-do-cats-knead"],"verify":"원문확인","gates":[2,1,1,1,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"합계 8<12, 국내 집사에게 널리 알려짐","memo":"[축:모르는 정보]"},
+  {"tmp":"c03","origin":"FAQ:검색","track":"A","topic":"꾹꾹이가 갑자기 늘면 수의사","myth":"꾹꾹이 양은 상관없다","fact":"수의 정보 사이트: 평소보다 크게 늘면 상담 권장(공식 기관 출처 약함)","action":"평소 횟수 기억","benefit":"출처 약함","hook":"꾹꾹이 갑자기 늘면 체크","hook_type":"사전알람형","target":"반려묘 가구","urls":["https://www.goodrx.com/pet-health/cat/why-do-cats-knead"],"verify":"출처약함","gates":[2,1,1,1,0,1,1],"dup":true,"dup_of":"c02","excluded":true,"code":"D-DUP","reason":"c02에 합침, 출처 약함","memo":"[축:사전알람]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 반려견 가구. A2 국내에서 '꼬순내'는 견주 사이 유명한 말 → G2 1(이유가 세균이라는 건 덜 알려짐). A3 해 없음, 발적·핥기·냄새 변화는 수의사. A4 AKC 수석 수의사·코넬 수의사 인용 일치. A5 효능 표현 없음.","a1":"반려견 가구","a2":"꼬순내는 유명, 이유는 덜 알려짐","a3":"수의사 문구 필수","a4":"AKC·코넬 인용","verify":"원문확인","target":"반려견 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"누구나 아는 냄새의 이유 반전","compressed":"냄새=이상 → 꼬순내 확인 → 세균·효모 냄새가 정상(AKC)","win_line":"익숙한 말 뒤의 몰랐던 이유"}
+ ],
+ "review": {
+  "md": "# 반려동물 루프 full_review R17 (2026-12-18 04:2x KST)\n\n- Q1 채점: R11~R13 생존 평균 12.0, R14~R16 13.0(생존 1개뿐: 포인세티아). 근거: ASPCA 공식 목록이 '과장'이라 쓴 긍정 반전이라 G6·G7 2. 깎지 않음.\n- Q2 쏠림: 생존 21개, 구역8 6개(29%). 50% 미만.\n- Q3 훅=본문 숫자: P-0054(4.7배) 일치, P-0067(숫자 없음).\n- Q4 챔피언 변동 없음.\n- Q5 사유: 최근 탈락 사유 'D-SCORE 0점 관문'이 R14~R15에 몰림 → 통계(M3)×경제·누구에게 구역은 행동이 안 붙는 조합. 다음 바퀴엔 M1·M4로 돌리는 게 낫다(메모만, 순서는 ledger가 정함).\n- 이번 회차 혜택·사전알람 축 후보는 근거 약해 합침(꾹꾹이 증가) → 축 최소 1개 규칙은 형식만 지킴, 실질 후보 없음 기록.\n",
+  "demote": [], "rest_zones": [],
+  "learned": ["M3(통계)×구역10·11은 작은 행동이 안 붙음", "익숙한 말(꼬순내) 뒤 이유 반전은 G2 1로 깎임"]
+ }
+}
