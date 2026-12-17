@@ -1,15 +1,9 @@
 {
- "round": 3,
- "patterns": [],
+ "round": 4,
+ "patterns": [
+  "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀"
+ ],
  "champions": [
-  {
-   "ID": "P-0001",
-   "total": 12,
-   "verify": "원문확인",
-   "breadth": 1,
-   "hook": 3,
-   "round": 1
-  },
   {
    "ID": "P-0003",
    "total": 12,
@@ -41,6 +35,14 @@
    "breadth": 1,
    "hook": 3,
    "round": 3
+  },
+  {
+   "ID": "P-0013",
+   "total": 13,
+   "verify": "원문확인",
+   "breadth": 1,
+   "hook": 3,
+   "round": 4
   }
  ],
  "zero_streak": 0,
@@ -56,9 +58,14 @@
   [
    9,
    "M1"
+  ],
+  [
+   10,
+   "M1"
   ]
  ],
  "rest_zones": {},
  "force_method_change": false,
- "next_id": 12
+ "next_id": 17,
+ "swaps": 1
 }
