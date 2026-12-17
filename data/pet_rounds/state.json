@@ -1,5 +1,5 @@
 {
- "round": 48,
+ "round": 49,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -51,7 +51,7 @@
    "round": 33
   }
  ],
- "zero_streak": 1,
+ "zero_streak": 2,
  "used_combos": [
   [
    8,
@@ -244,11 +244,15 @@
   [
    5,
    "M4"
+  ],
+  [
+   6,
+   "M4"
   ]
  ],
  "rest_zones": {},
- "force_method_change": false,
- "next_id": 139,
+ "force_method_change": true,
+ "next_id": 140,
  "swaps": 7,
  "learned": [
   "공공 서비스 소재는 소개가 아니라 '미리 해 둘 0원 행동'으로 틀면 생존",

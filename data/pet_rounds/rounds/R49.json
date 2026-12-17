@@ -1,0 +1,8 @@
+{
+ "round": 49, "rule": "v3", "zone": 6, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"가슴 깊은 대형견, 밥 직후 격한 운동 피하고 하루 여러 번 나눠 주기","myth":"밥 먹고 바로 뛰어도 된다","fact":"BC 정부 자료·WSU 수의대: 대형·가슴 깊은 개는 소량 여러 번 급여, 식사 전후 격한 운동 피하기. AKC 건강재단: 식후 가벼운 운동의 영향은 연구마다 반대 결과로 합의 없음","action":"밥 2~3번 나누기, 격한 놀이는 식사 전후 피하기","benefit":"없음","hook":"밥 먹고 바로 공놀이?","hook_type":"사전알람형","target":"대형견 가구","urls":["https://hospital.vetmed.wsu.edu/?p=11272","https://www.akcchf.org/canine-health/top-health-concerns/bloat/understanding-bloat.html"],"verify":"원문확인","gates":[2,1,1,2,1,1,1],"dup":true,"dup_of":"P-0101","excluded":false,"code":"D-DUP","reason":"P-0101 대형견 산책 먼저와 같음","memo":"[축:사전알람] P-0101에 '식후 가벼운 운동은 연구 결과 엇갈림(AKC CHF)' 이견 표기 보강"}
+ ],
+ "attack": [],
+ "review": false
+}
