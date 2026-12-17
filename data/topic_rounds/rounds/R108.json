@@ -1,0 +1,166 @@
+{
+ "round": 108,
+ "rule": "v3",
+ "zone": 7,
+ "method": "M4",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "코피 나면 고개는 뒤로 말고 앞으로",
+   "myth": "코피 나면 고개를 뒤로 젖힌다",
+   "fact": "NHS: 앉아서 앞으로 숙이고 콧볼(부드러운 부분)을 10~15분 누르고 입으로 숨쉬기. 뒤로 젖히면 피가 목으로 넘어감",
+   "action": "앞으로 숙이고 콧볼 10~15분 꾹",
+   "benefit": "그 자리에서",
+   "hook": "코피 나면 고개는 앞으로",
+   "hook_type": "긍정반전형",
+   "target": "누구나(아이 키우는 집 포함)",
+   "urls": [
+    "https://www.nhs.uk/conditions/nosebleed/",
+    "https://www.nwas.nhs.uk/ambulance-academy/children/what-to-do-when-someone-is-hurt/nose-bleed"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "다리에 쥐 나면 발끝을 몸쪽으로 당기기",
+   "myth": "쥐 나면 주무르거나 참는다",
+   "fact": "NHS 계열 안내: 다리를 펴고 발끝을 정강이 쪽으로 당겨 10~15초 유지, 벽 밀기 종아리 스트레칭. 자기 전 스트레칭은 예방에 도움될 수 있음(완전히 막진 못함)",
+   "action": "발끝 잡고 몸쪽으로 10초",
+   "benefit": "그 자리에서",
+   "hook": "쥐 나면 발끝을 몸쪽으로",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://www.nhs.uk/conditions/leg-cramps",
+    "https://nhsdorset.nhs.uk/Downloads/aboutus/medicines-management/Other%20Guidelines/Leg%20cramps%20leaflet%20Sept%2023.pdf"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "눈꺼풀 떨림은 대부분 며칠~몇 주면 저절로",
+   "myth": "눈 떨리면 마그네슘 부족",
+   "fact": "클리블랜드클리닉·메이요: 흔한 원인은 스트레스·수면 부족·카페인, 대부분 며칠~몇 주 안에 저절로. 눈이 완전히 감기거나 얼굴로 번지면 진료",
+   "action": "커피 줄이고 잠 늘리기",
+   "benefit": "며칠~몇 주",
+   "hook": "눈 떨림, 마그네슘보다 잠",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://my.clevelandclinic.org/health/diseases/17663-eye-twitching",
+    "https://mayoclinic.org/symptoms/eye-twitching/basics/causes/sym-20050838"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 즉시 체감 약함·마그네슘 반박 근거 이번 회차 미확인",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 누구나. A2 '앞으로 숙이기'는 일부 알려졌으나 여전히 뒤로 젖히는 사람 많음(통계 없음, G1=1). A3 '30분 넘게 안 멈추거나 머리 부상 뒤면 119' 문구 필수(진료 대체 금지). A4 NHS 원문·NWAS 일치, 메이요는 '머리를 세운 채'로 표현 차이. 콧등 뼈 누르기는 효과 없음(플리머스 NHS) → 보조 문구.",
+   "a1": "누구나",
+   "a2": "일부 알려짐",
+   "a3": "응급 기준 문구 필수",
+   "a4": "NHS, NWAS",
+   "verify": "원문확인",
+   "target": "누구나",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "누구나 겪는 장면, 공식 기관 반전",
+   "compressed": "뒤로 젖힌다 → 앞으로 숙이고 콧볼 10~15분 → NHS 공식",
+   "win_line": "가장 흔한 잘못된 습관을 공식 기관이 뒤집음"
+  },
+  {
+   "tmp": "c02",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 누구나(야간 쥐 흔함). A2 일부 알려짐. A3 '자주 나서 잠 깨거나 붓기·저림 동반이면 진료' 문구. A4 NHS·NHS 도싯 원문. 훅이 행동 설명형이라 반전이 약함 → G7 2→1, 합계 12. 반대 근거: 예방 효과는 '도움될 수 있음' 수준.",
+   "a1": "누구나",
+   "a2": "일부 알려짐",
+   "a3": "진료 기준 문구",
+   "a4": "NHS, NHS Dorset",
+   "verify": "원문확인",
+   "target": "누구나",
+   "breadth": 3,
+   "hook_strength": 2,
+   "keep_code": "K-V3",
+   "keep_reason": "즉석 행동, 공식 기관",
+   "compressed": "주무른다 → 발끝 몸쪽 10초 → NHS 안내",
+   "win_line": "한밤 장면에 즉석 행동"
+  }
+ ],
+ "review": false
+}
