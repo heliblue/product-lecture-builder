@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageChops
 import engine, render
 from checklist_items import ITEMS
 from manual import MANUAL
+from prep import PREP, PREP_X
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 H = Path(__file__).resolve().parent; F = render.F
@@ -60,17 +61,19 @@ def make(loop_no, log, snaps, start_round, title, outdir):
             ox = "O" if auto[n] else "X"; how = "자동 측정"; why = ("시작부터 O" if auto0[n] else f"{first_ok.get(n, '')}회차에 O") if auto[n] else "기준 미달"
         else:
             ox, why = MANUAL[n]; how = "수동 판정"
-        rowsx.append((n, area, ("★ " if star else "") + text, ox, how, why))
-    o_cnt = sum(r[3] == "O" for r in rowsx)
+        pr = "O" if ox == "O" or n in PREP else "X"; prw = PREP.get(n, PREP_X.get(n, "") if pr == "X" else "")
+        rowsx.append((n, area, ("★ " if star else "") + text, ox, how, why, pr, prw))
+    o_cnt = sum(r[3] == "O" for r in rowsx); p_cnt = sum(r[6] == "O" for r in rowsx)
     # --- 엑셀 ---
     wb = Workbook(); ws = wb.active; ws.title = "카드뉴스 포맷"
-    ws.append(["번호", "영역", "점검 항목", "판정(O/X)", "판정 방법", "근거·반영 회차"])
+    ws.append(["번호", "영역", "점검 항목", "판정(O/X, 실행 기준)", "판정 방법", "근거·반영 회차", "준비 포함(O/X)", "준비물·막힌 이유"])
     for r in rowsx: ws.append(list(r))
-    ws.append([]); ws.append(["", "", "합계", f"O {o_cnt} / X {100-o_cnt}"])
+    ws.append([]); ws.append(["", "", "합계", f"O {o_cnt} / X {100-o_cnt}", "", "", f"O {p_cnt} / X {100-p_cnt}"])
     for c in ws[1]: c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="FFD200")
     for row in ws.iter_rows(min_row=2, max_row=101):
-        row[3].fill = PatternFill("solid", fgColor="C8F0C8" if row[3].value == "O" else "F8C8C8"); row[3].alignment = Alignment(horizontal="center")
-    for col, w in zip("ABCDEF", (6, 14, 46, 10, 11, 60)): ws.column_dimensions[col].width = w
+        for j in (3, 6):
+            row[j].fill = PatternFill("solid", fgColor="C8F0C8" if row[j].value == "O" else "F8C8C8"); row[j].alignment = Alignment(horizontal="center")
+    for col, w in zip("ABCDEFGH", (6, 14, 46, 12, 11, 60, 12, 50)): ws.column_dimensions[col].width = w
     w2 = wb.create_sheet("최종 카드"); w2.append(["장", "역할", "배지", "제목(상황 줄)", "강조 문구", "보조 줄", "출처", "대체 텍스트"])
     for i, c in enumerate(engine.cards(fin), 1): w2.append([i, c["slot"], c["badge"], c["title"], c["body"].replace("|", " "), c["sub"], c["source"], f"{i}장: {c['title']} {c['body'].replace('|', ' ')}"])
     w2.append([]); w2.append(["캡션", engine.caption(fin)])
@@ -85,7 +88,7 @@ def make(loop_no, log, snaps, start_round, title, outdir):
     acc_all = [l for l in log if l["accepted"]]
     md = [f"# {title}", "", f"- 회차: {log[0]['n']}~{log[-1]['n']} (1000회), 채택 {len(acc_all)} / 기각 {len(log)-len(acc_all)}",
           f"- 자동 측정 45개 항목 점수: 시작 {log[0]['score_before']} → 끝 {log[-1]['score_after']} (★ 2점, 최대 {engine.total({k: True for k in auto})})",
-          f"- 점검표 100개: O {o_cnt} / X {100-o_cnt} (자동 45 + 수동 55, 엑셀 '카드뉴스 포맷' 탭)",
+          f"- 점검표 100개(실행 기준): O {o_cnt} / X {100-o_cnt} · 게시 준비물 포함: O {p_cnt} / X {100-p_cnt} (엑셀 '카드뉴스 포맷' 탭)",
           f"- 합산 이미지: 합산_루프{loop_no:02d}.png (100회마다 1컷, 바뀐 곳 동그라미·주석)", "", "## 채택된 변경", ""]
     md += [f"- {l['n']}회 [{l['phase']}] {l['var']}: {l['before']} → {l['after']} ({l['a']})" for l in acc_all]
     md += ["", "## X 항목(다음 루프 자문 대상)", ""] + [f"- {r[0]}. {r[2]} — {r[4]}: {r[5]}" for r in rowsx if r[3] == "X"]
@@ -93,7 +96,7 @@ def make(loop_no, log, snaps, start_round, title, outdir):
     md += ["", "## 캡션", "", engine.caption(fin)]
     (out / f"결과_루프{loop_no:02d}.md").write_text("\n".join(md))
     json.dump(dict(log=log, final=fin), open(out / "log.json", "w"), ensure_ascii=False)
-    return o_cnt
+    return o_cnt, p_cnt
 if __name__ == "__main__":
     log, snaps = engine.run(1000, seed=7)
     print(make(1, log, snaps, 0, "P-0011 강아지 혀 카드뉴스 · 루프 1 (1~1000회차)", H.parent / "loop01"))

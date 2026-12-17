@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 import engine, content, report, manual
-exec(open(Path(__file__).with_name("loop2.py")).read().split("prev = json.load")[0])  # 루프 2 기준·후보 그대로 이어받음
+exec(open(Path(__file__).with_name("loop2.py")).read().split("\nprev = json.load")[0])  # 루프 2 기준·후보 그대로 이어받음
 H = Path(__file__).resolve().parent
 QA3 = [
  ("44. 오탈자 0인가? 루프 2 요약 장에 '→'가 빈칸으로 찍혔다", "글자는 맞아도 폰트에 없는 기호는 오탈자와 같다 → 카드 글자를 폰트에 대 보는 자동 검사로 바꿈"),
