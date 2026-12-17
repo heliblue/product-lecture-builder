@@ -1,0 +1,133 @@
+{
+ "round": 109,
+ "rule": "v3",
+ "zone": 8,
+ "method": "M4",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "눈밭에선 턱 밑·코 아래까지 선크림",
+   "myth": "겨울엔 자외선 걱정 없다",
+   "fact": "호주 암협회: 깨끗한 새 눈은 자외선을 최대 80% 반사(다른 기관 88~90%), 반사광이 턱 밑·코끝 아래·귀 뒤로 들어옴",
+   "action": "스키장·눈길 갈 때 턱 밑·코 아래·귀 뒤까지 바르기",
+   "benefit": "그날 바로(화상 예방)",
+   "hook": "눈밭에선 턱 밑에도 선크림",
+   "hook_type": "긍정반전형",
+   "target": "스키장·눈 오는 날 외출하는 사람",
+   "urls": [
+    "https://www.cancercouncil.com.au/cancer-prevention/sun-protection/preventing-skin-cancer/sun-protection-at-the-snow/",
+    "https://www.betterhealth.vic.gov.au/health/HealthyLiving/sun-protection-at-the-snow"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "문고리 정전기는 열쇠로 먼저 대기",
+   "myth": "정전기는 참을 수밖에",
+   "fact": "노스이스턴대 물리학자: 겨울 건조한 공기로 심해짐, 열쇠가 중간 도체가 되어 방전을 넓게 퍼뜨려 덜 아픔. 손끝 대신 손가락 관절로 대면 신경이 적어 덜 아픔(맥길대 원리 설명)",
+   "action": "금속에 열쇠·동전 먼저, 아니면 손가락 관절로",
+   "benefit": "그 자리에서",
+   "hook": "문고리 정전기, 열쇠로 먼저",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://news.northeastern.edu/2025/01/24/get-rid-of-static-tips/",
+    "https://www.mcgill.ca/oss/article/environment-general-science/how-can-i-stop-getting-static-shocks"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 스키장·눈 오는 날 외출(G3=1, 겨울 한정). A2 국내 노출 적음. A3 해 없음, 선크림 제품 홍보 금지. A4 호주 암협회·빅토리아주 보건 원문, 수치 80~90%로 기관마다 다름 → 가장 보수적인 '최대 80%'만. WHO 출처 미확인이라 WHO 이름 쓰지 않음.",
+   "a1": "스키장·눈 외출",
+   "a2": "국내 노출 적음",
+   "a3": "제품 홍보 금지",
+   "a4": "Cancer Council, Better Health",
+   "verify": "원문확인",
+   "target": "스키장·눈 오는 날 외출하는 사람",
+   "breadth": 2,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "겨울 시의성, 부위까지 구체적",
+   "compressed": "겨울엔 자외선 없다 → 턱 밑·코 아래·귀 뒤 → 새 눈 최대 80% 반사",
+   "win_line": "계절 통념을 부위 지정 행동으로 뒤집음"
+  },
+  {
+   "tmp": "c02",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 겨울 누구나. A2 '열쇠' 팁은 국내에도 꽤 알려짐(G1=1), '손가락 관절'은 새로움. A3 해 없음. A4 노스이스턴대 뉴스·맥길대 OSS 원문. 습도 40~60% 기준은 대학 출처 미확인이라 쓰지 않음.",
+   "a1": "누구나",
+   "a2": "일부 알려짐",
+   "a3": "해 없음",
+   "a4": "Northeastern, McGill OSS",
+   "verify": "원문확인",
+   "target": "누구나",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "겨울 매일 겪는 장면, 즉석 행동",
+   "compressed": "정전기는 참는다 → 열쇠 먼저/손가락 관절 → 방전 퍼뜨려 덜 아픔",
+   "win_line": "매일 겪는 짜증을 1초 행동으로"
+  }
+ ],
+ "review": false
+}
