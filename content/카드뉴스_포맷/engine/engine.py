@@ -36,7 +36,7 @@ def cards(s):
         pic, vs = SLOTS[k]; t, b, src, sub = vs[s["slots"].get(k, 0)]
         if k == "cat" and not s["use_cat_sub"]: sub = ""
         if k == "cta" and not s["use_cta_sub"]: sub = ""
-        out.append(dict(slot=k, pic=pic, badge="저장" if k in ("cta",) else "", title=t, body=b, source=src, sub=sub))
+        out.append(dict(slot=k, pic=pic, badge="저장" if k in ("cta",) else "", title=t, body=b, source=src, sub=sub, source_short=SHORT_SRC.get(k, "")))
     return out
 def caption(s):
     parts = [CAP_FIRST[s["cap_first"]], CAP_BODY]
@@ -60,6 +60,7 @@ def glyph_ok(text, fontfile):
         if ch not in memo: memo[ch] = sig(ch) != nd
         if not memo[ch]: return False
     return True
+SHORT_SRC = {}
 CRIT = dict(loss_signal=False, glyph=False, t13=13, t14=(9, 14), card=40, line=15, white=0.70, contrast=7, sub_min=0, sub_check=False)
 def score(s):
     cs = cards(s); n = len(cs); P = PALETTES[s["palette"]]; bg, fg, ac = P; r = {}

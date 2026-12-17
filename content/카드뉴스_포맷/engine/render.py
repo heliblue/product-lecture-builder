@@ -79,6 +79,14 @@ def pic(p, d):
         tongue(d, 560, 220, 1.6); bowl(d, 540, 580, 0.6)
         d.rounded_rectangle([390, 125, 560, 175], radius=20, fill=C.TONGUE); d.text((405, 130), "슬로모션", font=font(BOLD, 30), fill=C.BG)
         d.ellipse([650, 135, 680, 165], fill=C.TONGUE); d.ellipse([515, 730, 565, 780], outline=C.LINE, width=6)
+def body_size_for(d, c, s, maxw):
+    # body_fit: 강조 문구가 줄바꿈 때 한두 글자만 남는(고아 단어) 경우 한 줄에 들어갈 때까지 글자를 줄임(최소 80px)
+    size = s["body_size"]
+    if s.get("body_fit"):
+        while size > 80 and any(len(ln.replace(" ", "")) <= 3 for ln in wrap(d, c["body"], font(HEAVY, size), maxw)[1:]): size -= 4
+    return size
+def src_for(c, s):
+    return c.get("source_short") if s.get("src_short") and c.get("source_short") else c["source"]
 def wrap(d, text, f, maxw):
     lines = []
     for part in text.split("|"):
@@ -101,7 +109,7 @@ def render(s, outdir):
             d.text((W - M - d.textlength(HANDLE, font=font(BOLD, 30)), 40), HANDLE, font=font(BOLD, 30), fill=C.BG); top = 110 + 30
         if s["footer"]:
             d.line([(M, H - 80), (W - M, H - 80)], fill=C.DIM, width=2)
-            d.text((M, H - 62), f"{SERIES}  |  {HANDLE}", font=font(REG, 28), fill=C.DIM); bot = H - 90
+            d.text((M, H - 62), SERIES if s.get("footer_mode") == "series" else f"{SERIES}  |  {HANDLE}", font=font(REG, 28), fill=C.DIM); bot = H - 90
         if s["pagenum"]:
             pf = font(BOLD, 30); txt = f"{i}/{n}"; tw = d.textlength(txt, font=pf)
             d.rounded_rectangle([W - M - tw - 40, top, W - M, top + 56], radius=28, fill=C.FILL, outline=C.DIM, width=2); d.text((W - M - tw - 20, top + 10), txt, font=pf, fill=C.FG)
@@ -115,10 +123,10 @@ def render(s, outdir):
             tf = font(HEAVY, s["cover_title_size"]); bf2 = font(HEAVY, s["cover_title_size"] * 0.62)
             blocks = [(wrap(d, c["title"], tf, maxw), tf, C.FG, 1.18), (wrap(d, c["body"], bf2, maxw), bf2, C.AC, 1.25)]
         else:
-            tf = font(BOLD, s["title_size"]); bf2 = font(HEAVY, s["body_size"])
+            tf = font(BOLD, s["title_size"]); bf2 = font(HEAVY, body_size_for(d, c, s, maxw))
             blocks = [(wrap(d, c["title"], tf, maxw), tf, C.FG, 1.3), (wrap(d, c["body"], bf2, maxw), bf2, C.AC, 1.2)]
             if c["sub"]: blocks.append((wrap(d, c["sub"], font(BOLD, 40), maxw), font(BOLD, 40), C.FG, 1.4))
-            if c["source"]: blocks.append((wrap(d, "출처: " + c["source"], font(REG, s["src_size"]), maxw), font(REG, s["src_size"]), C.DIM, 1.3))
+            if c["source"]: blocks.append((wrap(d, "출처: " + src_for(c, s), font(REG, s["src_size"]), maxw), font(REG, s["src_size"]), C.DIM, 1.3))
         th = sum(len(ls) * f.size * lh for ls, f, _, lh in blocks) + 20 * (len(blocks) - 1)
         if s["arrow"] and i < n: bot_text = bot - 90
         else: bot_text = bot
