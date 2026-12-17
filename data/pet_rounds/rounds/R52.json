@@ -1,0 +1,10 @@
+{
+ "round": 52, "rule": "v3", "zone": 2, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"고양이 물그릇, 밥그릇 옆에서 떼어 다른 곳에","myth":"물은 밥 옆에 두는 게 기본","fact":"iCatCare: 가장 좋은 건 밥에서 멀리 떨어진 다른 장소의 전용 물그릇, 고양이는 먹이 근처에서 마시지 않으려는 경향(먹잇감 내장이 물을 오염시키지 않게 하던 본능으로 추정). Four Paws: 직접 증거는 없지만 분리하면 편해하는 고양이 많음. 화장실·통로에서도 떨어뜨리기","action":"물그릇 하나를 다른 방으로 옮기기","benefit":"0원(위치만)","hook":"밥 옆 물그릇, 고양이는 싫어할 수도?","hook_type":"긍정반전형","target":"고양이 가구","urls":["https://icatcare.org/?p=1094","https://www.four-paws.org/our-stories/publications-guides/cat-friendly-water-bowl"],"verify":"원문확인","gates":[2,2,2,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보+혜택] '물을 더 마신다' 단정 금지 → 'iCatCare 권고, 직접 증거는 없음(Four Paws)' 같이 표기. P-0085 수염 그릇·P-0121 화장실 배치와 '0원 배치' 시리즈"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,2,2],"drop":false,"code":"","reason":"","memo":"A1 고양이 가구 전반. A2 밥 옆 물그릇이 기본값이라 반전 큼. A3 효능 단정 없이 권고+이견 표기. A4 iCatCare 원문·Four Paws 이견 함께.","a1":"고양이 가구","a2":"기본값 반전","a3":"이견 표기","a4":"iCatCare 원문","verify":"원문확인","target":"고양이 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"0원 위치 변경, 집 안 장면","compressed":"밥 옆 물 → 다른 방으로 → iCatCare","win_line":"0원 배치 바꾸기 2탄"}
+ ],
+ "review": false
+}
