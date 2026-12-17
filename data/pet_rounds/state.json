@@ -1,5 +1,5 @@
 {
- "round": 31,
+ "round": 32,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -50,7 +50,7 @@
    "round": 29
   }
  ],
- "zero_streak": 1,
+ "zero_streak": 2,
  "used_combos": [
   [
    8,
@@ -175,14 +175,17 @@
   [
    6,
    "M1"
+  ],
+  [
+   1,
+   "M2"
   ]
  ],
  "rest_zones": {},
- "force_method_change": false,
- "next_id": 103,
+ "force_method_change": true,
+ "next_id": 105,
  "swaps": 6,
  "learned": [
-  "D-A4 탈락작은 원문 보강으로 재도전",
-  "구역4(무료 공공)는 반려 주제에서 공식 번호·사이트 소재가 강함"
+  "반려 주제 돈 구역은 대상이 좁아 G3 0 반복 → 체크리스트 시리즈 후보로 따로 모음"
  ]
 }
