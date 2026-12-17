@@ -1,0 +1,166 @@
+{
+ "round": 100,
+ "rule": "v3",
+ "zone": 9,
+ "method": "M2",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "양파 눈물은 냉장보다 잘 드는 칼로 천천히",
+   "myth": "양파를 냉장고에 넣었다 썰면 눈물이 안 난다",
+   "fact": "코넬 2025 PNAS: 무딘 칼은 물방울 최대 40배, 빨리 썰면 4배. 냉장 양파는 물방울이 줄지 않음",
+   "action": "칼 갈고 천천히 썰기",
+   "benefit": "그 자리에서(물방울 수 기준, 눈물량 직접 측정 아님)",
+   "hook": "양파 눈물, 냉장 말고 잘 드는 칼",
+   "hook_type": "긍정반전형",
+   "target": "요리하는 사람",
+   "urls": [
+    "https://news.cornell.edu/node/331659",
+    "https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "계란은 냉장고 문 말고 안쪽 칸",
+   "myth": "냉장고 문 계란칸이 제자리",
+   "fact": "미국 클렘슨대 지침: 40°F 이하 안쪽 칸, 문은 금지. Cook's Country 측정 문 평균 약 45°F, 선반 35~40°F",
+   "action": "계란을 판째 안쪽 칸으로",
+   "benefit": "눈에 보이는 즉시 혜택 없음",
+   "hook": "계란, 냉장고 문에 두지 마세요",
+   "hook_type": "금지형",
+   "target": "누구나",
+   "urls": [
+    "https://hgic.clemson.edu/factsheet/safe-handling-of-eggs/",
+    "https://www.americastestkitchen.com/how-tos/5900-egg-storage"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 10<12, 금지형·미국 기준(국내 세척란 조건 미확인)",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "전자레인지 물은 나무젓가락 넣고 데우기",
+   "myth": "전자레인지로 물 끓이면 안전하다",
+   "fact": "FDA: 매끈한 컵의 물은 끓는점을 넘겨도 안 끓어 보이다 건드리면 튈 수 있음. 비금속 물체를 넣으면 예방",
+   "action": "컵에 나무젓가락·티백 넣고 데우기",
+   "benefit": "드문 화상 예방(빈도 미확인)",
+   "hook": "전자레인지 물, 젓가락 하나 넣기",
+   "hook_type": "비밀형",
+   "target": "전자레인지 쓰는 사람",
+   "urls": [
+    "https://webarchive.library.unt.edu/eot2008/20081006135913/http:/www.fda.gov/cdrh/consumer/erupted.html",
+    "https://www.ipm.org/show/amomentofscience/2019-09-16/exploding-water"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 12 경계 → 반박에서 빈도 미확인으로 G6=1 유지, G3 1",
+   "memo": "1차 채점 12점이지만 겪는 장면 드묾"
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 요리하는 성인 대부분. A2 2025.5~10 해외 보도, 국내 노출 확인 못함. A3 칼 갈기 안전 주의 외 해 없음. A4 PNAS 2025·코넬 보도 원문. 측정은 물방울 수이지 눈물량이 아님 → '눈물 40배 줄어든다' 단정 금지(G6 2→1). '물방울 최대 40배 차이'까지만.",
+   "a1": "요리하는 사람",
+   "a2": "국내 노출 적음",
+   "a3": "해 없음",
+   "a4": "PNAS 2025, Cornell Chronicle",
+   "verify": "원문확인",
+   "target": "요리하는 사람",
+   "breadth": 2,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "통념 반전+즉시 확인, 최신 논문",
+   "compressed": "냉장하면 덜 맵다 → 잘 드는 칼로 천천히 → 물방울 최대 40배 차이",
+   "win_line": "흔한 꿀팁을 최신 논문이 뒤집음"
+  },
+  {
+   "tmp": "c03",
+   "gates": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 전자레인지 사용자 대부분이나 과열 경험은 드묾(G3=1). A3 해 없음. A4 FDA 보관본·인디애나대 원문. 사고 빈도 통계 없음 → 공포 과장 금지, '이렇게 하면 더 안전' 긍정형으로만. 반대 근거: 실제 사고 빈도 미확인.",
+   "a1": "전자레인지 사용자",
+   "a2": "국내 보도 일부",
+   "a3": "해 없음",
+   "a4": "FDA(보관본)",
+   "verify": "원문확인",
+   "target": "전자레인지 쓰는 사람",
+   "breadth": 2,
+   "hook_strength": 2,
+   "keep_code": "K-V3",
+   "keep_reason": "1초 행동, 공식 출처",
+   "compressed": "전자레인지 물은 안전 → 젓가락 하나 넣고 데우기 → 빈도 미확인",
+   "win_line": "행동이 1초, 공식 출처"
+  }
+ ],
+ "review": false
+}
