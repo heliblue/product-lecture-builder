@@ -1,0 +1,8 @@
+{
+ "round": 57, "rule": "v3", "zone": 4, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"동물등록 자진신고는 끝, 미등록 과태료 최대 100만 원","myth":"등록 안 해도 아무 일 없다","fact":"농식품부: 2개월령 이상 반려견 등록 의무, 미등록 최대 100만 원 과태료. 2026 자진신고 1차 5.1~6.30, 2차 9.1~10.31, 11월 집중 단속. 2026.6.3부터 생산업장 12개월 이상 개 등록 의무. 고양이 의무화 발표는 검색으로 확인 못 함","action":"정부24·시군구에서 등록 여부 확인","benefit":"과태료 피하기","hook":"자진신고 끝났다, 우리 개는?","hook_type":"사전알람형","target":"미등록 반려견 가구","urls":["https://www.mafra.go.kr/bbs/home/792/600878/download.do","https://www.dailyvet.co.kr/news/policy/282115"],"verify":"원문확인","gates":[2,1,1,2,1,2,1],"dup":true,"dup_of":"P-0039","excluded":false,"code":"D-DUP","reason":"P-0039 자진신고·과태료와 같음","memo":"[축:사전알람] 2027 자진신고 기간 발표되면 P-0039 갱신. 고양이 의무화는 확인 전 언급 금지"}
+ ],
+ "attack": [],
+ "review": false
+}

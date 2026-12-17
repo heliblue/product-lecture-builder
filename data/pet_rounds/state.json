@@ -1,5 +1,5 @@
 {
- "round": 56,
+ "round": 57,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -52,7 +52,7 @@
    "round": 52
   }
  ],
- "zero_streak": 4,
+ "zero_streak": 5,
  "used_combos": [
   [
    8,
@@ -277,13 +277,17 @@
   [
    10,
    "M3"
+  ],
+  [
+   4,
+   "M6"
   ]
  ],
  "rest_zones": {
-  "1": 1
+  "1": 0
  },
  "force_method_change": true,
- "next_id": 149,
+ "next_id": 150,
  "swaps": 8,
  "learned": [
   "장부 140개 넘으며 생활 팁 중복률 상승 → 다음 회차부터 검색 전에 grep 범위 넓히기(동의어 포함)",
