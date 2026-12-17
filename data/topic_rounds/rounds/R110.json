@@ -1,0 +1,76 @@
+{
+ "round": 110,
+ "rule": "v3",
+ "zone": 9,
+ "method": "M4",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "생닭은 씻지 말고 바로 익히기",
+   "myth": "생닭은 물에 씻어야 깨끗하다",
+   "fact": "USDA 2019: 생닭 씻은 참가자 26%가 샐러드로 균 옮김, 60%는 싱크대에 균. 단 안 씻은 집단도 31%가 옮겨 손 씻기·도구 관리가 더 큰 원인",
+   "action": "씻지 말고 75℃ 이상 익히기, 손·도마 분리",
+   "benefit": "눈에 안 보이는 예방",
+   "hook": "생닭, 씻으면 더 퍼진다",
+   "hook_type": "금지형",
+   "target": "닭 요리하는 사람",
+   "urls": [
+    "https://www.fsis.usda.gov/news-events/news-press-releases/washing-raw-poultry-our-science-your-choice",
+    "https://abc7.com/washing-poultry-food-related-illnesses-usda-healthcheck/5481670/"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 10<12, 반대 근거(미세척 31%)·금지형",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "남은 밥은 1시간 안에 식혀 냉장, 데우기는 한 번",
+   "myth": "밥은 실온에 둬도 괜찮다",
+   "fact": "영국 지자체 식품안전 안내: 바실루스 세레우스 포자는 익혀도 살아남고 독소는 맛·냄새로 모름. 1시간 안에 식혀 냉장, 하루 안에, 데우기는 1회. NHS 원문 미확인",
+   "action": "소분해 빨리 식혀 냉장",
+   "benefit": "눈에 안 보이는 예방",
+   "hook": "남은 밥, 1시간 안에 냉장",
+   "hook_type": "비밀형",
+   "target": "밥 남기는 집",
+   "urls": [
+    "https://www.rbkc.gov.uk/businessandenterprise/regulation/foodsafety/foodsafetyatoz/bacteria/ricepoultryandeggs.aspx",
+    "https://www.bromley.gov.uk/leaflet/261296/9/753/d"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 즉시 체감 없음·NHS 원문 미확인",
+   "memo": "T-0115·T-0648(밥 소분 냉동)과 행동이 겹침"
+  }
+ ],
+ "attack": [],
+ "review": false
+}
