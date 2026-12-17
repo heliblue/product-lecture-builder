@@ -1,5 +1,5 @@
 {
- "round": 42,
+ "round": 43,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -51,7 +51,7 @@
    "round": 33
   }
  ],
- "zero_streak": 2,
+ "zero_streak": 0,
  "used_combos": [
   [
    8,
@@ -220,11 +220,15 @@
   [
    5,
    "M3"
+  ],
+  [
+   6,
+   "M2"
   ]
  ],
  "rest_zones": {},
- "force_method_change": true,
- "next_id": 130,
+ "force_method_change": false,
+ "next_id": 132,
  "swaps": 7,
  "learned": [
   "공공 서비스 소재는 '무료'를 공식 페이지에서 직접 확인한 뒤에만 혜택 점수 2",

@@ -1,0 +1,11 @@
+{
+ "round": 43, "rule": "v3", "zone": 6, "method": "M2",
+ "candidates": [
+  {"tmp":"c01","origin":"기본값:검색","track":"A","topic":"양치는 매일이 최선, 못 하면 주 몇 번도 된다","myth":"매일 못 할 거면 양치는 포기","fact":"AVMA 반려동물 치아 관리: 매일 양치가 가장 좋지만 늘 가능하진 않고, 주 여러 번 양치도 효과적일 수 있음. AVMA 안내서: 집에서의 양치가 가장 효과적인 단일 행동. 고양이는 인내·훈련 필요","action":"이번 주 3번만 해 보기(반려동물 전용 치약)","benefit":"0원 시작(전용 치약만)","hook":"매일 못 하면 양치 포기? 주 몇 번도 된다","hook_type":"긍정반전형","target":"개·고양이 가구","urls":["https://avma.org/petdental","https://ebusiness.avma.org/files/productdownloads/MCM-ClientBrochures-20-PetDentalCare.pdf"],"verify":"원문확인","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] '치석이 없어진다' 등 효능 단정 금지, AVMA 문장 그대로. 잇몸 출혈·입 냄새 심하면 수의사"},
+  {"tmp":"c02","origin":"기본값:검색","track":"A","topic":"사람 치약은 쓰지 않기(자일리톨·불소)","myth":"사람 치약 조금은 괜찮다","fact":"AAHA: 반려동물 전용 부드러운 칫솔, 사람 치약은 절대 쓰지 말 것(흔히 독성). 일리노이대 수의대: 불소·자일리톨 포함 가능, 동물에 독성","action":"전용 치약 확인","benefit":"없음","hook":"사람 치약 한 번쯤은?","hook_type":"사전알람형","target":"양치하는 가구","urls":["https://aaha.org/?p=5434","https://vetmed.illinois.edu/pet-health-columns/toothbrushing-for-dogs-and-cats/"],"verify":"원문확인","gates":[2,1,2,2,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"10점, c01 카드 한 장으로 흡수","memo":"[축:사전알람] c01 카드 3장째 '전용 치약만'"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 개·고양이 가구 전반. A2 '주 몇 번도 된다'는 덜 알려짐(매일 아니면 무의미 통념). A3 효능 단정 없이 AVMA 문장만, 증상 있으면 수의사. A4 AVMA 원문·안내서 PDF 일치.","a1":"반려 가구 전반","a2":"주 몇 번도","a3":"AVMA 문장만","a4":"AVMA 원문","verify":"원문확인","target":"개·고양이 가구","breadth":3,"hook_strength":3,"keep_code":"K-V3","keep_reason":"포기한 사람을 다시 시작하게 하는 반전, 주 3번","compressed":"매일 못 해도 → 주 몇 번 → AVMA","win_line":"포기 대신 주 3번"}
+ ],
+ "review": false
+}
