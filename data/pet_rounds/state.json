@@ -1,5 +1,5 @@
 {
- "round": 2,
+ "round": 3,
  "patterns": [],
  "champions": [
   {
@@ -25,6 +25,22 @@
    "breadth": 1,
    "hook": 3,
    "round": 2
+  },
+  {
+   "ID": "P-0011",
+   "total": 13,
+   "verify": "원문확인",
+   "breadth": 1,
+   "hook": 3,
+   "round": 3
+  },
+  {
+   "ID": "P-0008",
+   "total": 12,
+   "verify": "원문확인",
+   "breadth": 1,
+   "hook": 3,
+   "round": 3
   }
  ],
  "zero_streak": 0,
@@ -36,9 +52,13 @@
   [
    7,
    "M1"
+  ],
+  [
+   9,
+   "M1"
   ]
  ],
  "rest_zones": {},
  "force_method_change": false,
- "next_id": 7
+ "next_id": 12
 }
