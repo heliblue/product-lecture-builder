@@ -1,0 +1,9 @@
+{
+ "round": 45, "rule": "v3", "zone": 2, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"고양이에게 우유 대신 고양이 전용 우유","myth":"고양이는 우유를 좋아하고 잘 마신다","fact":"PDSA 수의사: 대부분 성묘는 유당 분해 효소(락타아제)가 부족해 구토·설사 가능, 새끼는 젖 떼기 전까지 소화. Petplan: 고양이 전용 우유는 가끔 간식으로","action":"우유 대신 물","benefit":"없음","hook":"고양이와 우유, 사실 앙숙","hook_type":"긍정반전형","target":"고양이 가구","urls":["https://www.pdsa.org.uk/what-we-do/blog/vet-qa-can-cats-drink-milk"],"verify":"원문확인","gates":[2,1,2,2,1,1,2],"dup":true,"dup_of":"P-0006","excluded":false,"code":"D-DUP","reason":"P-0006과 같음","memo":"[축:모르는 정보]"},
+  {"tmp":"c02","origin":"FAQ:검색","track":"A","topic":"사람 진통제, 고양이는 아주 적은 양도 위험","myth":"사람 약 반 알쯤은 괜찮다","fact":"FDA: 처방 없이 파는 개·고양이용 소염진통제(NSAID) 중 FDA 승인 제품 없음. MSD 수의 매뉴얼: 고양이 아세트아미노펜 중독 보통 40~50mg/kg, 10mg/kg에서도 증상 보고. 이부프로펜은 개에서 안전 범위 좁고 고양이는 절반 용량에서 중독","action":"사람 약은 닫히는 서랍에, 먹었으면 바로 수의사","benefit":"없음","hook":"사람 약 반 알이면 괜찮을까?","hook_type":"사전알람형","target":"반려 가구","urls":["https://www.fda.gov/animal-veterinary/animal-health-literacy/get-facts-about-pain-relievers-pets","https://www.msdvetmanual.com/special-pet-topics/poisoning/poisoning-from-human-over-the-counter-drugs"],"verify":"원문확인","gates":[2,1,2,2,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"10점, 긍정 반전 약함","memo":"[축:사전알람] 용량 숫자는 카드에 쓰지 않음(투약 기준으로 오해 위험). '먹었으면 바로 수의사'만"}
+ ],
+ "attack": [],
+ "review": false
+}
