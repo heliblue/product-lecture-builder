@@ -2,7 +2,7 @@
 # python3 data/topic_rounds/ledger.py setup | next | ingest <round.json> | stats
 import csv, json, sys, os, subprocess, collections
 from datetime import datetime, timezone, timedelta
-D = "data/topic_rounds"; KST = timezone(timedelta(hours=9))
+D = os.environ.get("LEDGER_DIR", "data/topic_rounds"); P = os.environ.get("LEDGER_PREFIX", "T"); KST = timezone(timedelta(hours=9))
 IDEAS = ["ID","생성시각","라운드","구역","방법","출처","트랙","주제","통념","사실","행동","혜택숫자","훅","훅유형","적용대상","출처URL","검증상태"]
 EVENTS = ["ID","시각","이벤트","G1","G2","G3","G4","G5","G6","G7","합계","사유코드","사유문장","결정메모"]
 ZONES = {1:"안 찾아간 돈",2:"기본값 바꾸기",3:"새는 돈",4:"무료 공공 서비스",5:"가진 물건의 숨은 기능",6:"순서·습관 바꾸기",7:"몸이 바로 아는 것",8:"와 진짜? 과학·동물·자연",9:"음식·주방",10:"경제·뉴스 상식",11:"(누구)에게 (언제) 하기 좋은 것"}
@@ -83,7 +83,7 @@ def ingest(path):
     ensure_g7(); R = json.load(open(path)); RULE = R.get("rule", "v2"); s = st(); rnd = R["round"]; t = now(); ev = []; ideas = []
     tr = {}  # 임시번호 → ID
     for c in R["candidates"]:
-        i = f"T-{s['next_id']:04d}"; s["next_id"] += 1; tr[c["tmp"]] = i
+        i = f"{P}-{s['next_id']:04d}"; s["next_id"] += 1; tr[c["tmp"]] = i
         ideas.append({"ID": i, "생성시각": t, "라운드": rnd, "구역": R["zone"], "방법": R["method"], "출처": c.get("origin", "AI"),
             "트랙": c["track"], "주제": c["topic"], "통념": c["myth"], "사실": c["fact"], "행동": c["action"], "혜택숫자": c["benefit"],
             "훅": c["hook"], "훅유형": c["hook_type"], "적용대상": c["target"], "출처URL": " ".join(c["urls"]), "검증상태": c["verify"]})

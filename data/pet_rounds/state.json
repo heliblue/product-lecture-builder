@@ -1,0 +1,32 @@
+{
+ "round": 1,
+ "patterns": [],
+ "champions": [
+  {
+   "ID": "P-0001",
+   "total": 12,
+   "verify": "원문확인",
+   "breadth": 1,
+   "hook": 3,
+   "round": 1
+  },
+  {
+   "ID": "P-0003",
+   "total": 12,
+   "verify": "원문확인",
+   "breadth": 1,
+   "hook": 3,
+   "round": 1
+  }
+ ],
+ "zero_streak": 0,
+ "used_combos": [
+  [
+   8,
+   "M2"
+  ]
+ ],
+ "rest_zones": {},
+ "force_method_change": false,
+ "next_id": 4
+}

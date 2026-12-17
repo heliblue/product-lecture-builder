@@ -1,0 +1,138 @@
+{
+ "round": 95,
+ "rule": "v3",
+ "zone": 9,
+ "method": "M1",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "빵은 냉장고 말고 냉동실",
+   "myth": "냉장고에 넣으면 오래간다",
+   "fact": "전분 노화는 4℃ 근처에서 가장 빠름(2011 Starch/Stärke 보도 인용). 냉동하면 노화가 멈춤. 냉장은 곰팡이만 늦춤",
+   "action": "2~3일 안에 못 먹을 빵은 바로 냉동, 먹을 때 토스터",
+   "benefit": "다음 날 식감 차이(수치 미확인, '6배' 설은 출처 없음)",
+   "hook": "빵은 냉동실에 넣어야 덜 딱딱",
+   "hook_type": "긍정반전형",
+   "target": "빵 사 먹는 사람",
+   "urls": [
+    "https://www.americastestkitchen.com/articles/7819-don%27t-refrigerate-baked-goods",
+    "https://www.futura-sciences.com/en/say-goodbye-to-stale-bread-the-one-place-in-your-kitchen-where-it-goes-stale-c1_901969/"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "토마토는 냉장 보관하면 향이 줄어든다",
+   "myth": "냉장고가 신선하게 지켜준다",
+   "fact": "2016 PNAS(클리): 저온이 향 유전자를 꺼서 향 성분 감소, 76명 맛 평가. 반대: 2019 독일 연구 단기 냉장은 영향 적음",
+   "action": "익은 토마토는 실온, 며칠 내 먹기",
+   "benefit": "맛 차이(효과 크기 보도 간 불일치)",
+   "hook": "토마토, 냉장고에서 맛을 잃는다",
+   "hook_type": "손실형",
+   "target": "토마토 사는 사람",
+   "urls": [
+    "https://www.npr.org/sections/thesalt/2016/10/17/498232752/forget-tomayto-tomahto-the-real-debate-is-should-it-be-refrigerated",
+    "https://www.ars.usda.gov/news-events/news/research-news/2016/two-approaches-to-enhancing-tomato-flavor/"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 손실형 훅(G7=1)",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "굳은 꿀은 상한 게 아니다",
+   "myth": "하얗게 굳으면 버린다",
+   "fact": "꿀은 결국 결정화됨(꿀협회 인용 보도), 뜨겁지 않은 물 중탕으로 되돌림. 협회 원문 미확인",
+   "action": "끓지 않는 따뜻한 물에 병째 중탕",
+   "benefit": "버리는 꿀 0(금액 미확인)",
+   "hook": "굳은 꿀, 버리지 마세요",
+   "hook_type": "긍정반전형",
+   "target": "꿀 있는 집",
+   "urls": [
+    "https://edis.ifas.ufl.edu/publication/AA154/pdf",
+    "https://www.scu.edu.au/media/scu-dep/research/documents/Crystalisation-Fact-Sheet-Final-cs-pw02092024.pdf"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 10<12, 널리 알려짐·출처 2차",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 빵 먹는 성인 대부분. A2 해외 요리 매체엔 흔함, 국내 인지도 미확인(G1=1). A3 해 없음, 여름엔 냉장이 곰팡이 억제에 낫다는 예외 표기. A4 4℃ 최대 노화는 2011 논문 보도 인용, 원문 미확인. '6배 빨리' 수치는 출처 없어 쓰지 않음.",
+   "a1": "빵 사 먹는 사람",
+   "a2": "해외 보도 다수",
+   "a3": "여름 예외 표기",
+   "a4": "ATK, Futura-sciences",
+   "verify": "보도2곳일치",
+   "target": "빵 사 먹는 사람",
+   "breadth": 2,
+   "hook_strength": 2,
+   "keep_code": "K-V3",
+   "keep_reason": "대상 넓고 행동 1단계",
+   "compressed": "냉장하면 오래간다 → 냉동 후 토스터 → 수치 미확인",
+   "win_line": "대상이 넓고 행동이 쉬움"
+  }
+ ],
+ "review": false
+}
