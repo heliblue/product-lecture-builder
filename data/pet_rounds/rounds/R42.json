@@ -1,0 +1,8 @@
+{
+ "round": 42, "rule": "v3", "zone": 5, "method": "M3",
+ "candidates": [
+  {"tmp":"c01","origin":"통계:검색","track":"A","topic":"아이폰 사진 앱에서 반려동물 이름 붙이면 검색으로 바로 모인다(실종 대비)","myth":"실종 전단 사진은 앨범을 뒤져야 한다","fact":"애플 지원(108795): 사진 정보 버튼 → 물음표 얼굴 → 이름 및 사진 편집 → 이 반려동물 이름 지정, 검색 탭에 이름 입력, iCloud 사진 켜면 기기 간 동기화","action":"오늘 사진 하나에 이름 붙여 두기","benefit":"0원","hook":"사진 앱이 우리 개를 알아본다고?","hook_type":"긍정반전형","target":"아이폰 반려 가구","urls":["https://support.apple.com/en-us/HT207103"],"verify":"원문확인","gates":[2,2,1,2,2,1,2],"dup":true,"dup_of":"P-0094","excluded":false,"code":"D-DUP","reason":"P-0094와 같음","memo":"[축:사전알람] P-0094 카드에 '실종 전단용 사진 바로 찾기' 쓰임새 보강"}
+ ],
+ "attack": [],
+ "review": false
+}
