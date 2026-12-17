@@ -1,0 +1,9 @@
+{
+ "round": 36, "rule": "v3", "zone": 5, "method": "M2",
+ "candidates": [
+  {"tmp":"c01","origin":"기본값:검색","track":"A","topic":"안드로이드 '소리 알림'에 개 짖는 소리 알림이 있다","myth":"개 짖음 알림은 따로 기기를 사야 한다","fact":"구글 고객센터: 설정 → 접근성 → 소리 알림 → 소리 유형에서 '개 짖는 소리' 선택, 알림·플래시·진동, 오디오는 기기 안에서 처리, 상시 감지로 배터리 더 씀. 폰에 따라 '실시간 자막 및 알림' 앱 필요","action":"폰 접근성 메뉴에서 소리 알림 켜기","benefit":"추가 기기 0원","hook":"이어폰 끼고도 우리 개 짖는 걸 안다고?","hook_type":"긍정반전형","target":"안드로이드 폰 반려견 가구","urls":["https://support.google.com/accessibility/android/answer/10092548"],"verify":"원문확인","gates":[2,1,1,2,2,2,2],"dup":true,"dup_of":"P-0099","excluded":false,"code":"D-DUP","reason":"P-0099 아이폰 사운드 인식과 같은 소재(기기만 다름)","memo":"[축:혜택] P-0099 카드를 '아이폰·안드로이드 둘 다'로 넓히는 보강 근거. 제조사별 메뉴 이름 다름(갤럭시 확인 필요)"},
+  {"tmp":"c02","origin":"기본값:검색","track":"A","topic":"집 체중계로 개 몸무게: 안고 재고 내 몸무게 빼기","myth":"개 몸무게는 병원 가야 잰다","fact":"PetMD·Hill's: 혼자 잰 뒤 개를 안고 재서 빼기, 단단한 바닥·같은 저울·같은 시간, 예상 밖 변화면 병원 저울로 확인","action":"한 달에 한 번 같은 시간에 안고 재기","benefit":"없음","hook":"체중계 하나로 우리 개 몸무게 끝","hook_type":"긍정반전형","target":"들 수 있는 소형견 가구","urls":["https://www.petmd.com/dog/general-health/how-weigh-your-dog-home","https://www.hillspet.co.uk/dog-care/healthcare/how-to-weigh-your-dog-at-home"],"verify":"원문확인","gates":[2,1,2,2,2,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"11점, 많이 알려진 방법(G2 1), 혜택 숫자 없음","memo":"[축:모르는 정보] P-0050 체형 카드의 '집에서 재는 법' 한 장으로"}
+ ],
+ "attack": [],
+ "review": false
+}
