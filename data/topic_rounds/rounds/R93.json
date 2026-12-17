@@ -1,0 +1,176 @@
+{
+ "round": 93,
+ "rule": "v3",
+ "zone": 7,
+ "method": "M1",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "딸꾹질 멈추는 방법의 근거 수준",
+   "myth": "물 거꾸로 마시기가 정답",
+   "fact": "2013 리뷰: 특정 치료를 권할 근거 부족. 숨참기·물마시기는 근거 제한적",
+   "action": "숨참기·물마시기(근거 약함 표기)",
+   "benefit": "즉시 멈춤 보장 못함",
+   "hook": "딸꾹질, 확실한 방법은 아직 없다",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://www.sciencefocus.com/the-human-body/hiccup-cure",
+    "https://www.aafp.org/afp/2001/0501/p1684.html"
+   ],
+   "verify": "리뷰·보도(근거 약함)",
+   "gates": [
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 10<12, G6 근거 약함",
+   "memo": "효능 단정 위험(D-A5 주의)"
+  },
+  {
+   "tmp": "c02",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "아이스크림 두통엔 혀로 입천장 누르기",
+   "myth": "가만히 기다릴 수밖에 없다",
+   "fact": "클리블랜드클리닉·존스홉킨스·UCLA: 혀나 엄지로 입천장을 데우거나 미지근한 물 한 모금을 권함. 원인은 아직 논쟁 중",
+   "action": "혀를 입천장에 대고 누르기, 천천히 먹기",
+   "benefit": "그 자리에서 쓰는 방법(병원 안내 기준), 시간 수치는 미확인",
+   "hook": "아이스크림 두통, 혀로 입천장 꾹",
+   "hook_type": "긍정반전형",
+   "target": "찬 음식 먹는 사람",
+   "urls": [
+    "https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze",
+    "https://www.hopkinsmedicine.org/health/conditions-and-diseases/how-to-ease-brain-freeze",
+    "https://www.uclahealth.org/news/article/physiology-ice-cream-headache"
+   ],
+   "verify": "공식 병원 3곳 일치",
+   "gates": [
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": "A5 통과 조건: '낫는다' 대신 '병원들이 권하는 방법'으로 표기. 겨울엔 계절성 약함(G4=1)"
+  },
+  {
+   "tmp": "c03",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "옆구리 결림엔 반대발 착지 때 내쉬기",
+   "myth": "멈춰서 쉬어야만 한다",
+   "fact": "코치 경험담 위주, 통제 연구 없음. 횡격막 가설은 약화",
+   "action": "반대발 착지에 맞춰 내쉬기",
+   "benefit": "미확인",
+   "hook": "달릴 때 옆구리, 왼발에 내쉬기",
+   "hook_type": "비밀형",
+   "target": "달리기하는 사람",
+   "urls": [
+    "https://www.outsideonline.com/health/running/training-advice/injury-prevention/solving-the-mystery-of-side-stitches-in-runners/",
+    "https://www.physio-pedia.com/Side_Stitch"
+   ],
+   "verify": "경험담(근거 약함)",
+   "gates": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 9<12, G6 근거 약함, 대상 좁음",
+   "memo": ""
+  },
+  {
+   "tmp": "c04",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "손 씻을 땐 찬물이어도 된다, 20초가 핵심",
+   "myth": "따뜻한 물이어야 세균이 빠진다",
+   "fact": "럿거스 2017(21명): 찬물·온수 세균 제거 차이 없음, 거품 시간이 더 중요. 2024 독일 연구: 4℃·40℃ 헹굼 차이 없음",
+   "action": "온수 기다리지 말고 비누로 20초",
+   "benefit": "온수 기다리는 시간 0초, 수치 효과는 연구 범위 내",
+   "hook": "손 씻을 때 온수 안 기다려도 된다",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://www.sciencedaily.com/releases/2017/05/170530115054.htm",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11730179/"
+   ],
+   "verify": "논문2편 일치(소규모)",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": "반대 근거: 표본 21명 소규모, 비누 세척 후 온도 효과는 2024 연구에서 미검증. CDC 원문 미확인"
+  },
+  {
+   "tmp": "c05",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "화면 20분마다 20초 먼 곳 보기(20-20-20)",
+   "myth": "눈 피로는 참는 수밖에",
+   "fact": "안과 단체 권장(보도), 2023 SUNY 연구는 20초 휴식 효과 거의 없음, 소규모 시험은 일시 개선",
+   "action": "20분마다 6m 밖 20초 보기",
+   "benefit": "근거 엇갈림",
+   "hook": "화면 20분, 먼 곳 20초",
+   "hook_type": "비밀형",
+   "target": "화면 보는 사람",
+   "urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/35963776/",
+    "https://www.healio.com/news/optometry/20230120/study-provides-little-or-no-support-that-20second-breaks-alleviate-digital-eye-strain"
+   ],
+   "verify": "연구 엇갈림",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 10<12, G6 근거 엇갈림",
+   "memo": ""
+  }
+ ],
+ "attack": [],
+ "review": false
+}
