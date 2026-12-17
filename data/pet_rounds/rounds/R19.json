@@ -1,0 +1,10 @@
+{
+ "round": 19, "rule": "v3", "zone": 10, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"동물병원 진료기록 사본, 지금은 받을 의무가 없다","myth":"진료기록은 당연히 받을 수 있다","fact":"현행 수의사법에 보호자 진료기록 열람·교부 의무 없음(2026.3 헌법소원 보도). 공개 의무화 개정안 2026.9 농해수위 수정 의결, 11월 기준 법사위 계류(데일리벳)","action":"없음(법 통과 전)","benefit":"미확정","hook":"진료기록, 아직은 병원 재량","hook_type":"손실형","target":"반려 가구","urls":["https://www.dailyvet.co.kr/print?id=304265","https://www.lawtimes.co.kr/news/articleView.html?idxno=217224"],"verify":"보도","gates":[2,2,1,0,0,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"0점 관문 2개, 법 미확정","memo":"[축:모르는 정보] 법사위 통과·시행일 확정되면 사전알람으로 재도전"},
+  {"tmp":"c02","origin":"FAQ:검색","track":"A","topic":"반려동물을 땅에 묻는 건 불법","myth":"내 땅에 묻으면 괜찮다","fact":"폐기물관리법상 동물 사체는 폐기물: 종량제 봉투·동물병원 위탁(의료폐기물, 유골 못 받음)·등록 장묘업체만 합법. 2026.3 농식품부 설문 '직접 매장' 38.6%(보도). 처벌 기준은 보도마다 다름","action":"미리 알아만 두기","benefit":"먼 훗날","hook":"땅에 묻는 게 불법이라고?","hook_type":"손실형","target":"반려 가구","urls":["https://news.tf.co.kr/read/life/2304650.htm","https://www.dailyvet.co.kr/print?id=138412"],"verify":"보도(처벌 기준 불일치)","gates":[2,2,1,1,0,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"G5 0점, 손실형, 슬픈 주제라 저장·공유형과 안 맞음","memo":"[축:사전알람]"},
+  {"tmp":"c03","origin":"FAQ:검색","track":"A","topic":"합법 동물장묘업체는 국가동물보호정보시스템에서 조회","myth":"장묘업체는 다 허가받았다","fact":"등록 장묘업체 전국 76~86곳(시점별 보도), animal.go.kr 등록 목록. 단독 화장 최소 20만 원~(보도)","action":"animal.go.kr에서 업체 등록 여부 확인","benefit":"그 자리 조회, 수치 불일치","hook":"장묘업체, 등록부터 확인","hook_type":"사전알람형","target":"반려 가구","urls":["https://www.dailyvet.co.kr/?p=225040"],"verify":"보도","gates":[2,2,1,1,2,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"합계 10<12, 수치 불일치·출처 약함","memo":"[축:사전알람]"}
+ ],
+ "attack": [],
+ "review": false
+}
