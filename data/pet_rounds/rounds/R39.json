@@ -1,0 +1,11 @@
+{
+ "round": 39, "rule": "v3", "zone": 2, "method": "M2",
+ "candidates": [
+  {"tmp":"c01","origin":"기본값:검색","track":"A","topic":"사료는 통에 붓지 말고 봉투째 넣기","myth":"사료는 밀폐통에 부어 보관","fact":"FDA: 원래 봉투째 용기에 넣기, 부을 땐 로트번호·UPC·유통기한 기록","action":"봉투째 통에 넣기","benefit":"리콜 대응","hook":"사료통에 붓는 순간 번호가 사라진다","hook_type":"사전알람형","target":"건사료 가구","urls":["https://www.fda.gov/animal-veterinary/animal-health-literacy/proper-storage-pet-food-treats"],"verify":"원문확인","gates":[2,1,2,2,1,1,2],"dup":true,"dup_of":"P-0007","excluded":false,"code":"D-DUP","reason":"P-0007·P-0035와 같음","memo":"[축:사전알람] FDA '불만 신고 절반 미만이 로트번호 포함' 한 줄은 P-0035 보강"},
+  {"tmp":"c02","origin":"기본값:검색","track":"A","topic":"전기장판 위 반려동물, 수건 한 장 깔고 이동장 안엔 두지 않기","myth":"약하게 틀면 괜찮다","fact":"VCA: 패드는 시간이 지나며 뜨거워질 수 있어 자는 동물이 늦게 깨면 화상, 이동장 안에 패드와 함께 가두지 말 것. DeGioia(VIN): 접은 담요·수건을 사이에 두기. Petco 수의사 답변: 전기 패드는 과열 시 심한 피부 화상","action":"수건 한 장 깔고, 내려올 수 있는 곳에만","benefit":"0원(수건 한 장)","hook":"약으로 틀었는데 화상? 수건 한 장이면 된다","hook_type":"긍정반전형","target":"겨울 전기장판 쓰는 반려 가구","urls":["https://vcahospitals.com/resources/lifestyle-cat/hazards-safety/heating-pads-true-or-false","https://www.vin.com/Link.plx?ID=8027395"],"verify":"원문확인","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람] 겨울 시즌. '안전하다' 단정 금지, '수의사 권고'로만. 화상 의심 시 수의사"}
+ ],
+ "attack": [
+  {"tmp":"c02","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 한국 겨울 전기장판 흔함, 개·고양이 모두. A2 '약하게도 화상' 덜 알려짐. A3 효능 단정 없음, '수건이면 안전' 단정 피하고 권고로. A4 VCA 원문·VIN 수의사 글 일치.","a1":"전기장판 가구","a2":"약해도 화상","a3":"단정 금지","a4":"VCA 원문","verify":"원문확인","target":"겨울 전기장판 쓰는 반려 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"겨울 장면, 수건 한 장 행동","compressed":"약해도 데인다 → 수건 한 장·이동장 밖 → VCA","win_line":"겨울 0원 안전"}
+ ],
+ "review": false
+}
