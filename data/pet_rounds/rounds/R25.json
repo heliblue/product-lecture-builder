@@ -1,0 +1,12 @@
+{
+ "round": 25, "rule": "v3", "zone": 11, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"고양이 있는 집 트리, 반짝이(틴셀)만 빼면 된다","myth":"고양이 있으면 트리를 못 한다","fact":"ASPCA 연말 안전 수칙: 틴셀을 삼키면 심한 구토·장폐색·탈수로 수술이 필요할 수 있음, 전구·오너먼트로 꾸미고 트리는 넘어지지 않게 고정. 삼킨 끈이 보여도 당기지 말고 바로 병원(ASPCA 사례)","action":"트리에서 반짝이 줄 걷어 내고 받침 고정","benefit":"그 자리에서 정리(사고 예방 단정 아님)","hook":"고양이 집 트리, 반짝이만 빼","hook_type":"긍정반전형","target":"연말 트리 두는 반려묘 가구","urls":["https://www.aspca.org/pet-care/holiday-safety-tips","https://www.dvm360.com/view/holiday-hazard-4-ribbon-and-tinsel"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람(크리스마스 전)] '끈 보이면 당기지 말고 병원' 필수"},
+  {"tmp":"c02","origin":"관심:검색","track":"A","topic":"연말 꽃다발 백합은 고양이에게 치명적","myth":"꽃다발은 다 괜찮다","fact":"ASPCA: 연말 꽃다발의 여러 백합은 고양이 신장 손상 위험","action":"백합 든 꽃다발은 고양이 없는 곳에","benefit":"금지형","hook":"꽃다발 백합, 고양이와 떨어뜨려","hook_type":"금지형","target":"반려묘 가구","urls":["https://www.aspca.org/pet-care/holiday-safety-tips"],"verify":"원문확인","gates":[2,1,1,2,2,2,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"합계 11<12, 널리 알려진 금지형","memo":"[축:사전알람]"},
+  {"tmp":"c03","origin":"관심:검색","track":"A","topic":"삼킨 끈이 보여도 당기지 않기","myth":"보이면 빼 주면 된다","fact":"ASPCA 사례: 당기지 말고 바로 수의사","action":"c01과 같음","benefit":"c01과 같음","hook":"c01과 같음","hook_type":"사전알람형","target":"반려묘 가구","urls":["https://www.aspca.org/node/60001"],"verify":"원문확인","gates":[2,2,1,2,2,2,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01 카드에 1줄로","memo":"[축:사전알람]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 연말 트리 두는 반려묘 가구. A2 국내 반려 계정 연말 글에 일부 있음(대형 계정 여부 미확인). A3 해 없음, 응급 시 병원 문구 필수. A4 ASPCA 공식·dvm360 일치. 반대 근거: 수술 필요 '가능성'이지 빈도 수치 없음 → 숫자 안 씀.","a1":"반려묘 가구","a2":"일부 있음","a3":"응급 문구","a4":"ASPCA·dvm360","verify":"원문확인","target":"연말 트리 두는 반려묘 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"시점 맞는 긍정 반전(트리 포기 대신 반짝이만)","compressed":"고양이 있으면 트리 못 함 → 반짝이만 빼기 → ASPCA 연말 수칙","win_line":"포기 대신 한 가지만 빼는 긍정 사전알람"}
+ ],
+ "review": false
+}
