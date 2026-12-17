@@ -1,0 +1,11 @@
+{
+ "round": 46, "rule": "v3", "zone": 3, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"완전·균형 사료 먹는 건강한 개, 영양제 따로 안 사도 된다","myth":"영양제는 챙겨 먹여야 한다","fact":"JAVMA News(ACVN FAQ 인용): 완전·균형 상업 사료를 먹으면 수의사 처방 없이는 보충제 권장하지 않음. 터프츠: 비타민·미네랄 추가는 과잉 위험. UK Pet Food: 성장기 칼슘 추가는 뼈 발달에 해","action":"사료 포장에 '완전·균형' 표시 확인","benefit":"영양제 값 0원","hook":"영양제, 안 사도 된다고?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://atwork.avma.org/javma-news/2017-01-15/assessing-pet-supplements","https://vetnutrition.tufts.edu/?p=8964"],"verify":"원문확인","gates":[2,2,2,2,1,2,2],"dup":true,"dup_of":"P-0087","excluded":false,"code":"D-DUP","reason":"P-0087과 같음","memo":"[축:혜택] P-0087에 '성장기 칼슘 추가는 해(UK Pet Food)' 보강"},
+  {"tmp":"c02","origin":"관심:검색","track":"A","topic":"겨울 옷, 모든 개에게 필요한 건 아니다","myth":"겨울엔 개도 다 패딩을 입혀야 한다","fact":"AKC 수의사 코너: 소형견, 마르고 털 짧은 개(그레이하운드 등)가 코트로 도움. PetMD(BluePearl 수의사): 털 짧은·얇은·마른 개는 추운 달 재킷, 허스키·말라뮤트 같은 대형 이중모는 대개 불필요. Small Door 수의원: 소형·털 얇은 견종·어린 개·노령견은 체감 0℃ 이하에서. CTV: 일부 수의 전문가는 대부분 열을 잘 유지한다고 봄","action":"우리 개가 소형·단모·마른·어림·노령 중 하나인지 체크 후 0℃ 아래에서만","benefit":"필요 없는 옷 안 사기","hook":"패딩, 우리 개한텐 필요 없을 수도?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://www.akc.org/expert-advice/vets-corner/dogs-need-sweaters-jackets-winter/","https://petmd.com/dog/pet-lover/do-some-breeds-actually-need-dog-coats","https://smalldoorvet.com/learning-center/medical/does-my-dog-need-a-coat-in-winter"],"verify":"원문확인","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:혜택+사전알람] '안 사도 되는 것' 패턴. 떨림·웅크림이면 실내로. 수의사 의견 갈림 명시"}
+ ],
+ "attack": [
+  {"tmp":"c02","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 반려견 가구 전반(한국 소형견 비중 높아 '필요한 쪽'도 많음 → 체크리스트형). A2 '필요 없는 개도 있다' 덜 알려짐. A3 해 없음, 떨면 실내 문구. A4 AKC·PetMD 원문, 이견(CTV) 함께 표기.","a1":"반려견 전반","a2":"필요 없는 개","a3":"떨면 실내","a4":"AKC·PetMD 원문","verify":"원문확인","target":"반려견 가구","breadth":3,"hook_strength":3,"keep_code":"K-V3","keep_reason":"겨울 시즌·구매 직전 장면, 5개 체크","compressed":"다 입힐 필요 없음 → 소형·단모·마름·어림·노령 체크 → AKC","win_line":"안 사도 되는 겨울템"}
+ ],
+ "review": false
+}

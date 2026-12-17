@@ -1,5 +1,5 @@
 {
- "round": 45,
+ "round": 46,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -51,7 +51,7 @@
    "round": 33
   }
  ],
- "zero_streak": 2,
+ "zero_streak": 0,
  "used_combos": [
   [
    8,
@@ -232,11 +232,15 @@
   [
    2,
    "M4"
+  ],
+  [
+   3,
+   "M6"
   ]
  ],
  "rest_zones": {},
- "force_method_change": true,
- "next_id": 135,
+ "force_method_change": false,
+ "next_id": 137,
  "swaps": 7,
  "learned": [
   "반려 구역1(돈)은 낱장 통과율 0 → 돈 소재는 '분양·입양·보험 체크리스트' 시리즈 전용 메모로 모으기"
