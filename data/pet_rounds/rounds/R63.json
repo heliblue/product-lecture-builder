@@ -1,0 +1,8 @@
+{
+ "round": 63, "rule": "v3", "zone": 10, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"2027년 달라지는 반려 제도: 3월 연관산업법, 10월 학대자 사육금지","myth":"반려 제도는 그대로다","fact":"농식품부: 개정 동물보호법 2027.10.28 시행(중대 학대 범죄자 최대 5년 사육금지, 신종 펫숍 영리행위 금지, 생산업 5년 갱신제 — 노컷뉴스 소개). 반려동물 연관산업 육성법 2026.3.10 공포·2027.3.11 시행. 2027년부터 개 식용 목적 사육·도살·유통·판매 금지. 1월 시행 항목은 확인 못 함","action":"없음(알아 두기)","benefit":"없음","hook":"2027년, 반려 생활에서 바뀌는 것","hook_type":"사전알람형","target":"반려 가구 전반","urls":["https://www.mafra.go.kr/bbs/home/792/582055/artclView.do","https://www.nocutnews.co.kr/news/6596867"],"verify":"원문확인","gates":[2,2,1,0,0,0,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"6점, 행동 없음(G4 0)","memo":"[축:모르는 정보+사전알람] 1월 초 '2027 달라지는 반려 제도' 정리 카드 후보(정보형, 행동 카드 아님). 개 소재 0원 행동은 이번에 못 찾음"}
+ ],
+ "attack": [],
+ "review": false
+}
