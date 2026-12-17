@@ -1,0 +1,11 @@
+{
+ "round": 15, "rule": "v3", "zone": 11, "method": "M3",
+ "candidates": [
+  {"tmp":"c01","origin":"통계:검색","track":"A","topic":"설 귀성길 강아지와 KTX: 이동장 넣으면 같이 탄다","myth":"강아지는 기차를 못 탄다","fact":"보도·블로그 기준: 이동장 45×30×25cm 이내·합계 10kg 이하면 동반, 좌석이 필요하면 정상 운임(유아 운임으로 태웠다가 부가운임 40만 원 사례 보도). SRT는 좌석 구매 불가. 코레일 공식 공지 원문 미확인","action":"설 예매 전 이동장 치수·무게 재 보기","benefit":"한 달 뒤(설)에 확인","hook":"이동장만 맞으면 KTX 같이 타","hook_type":"사전알람형","target":"설 귀성 반려견 가구","urls":["https://www.bizhankook.com/bk/article/26547","https://v.daum.net/v/qf15KHJqZW"],"verify":"보도·블로그(공식 미확인)","gates":[2,2,1,1,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"합계 10<12, 공식 공지 원문 미확인(G6 1)","memo":"[축:사전알람] 코레일 공지 원문 확인되면 재도전"},
+  {"tmp":"c02","origin":"통계:검색","track":"A","topic":"10살 넘은 동물과 사는 반려가구 38.3%","myth":"반려동물은 대부분 어리다","fact":"한국리서치·서울대 수의인문사회학연구실 설문: 10살 이상 동물과 사는 반려가구 38.3%(개·고양이 합산)","action":"근거 있는 작은 행동 없음","benefit":"지식만","hook":"반려가구 셋 중 하나는 노령 동물과","hook_type":"와진짜형","target":"반려 가구","urls":["https://www.dailyvet.co.kr/print?id=286250"],"verify":"보도","gates":[2,2,1,0,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"G4 0점","memo":"[축:모르는 정보]"},
+  {"tmp":"c03","origin":"통계:검색","track":"A","topic":"반려동물 양육가구 29.2%, 역대 최대","myth":"반려 인구는 정체","fact":"농식품부 2025 양육현황 조사(보도)","action":"없음","benefit":"지식만","hook":"없음","hook_type":"없음","target":"일반","urls":["https://www.dailyvet.co.kr/print?id=273697"],"verify":"보도","gates":[2,1,1,0,0,1,0],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"0점 관문 3개","memo":"[축:모르는 정보]"},
+  {"tmp":"c04","origin":"통계:검색","track":"A","topic":"SRT는 반려견 좌석 구매가 안 된다","myth":"KTX·SRT 규정은 같다","fact":"SRT 안내: 법령상 동물은 물품이라 좌석 구매 불가(보도)","action":"c01과 같음","benefit":"c01과 같음","hook":"SRT는 발밑, KTX는 좌석 가능","hook_type":"사전알람형","target":"설 귀성 반려견 가구","urls":["https://www.bizhankook.com/bk/article/26547"],"verify":"보도","gates":[2,2,1,1,1,1,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01에 합침","memo":"[축:사전알람]"}
+ ],
+ "attack": [],
+ "review": false
+}
