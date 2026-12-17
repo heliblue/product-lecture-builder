@@ -1,0 +1,13 @@
+{
+ "round": 12, "rule": "v3", "zone": 7, "method": "M3",
+ "candidates": [
+  {"tmp":"c01","origin":"통계:검색","track":"A","topic":"갈비뼈가 손등처럼 만져지면 딱 좋은 몸","myth":"보기에 통통해도 괜찮다","fact":"APOP 2022(수의사 평가): 개 59%·고양이 61% 과체중·비만, BCS 6~9 개를 '정상'으로 본 견주 36%. 체형점수(WSAVA 9점 척도) 이상형 4~5 = 살짝 눌러 갈비뼈가 손등처럼 만져짐(VCA·OSU 차트)","action":"30초: 갈비뼈를 살짝 눌러 손등 느낌인지 확인","benefit":"그 자리에서 손끝으로 확인(판단은 수의사)","hook":"갈비뼈가 손등 느낌이면 딱 좋아","hook_type":"긍정반전형","target":"반려견·반려묘 가구","urls":["https://www.petobesityprevention.org/2022","https://vcahospitals.com/know-your-pet/body-condition-scores"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] 효능·진단 표현 금지, '애매하면 수의사' 필수"},
+  {"tmp":"c02","origin":"통계:검색","track":"A","topic":"미국 개 10마리 중 6마리가 과체중","myth":"뚱뚱한 개는 드물다","fact":"APOP 2022: 개 59% 과체중·비만","action":"없음","benefit":"지식만","hook":"개 열에 여섯이 과체중","hook_type":"손실형","target":"일반","urls":["https://www.petobesityprevention.org/2022"],"verify":"원문확인","gates":[2,2,1,0,1,2,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"G4 0점, 손실형","memo":"[축:모르는 정보] c01 근거로 흡수"},
+  {"tmp":"c03","origin":"통계:검색","track":"A","topic":"견주 17%만 우리 개 과체중이라 인정","myth":"내 개 몸은 내가 안다","fact":"APOP 2023 보호자 설문(수의사 평가와 별개 조사라 섞어 쓰면 안 됨)","action":"없음","benefit":"지식만","hook":"우리 개 몸, 나만 모를 수도","hook_type":"손실형","target":"반려견 가구","urls":["https://www.petobesityprevention.org/2023"],"verify":"원문확인","gates":[2,2,1,0,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"G4 0점, 조사 혼용 위험","memo":"[축:모르는 정보]"},
+  {"tmp":"c04","origin":"통계:검색","track":"A","topic":"위에서 보면 허리가 들어가야 정상","myth":"옆모습만 보면 된다","fact":"VCA·WSAVA 차트: 위에서 볼 때 갈비뼈 뒤 허리 잘록","action":"위에서 내려다보기","benefit":"c01과 같은 검사","hook":"위에서 보면 허리가 보여야 해","hook_type":"와진짜형","target":"반려견 가구","urls":["https://vcahospitals.com/know-your-pet/body-condition-scores"],"verify":"원문확인","gates":[2,2,1,2,2,2,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01 체형 검사에 합침","memo":"[축:모르는 정보]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 반려견·반려묘 가구, 털 많은 견종은 손으로만 판단. A2 체형점수는 사료 회사·병원 안내가 많음 → G2 1. A3 자가판단 위험 → '애매하면 수의사', 다이어트 지시 안 함. A4 APOP 2022·VCA 일치(수치는 미국). A5 효능 표현 없음.","a1":"반려 가구","a2":"병원·사료사 안내 많음","a3":"진단 아님 표기","a4":"APOP·VCA","verify":"원문확인","target":"반려견·반려묘 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"30초 손 검사, 긍정 기준","compressed":"통통해도 괜찮다 → 갈비뼈 손등 검사 → 미국 개 59% 과체중(APOP 2022)","win_line":"내 손으로 바로 확인"}
+ ],
+ "review": false
+}
