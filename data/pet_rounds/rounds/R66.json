@@ -1,0 +1,10 @@
+{
+ "round": 66, "rule": "v3", "zone": 7, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"안 젖었는데 몸을 부르르 털면, 방금 긴장한 걸 털어내는 중일 수도","myth":"몸 터는 건 물기 털기뿐","fact":"AKC: 목욕 등 이유 없이 온몸을 터는 건 스트레스와 관련될 수 있고, 진료대에서 내려온 뒤나 낯선 사람을 만난 뒤 터는 건 긴장을 풀려는 것. VCA: 온몸 털기는 대개 정상이지만 스트레스 상황 뒤라면 신호. 흥분·잠 깬 뒤에도 털 수 있어 직전 상황이 중요","action":"털기 직전 무슨 일이 있었는지 보고, 반복되면 그 상황 줄이기","benefit":"0원","hook":"안 젖었는데 왜 털지?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://www.akc.org/expert-advice/lifestyle/did-you-know/why-do-dogs-shake/","https://vcahospitals.com/know-your-pet/signs-your-dog-is-stressed-and-how-to-relieve-it"],"verify":"원문확인","gates":[2,2,2,2,2,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] P-0156(하품·입술 핥기)과 '개가 보내는 신호' 시리즈 2탄. 단정 금지, '직전 상황 따라 다름'. 떨림(shivering)과 구분, 계속 떨면 수의사"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,2,1,2],"drop":false,"code":"","reason":"","memo":"A1 반려견 가구 전반. A2 물기 털기 통념 반전. A3 단정 금지·떨림과 구분 문구. A4 AKC·VCA 원문.","a1":"반려견 전반","a2":"물기 통념 반전","a3":"떨림 구분","a4":"AKC·VCA 원문","verify":"원문확인","target":"반려견 가구","breadth":3,"hook_strength":3,"keep_code":"K-V3","keep_reason":"오늘 산책·병원 뒤 바로 관찰","compressed":"마른 몸 털기 = 긴장 리셋일 수도 → 직전 상황 보기 → AKC","win_line":"개가 보내는 신호 2탄"}
+ ],
+ "review": false
+}
