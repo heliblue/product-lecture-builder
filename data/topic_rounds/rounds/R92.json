@@ -1,0 +1,171 @@
+{
+ "round": 92,
+ "zone": 1,
+ "method": "M5",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "본인부담상한제 환급금 직접 신청",
+   "myth": "안내문 오면 자동으로 들어온다",
+   "fact": "미신청 3,617억 원, 3년 지나면 소멸(국회 자료 보도)",
+   "action": "건보공단 앱에서 환급 신청",
+   "benefit": "1인 금액 미확인",
+   "hook": "안 찾은 병원비 3,617억",
+   "hook_type": "잭팟형",
+   "target": "병원비 상한 초과자",
+   "urls": [
+    "https://www.wikitree.co.kr/articles/1150109"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "dup": true,
+   "dup_of": "T-1274",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "본인부담상한제 소재 이미 있음",
+   "memo": "불만 출발(M5)이지만 기존 소재로 수렴"
+  },
+  {
+   "tmp": "c02",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "통신사 미환급금 조회",
+   "myth": "해지하면 끝",
+   "fact": "통신3사 미환급금 약 30억, 신청률 0.7%(국감 보도)",
+   "action": "스마트초이스 조회",
+   "benefit": "1인 평균 미확인",
+   "hook": "해지 폰에 남은 돈",
+   "hook_type": "잭팟형",
+   "target": "통신 해지 경험자",
+   "urls": [
+    "https://www.ebn.co.kr/news/articleView.html?idxno=1728974",
+    "https://www.koit.co.kr/news/articleView.html?idxno=209629"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2
+   ],
+   "dup": true,
+   "dup_of": "T-0020",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "통신비 미환급금 소재 이미 있음",
+   "memo": "불만 출발(M5)이지만 기존 소재로 수렴"
+  },
+  {
+   "tmp": "c03",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "택배 지연 시 운임 50% 배상",
+   "myth": "늦어도 받을 게 없다",
+   "fact": "표준약관 지연 시 운임 50% 지급(보도)",
+   "action": "택배사 고객센터에 지연 배상 요청",
+   "benefit": "운임 50%",
+   "hook": "늦은 택배, 운임 절반 돌려받기",
+   "hook_type": "잭팟형",
+   "target": "택배 이용자",
+   "urls": [
+    "https://www.womancs.co.kr/news/articleView.html?idxno=60115"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "dup": true,
+   "dup_of": "T-0507",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "택배 지연 배상 소재 이미 있음",
+   "memo": "불만 출발(M5)이지만 기존 소재로 수렴"
+  },
+  {
+   "tmp": "c04",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "운송장에 물품가액 쓰기",
+   "myth": "분실되면 다 물어준다",
+   "fact": "가액 안 쓰면 최대 50만 원까지만(표준약관 보도)",
+   "action": "운송장에 가격 적기",
+   "benefit": "최대 50만→300만 원",
+   "hook": "운송장 한 칸이 300만 원",
+   "hook_type": "잭팟형",
+   "target": "고가품 발송자",
+   "urls": [
+    "https://www.consumernews.co.kr/news/articleView.html?idxno=526168"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1
+   ],
+   "dup": true,
+   "dup_of": "T-0519",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "물품가액 소재 이미 있음",
+   "memo": "불만 출발(M5)이지만 기존 소재로 수렴"
+  },
+  {
+   "tmp": "c05",
+   "origin": "불만:검색",
+   "track": "A",
+   "topic": "세금 환급은 홈택스에서 직접(수수료 0원)",
+   "myth": "환급 앱이 알아서 무료로",
+   "fact": "환급 플랫폼 수수료 분쟁 상담 726% 증가(소비자원 집계 보도)",
+   "action": "홈택스 원클릭 환급신고",
+   "benefit": "플랫폼 수수료만큼",
+   "hook": "환급 수수료 0원 길",
+   "hook_type": "잭팟형",
+   "target": "프리랜서·알바",
+   "urls": [
+    "https://m.news.nate.com/view/20261030n24050",
+    "https://www.wbcb.co.kr/news/articleView.html?idxno=107629"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    2,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "dup": true,
+   "dup_of": "T-0307",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "삼쩜삼 대신 홈택스 소재 이미 있음",
+   "memo": "불만 출발(M5)이지만 기존 소재로 수렴"
+  }
+ ],
+ "attack": [],
+ "review": false
+}
