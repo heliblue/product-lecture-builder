@@ -4,9 +4,9 @@ import csv, json, sys, os, subprocess, collections
 from datetime import datetime, timezone, timedelta
 D = "data/topic_rounds"; KST = timezone(timedelta(hours=9))
 IDEAS = ["ID","생성시각","라운드","구역","방법","출처","트랙","주제","통념","사실","행동","혜택숫자","훅","훅유형","적용대상","출처URL","검증상태"]
-EVENTS = ["ID","시각","이벤트","G1","G2","G3","G4","G5","G6","합계","사유코드","사유문장","결정메모"]
+EVENTS = ["ID","시각","이벤트","G1","G2","G3","G4","G5","G6","G7","합계","사유코드","사유문장","결정메모"]
 ZONES = {1:"안 찾아간 돈",2:"기본값 바꾸기",3:"새는 돈",4:"무료 공공 서비스",5:"가진 물건의 숨은 기능",6:"순서·습관 바꾸기"}
-METHODS = {"M1":"통념 뒤집기","M2":"기본값 추적","M3":"통계 역추적","M4":"FAQ 역추적"}
+METHODS = {"M1":"통념 뒤집기","M2":"기본값 추적","M3":"통계 역추적","M4":"FAQ 역추적","M5":"불만 역추적"}
 VRANK = {"원문확인":3,"보도2곳일치":2,"보도1곳(미확인)":1}
 now = lambda: datetime.now(KST).strftime("%Y-%m-%d %H:%M")
 def st(): return json.load(open(f"{D}/state.json"))
@@ -18,6 +18,15 @@ def append(f, cols, recs):
         w = csv.DictWriter(fh, cols);
         if new: w.writeheader()
         for r in recs: w.writerow({k: r.get(k, "") for k in cols})
+def ensure_g7():
+    f = f"{D}/events.csv"
+    if not os.path.exists(f): return
+    with open(f, encoding="utf-8-sig") as fh: rd = list(csv.DictReader(fh))
+    with open(f, encoding="utf-8-sig") as fh: head = fh.readline().strip().split(",")
+    if "G7" in head: return
+    with open(f, "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, EVENTS); w.writeheader()
+        for r in rd: w.writerow({k: r.get(k, "") for k in EVENTS})
 def setup():
     if os.path.exists(f"{D}/state.json"): print("이미 있음"); return
     save({"round":0,"patterns":[],"champions":[],"zero_streak":0,"used_combos":[],"rest_zones":{},"force_method_change":False,"next_id":1})
@@ -57,9 +66,17 @@ def champs_view(s):
     idea = {r["ID"]: r for r in rows("ideas.csv")}
     return [dict(c, 주제=idea.get(c["ID"], {}).get("주제", ""), 훅=idea.get(c["ID"], {}).get("훅", "")) for c in s["champions"]]
 def key(c): return (c["total"], VRANK.get(c["verify"], 0), c["breadth"], c["hook"])
-def gl(g): return {f"G{i+1}": g[i] for i in range(6)} | {"합계": sum(g)}
+def felt(g):  # v2 체감 규칙(spec.md): 길① G3=2·G6>=1, 길② G6=2
+    if (g[2] == 2 and g[5] >= 1) or g[5] == 2: return 2
+    return 1 if max(g[2], g[5]) >= 1 else 0
+def total(g):  # 6관문=예전 합계, 7관문=v2 합계(G1+G2+G4+G5+G7+체감)
+    return sum(g) if len(g) == 6 else g[0] + g[1] + g[3] + g[4] + g[6] + felt(g)
+def passes(g):
+    if len(g) == 6: return sum(g) >= 10 and min(g) > 0
+    return total(g) >= 10 and felt(g) == 2 and min(g[0], g[1], g[3], g[4], g[6]) > 0
+def gl(g): return {f"G{i+1}": g[i] for i in range(len(g))} | {"합계": total(g)}
 def ingest(path):
-    R = json.load(open(path)); s = st(); rnd = R["round"]; t = now(); ev = []; ideas = []
+    ensure_g7(); R = json.load(open(path)); s = st(); rnd = R["round"]; t = now(); ev = []; ideas = []
     tr = {}  # 임시번호 → ID
     for c in R["candidates"]:
         i = f"T-{s['next_id']:04d}"; s["next_id"] += 1; tr[c["tmp"]] = i
@@ -75,7 +92,7 @@ def ingest(path):
             ev.append({"ID": i, "시각": t, "이벤트": "중복", **gl(g), "사유코드": "D-DUP", "사유문장": c["reason"][:30], "결정메모": c.get("dup_of", "")}); continue
         if c.get("excluded"):
             ev.append({"ID": i, "시각": t, "이벤트": "제외", **gl(g), "사유코드": "D-EXC", "사유문장": c["reason"][:30], "결정메모": c.get("memo", "")}); continue
-        ok = sum(g) >= 10 and min(g) > 0
+        ok = passes(g)
         if c["track"] == "B":
             ev.append({"ID": i, "시각": t, "이벤트": "1차통과" if ok else "1차탈락", **gl(g), "사유코드": c["code"], "사유문장": ("트랙B(제휴용) " + c["reason"])[:30], "결정메모": "트랙B: 생존 수·챔피언 제외"}); continue
         ev.append({"ID": i, "시각": t, "이벤트": "1차통과" if ok else "1차탈락", **gl(g), "사유코드": c["code"], "사유문장": c["reason"][:30], "결정메모": c.get("memo", "")})
@@ -86,12 +103,12 @@ def ingest(path):
         if not a:
             ev.append({"ID": i, "시각": t, "이벤트": "반박탈락", **gl(c["gates"]), "사유코드": "D-ETC", "사유문장": "반박 검수 결과 누락(미검증)", "결정메모": "다음 재심에서 다시 볼 것"}); continue
         g = a["gates"]
-        if a["drop"] or sum(g) < 10 or min(g) == 0:
+        if a["drop"] or not passes(g):
             ev.append({"ID": i, "시각": t, "이벤트": "반박탈락", **gl(g), "사유코드": a["code"], "사유문장": a["reason"][:30], "결정메모": a.get("memo", "")})
         else:
             surv.append({"tmp": c["tmp"], "ID": i, "g": g, "a": a})
         if a.get("target"): pass
-    surv.sort(key=lambda x: (sum(x["g"]), VRANK.get(x["a"]["verify"], 0), x["a"]["breadth"], x["a"]["hook_strength"]), reverse=True)
+    surv.sort(key=lambda x: (total(x["g"]), VRANK.get(x["a"]["verify"], 0), x["a"]["breadth"], x["a"]["hook_strength"]), reverse=True)
     keep, over = surv[:4], surv[4:]
     for x in over:
         ev.append({"ID": x["ID"], "시각": t, "이벤트": "반박탈락", **gl(x["g"]), "사유코드": "D-ETC", "사유문장": "라운드 생존 상한 4개 초과", "결정메모": x["a"].get("memo", "")})
@@ -99,7 +116,7 @@ def ingest(path):
         a = x["a"]
         ev.append({"ID": x["ID"], "시각": t, "이벤트": "생존확정", **gl(x["g"]), "사유코드": a["keep_code"], "사유문장": a["keep_reason"][:30],
                    "결정메모": f"압축: {a['compressed']} | 적용대상: {a['target']} | 검증: {a['verify']}"})
-        c = {"ID": x["ID"], "total": sum(x["g"]), "verify": a["verify"], "breadth": a["breadth"], "hook": a["hook_strength"], "round": rnd}
+        c = {"ID": x["ID"], "total": total(x["g"]), "verify": a["verify"], "breadth": a["breadth"], "hook": a["hook_strength"], "round": rnd}
         ch = s["champions"]
         if len(ch) < 5:
             ch.append(c); ev.append({"ID": x["ID"], "시각": t, "이벤트": "챔피언진입", **gl(x["g"]), "사유코드": a["keep_code"], "사유문장": "빈자리 진입", "결정메모": ""})
@@ -113,7 +130,7 @@ def ingest(path):
                 s["patterns"].append(f"R{rnd} {x['ID']}>{low['ID']}({why}): {a.get('win_line', a['keep_reason'])}")
                 s.setdefault("swaps", 0); s["swaps"] += 1
             else:
-                ev.append({"ID": x["ID"], "시각": t, "이벤트": "생존확정", "합계": sum(x["g"]), "사유코드": "D-LOSE", "사유문장": f"방어전 {low['ID']}에 패배, 장부만"[:30]})
+                ev.append({"ID": x["ID"], "시각": t, "이벤트": "생존확정", "합계": total(x["g"]), "사유코드": "D-LOSE", "사유문장": f"방어전 {low['ID']}에 패배, 장부만"[:30]})
     # 재심
     rv = R.get("review")
     if rv:
