@@ -14,7 +14,7 @@
 import csv, json, sys, os, subprocess, collections
 from datetime import datetime, timezone, timedelta
 D = "data/biz_rounds"; KST = timezone(timedelta(hours=9))
-BUDGET, DEADLINE_H, PASS = 720, 48, 10
+BUDGET, DEADLINE_H, PASS = 1440, 48, 10  # 운영자 720분 추가(2026-12-17 19:07)
 IDEAS = ["ID","생성시각","라운드","구역","방법","출처","한줄정의","대상","지금쓰는대안","대안가격","10배근거","월수입산식","가정3개","사용AI툴","기간·투자금","첫100명채널","유형","등급","갈고리","검색어3개","출처URL","검증상태"]
 EVENTS = ["ID","시각","이벤트","G1","G2","G3","G4","G5","G6","합계","등급","사유코드","사유문장","결정메모"]
 ZONES = {1:"바꿔 주기",2:"실물로 나오기",3:"묶기·골라 주기",4:"한국에만 있는 귀찮음",5:"가게·매장 현장",6:"기다림·확인"}

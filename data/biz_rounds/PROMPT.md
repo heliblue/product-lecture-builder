@@ -1,5 +1,5 @@
 <config>
-ACTIVE_BUDGET_MIN = 720        # 실제로 일한 시간 12시간. 한도로 멈춘 시간은 세지 않는다
+ACTIVE_BUDGET_MIN = 1440       # 720 + 운영자 추가 720분(2026-12-17 19:07 KST)
 HARD_DEADLINE_HOURS = 48       # 첫 시작 후 48시간이 지나면 남은 예산과 무관하게 최종 보고
 ROUND_MINUTES = 20
 CANDIDATES_PER_ROUND = 15
