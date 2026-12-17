@@ -1,12 +1,12 @@
 {
  "first_start": "2026-12-16 22:24",
- "active_min": 523,
+ "active_min": 524,
  "session_start": "2026-12-17 02:40",
- "round": 327,
+ "round": 328,
  "phase": "대기",
  "patterns": [],
  "champions": [],
- "zero_streak": 327,
+ "zero_streak": 328,
  "used_combos": [
   [
    1,
@@ -1311,6 +1311,10 @@
   [
    2,
    "M5"
+  ],
+  [
+   3,
+   "M1"
   ]
  ],
  "pause_log": [
@@ -1331,9 +1335,9 @@
    "재개": "2026-12-17 02:40"
   }
  ],
- "next_id": 4906,
+ "next_id": 4921,
  "rest_zones": {},
- "counted_until": "2026-12-17 11:07",
+ "counted_until": "2026-12-17 11:08",
  "legacy_combos": [
   {
    "combo": [
