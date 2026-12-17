@@ -1,0 +1,5 @@
+{"round": 124, "rule": "v3", "zone": 1, "method": "M6", "candidates": [
+{"tmp": "c01", "origin": "관심:검색", "track": "A", "topic": "세입자가 낸 선수관리비(관리비예치금) 퇴거 시 돌려받기", "myth": "입주 때 낸 관리비 예치금은 못 돌려받는다", "fact": "공동주택관리법상 관리비예치금은 소유자에게서 징수. 세입자 반환 권리를 정한 공식 근거는 찾지 못함(블로그만)", "action": "-", "benefit": "-", "hook": "-", "hook_type": "-", "target": "아파트 세입자", "urls": ["https://brunch.co.kr/@oceanshin/41"], "verify": "미확인", "gates": [2, 2, 2, 0, 1, 1, 1], "dup": false, "dup_of": "", "excluded": false, "code": "D-A4", "reason": "세입자 반환 공식 근거 없음(출처 없는 주장 금지)", "memo": ""},
+{"tmp": "c02", "origin": "관심:검색", "track": "A", "topic": "세입자 장기수선충당금 퇴거 시 반환(시행령 제31조 제8항)", "myth": "", "fact": "", "action": "", "benefit": "", "hook": "", "hook_type": "", "target": "아파트 세입자", "urls": ["https://www.lawtalk.co.kr/posts/132762"], "verify": "원문확인", "gates": [2, 2, 2, 2, 2, 2, 1], "dup": true, "dup_of": "T-0003", "excluded": false, "code": "D-DUP", "reason": "T-0003·T-0449와 같음", "memo": ""}],
+"attack": [],
+"review_note": "목표 5개 미달(2개). 하위 주제 '관리비 속 내 돈'으로 쪼갰으나 유일한 미중복 후보가 근거 미확인. 구역1은 포화 — 다음 하위 주제는 기간 한정 환급(연말 기한) 쪽 검토"}
