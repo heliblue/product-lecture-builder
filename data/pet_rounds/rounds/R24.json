@@ -1,0 +1,10 @@
+{
+ "round": 24, "rule": "v3", "zone": 10, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"완전·균형 사료 먹는 건강한 개, 종합비타민은 보통 안 사도 된다","myth":"영양제는 다들 챙겨 먹여야 한다","fact":"AKC: 적절한 시판 사료를 먹는 개는 수의사 권고가 없으면 비타민 보충이 필요 없음, 수제식은 예외. Hill's·Purina(사료 회사, 이해관계 있음)도 '대부분 불필요, 과하면 상한 초과·비타민D 독성'","action":"사료 포장에서 '완전·균형' 표기 1분 확인 후 영양제 구매는 수의사와 상의","benefit":"그 자리에서 확인, 불필요한 구매 보류(금액은 제품마다 달라 안 씀)","hook":"영양제, 사기 전에 사료 포장부터","hook_type":"긍정반전형","target":"반려견 가구(시판 사료)","urls":["https://www.akc.org/expert-advice/nutrition/multivitamins-for-dogs/","https://www.hillspet.com/dog-care/nutrition-feeding/balanced-nutrition-and-supplements"],"verify":"원문확인(이해관계 출처 포함)","gates":[2,2,1,2,2,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:혜택(안 사도 되는 것)] 질환·노령·수제식은 수의사, 효능 단정 금지"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,1,2,2,1,2],"drop":true,"code":"D-A4","reason":"A4 공식 기관(WSAVA·수의영양 전문의) 원문 미확인, 근거 중 2곳은 사료 회사(이해관계). A2 '영양제 필요 없다' 글은 국내에도 있음(G2 1) → 11<12","memo":"WSAVA·터프츠 원문 찾으면 재도전"}
+ ],
+ "review": false
+}
