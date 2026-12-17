@@ -1,5 +1,5 @@
 {
- "round": 53,
+ "round": 54,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -52,7 +52,7 @@
    "round": 52
   }
  ],
- "zero_streak": 1,
+ "zero_streak": 2,
  "used_combos": [
   [
    8,
@@ -265,13 +265,17 @@
   [
    4,
    "M6"
+  ],
+  [
+   5,
+   "M6"
   ]
  ],
  "rest_zones": {
-  "1": 1
+  "1": 0
  },
- "force_method_change": false,
- "next_id": 145,
+ "force_method_change": true,
+ "next_id": 146,
  "swaps": 8,
  "learned": [
   "고양이 '0원 배치' 시리즈(물그릇·화장실·수염 그릇)가 13점대 생산 축",

@@ -1,0 +1,8 @@
+{
+ "round": 54, "rule": "v3", "zone": 5, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"택배 상자 하나, 새로 온 고양이의 숨을 곳","myth":"상자는 버릴 쓰레기","fact":"Vinke 외 2014(Applied Animal Behaviour Science 160:86-93, 위트레흐트대): 보호소 새 고양이 19마리, 숨는 상자 있는 쪽(10)이 3·4일째 스트레스 점수 낮고 약 3일 만에 14일째 수준 도달, 14일째엔 두 그룹 같음. PLoS ONE 2019(23마리) 상자 그룹 스트레스 점수 더 빨리 하락. 표본 작음","action":"새 고양이 방에 상자 하나 눕혀 두기","benefit":"0원","hook":"택배 상자가 고양이 적응을 돕는다고?","hook_type":"긍정반전형","target":"새 고양이 들이는 가구","urls":["https://research-portal.uu.nl/en/publications/will-a-hiding-box-provide-stress-reduction-for-shelter-cats/","https://doaj.org/article/a7a925c24852498892b0db822af3fbb0"],"verify":"원문확인(논문 초록)","gates":[2,2,1,2,2,2,2],"dup":true,"dup_of":"P-0020","excluded":false,"code":"D-DUP","reason":"P-0020 새 고양이 숨을 곳과 같은 행동","memo":"[축:모르는 정보+혜택] P-0020 카드에 '보호소 실험 3일차 차이(Vinke 2014)' 근거 보강, '스트레스 줄인다' 단정 대신 '점수 차이' 수치로. 0원 배치 시리즈 후보"}
+ ],
+ "attack": [],
+ "review": false
+}
