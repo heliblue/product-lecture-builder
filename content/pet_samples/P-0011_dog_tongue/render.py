@@ -18,6 +18,10 @@ def base(card):
         ctext(d, 1050, card["punch"], fit(d, card["punch"], HEAVY, 150, W - 100), RED)
         ctext(d, 1250, card["source"], fit(d, card["source"], BODY, 28, W - 100, 20), GRAY)
         d.text((W - 140, 50), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
+        if card.get("badge"):
+            bf = font(HEAVY, 64); bw = d.textlength(card["badge"], font=bf)
+            d.rounded_rectangle([60, 40, 60 + bw + 60, 140], radius=50, fill=RED)
+            d.text((90, 52), card["badge"], font=bf, fill="white")
         return c, d
     ctext(d, 960, card["line"], fit(d, card["line"], BODY, 64, W - 120), INK)
     ctext(d, 1060, card["punch"], fit(d, card["punch"], HEAVY, 110, W - 100), RED)
@@ -42,10 +46,22 @@ def tongue_curl(d, x, y, s=1.0):
     pts = [(x, y), (x+10*s, y+80*s), (x+5*s, y+160*s)]
     d.line(pts, fill=RED, width=int(26*s), joint="curve")
     arc(d, [x-80*s, y+110*s, x+10*s, y+210*s], 0, 180, int(26*s), RED)
+def drops(d, pts, r=16):
+    for x, y in pts: d.ellipse([x-r, y-r*1.4, x+r, y+r], fill=BLUE, outline=INK, width=4)
+SPL = [(330,560),(260,620),(390,500),(800,560),(870,620),(760,500),(300,760),(850,760),(450,450),(700,450)]
 def pic(card, c, d):
     p = card["pic"]
-    if card.get("cover"):
-        dog(d, 360, 260, 1.1); tongue_curl(d, 580, 350, 1.0); bowl(d, 580, 690, 1.0)
+    if p == "cover":
+        dog(d, 360, 290, 1.0); tongue_curl(d, 560, 370, 0.9); bowl(d, 560, 720, 1.0)
+        d.text((820, 160), "?", font=font(HEAVY, 220), fill=RED)
+        drops(d, SPL, 18)
+        for x in (150, 960): d.line([(x-40, 830), (x+40, 830)], fill=BLUE, width=10)
+    elif p == "bite":
+        dog(d, 380, 250, 1.1)
+        d.rounded_rectangle([600, 360, 680, 700], radius=40, fill=BLUE, outline=INK, width=5); bowl(d, 640, 720)
+        for dx in (-40, 40): d.line([(640+dx*3, 330), (640+dx, 370)], fill=RED, width=10)
+    elif p == "splash":
+        bowl(d, 540, 640, 1.1); tongue_curl(d, 560, 330, 1.0); drops(d, SPL, 22)
     elif p == "drink":
         dog(d, 380, 300); tongue_curl(d, 560, 380, 0.9); bowl(d, 560, 700)
         d.text((720, 140), "?", font=font(HEAVY, 200), fill=RED)
