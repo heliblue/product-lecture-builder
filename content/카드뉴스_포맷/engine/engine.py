@@ -46,7 +46,21 @@ def caption(s):
 def clen(x): return len(re.sub(r"[\s|·,?!.→①②③()'’]", "", x))
 JARGON = ["가속도", "PNAS", "G "]
 ENDS = ("야", "어", "래", "봐", "까?", "지?", "줘", "아", "와", "자", "거든", "해", "대", "톡", "꺽", "석", "배", "쑥")
-CRIT = dict(t13=13, t14=(9, 14), card=40, line=15, white=0.70, contrast=7, sub_min=0, sub_check=False)
+_GCACHE = {}
+def glyph_ok(text, fontfile):
+    # 폰트에 없는 글자(□로 찍히는 글자)가 있으면 False. 없는 글자 '\uffff'와 같은 모양이면 없는 글자로 본다
+    from PIL import ImageFont
+    from pathlib import Path
+    fp = str(Path(__file__).resolve().parents[3] / "tools" / "fonts" / fontfile)
+    if fp not in _GCACHE: _GCACHE[fp] = (ImageFont.truetype(fp, 40), {})
+    f, memo = _GCACHE[fp]
+    def sig(ch): return (f.getbbox(ch), bytes(f.getmask(ch)))
+    nd = memo.setdefault("__nd", sig("\uffff"))
+    for ch in set(text) - set(" |"):
+        if ch not in memo: memo[ch] = sig(ch) != nd
+        if not memo[ch]: return False
+    return True
+CRIT = dict(loss_signal=False, glyph=False, t13=13, t14=(9, 14), card=40, line=15, white=0.70, contrast=7, sub_min=0, sub_check=False)
 def score(s):
     cs = cards(s); n = len(cs); P = PALETTES[s["palette"]]; bg, fg, ac = P; r = {}
     cov = cs[0]; title = cov["title"]
@@ -75,6 +89,10 @@ def score(s):
     r[39] = all(x.rstrip("?!.").endswith(ENDS) or x.endswith("?") for c in cs[1:] for x in [c["body"].split("|")[-1]])
     r[41] = any(re.search(r"(초|분|시간|원)", c["body"]) for c in cs)
     r[42] = any("너" in c["title"] + c["body"] for c in cs)
+    if CRIT["loss_signal"]: r[3] = any("수의사" in c["sub"] for c in cs)  # 모르면 놓치는 신호를 카드에 적었나
+    if CRIT["glyph"]:
+        r[44] = all(glyph_ok(c["title"], "BlackHanSans-Regular.ttf" if c["slot"] == "cover" else "Pretendard-Bold.otf") and glyph_ok(c["body"], "BlackHanSans-Regular.ttf")
+                    and glyph_ok(c["sub"] + c["badge"], "Pretendard-Bold.otf") for c in cs)
     r[45] = len({c["body"] for c in cs}) == n and sum(("덜렁" in c["title"] + c["body"]) for c in cs) <= 1
     # ⑤ 디자인
     colors = {bg, fg, ac} | (set() if s["illus_mono"] else {(95,150,215), (250,247,240)}) | ({(255,236,140)} if s["hl"] else set())
