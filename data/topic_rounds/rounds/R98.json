@@ -1,0 +1,154 @@
+{
+ "round": 98,
+ "rule": "v3",
+ "zone": 7,
+ "method": "M2",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "코가 한쪽만 막히는 건 몸의 기본 설정(비주기)",
+   "myth": "한쪽 코 막힘 = 감기·비염",
+   "fact": "2016 PLOS ONE: 콧구멍 우세가 번갈아 바뀌며 주기 25분~8시간, 깨어 있을 때 1.5~4시간이 가장 흔함. 전체 저항은 일정해 대부분 모름",
+   "action": "손등에 코로 숨 내쉬어 지금 어느 쪽인지 확인",
+   "benefit": "지금 바로 확인(즐거움·불필요한 걱정 감소)",
+   "hook": "코는 원래 한쪽씩 교대로 쉰다",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5053491",
+    "https://pubmed.ncbi.nlm.nih.gov/609283/"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "손가락 꺾어도 관절염 위험 증거는 없다",
+   "myth": "손가락 꺾으면 관절염 생긴다",
+   "fact": "Unger 1998: 50년간 한 손만 꺾어도 양손 관절염 없음(1명). 1975·1990 연구도 관절염 연관 없음, 단 1990 연구는 붓기·악력 저하 보고",
+   "action": "걱정 대신 습관 점검",
+   "benefit": "즉시 체감 없음",
+   "hook": "손가락 꺾기, 관절염은 아니다",
+   "hook_type": "긍정반전형",
+   "target": "손가락 꺾는 사람",
+   "urls": [
+    "https://www.scientificamerican.com/article/crack-research/",
+    "https://theconversation.com/mondays-medical-myth-cracking-your-knuckles-causes-arthritis-2749"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 10<12, 근거 혼재(악력 저하)",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "재채기는 코 막고 입 닫아 참지 않기",
+   "myth": "재채기 참는 게 예의",
+   "fact": "BMJ Case Reports 2023: 코 막고 입 닫아 참다 기관에 2mm 구멍(세계 첫 보고), 2018 인두 파열 1건. 상기도 압력 최대 20배(의사 설명)",
+   "action": "팔꿈치·휴지에 대고 하기",
+   "benefit": "드문 사고 예방(사례 2건)",
+   "hook": "재채기, 코 막고 참지 마세요",
+   "hook_type": "금지형",
+   "target": "누구나",
+   "urls": [
+    "https://www.livescience.com/health/in-worlds-1st-known-case-man-tears-windpipe-from-holding-sneeze",
+    "https://www.npr.org/sections/thetwo-way/2018/01/16/578410729/man-ruptures-his-throat-by-stifling-a-big-sneeze-prompting-doctors-warning"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 누구나. A2 국내 카드뉴스 확인 못함(새로움 유지). A3 해 없음. 단 '한쪽만 몇 주 계속 막히면 비중격만곡·용종 등 진료' 문구 필수(진료 대체 금지). A4 PLOS ONE 2016·1978 연구 원문. 반대 근거: 좌우뇌 연결설은 근거 없음 → 쓰지 않음.",
+   "a1": "누구나",
+   "a2": "국내 노출 적음",
+   "a3": "지속 시 진료 문구 필수",
+   "a4": "PLOS ONE 2016, Eccles 1978",
+   "verify": "원문확인",
+   "target": "누구나",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "누구나 겪고 지금 확인 가능",
+   "compressed": "한쪽 코 막힘=병 → 손등에 숨 내쉬어 확인 → 1.5~4시간마다 교대",
+   "win_line": "누구나 지금 바로 확인하는 반전"
+  },
+  {
+   "tmp": "c03",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "drop": true,
+   "code": "D-A4",
+   "reason": "사례 2건으로 공포 과장, 금지형",
+   "memo": "A4 세계 첫 보고 1건+2018 1건뿐. '위험하다'로 쓰면 드문 사고를 일반 위험처럼 과장. 금지형 훅(G7=1). 반대 근거: 의사 권고 자체는 공식(BMJ 저자)."
+  }
+ ],
+ "review": false
+}
