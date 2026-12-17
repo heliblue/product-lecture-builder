@@ -1,0 +1,138 @@
+{
+ "round": 105,
+ "rule": "v3",
+ "zone": 9,
+ "method": "M3",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통계:검색",
+   "track": "A",
+   "topic": "매울 땐 물·탄산 말고 우유(저지방도 OK)",
+   "myth": "매우면 찬물·사이다",
+   "fact": "펜실베이니아주립대 2019(72명): 7개 음료 중 전지·탈지 우유와 단 음료가 매운맛을 가장 많이 줄임, 탄산(맥주·콜라·탄산수)은 가장 약함. 2023 후속: 단백질도 역할",
+   "action": "매운 음식 옆에 우유 한 컵",
+   "benefit": "그 자리에서(얼얼함 감소)",
+   "hook": "매울 땐 사이다 말고 우유",
+   "hook_type": "긍정반전형",
+   "target": "매운 음식 먹는 사람",
+   "urls": [
+    "https://news.psu.edu/story/578794/2019/06/25/research/milk-best-drink-reduce-burn-chili-peppers",
+    "https://www.psu.edu/news/research/story/proteins-milk-not-just-fat-may-help-reduce-oral-burn-spicy-food"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통계:검색",
+   "track": "A",
+   "topic": "햄버거 패티는 색 말고 온도로",
+   "myth": "속이 갈색이면 다 익었다",
+   "fact": "USDA FSIS: 패티 4개 중 1개는 안전 온도(71℃) 전에 갈색이 됨(1990년대 연구), 분홍이어도 71℃면 안전",
+   "action": "온도계로 옆면에서 71℃ 확인",
+   "benefit": "식중독 예방(확률 수치 없음)",
+   "hook": "갈색 패티 4개 중 1개는 덜 익었다",
+   "hook_type": "손실형",
+   "target": "집에서 패티 굽는 사람",
+   "urls": [
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-fish/color-cooked-ground-beef-it-relates",
+    "https://www.canr.msu.edu/news/cook_hamburger_to_160_degrees"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 온도계 필요·손실형",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "통계:검색",
+   "track": "A",
+   "topic": "토마토는 익히면 라이코펜이 늘어난다",
+   "myth": "생토마토가 제일 좋다",
+   "fact": "코넬 2002(J Agric Food Chem): 88℃ 30분 가열 시 트랜스 라이코펜 2.01→5.32mg/g(약 164%↑), 비타민C는 감소. 흡수량 증가는 미증명",
+   "action": "토마토는 익혀 먹기도 하기",
+   "benefit": "즉시 체감 없음",
+   "hook": "토마토, 익히면 라이코펜 2.6배",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/11982434/",
+    "https://news.cornell.edu/stories/2002/04/cooking-tomatoes-boosts-disease-fighting-power"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 이미 알려짐·효능 단정 위험",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 매운 음식 먹는 성인 대부분. A2 '우유'는 일부 알려짐(G1=1), 탈지도 같다·탄산이 최악은 새로움. A3 유당불내증은 락토프리 대안 표기. A4 PSU 보도자료 원문 2건. 반대 근거: 72명 실험실 소스 기준, 실제 음식에선 차이 클 수 있음 → '가장 많이 줄였다(실험)'까지만.",
+   "a1": "매운 음식 먹는 사람",
+   "a2": "국내 일부 노출",
+   "a3": "유당불내증 대안",
+   "a4": "Penn State 2019·2023",
+   "verify": "원문확인",
+   "target": "매운 음식 먹는 사람",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "겨울 매운 음식 시즌, 즉석 효과",
+   "compressed": "매우면 사이다 → 우유 한 컵(저지방도) → 7개 음료 중 최상위, 탄산 최하위",
+   "win_line": "흔한 습관(사이다)을 실험이 뒤집음"
+  }
+ ],
+ "review": false
+}
