@@ -50,7 +50,7 @@ def next_combo():
     if cand:
         # 구역을 번갈아: 최근에 안 쓴 구역 우선
         recent = [u[0] for u in used[-6:]]
-        cand.sort(key=lambda c: (c[0] < 7, recent.count(c[0]),  # v3: 새 구역 7~11 먼저 -recent[::-1].index(c[0]) if c[0] in recent else -99))
+        cand.sort(key=lambda c: (c[0] < 7, recent.count(c[0]), -recent[::-1].index(c[0]) if c[0] in recent else -99))  # v3: 새 구역 7~11 먼저
         z, m = cand[0]; sub = ""
     else:
         tot, sv = survival_rate()
