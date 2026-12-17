@@ -1,0 +1,11 @@
+{
+ "round": 22, "rule": "v3", "zone": 7, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"강아지는 사람 스트레스 냄새를 맡는다","myth":"개는 표정만 보고 눈치챈다","fact":"Wilson 외 2022 PLOS ONE(퀸스대 벨파스트): 36명 숨·땀 표본, 개 4마리가 720번 중 675번(93.75%) 스트레스 표본을 골라냄","action":"집에서 해 볼 작은 행동 없음","benefit":"지식만","hook":"내 스트레스, 강아지 코는 안다","hook_type":"와진짜형","target":"반려견 가구","urls":["https://pmc.ncbi.nlm.nih.gov/articles/PMC9518869","https://www.qub.ac.uk/about/Leadership-and-structure/Faculties-and-Schools/Engineering-and-Physical-Sciences/News/Archive/Stress-has-an-odour-and-dogs-can-smell-it.html"],"verify":"원문확인","gates":[2,2,1,0,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"G4 0점(행동 없음), 개 4마리 실험","memo":"[축:모르는 정보]"},
+  {"tmp":"c02","origin":"관심:검색","track":"A","topic":"우리 개와 눈 맞추면 둘 다 옥시토신이 오른다","myth":"교감은 기분 탓","fact":"Nagasawa 외 2015 Science: 견주·개 30쌍, 30분 교류 뒤 개가 오래 바라본 견주의 소변 옥시토신 상승, 개도 상승. 늑대는 눈 맞춤 짧음","action":"우리 개와 눈 맞추며 놀기","benefit":"'유대가 좋아진다'는 효능 표현이 핵심","hook":"눈 맞추면 둘 다 옥시토신","hook_type":"효능형","target":"반려견 가구","urls":["https://www.sciencenews.org/article/gazing-deeply-your-dog%E2%80%99s-eyes-unleashes-chemical-attraction","https://www.npr.org/sections/health-shots/2015/04/16/400102668/scientists-probe-puppy-love"],"verify":"원문확인","gates":[2,1,1,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보]"}
+ ],
+ "attack": [
+  {"tmp":"c02","gates":[2,1,1,2,1,2,2],"drop":true,"code":"D-A5","reason":"A5 구역7 효능 단정 검사: 호르몬 상승→'유대가 좋아진다'로 읽힘. A3 낯선 개와 눈 맞춤은 위협(P-0019와 충돌)","memo":""}
+ ],
+ "review": false
+}
