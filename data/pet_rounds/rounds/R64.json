@@ -1,0 +1,10 @@
+{
+ "round": 64, "rule": "v3", "zone": 7, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"안고 사진 찍을 때 하품·입술 핥기·흰자가 보이면 '그만' 신호","myth":"하품은 졸려서, 입술 핥기는 배고파서","fact":"ASPCA 행동 자료: 하품·입술 핥기는 특히 꽉 다문 입·시선 피하기와 함께면 스트레스 초기 신호일 수 있음. 긴장하면 눈이 동그래지고 흰자가 보임('고래눈'). 귀 뒤로 젖힘·꼬리 말기와 함께면 스트레스·두려움 신호. 한 가지만 보지 말고 몸 전체와 상황으로 판단","action":"사진·포옹 중 하품·혀 날름·흰자 보이면 내려놓고 쉬게 하기","benefit":"0원","hook":"우리 개 하품, 졸려서가 아닐 수도?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://aspcapro.org/sites/default/files/canine-body-language-aspca.pdf","https://www.aspcapro.org/resource/canine-body-language-tips"],"verify":"원문확인","gates":[2,2,2,2,2,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] 개 소재 0원·오늘 바로. '하품=스트레스' 단정 금지, '같이 보이면 신호일 수 있음'. P-0001(하품 따라 하기)과 다른 소재. 연말 가족 사진 시즌"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,2,1,2],"drop":false,"code":"","reason":"","memo":"A1 반려견 가구 전반, 연말 사진 장면. A2 하품=졸림 통념 반전. A3 단정 금지·몸 전체 맥락 문구, 공격 행동 대응 안내 아님. A4 ASPCA 행동 자료 원문.","a1":"반려견 전반","a2":"하품 통념 반전","a3":"맥락 문구","a4":"ASPCA 원문","verify":"원문확인","target":"반려견 가구","breadth":3,"hook_strength":3,"keep_code":"K-V3","keep_reason":"연말 사진 장면, 오늘 바로 관찰","compressed":"하품·혀 날름·흰자 = 그만 신호일 수도 → 내려놓기 → ASPCA","win_line":"개가 보내는 '그만'"}
+ ],
+ "review": false
+}
