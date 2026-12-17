@@ -1332,9 +1332,9 @@
   }
  ],
  "combine": {
-  "session": 53,
+  "session": 54,
   "phase": "대기",
-  "pair_done": 1060,
+  "pair_done": 1080,
   "due": [
    6,
    12,
@@ -1444,7 +1444,8 @@
    50,
    51,
    312,
-   318
+   318,
+   324
   ]
  },
  "search_rules": [
