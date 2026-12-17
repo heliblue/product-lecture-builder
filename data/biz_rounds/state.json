@@ -1,6 +1,6 @@
 {
  "first_start": "2026-12-16 22:24",
- "active_min": 1261,
+ "active_min": 1262,
  "session_start": "2026-12-17 02:40",
  "round": 588,
  "phase": "대기",
@@ -2382,7 +2382,7 @@
  ],
  "next_id": 8826,
  "rest_zones": {},
- "counted_until": "2026-12-18 04:08",
+ "counted_until": "2026-12-18 04:09",
  "legacy_combos": [
   {
    "combo": [
@@ -2393,9 +2393,9 @@
   }
  ],
  "combine": {
-  "session": 97,
+  "session": 98,
   "phase": "대기",
-  "pair_done": 1940,
+  "pair_done": 1960,
   "due": [
    6,
    12,
@@ -2493,7 +2493,8 @@
    564,
    570,
    576,
-   582
+   582,
+   588
   ],
   "done": [
    1,
@@ -2592,7 +2593,8 @@
    564,
    570,
    576,
-   582
+   582,
+   588
   ]
  },
  "search_rules": [
