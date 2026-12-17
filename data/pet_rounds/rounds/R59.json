@@ -1,0 +1,14 @@
+{
+ "round": 59, "rule": "v3", "zone": 2, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"스크래처는 구석 말고 잠자리 옆·긁던 소파 앞에","myth":"스크래처는 안 보이는 구석에 둔다","fact":"AAFP 보호자 안내문: 고양이는 자고 일어나서 긁는 경우가 많아 잠자리 근처에 두기, 대부분 세로로 긁는 걸 선호하고 몸길이보다 높은 기둥. AAFP·ISFM 자료: 지금 긁는 곳(소파 다리·현관문) 앞에 두기, 옮겨 쓰면 3초 안에 보상. 재질 선호는 사이잘 로프·골판지 등 고양이마다 다름","action":"스크래처 하나를 잠자리 옆이나 긁던 소파 앞으로 옮기기","benefit":"0원(위치만)","hook":"스크래처를 구석에 두셨다면?","hook_type":"긍정반전형","target":"고양이 가구","urls":["https://catvets.com/aafpcaregiverclawedcatflyer-pdf","https://catvets.com/wp-content/uploads/2024/01/ClawFriendlyEducationalToolkit_ScratchingResources.pdf"],"verify":"원문확인","gates":[2,2,2,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보+혜택] 0원 배치 시리즈 3탄(물그릇 P-0142·화장실 P-0121). '소파를 안 긁는다' 단정 금지, 'AAFP 권고'로"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,2,2],"drop":false,"code":"","reason":"","memo":"A1 고양이 가구 전반. A2 구석 배치가 흔한 기본값이라 반전. A3 효능 단정 없이 권고. A4 AAFP 보호자 안내문·툴킷 PDF.","a1":"고양이 가구","a2":"구석 기본값 반전","a3":"권고만","a4":"AAFP 원문","verify":"원문확인","target":"고양이 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"0원 위치 변경, 소파 장면","compressed":"구석 스크래처 → 잠자리 옆·소파 앞 → AAFP","win_line":"0원 배치 3탄"}
+ ],
+ "review": {
+  "md": "# 반려동물 루프 full_review R59 (2026-12-18 06:26 KST)\n\n- Q1 채점: R56~R58 생존 0(중복 2). 이번 c01은 P-0142와 같은 기준(0원 위치 변경 G6 2)으로 채점해 일관성 유지.\n- Q2 쏠림: 13점 생존작이 '고양이 0원 배치'에 집중(P-0121·P-0142·이번). 시리즈로 묶을 가치, 단 같은 형식 반복은 계정 피로 위험 → 게시 간격 띄우기.\n- Q3 훅=본문: '구석에 두셨다면?' 물음형 = 본문 '잠자리 옆 권고' 일치.\n- Q4 챔피언: 이번 결과 따라 갱신.\n- Q5 사유: 구역1·4·10에서 중복·통계 탈락 반복. 구역2·6(배치·습관)에서 생존.\n",
+  "demote": [], "rest_zones": [1],
+  "learned": ["고양이 0원 배치 시리즈(화장실·물그릇·스크래처)는 게시 간격 띄워 반복 피로 방지"]
+ }
+}
