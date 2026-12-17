@@ -1,0 +1,8 @@
+{
+ "round": 48, "rule": "v3", "zone": 5, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"얼음 먹으면 위가 뒤틀린다? 얼음은 원인 아니다","myth":"강아지에게 얼음 주면 위 확장·염전(고창증)","fact":"AKC: 얼음은 대체로 안전, 고창증 원인 아님, 물 빨리 마시는 개의 속도 늦추는 데 쓰기도. 영국 켄넬클럽: 얼음·냉동 간식이 고창증 위험에 영향 준다고 알려진 바 없음. 위험 요인은 급하게 먹고 마시기·가슴 깊은 대형견. 밖의 얼음(제설제·부동액)은 금지, 이빨 주의","action":"얼음 트레이로 물 천천히 마시게","benefit":"없음","hook":"얼음 주면 위가 뒤집힌다고? 아니다","hook_type":"긍정반전형","target":"반려견 가구(여름)","urls":["https://www.akc.org/expert-advice/health/ice-cubes-for-dogs/","https://thekennelclub.org.uk/health-and-dog-care/health/health-and-care/a-z-of-health-and-care-issues/can-my-dog-eat-ice-cubes"],"verify":"원문확인","gates":[2,2,1,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"11점, 겨울엔 장면 약함(G3 1), 혜택 숫자 없음","memo":"[축:모르는 정보] 6~8월 재도전 후보. '밖의 얼음은 금지'(제설제) 문장은 P-0119·P-0042 겨울 카드에 연결"}
+ ],
+ "attack": [],
+ "review": false
+}
