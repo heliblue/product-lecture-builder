@@ -1,0 +1,5 @@
+{"round": 136, "rule": "v3", "zone": 2, "method": "M1", "candidates": [
+{"tmp": "c01", "origin": "통념:검색", "track": "A", "topic": "노트북 충전기 꽂아두면 배터리 망가진다? 충전 한도 80% 설정", "myth": "", "fact": "", "action": "", "benefit": "", "hook": "", "hook_type": "", "target": "노트북 사용자", "urls": [], "verify": "미확인", "gates": [2, 2, 2, 2, 2, 2, 1], "dup": true, "dup_of": "T-1198", "excluded": false, "code": "D-DUP", "reason": "T-1198·T-1683·T-1780과 같음", "memo": ""},
+{"tmp": "c02", "origin": "통념:검색", "track": "A", "topic": "우유·계란은 냉장고 문 칸 말고 안쪽(문 칸이 가장 따뜻)", "myth": "", "fact": "", "action": "", "benefit": "", "hook": "", "hook_type": "", "target": "누구나", "urls": ["https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety"], "verify": "2차출처", "gates": [2, 2, 2, 1, 2, 2, 1], "dup": true, "dup_of": "T-1840", "excluded": false, "code": "D-DUP", "reason": "T-1840(계란은 냉장고 문 말고 안쪽 칸)과 같음", "memo": ""}],
+"attack": [],
+"review_note": "목표 5개 미달(2개), 생존 0. 하위 주제 '가전 사용 통념' — 구역2는 장부 포화(노트북 충전 한도 3건, 냉장고 온도·칸 10건)"}
