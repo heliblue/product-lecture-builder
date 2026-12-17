@@ -1,0 +1,138 @@
+{
+ "round": 2,
+ "rule": "v3",
+ "zone": 7,
+ "method": "M1",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "강아지 나이는 ×7이 아니다",
+   "myth": "개 1년 = 사람 7년",
+   "fact": "2020 Cell Systems(UCSD·NIH): DNA 메틸화 기준 1살 개≈사람 30살, 4살≈52살. 식: 16×ln(개 나이)+31",
+   "action": "우리 개 나이를 식으로 계산해 보기",
+   "benefit": "오늘 바로 계산(즐거움), 건강 효과 아님",
+   "hook": "1살 강아지는 사람으로 30살",
+   "hook_type": "긍정반전형",
+   "target": "반려견 가구",
+   "urls": [
+    "https://www.nih.gov/news-events/news-releases/nih-researchers-reframe-dog-human-aging-comparisons",
+    "https://today.ucsd.edu/story/how-old-is-your-dog-in-human-years-scientists-develop-better-method-than-multiply-by-7"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "강아지 코가 말라도 아픈 게 아니다",
+   "myth": "코가 마르면 아프다",
+   "fact": "AKC·수의대 교수(WebMD): 자고 나거나 난방 바람으로도 마름, 아픈 개도 코가 젖을 수 있음. 기운·식욕·구토를 봐야 함",
+   "action": "코 대신 기운·식욕·구토·설사 확인",
+   "benefit": "불필요한 걱정 감소(수치 없음)",
+   "hook": "코 말라도 괜찮아요, 대신 이것",
+   "hook_type": "긍정반전형",
+   "target": "반려견 가구",
+   "urls": [
+    "https://www.akc.org/expert-advice/health/what-does-it-mean-when-a-dogs-nose-is-dry/",
+    "https://vetmed.tamu.edu/news/pet-talk/canine-wet-nose/"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 비교적 알려짐(G1=1)",
+   "memo": "진료 대체 표현 금지: '증상 있으면 수의사' 필수"
+  },
+  {
+   "tmp": "c03",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "고양이에게 우유는 주지 않는다",
+   "myth": "고양이는 우유를 좋아하고 먹어도 된다",
+   "fact": "PDSA·영국 고양이보호협회: 대부분 성묘는 유당 분해 효소 부족, 설사 흔함. 비율은 미확인",
+   "action": "사람 우유 대신 물·고양이 전용 우유",
+   "benefit": "설사 예방(비율 미확인)",
+   "hook": "고양이 우유, 사람 것은 안 돼요",
+   "hook_type": "금지형",
+   "target": "반려묘 가구",
+   "urls": [
+    "https://www.pdsa.org.uk/what-we-do/blog/vet-qa-can-cats-drink-milk",
+    "https://www.cats.org.uk/cats-blog/are-cats-lactose-intolerant"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 9<12, 금지형 훅·널리 알려짐",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 반려견 가구로 좁음. A2 2019~2020 해외 보도 다수, 국내 인지도 미확인. A3 해 없음. A4 NIH 보도자료 원문. 반대 근거: 래브라도 위주 데이터라 견종별로 다를 수 있음 → '래브라도 기준' 표기 필수, 공식을 모든 개에 단정하지 않음.",
+   "a1": "반려견 가구",
+   "a2": "해외 보도 다수",
+   "a3": "해 없음",
+   "a4": "NIH·UCSD 원문",
+   "verify": "원문확인",
+   "target": "반려견 가구",
+   "breadth": 1,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "공식 출처, 즉석 계산",
+   "compressed": "개 1년=사람 7년 → 식으로 계산 → 1살≈30살, 4살≈52살(래브라도 기준)",
+   "win_line": "숫자 반전이 크고 바로 계산 가능"
+  }
+ ],
+ "review": false
+}

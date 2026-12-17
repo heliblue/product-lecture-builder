@@ -1,5 +1,5 @@
 {
- "round": 1,
+ "round": 2,
  "patterns": [],
  "champions": [
   {
@@ -17,6 +17,14 @@
    "breadth": 1,
    "hook": 3,
    "round": 1
+  },
+  {
+   "ID": "P-0004",
+   "total": 12,
+   "verify": "원문확인",
+   "breadth": 1,
+   "hook": 3,
+   "round": 2
   }
  ],
  "zero_streak": 0,
@@ -24,9 +32,13 @@
   [
    8,
    "M2"
+  ],
+  [
+   7,
+   "M1"
   ]
  ],
  "rest_zones": {},
  "force_method_change": false,
- "next_id": 4
+ "next_id": 7
 }
