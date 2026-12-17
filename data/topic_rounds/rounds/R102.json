@@ -1,0 +1,154 @@
+{
+ "round": 102,
+ "rule": "v3",
+ "zone": 11,
+ "method": "M2",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "오랜만인 친구에게 '그냥 생각나서' 연락하기",
+   "myth": "갑자기 연락하면 어색해한다",
+   "fact": "Liu 외 2022 JPSP(실험 13건, 약 6,000명): 연락한 사람은 상대가 얼마나 반가워할지 과소평가, 뜻밖일수록 더 반가워함",
+   "action": "오늘 한 명에게 '그냥 생각나서' 한 줄 보내기",
+   "benefit": "오늘 바로(상대 반응)",
+   "hook": "그 친구, 생각보다 훨씬 반가워해요",
+   "hook_type": "긍정반전형",
+   "target": "연락 끊긴 친구가 있는 사람",
+   "urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/35816566/",
+    "https://www.apa.org/news/press/releases/2022/07/friends-enjoy-being-reached"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "고마운 사람에게 짧은 감사 편지",
+   "myth": "감사 표현은 어색하다",
+   "fact": "Kumar·Epley 2018 Psychological Science: 쓰는 사람은 받는 사람의 기쁨·놀람을 과소평가, 어색함은 과대평가",
+   "action": "고마운 사람에게 3분 감사 메시지",
+   "benefit": "오늘 바로",
+   "hook": "감사 문자, 생각보다 훨씬 기뻐해요",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/29949445/",
+    "https://news.uchicago.edu/story/people-underestimate-value-sending-letters-appreciation"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "늦었을 때 '미안해' 대신 '기다려줘서 고마워'",
+   "myth": "사과가 최선",
+   "fact": "1차 논문 확인 못함(서브스택 2차 인용뿐). 2007 APA 요약은 사과보다 '대기 순번 안내'가 효과",
+   "action": "—",
+   "benefit": "미확인",
+   "hook": "미안 대신 고마워",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://giacomofalcone.substack.com/p/say-thank-you-instead-of-sorry-when",
+    "https://www.apa.org/monitor/may07/onhold"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": true,
+   "code": "D-EXC",
+   "reason": "원 논문 미확인, 출처 없는 주장",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 성인 대부분. A2 국내 카드뉴스 노출 적음. A3 해 없음(스팸·영업 연락 아님 명시). A4 JPSP 원문 초록·APA 보도자료. 측정은 '반가움 평가 점수'이지 관계 회복이 아님 → '관계가 좋아진다' 단정 금지. 반대 근거: 실험은 대부분 미국 대학생·온라인 참가자.",
+   "a1": "성인 대부분",
+   "a2": "국내 노출 적음",
+   "a3": "해 없음",
+   "a4": "JPSP 2022, APA",
+   "verify": "원문확인",
+   "target": "연락 끊긴 친구가 있는 사람",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "누구나 망설이는 장면, 실험 13건",
+   "compressed": "갑자기 연락하면 어색 → '그냥 생각나서' 한 줄 → 상대 반가움 과소평가(13실험)",
+   "win_line": "망설이는 감정을 실험이 뒤집고 행동이 한 줄"
+  },
+  {
+   "tmp": "c02",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": true,
+   "code": "D-DUP",
+   "reason": "c01과 같은 '상대 반응 과소평가' 원리",
+   "memo": "같은 회차 c01과 원리 동일. c01 원고에 보조 사례(감사 편지)로 넣음."
+  }
+ ],
+ "review": false
+}
