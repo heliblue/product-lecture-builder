@@ -1,0 +1,138 @@
+{
+ "round": 99,
+ "rule": "v3",
+ "zone": 8,
+ "method": "M1",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "한겨울에 지구가 태양과 가장 가깝다",
+   "myth": "겨울은 태양에서 멀어서 춥다",
+   "fact": "2027년 근일점: 1월 3일 2:33 UTC(한국 1월 3일 11:33), 거리 약 1억 4,710만 km. 계절은 거리 아닌 지축 기울기 때문",
+   "action": "1월 3일에 '오늘 태양과 제일 가까운 날' 알리기",
+   "benefit": "대화거리·지식(즐거움), 생활 혜택 약함",
+   "hook": "가장 추운 때, 태양과 가장 가깝다",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "https://timeanddate.com/astronomy/perihelion-aphelion-solstice.html"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": "게시 시점 1/3 전후 한정"
+  },
+  {
+   "tmp": "c02",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "번개는 같은 곳에 여러 번 친다",
+   "myth": "번개는 같은 곳에 두 번 안 친다",
+   "fact": "NASA: 속설은 틀림. NOAA 인용 엠파이어스테이트빌딩 연 약 23회(NWS 25회)",
+   "action": "뇌우 때 높은 곳·나무 밑 피하기",
+   "benefit": "안전 상식(즉시 체감 약함)",
+   "hook": "번개, 같은 곳에 1년 23번",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://svs.gsfc.nasa.gov/30872/",
+    "https://www.nyc.gov/site/em/ready/thunderstorms.page"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 계절성·행동 약함",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "박쥐는 눈이 멀지 않았다",
+   "myth": "박쥐는 장님",
+   "fact": "USGS: 박쥐는 눈이 멀지 않았고 어둠에 민감한 시력. 2024 연구: 시각과 초음파를 함께 쓸 때 더 잘 남",
+   "action": "행동 없음",
+   "benefit": "행동 없음",
+   "hook": "박쥐, 사실 눈이 좋다",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://www.usgs.gov/faqs/are-bats-blind",
+    "https://www.livescience.com/55986-are-bats-really-blind.html"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    0,
+    2,
+    0,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "G3·G5=0 겪는 장면·행동 없음",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 누구나. A2 매년 1월 해외 천문 매체 보도, 국내 노출 적음. A3 해 없음. A4 EarthSky·timeanddate 일치(분 단위 차이 있음 → '1월 3일 오전'까지만). NASA 원문 미확인. 반대 근거: 생활 혜택이 약해 v3 '좋은 변화'로는 경계선(G6=1), 게시 시점이 1/3 전후로 묶임.",
+   "a1": "누구나",
+   "a2": "국내 노출 적음",
+   "a3": "해 없음",
+   "a4": "EarthSky, timeanddate",
+   "verify": "보도2곳일치",
+   "target": "누구나",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "누구나 겪는 겨울, 날짜가 코앞(1/3)",
+   "compressed": "겨울은 태양에서 멀다 → 1/3 근일점 → 약 1억 4,710만 km",
+   "win_line": "시의성 있는 반전"
+  }
+ ],
+ "review": false
+}
