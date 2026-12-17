@@ -1,5 +1,5 @@
 {
- "round": 50,
+ "round": 51,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -51,7 +51,7 @@
    "round": 33
   }
  ],
- "zero_streak": 3,
+ "zero_streak": 0,
  "used_combos": [
   [
    8,
@@ -252,13 +252,17 @@
   [
    1,
    "M6"
+  ],
+  [
+   3,
+   "M4"
   ]
  ],
  "rest_zones": {
-  "1": 2
+  "1": 1
  },
- "force_method_change": true,
- "next_id": 141,
+ "force_method_change": false,
+ "next_id": 142,
  "swaps": 7,
  "learned": [
   "반려 루프 구역1(안 찾아간 돈)은 6회 연속 생존 0 → 휴식",

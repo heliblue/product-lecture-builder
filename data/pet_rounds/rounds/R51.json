@@ -1,0 +1,10 @@
+{
+ "round": 51, "rule": "v3", "zone": 3, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"마루에서 발톱 '딸깍' 소리 나면 깎을 때","myth":"발톱은 미용 갈 때만 깎으면 된다","fact":"VCA: 딱딱한 바닥에서 걸을 때 발톱 소리가 들리면 너무 긴 것, 대부분 약 한 달에 한 번, 활동 적거나 딱딱한 바닥 안 걷는 개는 3주마다. 서 있을 때 발톱이 바닥에 닿지 않게 유지","action":"오늘 저녁 마루에서 걷는 소리 들어 보기","benefit":"0원(소리 확인)","hook":"딸깍딸깍, 우리 개가 보내는 신호?","hook_type":"긍정반전형","target":"반려견 가구(실내 바닥)","urls":["https://vcahospitals.com/st-marys/know-your-pet/how-to-trim-a-dogs-nails"],"verify":"원문확인","gates":[2,1,2,2,2,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보+사전알람] G5 2(바로 들리는 신호). 깎을 때 혈관(퀵) 주의, 어려우면 병원·미용실"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,2,2,2,1,2],"drop":false,"code":"","reason":"","memo":"A1 실내 반려견 전반(한국 아파트 마루). A2 소리 신호는 일부 알려짐 → G2 1. A3 해 없음, 직접 깎다 다칠 위험 → '어려우면 병원' 문구. A4 VCA 원문.","a1":"실내견 전반","a2":"소리 신호","a3":"퀵 주의","a4":"VCA 원문","verify":"원문확인","target":"반려견 가구(실내 바닥)","breadth":3,"hook_strength":3,"keep_code":"K-V3","keep_reason":"오늘 저녁 바로 들리는 신호","compressed":"딸깍 소리 = 너무 김 → 월 1회 → VCA","win_line":"소리로 아는 관리 시점"}
+ ],
+ "review": false
+}
