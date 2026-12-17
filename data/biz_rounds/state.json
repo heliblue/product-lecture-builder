@@ -1,12 +1,12 @@
 {
  "first_start": "2026-12-16 22:24",
- "active_min": 495,
+ "active_min": 497,
  "session_start": "2026-12-17 02:40",
- "round": 307,
+ "round": 308,
  "phase": "대기",
  "patterns": [],
  "champions": [],
- "zero_streak": 307,
+ "zero_streak": 308,
  "used_combos": [
   [
    1,
@@ -1231,6 +1231,10 @@
   [
    3,
    "M5"
+  ],
+  [
+   1,
+   "M1"
   ]
  ],
  "pause_log": [
@@ -1251,9 +1255,9 @@
    "재개": "2026-12-17 02:40"
   }
  ],
- "next_id": 4606,
+ "next_id": 4621,
  "rest_zones": {},
- "counted_until": "2026-12-17 10:39",
+ "counted_until": "2026-12-17 10:41",
  "legacy_combos": [
   {
    "combo": [
@@ -1373,5 +1377,8 @@
    50,
    51
   ]
- }
+ },
+ "search_rules": [
+  "review_103(2026-12-17): 합계 7 이상 후보는 G2 2를 주기 전에 국내 확인 검색 1회 추가('업종 + 핵심 기능 + 앱'). 앱·매칭 서비스가 나오면 G2를 낮춘다. 채점 기준은 그대로."
+ ]
 }
