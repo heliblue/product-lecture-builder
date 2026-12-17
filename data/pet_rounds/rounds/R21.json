@@ -1,0 +1,12 @@
+{
+ "round": 21, "rule": "v3", "zone": 8, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"고양이는 주인 목소리를 알아듣고 귀로만 대답한다","myth":"불러도 안 오면 못 알아듣는 거다","fact":"Saito·Shinozuka 2013 Animal Cognition: 고양이 20마리 중 15마리가 낯선 목소리엔 반응이 줄다가 주인 목소리에 다시 반응 커짐. 반응은 귀·고개 움직임, 울음·꼬리 같은 소통 행동은 적음(다가오는지는 측정 안 함)","action":"안 보이는 곳에서 이름 불러 귀가 돌아가는지 보기","benefit":"그 자리에서 확인","hook":"대답은 안 해도 알아듣는 중","hook_type":"긍정반전형","target":"반려묘 가구","urls":["https://pubmed.ncbi.nlm.nih.gov/23525707/","https://www.u-tokyo.ac.jp/focus/en/articles/a_00138.html"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] P-0002(이름 알아듣기, 2019)와 다른 연구(주인 목소리)"},
+  {"tmp":"c02","origin":"관심:검색","track":"A","topic":"강아지는 손가락 가리키기를 알아본다","myth":"개는 손가락 끝만 본다","fact":"PMC 리뷰·2008 연구: 개는 손이 목표에서 멀어도 가리키는 방향을 따라감, 4개월 강아지도 가능(같은 조건 늑대 새끼는 못 함, 훈련받은 성체 늑대는 따라잡음)","action":"간식 컵 2개 중 하나를 가리켜 보기","benefit":"그 자리에서 확인","hook":"손가락 끝 말고 방향을 본다","hook_type":"와진짜형","target":"반려견 가구","urls":["https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2719091/","https://pmc.ncbi.nlm.nih.gov/articles/PMC8610089"],"verify":"원문확인","gates":[2,1,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 반려묘 가구. A2 '고양이는 알아듣고 무시한다' 해외 바이럴·국내 기사 있음 → G2 1. A3 해 없음. A4 PubMed 초록·도쿄대 보도 일치. 반대 근거: 20마리 실험, '다가오기'는 측정 안 함 → '무시'라는 해석은 쓰지 않음.","a1":"반려묘 가구","a2":"국내 기사 있음","a3":"해 없음","a4":"PubMed·도쿄대","verify":"원문확인","target":"반려묘 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"집사가 바로 해 볼 수 있음","compressed":"안 오면 못 알아듣는다 → 이름 부르고 귀 보기 → 20마리 중 15마리 주인 목소리 구분(2013)","win_line":"대답 없는 이유를 긍정 반전"},
+  {"tmp":"c02","gates":[2,1,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 반려견 가구. A2 '개는 가리키는 걸 안다'는 다큐·책에서 다룸(G2 1 유지). A3 해 없음. A4 PMC 리뷰 2편 일치. 반대 근거: 보호소 개·늑대 결과는 훈련·환경 영향, '가축화 덕'으로 단정 안 함.","a1":"반려견 가구","a2":"다큐·책","a3":"해 없음","a4":"PMC 2편","verify":"원문확인","target":"반려견 가구","breadth":1,"hook_strength":2,"keep_code":"K-V3","keep_reason":"컵 2개로 바로 실험","compressed":"손끝만 본다 → 컵 2개 가리키기 → 개는 방향을 따름(PMC)","win_line":"집에서 하는 작은 실험"}
+ ],
+ "review": false
+}
