@@ -1,22 +1,15 @@
 {
- "round": 5,
+ "round": 6,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
-  "R5 P-0017>P-0004(합계): 금지 통념을 허락으로 뒤집는 긍정 훅"
+  "R5 P-0017>P-0004(합계): 금지 통념을 허락으로 뒤집는 긍정 훅",
+  "R6 P-0025>P-0008(합계): 논문 원문 숫자, 개 편과 짝"
  ],
  "champions": [
   {
    "ID": "P-0011",
    "total": 13,
-   "verify": "원문확인",
-   "breadth": 1,
-   "hook": 3,
-   "round": 3
-  },
-  {
-   "ID": "P-0008",
-   "total": 12,
    "verify": "원문확인",
    "breadth": 1,
    "hook": 3,
@@ -45,6 +38,14 @@
    "breadth": 1,
    "hook": 3,
    "round": 5
+  },
+  {
+   "ID": "P-0025",
+   "total": 13,
+   "verify": "원문확인",
+   "breadth": 1,
+   "hook": 3,
+   "round": 6
   }
  ],
  "zero_streak": 0,
@@ -68,10 +69,14 @@
   [
    11,
    "M1"
+  ],
+  [
+   8,
+   "M1"
   ]
  ],
  "rest_zones": {},
  "force_method_change": false,
- "next_id": 22,
- "swaps": 3
+ "next_id": 27,
+ "swaps": 4
 }
