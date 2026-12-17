@@ -85,7 +85,14 @@ def summary(b):
 # 섹션 작성
 L = []
 L.append(f"## {today} 업데이트 (R1~R{rnd}, 작성 {now.strftime('%H:%M')} KST)\n")
-own = [i for i in ideas if i.get("출처", "").startswith("운영자")]
+own = [i for i in ideas if i.get("출처", "").startswith("운영자") and not i.get("출처", "").startswith("운영자(수익화")]
+rev = [i for i in ideas if i.get("출처", "").startswith("운영자(수익화")]
+if rev:
+    L.append("### ◆ 수익화 구조 분석(별도, 연두 음영)\n")
+    L.append("| ID | 한줄정의 | 문서 |\n|---|---|---|")
+    for i in rev:
+        L.append(f"| **{i['ID']}** | **{i['한줄정의'][:100].replace('|','/')}** | {i.get('출처URL','')[:120]} |")
+    L.append("")
 if own:
     L.append("### ★ 운영자 아이디어(중요)\n")
     L.append("| ID | 한줄정의 | 게이트(G1~G6) | 등급 | 판정 사유 |\n|---|---|---|---|---|")
@@ -177,12 +184,14 @@ for d in days:
     sm.append([d, len(rs)] + [cnt.get(k, 0) for k in ("S", "A", "B", "C", "D", "보류")] + [f"R{min(rn)}~R{max(rn)}" if rn else ""])
 from openpyxl.styles import PatternFill
 FILL = PatternFill("solid", fgColor="FFE699")   # 운영자 아이디어 중요 음영 (2026-12-18 운영자 요청)
+RFILL = PatternFill("solid", fgColor="C6EFCE")  # 수익화 구조 분석 별도 음영 (2026-12-18 운영자 요청)
 oi = hdr.index("출처")
 def put(ws, r):
     ws.append(list(r))
-    if str(r[oi] or "").startswith("운영자"):
+    src = str(r[oi] or "")
+    if src.startswith("운영자"):
         for c in ws[ws.max_row]:
-            c.fill = FILL; c.font = Font(bold=True)
+            c.fill = RFILL if src.startswith("운영자(수익화") else FILL; c.font = Font(bold=True)
 mine = [r for d in days for r in byday[d] if str(r[oi] or "").startswith("운영자")]
 if mine:
     wm = wb.create_sheet("운영자 아이디어(중요)", 1)
@@ -190,7 +199,14 @@ if mine:
     for r in mine: put(wm, r)
     for c in wm[1]: c.font = Font(bold=True)
     wm.freeze_panes = "A2"
-off = 2 if mine else 1
+revs = [r for r in mine if str(r[oi] or "").startswith("운영자(수익화")]
+if revs:
+    wr = wb.create_sheet("수익화 구조(별도)", 2)
+    wr.append(hdr)
+    for r in revs: put(wr, r)
+    for c in wr[1]: c.font = Font(bold=True)
+    wr.freeze_panes = "A2"
+off = 1 + (1 if mine else 0) + (1 if revs else 0)
 for k, d in enumerate(days):
     ws = wb.create_sheet(d, off + k)
     ws.append(hdr)

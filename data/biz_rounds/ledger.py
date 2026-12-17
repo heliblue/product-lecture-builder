@@ -163,6 +163,7 @@ def grade_reason(e):
     if rec and rec != rule: r += f" / 기록 등급 {rec}: 결정메모 참조"
     return r
 IMPORTANT_FILL = "FFE699"
+REVENUE_FILL = "C6EFCE"  # 운영자 요청 수익화 구조 분석: 별도 연두 음영 (2026-12-18)
 def xlsx(out=None):
     # 모든 아이디어 + 유지·탈락 사유 + 등급 사유를 엑셀로 (운영자 2026-12-17 요청)
     from openpyxl import Workbook
@@ -209,7 +210,10 @@ def xlsx(out=None):
             s.column_dimensions[col[0].column_letter].width = min(45, max(8, max(len(str(c.value or "")) for c in col[:60]) * 1.3))
     # 운영자 아이디어(출처가 '운영자'로 시작)는 중요 표시: 행 전체 노란 음영 + 굵게 (운영자 2026-12-18 요청)
     for row in ws.iter_rows(min_row=2):
-        if str(row[1].value or "").startswith("운영자"):
+        src = str(row[1].value or "")
+        if src.startswith("운영자(수익화"):
+            for c in row: c.fill = PatternFill("solid", fgColor=REVENUE_FILL); c.font = Font(bold=True)
+        elif src.startswith("운영자"):
             for c in row: c.fill = PatternFill("solid", fgColor=IMPORTANT_FILL); c.font = Font(bold=True)
     ws.auto_filter.ref = ws.dimensions
     wb.save(out); print(out, ws.max_row - 1, "행")
