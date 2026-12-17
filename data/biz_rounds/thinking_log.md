@@ -3255,3 +3255,7 @@ B-0691: 국내 사람 번역 5장 약 5만원 대비 4,900원 → G3 2. 1차 10�
 - 키워드 탄산수(장부 0). 국내 4(클리앙·브런치·소셜스토리·키자드), 해외 6(Digital Trends·CHOICE·Penny Hoarder·Consumer Reports·Trusted Reviews·프로덕트헌트).
 - B-10056 탄산수 제조기 1L당 비용·본전 주수 표: G2 0(국내외 계산 글 다수), G4 0, G6 0 → D3.
 - 재검토 224: R668~R670 새 C 없음, 재채점 0.
+
+### R672 (구역 2 M3 끝에서 거꾸로 + 실물로 나오기)
+- 키워드 세탁세제(장부 0). 국내 4(위키트리·다음·삼성 서비스·제주TWN), 해외 6(NBC DFW·Consumer Reports·Packaging Strategies·Mental Floss·Apartment Therapy·프로덕트헌트). TILNOTE·에누리 제외.
+- B-10071 세제 사용량 표 → 빨래바구니 기준 계량 라벨 스티커: G2 0(용기 뒷면·제조사 안내), G4 0, G6 0(마커로 대체) → D3.
