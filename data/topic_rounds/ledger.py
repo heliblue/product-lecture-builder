@@ -5,8 +5,8 @@ from datetime import datetime, timezone, timedelta
 D = "data/topic_rounds"; KST = timezone(timedelta(hours=9))
 IDEAS = ["ID","생성시각","라운드","구역","방법","출처","트랙","주제","통념","사실","행동","혜택숫자","훅","훅유형","적용대상","출처URL","검증상태"]
 EVENTS = ["ID","시각","이벤트","G1","G2","G3","G4","G5","G6","G7","합계","사유코드","사유문장","결정메모"]
-ZONES = {1:"안 찾아간 돈",2:"기본값 바꾸기",3:"새는 돈",4:"무료 공공 서비스",5:"가진 물건의 숨은 기능",6:"순서·습관 바꾸기"}
-METHODS = {"M1":"통념 뒤집기","M2":"기본값 추적","M3":"통계 역추적","M4":"FAQ 역추적","M5":"불만 역추적"}
+ZONES = {1:"안 찾아간 돈",2:"기본값 바꾸기",3:"새는 돈",4:"무료 공공 서비스",5:"가진 물건의 숨은 기능",6:"순서·습관 바꾸기",7:"몸이 바로 아는 것",8:"와 진짜? 과학·동물·자연",9:"음식·주방",10:"경제·뉴스 상식",11:"(누구)에게 (언제) 하기 좋은 것"}
+METHODS = {"M1":"통념 뒤집기","M2":"기본값 추적","M3":"통계 역추적","M4":"FAQ 역추적","M6":"관심 역추적"}  # M5 불만 역추적은 v3에서 뺌(R91·R92 기록만)
 VRANK = {"원문확인":3,"보도2곳일치":2,"보도1곳(미확인)":1}
 now = lambda: datetime.now(KST).strftime("%Y-%m-%d %H:%M")
 def st(): return json.load(open(f"{D}/state.json"))
@@ -50,7 +50,7 @@ def next_combo():
     if cand:
         # 구역을 번갈아: 최근에 안 쓴 구역 우선
         recent = [u[0] for u in used[-6:]]
-        cand.sort(key=lambda c: (recent.count(c[0]), -recent[::-1].index(c[0]) if c[0] in recent else -99))
+        cand.sort(key=lambda c: (c[0] < 7, recent.count(c[0]),  # v3: 새 구역 7~11 먼저 -recent[::-1].index(c[0]) if c[0] in recent else -99))
         z, m = cand[0]; sub = ""
     else:
         tot, sv = survival_rate()
@@ -69,14 +69,18 @@ def key(c): return (c["total"], VRANK.get(c["verify"], 0), c["breadth"], c["hook
 def felt(g):  # v2 체감 규칙(spec.md): 길① G3=2·G6>=1, 길② G6=2
     if (g[2] == 2 and g[5] >= 1) or g[5] == 2: return 2
     return 1 if max(g[2], g[5]) >= 1 else 0
-def total(g):  # 6관문=예전 합계, 7관문=v2 합계(G1+G2+G4+G5+G7+체감)
-    return sum(g) if len(g) == 6 else g[0] + g[1] + g[3] + g[4] + g[6] + felt(g)
+RULE = "v2"  # ingest 때 라운드 JSON의 "rule"로 바뀜(v3: 7관문 합 14점, 12점 통과)
+def total(g):  # 6관문=예전 합계, 7관문 v2=G1+G2+G4+G5+G7+체감, v3=7관문 합
+    if len(g) == 6 or RULE == "v3": return sum(g)
+    return g[0] + g[1] + g[3] + g[4] + g[6] + felt(g)
 def passes(g):
     if len(g) == 6: return sum(g) >= 10 and min(g) > 0
+    if RULE == "v3": return sum(g) >= 12 and min(g) > 0
     return total(g) >= 10 and felt(g) == 2 and min(g[0], g[1], g[3], g[4], g[6]) > 0
 def gl(g): return {f"G{i+1}": g[i] for i in range(len(g))} | {"합계": total(g)}
 def ingest(path):
-    ensure_g7(); R = json.load(open(path)); s = st(); rnd = R["round"]; t = now(); ev = []; ideas = []
+    global RULE
+    ensure_g7(); R = json.load(open(path)); RULE = R.get("rule", "v2"); s = st(); rnd = R["round"]; t = now(); ev = []; ideas = []
     tr = {}  # 임시번호 → ID
     for c in R["candidates"]:
         i = f"T-{s['next_id']:04d}"; s["next_id"] += 1; tr[c["tmp"]] = i
