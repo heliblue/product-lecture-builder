@@ -3266,3 +3266,8 @@ B-0691: 국내 사람 번역 5장 약 5만원 대비 4,900원 → G3 2. 1차 10�
 ### R673 (구역 3 M4 불만 역추적 + 묶기·골라 주기)
 - 키워드 블렌더(장부 0). 국내 4(라이프베이스·더맘스토리·픽리뷰·카카오 콘텐츠), 해외 6(Consumer Reports·Homes & Gardens·KitchenAid·Engadget·Breville·프로덕트헌트).
 - B-10086 일반·진공·핸드블렌더 3안: G2 0(비교 글 다수), G4 0, G6 0 → D3.
+
+### R674 (재검토 225 + 구역 1 M5 강제 교배 + 바꿔 주기)
+- 키워드 손목시계(장부 0). 국내 첫 검색 3건이라 추가 검색 1회. 국내 4(에펨코리아·스트랩 판매처·Insight Stream·토탈로그), 해외 6(WatchScanning·Jewelers Mutual·Gear Patrol·Fratello·Longines·프로덕트헌트).
+- B-10101 손목 둘레 → 버클 양쪽 마디 수 카드: G2 0(WatchScanning 무료 계산기), G4 0, G6 0 → D3.
+- 재검토 225: R671~R673 새 C 없음, 재채점 0.
