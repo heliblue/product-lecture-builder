@@ -1,5 +1,5 @@
 {
- "round": 30,
+ "round": 31,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -50,7 +50,7 @@
    "round": 29
   }
  ],
- "zero_streak": 0,
+ "zero_streak": 1,
  "used_combos": [
   [
    8,
@@ -171,11 +171,15 @@
   [
    5,
    "M1"
+  ],
+  [
+   6,
+   "M1"
   ]
  ],
  "rest_zones": {},
  "force_method_change": false,
- "next_id": 101,
+ "next_id": 103,
  "swaps": 6,
  "learned": [
   "D-A4 탈락작은 원문 보강으로 재도전",

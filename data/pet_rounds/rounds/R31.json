@@ -1,0 +1,9 @@
+{
+ "round": 31, "rule": "v3", "zone": 6, "method": "M1",
+ "candidates": [
+  {"tmp":"c01","origin":"통념:검색","track":"A","topic":"대형견은 산책 먼저, 밥은 나중에","myth":"밥 먹고 바로 산책해도 된다","fact":"코넬 수의대: 식후 곧바로 운동은 위확장·염전(GDV) 위험 요인. ACVS: 큰 한 끼를 빨리 먹는 것과 연관, 하루 2~3번 나눠 주기 권장. 운동 조절이 막아 준다는 근거는 약함(예방 수술만 확실)","action":"산책 → 밥 순서로 바꾸기","benefit":"위험 요인 줄이기(예방 단정 불가)","hook":"대형견은 밥보다 산책이 먼저","hook_type":"주의형","target":"대형·가슴 깊은 견종 가구","urls":["https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat","https://acvs.org/small-animal/gastric-dilatation-volvulus/"],"verify":"원문확인","gates":[1,2,0,2,0,2,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"0점 관문 2개(대상 좁음·체감 불가), '예방' 효능 단정 위험","memo":"[축:사전알람]"},
+  {"tmp":"c02","origin":"통념:검색","track":"A","topic":"대형견 밥은 하루 2~3번으로 나눠","myth":"하루 한 번이면 충분","fact":"ACVS·코넬: 하루 한 끼·빨리 먹기는 GDV 위험 요인","action":"c01과 같음","benefit":"c01과 같음","hook":"c01과 같음","hook_type":"주의형","target":"대형견 가구","urls":["https://acvs.org/small-animal/gastric-dilatation-volvulus/"],"verify":"원문확인","gates":[1,1,0,2,0,2,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01에 합침","memo":"[축:사전알람]"}
+ ],
+ "attack": [],
+ "review": false
+}
