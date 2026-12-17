@@ -1,0 +1,76 @@
+{
+ "round": 106,
+ "rule": "v3",
+ "zone": 10,
+ "method": "M3",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통계:검색",
+   "track": "A",
+   "topic": "로또 1등 확률 814만 5,060분의 1",
+   "myth": "곧 될 것 같다",
+   "fact": "6/45 조합 수 8,145,060. 벼락 비교 수치는 출처마다 100만~428만분의 1로 엇갈림",
+   "action": "—",
+   "benefit": "—",
+   "hook": "로또 1등은 814만분의 1",
+   "hook_type": "비밀형",
+   "target": "복권 사는 사람",
+   "urls": [
+    "https://v.daum.net/v/41f0SvKGwV",
+    "https://www.hankyung.com/article/2025071133061"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": true,
+   "code": "D-EXC",
+   "reason": "사행성 소재(구역10 투자·도박 홍보 금지), 비교 수치 출처 엇갈림",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통계:검색",
+   "track": "A",
+   "topic": "결제 6건 중 1건만 현금",
+   "myth": "아직 현금을 많이 쓴다",
+   "fact": "한국은행 2024 지급수단 조사(3,551명): 현금 비중 건수 기준 15.9%(2013년 41.3%), 신용카드 46.2%",
+   "action": "행동 없음",
+   "benefit": "행동 없음",
+   "hook": "현금 결제, 11년 새 41%→16%",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://heraldk.com/?p=2524481",
+    "https://www.newsis.com/view/NISX20250325_0003111896"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    0,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "G5=0 행동 없음",
+   "memo": ""
+  }
+ ],
+ "attack": [],
+ "review": false
+}
