@@ -1,0 +1,138 @@
+{
+ "round": 97,
+ "rule": "v3",
+ "zone": 11,
+ "method": "M1",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "발표·면접 직전엔 '진정하자' 대신 '설렌다'고 말하기",
+   "myth": "떨릴 땐 마음을 가라앉혀야 한다",
+   "fact": "Brooks 2014(실험심리학 저널): '나는 설렌다'고 소리 내 말한 집단이 노래 점수 81% vs '불안하다' 69%, 발표·수학에서도 더 좋은 평가. 다수는 '진정하기'가 최선이라 믿음",
+   "action": "직전에 '나 설렌다' 한 번 소리 내 말하기",
+   "benefit": "그 자리에서(점수 81 vs 69, 노래 과제 기준)",
+   "hook": "떨릴 땐 '설렌다'고 말하세요",
+   "hook_type": "긍정반전형",
+   "target": "발표·면접·시험 앞둔 사람",
+   "urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/24364682/",
+    "https://www.apa.org/news/press/releases/2013/12/performance-anxiety"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "파워포즈의 호르몬 효과는 재현되지 않았다",
+   "myth": "허리에 손 올리면 자신감 호르몬이 나온다",
+   "fact": "Ranehill 2015(200명): 호르몬·행동 효과 없음, 스스로 느끼는 힘은 약간. 원저자 Carney 2016 '효과 믿지 않는다'",
+   "action": "포즈에 기대지 말고 준비에 시간 쓰기",
+   "benefit": "행동 효과 없음",
+   "hook": "파워포즈, 호르몬 효과는 없었다",
+   "hook_type": "손실형",
+   "target": "발표 앞둔 사람",
+   "urls": [
+    "https://www.zne.uzh.ch/dam/jcr:e5fc4c3c-d50e-4aa9-96ab-4389e426d20d/Psychological%20Science-2015-Ranehill-0956797614553946.pdf",
+    "https://faculty.haas.berkeley.edu/dana_carney/pdf_my%20position%20on%20power%20poses.pdf"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 손실형 훅·행동 약함",
+   "memo": "c01과 묶으면 '파워포즈 대신 설렌다' 대조 원고 가능"
+  },
+  {
+   "tmp": "c03",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "시험 전날 밤샘보다 잠",
+   "myth": "밤새 외우면 더 남는다",
+   "fact": "2020 Sleep: 학습 후 수면이 망각을 줄이는 건 확실, 효과 크기는 기존 추정보다 작을 수 있음. 밤샘 손실 수치는 원문 미확인",
+   "action": "전날은 정리 후 자기, 학습은 며칠로 나누기",
+   "benefit": "다음 날(수치 미확인)",
+   "hook": "시험 전날, 잠이 마지막 공부",
+   "hook_type": "비밀형",
+   "target": "시험 앞둔 학생·수험생",
+   "urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7953205",
+    "https://www.bps.org.uk/research-digest/students-its-time-ditch-pre-exam-all-nighter"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 널리 알려짐·효과 크기 불확실",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 성인 대부분 겪는 장면(발표·면접·시험). A2 TED·자기계발서에 소개돼 일부는 앎 → G1 2→1. A3 해 없음. A4 PubMed 초록·APA 보도자료 원문. 81 vs 69는 노래방 과제 점수이고 발표·면접 합격률이 아님 → '합격률 오른다' 단정 금지, '같은 실험에서 점수가 높았다'까지만. 반대 근거: 단일 연구자 실험, 재현 연구는 이번에 확인 못함.",
+   "a1": "발표·면접·시험 앞둔 성인",
+   "a2": "해외 보도·자기계발서 소개",
+   "a3": "해 없음",
+   "a4": "JEP:General 2014 초록, APA",
+   "verify": "원문확인",
+   "target": "발표·면접·시험 앞둔 사람",
+   "breadth": 2,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "대상 넓고 1초 행동, 논문 숫자",
+   "compressed": "떨리면 진정해야 → '나 설렌다' 소리 내 말하기 → 노래 점수 81% vs 69%",
+   "win_line": "누구나 겪는 장면에 1초 행동과 숫자"
+  }
+ ],
+ "review": false
+}
