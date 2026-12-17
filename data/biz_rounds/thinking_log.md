@@ -3271,3 +3271,7 @@ B-0691: 국내 사람 번역 5장 약 5만원 대비 4,900원 → G3 2. 1차 10�
 - 키워드 손목시계(장부 0). 국내 첫 검색 3건이라 추가 검색 1회. 국내 4(에펨코리아·스트랩 판매처·Insight Stream·토탈로그), 해외 6(WatchScanning·Jewelers Mutual·Gear Patrol·Fratello·Longines·프로덕트헌트).
 - B-10101 손목 둘레 → 버클 양쪽 마디 수 카드: G2 0(WatchScanning 무료 계산기), G4 0, G6 0 → D3.
 - 재검토 225: R671~R673 새 C 없음, 재채점 0.
+
+### R675 (구역 2 M1 원가 분해 + 실물로 나오기)
+- 키워드 요거트(장부 0). 국내 4(사카마카·다음·캐시투튜브·데이노트), 해외 6(Consumerist·Project Meal Plan·MoneySavingExpert·Art of Manliness·Money Saving Mom·프로덕트헌트).
+- B-10116 그릭요거트 100g당 원가 냉장고 자석 카드: G2 0(국내 원가 글 이미 있음), G4 0, G6 0 → D3.
