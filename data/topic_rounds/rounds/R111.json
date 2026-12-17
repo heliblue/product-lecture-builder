@@ -1,0 +1,75 @@
+{
+ "round": 111,
+ "rule": "v3",
+ "zone": 10,
+ "method": "M4",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "2027년 1월부터 달라지는 생활 제도 모음",
+   "myth": "새해 바뀌는 건 뉴스에서 다 알려준다",
+   "fact": "최저임금 10,700원 확정, 국민연금·장기요양보험료 인상, 리모델링 동의율 75→70%. 종부세·연말정산 일부는 국회 확정 여부가 보도마다 엇갈림",
+   "action": "내게 해당되는 것만 체크",
+   "benefit": "해당자만",
+   "hook": "2027 새해 달라지는 것",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://www.wikitree.co.kr/articles/1180812",
+    "https://www.hankyung.com/article/202612049551H"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 9<12, 모든 매체가 하는 정리·확정 여부 엇갈림·대출 항목 다수(구역10 금지)",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "FAQ:검색",
+   "track": "A",
+   "topic": "아파트 리모델링 동의율 2027년부터 70%",
+   "myth": "리모델링은 75% 동의 필요",
+   "fact": "2027.1.1 이후 허가 신청 단지는 구분소유자·의결권 각 70% 이상이면 됨(기존 75%)",
+   "action": "해당 단지만 확인",
+   "benefit": "해당자만",
+   "hook": "리모델링 동의율 75→70%",
+   "hook_type": "비밀형",
+   "target": "리모델링 추진 단지 주민",
+   "urls": [
+    "https://www.hankyung.com/article/202612049551H"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "G3=0 대상 좁음",
+   "memo": ""
+  }
+ ],
+ "attack": [],
+ "review": false
+}
