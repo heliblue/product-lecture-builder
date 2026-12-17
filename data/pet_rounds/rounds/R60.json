@@ -1,0 +1,10 @@
+{
+ "round": 60, "rule": "v3", "zone": 7, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"건강할 때 잇몸 색·누르면 돌아오는 시간을 미리 봐 두기","myth":"아플 때 보면 된다","fact":"BluePearl·PDSA·DoveLewis(수의 응급병원·자선 진료기관): 건강한 잇몸은 분홍(색소 있는 개는 분홍 반점 확인), 잇몸을 눌렀다 떼면 약 1~2초 안에 분홍 돌아옴. 창백·파랑·회색 또는 2초 넘으면 진료. 진단 도구가 아닌 선별용","action":"오늘 밝은 곳에서 잇몸 사진 한 장 찍어 '평소 색' 저장","benefit":"0원","hook":"우리 개 잇몸, 평소 색 아세요?","hook_type":"사전알람형","target":"반려견·반려묘 가구","urls":["https://bluepearlvet.com/pet-blog/monitor-pet-vital-signs/","https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/are-my-dog-s-gums-pale","https://www.dovelewis.org/blog/pet-gum-health-what-color-your-pets-gums-could-mean"],"verify":"원문확인","gates":[2,2,2,2,2,1,1],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람] 구역7 엄격: 진단·처치 안내 금지, '평소 기록 + 이상하면 바로 병원'만. 2초 숫자는 '참고' 표기"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,2,1,1],"drop":false,"code":"","reason":"","memo":"A1 개·고양이 가구 전반. A2 '평소 색 기록'은 덜 알려짐. A3 진료 대체 위험 → '선별용, 이상하면 병원' 필수, 효능 단정 없음. A4 BluePearl·PDSA·DoveLewis 원문 일치.","a1":"반려 가구 전반","a2":"평소 기록","a3":"진료 대체 금지 문구","a4":"수의 기관 원문","verify":"원문확인","target":"반려견·반려묘 가구","breadth":3,"hook_strength":2,"keep_code":"K-V3","keep_reason":"사진 한 장으로 바로 하는 준비","compressed":"평소 잇몸 색 저장 → 1~2초 참고 → 이상하면 병원","win_line":"정상을 알아야 이상을 안다"}
+ ],
+ "review": false
+}
