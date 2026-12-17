@@ -5,13 +5,13 @@
  },
  "md": {
   "이름": "AI사업아이디어_결과.md",
-  "id": "15RwHcTE6JoF8H8Qr8J3gXwrpdUVc3C-h",
-  "올린시각": "2026-12-17 23:37"
+  "id": "1GNhVNaTHpf7pBVzNgux1GmGQzUTpI49-",
+  "올린시각": "2026-12-18 06:49"
  },
  "xlsx": {
   "이름": "AI사업아이디어_결과.xlsx",
-  "id": "1UyZub9B8rHCTwHz9mGNf7btlQ6Jbhqs2",
-  "올린시각": "2026-12-17 23:37"
+  "id": "1I6U9jU8CHyYghXT7ozsYVl9d1ucpNxiB",
+  "올린시각": "2026-12-18 06:49"
  },
  "갱신방법": "report_daily.py 실행 → 같은 이름으로 새로 올림 → 이전 id 파일은 휴지통(30일 내 복구 가능) → 이 파일의 id 갱신. 드라이브 커넥터는 기존 파일 내용 교체를 못 해서 이렇게 한 파일을 유지한다.",
  "휴지통_대기": [
@@ -24,6 +24,16 @@
    "이름": "AI사업아이디어_결과.xlsx",
    "id": "1mk4bvlBFQuDN8wtOOW7qcHCFG3VhUep5",
    "사유": "같음"
+  },
+  {
+   "이름": "AI사업아이디어_결과.md",
+   "id": "15RwHcTE6JoF8H8Qr8J3gXwrpdUVc3C-h",
+   "사유": "일시정지 정리본 업로드(2026-12-18 06:49 KST)로 대체됨, 휴지통 이동은 운영자 승인 후"
+  },
+  {
+   "이름": "AI사업아이디어_결과.xlsx",
+   "id": "1UyZub9B8rHCTwHz9mGNf7btlQ6Jbhqs2",
+   "사유": "일시정지 정리본 업로드(2026-12-18 06:49 KST)로 대체됨, 휴지통 이동은 운영자 승인 후"
   }
  ]
 }
