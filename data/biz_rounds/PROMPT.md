@@ -1,6 +1,6 @@
 <config>
-ACTIVE_BUDGET_MIN = 1440       # 720 + 운영자 추가 720분(2026-12-17 19:07 KST)
-HARD_DEADLINE_HOURS = 48       # 첫 시작 후 48시간이 지나면 남은 예산과 무관하게 최종 보고
+ACTIVE_BUDGET_MIN = 무제한     # 운영자 "제한 없애고 계속 돌려"(2026-12-17 20:47 KST)
+HARD_DEADLINE_HOURS = 무제한   # 마감 없음. 운영자가 멈추라고 할 때까지 계속
 ROUND_MINUTES = 20
 CANDIDATES_PER_ROUND = 15
 MAX_SURVIVORS_PER_ROUND = 3    # 탈락률 80% 이상 강제
