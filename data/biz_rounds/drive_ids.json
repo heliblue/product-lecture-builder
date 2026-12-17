@@ -1,6 +1,17 @@
 {
- "폴더": {"이름": "사이드프로젝트/AI사업아이디어_루프", "id": "1YH8yew-mN0Eg9qYFpIz5RDP3T5NhAT0N"},
- "md": {"이름": "AI사업아이디어_결과.md", "id": "1x2gzgMy-OhY6luU1PjV-NS2LngWnpwUU", "올린시각": "2026-12-17 08:00"},
- "xlsx": {"이름": "AI사업아이디어_결과.xlsx", "id": "1V40bHL4QNIq_e3_-7jGePZsygcGAUD9h", "올린시각": "2026-12-17 08:00"},
+ "폴더": {
+  "이름": "사이드프로젝트/AI사업아이디어_루프",
+  "id": "1YH8yew-mN0Eg9qYFpIz5RDP3T5NhAT0N"
+ },
+ "md": {
+  "이름": "AI사업아이디어_결과.md",
+  "id": "1NhmT0AUN67IxKn1rUIXGstZMUAEyHvQU",
+  "올린시각": "2026-12-17 14:28"
+ },
+ "xlsx": {
+  "이름": "AI사업아이디어_결과.xlsx",
+  "id": "1mk4bvlBFQuDN8wtOOW7qcHCFG3VhUep5",
+  "올린시각": "2026-12-17 14:28"
+ },
  "갱신방법": "report_daily.py 실행 → 같은 이름으로 새로 올림 → 이전 id 파일은 휴지통(30일 내 복구 가능) → 이 파일의 id 갱신. 드라이브 커넥터는 기존 파일 내용 교체를 못 해서 이렇게 한 파일을 유지한다."
 }
