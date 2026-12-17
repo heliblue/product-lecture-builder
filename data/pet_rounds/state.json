@@ -1,5 +1,5 @@
 {
- "round": 6,
+ "round": 7,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -73,10 +73,14 @@
   [
    8,
    "M1"
+  ],
+  [
+   7,
+   "M2"
   ]
  ],
  "rest_zones": {},
  "force_method_change": false,
- "next_id": 27,
+ "next_id": 31,
  "swaps": 4
 }
