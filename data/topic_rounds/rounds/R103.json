@@ -1,0 +1,121 @@
+{
+ "round": 103,
+ "rule": "v3",
+ "zone": 7,
+ "method": "M3",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통계:검색",
+   "track": "A",
+   "topic": "하루 만 보는 1965년 만보계 광고 숫자, 7,000보부터 시작해도 된다",
+   "myth": "하루 1만 보는 의학 기준",
+   "fact": "1965 일본 만보계 '만포케이' 제품명에서 유래(하버드 연구자 인용). 2025 Lancet Public Health 메타분석(57편): 하루 2,000보 대비 7,000보에서 전체 사망 위험 47% 낮음(관찰 연관), 5,000~7,000보에서 곡선 완만",
+   "action": "오늘 목표를 7,000보로 잡기",
+   "benefit": "오늘 목표 부담 30%↓(1만→7천)",
+   "hook": "만 보는 원래 시계 광고였다",
+   "hook_type": "긍정반전형",
+   "target": "걷기 목표 있는 성인",
+   "urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/40713949/",
+    "https://qz.com/421326/your-wearables-step-goal-isnt-based-on-science-its-based-on-japanese-tradition-and-marketing"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통계:검색",
+   "track": "A",
+   "topic": "물 하루 8잔은 정해진 근거가 없다",
+   "myth": "누구나 하루 2리터",
+   "fact": "2022 Science(Yamada 외, 5,604명): 하루 수분 교체량 1~6L로 사람마다 다름, 음식에서 약 절반. 8잔 규칙 근거 없음",
+   "action": "갈증·소변 색으로 판단",
+   "benefit": "즉시 체감 약함",
+   "hook": "물 8잔, 정해진 근거 없다",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://news.wisc.edu/stop-counting-cups-theres-an-ocean-of-difference-in-our-water-needs/",
+    "https://www.irishtimes.com/health/your-wellness/2022/11/25/eight-glasses-of-water-a-day-is-too-much-for-most-people-study-suggests"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 성인 대부분. A2 '만보 기원'은 해외에선 꽤 알려졌고 국내도 일부(G1=1). A3 해 없음. A4 Lancet PH 2025 초록 원문, 만보계 기원은 여러 보도 일치(회사명 표기 차이). 47%는 관찰 연구 연관이지 인과 아님 → '7천 보 걸으면 사망률 47% 줄어든다' 단정 금지(D-A5 주의), '연관됐다'로 표기. 반대 근거: 저자들도 활동적인 사람에겐 1만 보 목표가 여전히 좋다고 함.",
+   "a1": "성인 대부분",
+   "a2": "국내 일부 노출",
+   "a3": "해 없음",
+   "a4": "Lancet PH 2025, Quartz",
+   "verify": "원문확인",
+   "target": "걷기 목표 있는 성인",
+   "breadth": 3,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "기원 반전+최신 메타분석 숫자",
+   "compressed": "1만 보는 의학 기준 → 7천 보 목표 → 광고 숫자, 7천 보에서 이미 47% 낮음(연관)",
+   "win_line": "누구나 아는 숫자의 기원 반전"
+  },
+  {
+   "tmp": "c02",
+   "gates": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "drop": true,
+   "code": "D-A5",
+   "reason": "건강 오해 소지, 교체량≠권장 섭취량",
+   "memo": "A4 연구는 수분 교체량이지 마실 양 권고가 아님 → '덜 마셔도 된다'로 읽힐 위험. 신장결석·고령자·운동 시 예외 필요. G6 2→1, 합계 11. 반대 근거: 근거 자체는 Science 원문."
+  }
+ ],
+ "review": false
+}
