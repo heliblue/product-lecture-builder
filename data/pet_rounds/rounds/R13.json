@@ -1,0 +1,13 @@
+{
+ "round": 13, "rule": "v3", "zone": 9, "method": "M3",
+ "candidates": [
+  {"tmp":"c01","origin":"통계:검색","track":"A","topic":"크리스마스엔 강아지 초콜릿 노출이 4.7배","myth":"초콜릿 사고는 아무 때나 비슷하다","fact":"Noble 외 2017 Veterinary Record(리버풀대, 영국 동물병원 229곳 기록): 크리스마스 초콜릿 노출 기록 비정상 날의 4배 이상(OR 4.74), 부활절 약 2배. 출처: 선물 상자·어드벤트 캘린더·트리 장식","action":"선물 받은 초콜릿·어드벤트 캘린더를 오늘 선반 위로","benefit":"그 자리에서 치움(사고 예방 단정 아님)","hook":"크리스마스 전, 초콜릿은 선반 위로","hook_type":"사전알람형","target":"반려견 가구(12월)","urls":["https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5749306/","https://news.liverpool.ac.uk/2017/12/21/risk-chocolate-poisoning-dogs-peaks-christmas-warn-experts/"],"verify":"원문확인","gates":[2,2,1,2,2,2,1],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람] 지금(12월) 시점과 맞음. 먹었으면 바로 수의사 문구 필수"},
+  {"tmp":"c02","origin":"통계:검색","track":"A","topic":"트리 장식·어드벤트 캘린더에도 초콜릿","myth":"초콜릿은 간식 상자만 조심","fact":"같은 논문: 산타 인형·트리 장식·어드벤트 캘린더가 출처로 기록","action":"c01과 같음","benefit":"c01과 같음","hook":"트리 장식도 초콜릿일 수 있어","hook_type":"사전알람형","target":"반려견 가구","urls":["https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5749306/"],"verify":"원문확인","gates":[2,2,1,2,2,2,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01 카드 1장으로 합침","memo":"[축:사전알람]"},
+  {"tmp":"c03","origin":"통계:검색","track":"A","topic":"4살 미만 개가 초콜릿 노출이 더 많다","myth":"나이 든 개도 똑같다","fact":"같은 논문: 나이 든 개는 4살 미만보다 노출 기록 적음","action":"c01과 같음","benefit":"c01과 같음","hook":"어린 강아지일수록 더 조심","hook_type":"주의형","target":"어린 반려견 가구","urls":["https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5749306/"],"verify":"원문확인","gates":[2,1,1,2,1,1,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01에 1줄로 합침","memo":"[축:모르는 정보]"},
+  {"tmp":"c04","origin":"통계:검색","track":"A","topic":"영국은 발렌타인·핼러윈엔 초콜릿 노출 피크가 없다","myth":"초콜릿 명절은 다 위험","fact":"같은 논문: 발렌타인·핼러윈 피크 없음(영국 명절 문화 차이 추정)","action":"없음","benefit":"지식만","hook":"없음","hook_type":"없음","target":"일반","urls":["https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5749306/"],"verify":"원문확인","gates":[1,1,1,0,1,1,0],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"0점 관문 2개, 국내 적용 어려움","memo":"[축:모르는 정보]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,1,2,2,2,1],"drop":false,"code":"","reason":"","memo":"A1 반려견 가구, 영국 동물병원 기록이라 국내 수치로 쓰지 않음. A2 '초콜릿 위험'은 유명하지만 '크리스마스에 4배'는 국내 보도 미확인. A3 해 없음, 먹었을 때는 즉시 수의사(진료 대체 금지). A4 PMC 원문·리버풀대 보도 일치(OR 4.74). 반대 근거: 노출 '기록' 증가이지 중독 증가로 단정 못 함.","a1":"반려견 가구","a2":"크리스마스 피크는 국내 미확인","a3":"수의사 문구 필수","a4":"PMC·리버풀대","verify":"원문확인","target":"반려견 가구(12월)","breadth":1,"hook_strength":2,"keep_code":"K-V3","keep_reason":"지금 시점(12월) 사전알람, 1분 행동","compressed":"초콜릿 사고 아무 때나 → 오늘 선반 위로 → 크리스마스 노출 4.7배(영국 2017)","win_line":"시점이 딱 맞는 사전알람"}
+ ],
+ "review": false
+}
