@@ -1,0 +1,16 @@
+{
+ "round": 14, "rule": "v3", "zone": 10, "method": "M3",
+ "candidates": [
+  {"tmp":"c01","origin":"통계:검색","track":"A","topic":"2027.10부터 펫호텔·병원에 맡기고 안 찾아가면 유기","myth":"맡긴 동물을 안 찾아가도 유기는 아니다","fact":"동물보호법 개정(2026.10 공포, 2027.10.28 시행): 위탁 동물 미회수도 유기, 벌금 상한 300만→500만 원","action":"없음(대부분 해당 없음)","benefit":"소수만 해당","hook":"맡기고 안 찾으면 유기가 된다","hook_type":"손실형","target":"위탁 이용 가구 일부","urls":["https://www.mafra.go.kr/bbs/home/792/582055/artclView.do","https://biz.heraldcorp.com/article/10914388"],"verify":"원문확인","gates":[2,2,0,0,1,2,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"0점 관문 2개(소수·행동 없음)","memo":"[축:사전알람]"},
+  {"tmp":"c02","origin":"통계:검색","track":"A","topic":"2027.10부터 먹이 등 사육 의무 위반 과태료 최대 100만 원","myth":"사육 의무는 권고일 뿐","fact":"같은 개정법: 사육·관리 의무 위반 과태료 최대 100만 원","action":"없음","benefit":"금지형","hook":"없음","hook_type":"금지형","target":"반려 가구","urls":["https://www.mafra.go.kr/bbs/home/792/582055/artclView.do"],"verify":"원문확인","gates":[2,1,1,0,0,1,0],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"0점 관문 3개","memo":"[축:사전알람]"},
+  {"tmp":"c03","origin":"통계:검색","track":"A","topic":"병원비 미리 준비하는 반려가구는 4가구 중 1가구","myth":"다들 병원비를 따로 모아 둔다","fact":"KB금융 2025 한국 반려동물 보고서(반려가구 1,000명 설문): 동물병원비 미리 준비 가구 약 1/4, 전용 자금 평균 약 239.8만 원(보도 기준)","action":"월 양육비 한 번 계산해 보기","benefit":"수치 보도마다 차이","hook":"병원비 따로 모으는 집, 넷 중 하나","hook_type":"와진짜형","target":"반려 가구","urls":["https://www.dailyvet.co.kr/print?id=251253","https://kbthink.com/investment/deepdive/research/250629-6.html"],"verify":"보도","gates":[2,2,1,1,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"합계 9<12, 금융 상품 권유로 흐를 위험","memo":"[축:모르는 정보]"},
+  {"tmp":"c04","origin":"통계:검색","track":"A","topic":"반려동물 최근 2년 병원비 약 100만 원, 2배로","myth":"병원비는 크게 안 늘었다","fact":"KB 2025: 최근 2년 치료비 평균 약 102.7만~109.3만 원(보도마다 정의 차이), 2023 조사의 약 2배","action":"진료비 공개 사이트 확인(P-0012와 같음)","benefit":"P-0012 중복","hook":"2년 병원비 100만 원","hook_type":"손실형","target":"반려 가구","urls":["https://v.daum.net/v/20250629090201096"],"verify":"보도 불일치","gates":[2,2,1,2,2,1,1],"dup":true,"dup_of":"P-0012","excluded":true,"code":"D-DUP","reason":"행동이 P-0012(진료비 공개)와 같음","memo":"[축:혜택]"},
+  {"tmp":"c05","origin":"통계:검색","track":"A","topic":"병원 밖 자가 치료비가 전체의 25%","myth":"치료는 다 병원에서 한다","fact":"KB 2025: 병원 밖 치료비 연평균 18.5만 원, 전체의 약 25%","action":"없음(자가진료 권장 금지)","benefit":"진료 대체 위험","hook":"없음","hook_type":"없음","target":"반려 가구","urls":["https://www.dailyvet.co.kr/print?id=250748"],"verify":"보도","gates":[2,1,1,0,0,1,0],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"0점 관문 3개, 진료 대체 표현 위험","memo":"[축:모르는 정보]"}
+ ],
+ "attack": [],
+ "review": {
+  "md": "# 반려동물 루프 full_review R14 (2026-12-18 04:1x KST)\n\n- Q1 채점: 생존작 평균 R08~R10 12.0, R11~R13 12.0 → 같음. 물러지지 않음.\n- Q2 쏠림: 생존 19개, 구역별 최대 26%(구역8·9). 휴식 없음.\n- Q3 훅=본문 숫자: P-0054(4.7배)·P-0050(59%)·P-0045(2.4배) 일치.\n- Q4 챔피언 5칸 테스트: 변동 없음.\n- Q5 사유 형식화: 이번 회차 탈락 사유가 'D-SCORE 0점 관문'에 몰림 → 구역10(경제·뉴스)×통계는 반려 주제에서 '작은 행동'이 안 붙는 조합. 다음 구역10은 M1·M2 쪽이 낫다는 메모.\n- 이번 회차 생존 0: 제도 변경(2027.10 동물보호법)은 사전알람이지만 대부분 가구에 해당 없음, KB 지출 통계는 행동이 금융 권유로 흐를 위험.\n",
+  "demote": [], "rest_zones": [],
+  "learned": ["구역10×M3는 반려 주제에서 작은 행동이 안 붙음", "제도 변경 사전알람은 '대부분 해당' 여부부터 확인"]
+ }
+}
