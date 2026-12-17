@@ -1,0 +1,199 @@
+{
+ "round": 94,
+ "rule": "v3",
+ "zone": 8,
+ "method": "M2",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "강아지는 주인 하품을 따라 한다",
+   "myth": "하품 전염은 사람끼리만",
+   "fact": "2008 Biology Letters: 사람 하품에 개 72%가 하품. 2013 PLOS ONE: 주인 하품엔 낯선 사람보다 약 3배",
+   "action": "강아지 앞에서 하품해 보기",
+   "benefit": "오늘 바로 해볼 수 있는 실험(즐거움), 효능 아님",
+   "hook": "내 하품, 강아지한테도 옮는다",
+   "hook_type": "긍정반전형",
+   "target": "반려견 가구",
+   "urls": [
+    "https://www.nationalgeographic.com/science/article/dogs-catch-yawns-from-humans",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3737103"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "고양이는 자기 이름을 알아듣는다",
+   "myth": "불러도 모르는 척 = 모른다",
+   "fact": "2019 Scientific Reports(78마리): 비슷한 단어보다 자기 이름에 귀·머리 반응 큼. 다가온 건 10% 미만",
+   "action": "비슷한 단어 4번 뒤 이름 불러 귀 반응 보기",
+   "benefit": "오늘 바로 해볼 수 있는 실험",
+   "hook": "고양이, 무시해도 이름은 안다",
+   "hook_type": "긍정반전형",
+   "target": "반려묘 가구",
+   "urls": [
+    "https://www.sciencenews.org/article/cats-recognize-their-own-names",
+    "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00040.html"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 11<12, 이미 널리 알려짐(G1=1)",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "고양이에게 천천히 눈 깜빡이면 다가온다",
+   "myth": "눈을 마주치면 고양이가 싫어한다",
+   "fact": "2020 Scientific Reports(서식스·포츠머스): 사람이 천천히 깜빡이면 고양이도 따라 깜빡이고, 낯선 사람 손에도 더 잘 다가옴",
+   "action": "눈을 가늘게 뜨고 천천히 깜빡이기",
+   "benefit": "그 자리에서 반응 확인, 유대 증명은 아님",
+   "hook": "고양이에게 천천히 눈 깜빡",
+   "hook_type": "긍정반전형",
+   "target": "고양이를 만나는 사람",
+   "urls": [
+    "https://www.sussex.ac.uk/broadcast/read/53423",
+    "https://www.eurekalert.org/news-releases/754882"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "",
+   "reason": "",
+   "memo": ""
+  },
+  {
+   "tmp": "c04",
+   "origin": "관심:검색",
+   "track": "A",
+   "topic": "모기가 유독 나만 무는 이유는 피부 산",
+   "myth": "혈액형 때문",
+   "fact": "2022 Cell(록펠러): 모기가 잘 무는 사람은 피부 카복실산이 많고 3년간 유지. 인과는 미증명",
+   "action": "해결 행동 없음",
+   "benefit": "행동 연결 불가",
+   "hook": "모기는 혈액형이 아니라 피부 냄새",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://www.rockefeller.edu/news/33019-why-mosquitoes-bite-some-people-more/",
+    "https://www.nih.gov/news-events/nih-research-matters/skin-compounds-associated-attractiveness-mosquitoes"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    0,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "G5=0 바로 할 행동 없음, 계절성",
+   "memo": ""
+  }
+ ],
+ "attack": [
+  {
+   "tmp": "c01",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 대상: 반려견 가구로 좁음(G3·G4=1 유지). A2 2008년부터 보도돼 새롭진 않음. A3 해 없음. A4 논문 2편 일치, 단 스트레스 반응 가설을 완전히 배제 못함 → '공감한다' 단정 금지, '따라 한다'까지만. 반대 근거: 2013 연구는 표본 소규모.",
+   "a1": "반려견 가구",
+   "a2": "2008~2013 해외 보도 다수",
+   "a3": "해 없음",
+   "a4": "Biology Letters 2008, PLOS ONE 2013",
+   "verify": "원문확인",
+   "target": "반려견 가구",
+   "breadth": 1,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "논문 2편, 오늘 바로 해보는 실험",
+   "compressed": "하품 전염은 사람끼리만 → 강아지 앞에서 하품 → 72%, 주인이면 약 3배",
+   "win_line": "숫자가 분명하고 실험이 즉석"
+  },
+  {
+   "tmp": "c03",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "drop": false,
+   "code": "",
+   "reason": "",
+   "memo": "A1 반려묘 가구+길고양이 만나는 사람. A2 2020 보도 다수. A3 해 없음. A4 실험1 21마리 소규모, 효과 이유 불명 → '유대가 깊어진다' 단정 금지, '다가올 확률이 높아졌다'까지만.",
+   "a1": "고양이를 만나는 사람",
+   "a2": "2020 해외 보도 다수",
+   "a3": "해 없음",
+   "a4": "Scientific Reports 2020",
+   "verify": "원문확인",
+   "target": "고양이를 만나는 사람",
+   "breadth": 1,
+   "hook_strength": 3,
+   "keep_code": "K-V3",
+   "keep_reason": "논문 원문, 즉석 반응",
+   "compressed": "눈 마주치면 싫어한다 → 천천히 깜빡 → 고양이가 따라 깜빡·더 다가옴",
+   "win_line": "행동이 1초, 결과가 바로 보임"
+  }
+ ],
+ "review": false
+}
