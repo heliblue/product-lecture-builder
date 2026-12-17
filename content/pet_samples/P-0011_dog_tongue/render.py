@@ -25,6 +25,7 @@ def base(card):
         return c, d
     ctext(d, 960, card["line"], fit(d, card["line"], BODY, 64, W - 120), INK)
     ctext(d, 1060, card["punch"], fit(d, card["punch"], HEAVY, 110, W - 100), RED)
+    if card.get("sub"): ctext(d, 1180, card["sub"], fit(d, card["sub"], BODY, 40, W - 120, 24), INK)
     ctext(d, 1240, card["source"], fit(d, card["source"], BODY, 28, W - 100, 20), GRAY)
     d.text((W - 140, 50), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
     return c, d
@@ -51,11 +52,28 @@ def drops(d, pts, r=16):
 SPL = [(330,560),(260,620),(390,500),(800,560),(870,620),(760,500),(300,760),(850,760),(450,450),(700,450)]
 def pic(card, c, d):
     p = card["pic"]
-    if p == "cover":
+    if p == "hit":
+        bowl(d, 540, 640, 1.2); tongue_curl(d, 560, 360, 1.1)
+        for r in (60, 110, 160): d.arc([540-r*1.6, 600-r*0.3, 540+r*1.6, 600+r*0.3], 180, 360, fill=INK, width=4)
+        drops(d, [(380,470),(700,470),(330,540),(760,540)], 20)
+        d.text((640, 300), "탁!", font=font(HEAVY, 120), fill=RED)
+    elif p == "cat":
+        cx, cy = 420, 330
+        d.polygon([(cx-150,cy-60),(cx-110,cy-210),(cx-40,cy-110)], fill=PAPER, outline=INK, width=7)
+        d.polygon([(cx+150,cy-60),(cx+110,cy-210),(cx+40,cy-110)], fill=PAPER, outline=INK, width=7)
+        d.ellipse([cx-170, cy-140, cx+170, cy+170], fill=PAPER, outline=INK, width=7)
+        for ex in (-70, 70): d.arc([cx+ex-25, cy-10, cx+ex+25, cy+30], 200, 340, fill=INK, width=7)
+        d.polygon([(cx-15,cy+50),(cx+15,cy+50),(cx,cy+70)], fill=INK)
+        for sgn in (-1, 1):
+            for dy in (-10, 20): d.line([(cx+sgn*60, cy+70), (cx+sgn*200, cy+70+dy)], fill=INK, width=4)
+        d.rounded_rectangle([cx-18, cy+110, cx+18, cy+300], radius=18, fill=RED)
+        bowl(d, cx, 700, 1.0)
+        d.text((700, 380), "톡", font=font(HEAVY, 110), fill=RED); d.text((780, 520), "톡", font=font(HEAVY, 110), fill=RED)
+    elif p == "cover":
         dog(d, 360, 290, 1.0); tongue_curl(d, 560, 370, 0.9); bowl(d, 560, 720, 1.0)
         d.text((820, 160), "?", font=font(HEAVY, 220), fill=RED)
-        drops(d, SPL, 18)
-        for x in (150, 960): d.line([(x-40, 830), (x+40, 830)], fill=BLUE, width=10)
+        drops(d, [(330,560),(260,640),(800,560),(870,640),(300,780),(830,780)], 24)
+        d.ellipse([170, 830, 950, 880], fill=(225, 238, 250))  # 바닥 물웅덩이
     elif p == "bite":
         dog(d, 380, 250, 1.1)
         d.rounded_rectangle([600, 360, 680, 700], radius=40, fill=BLUE, outline=INK, width=5); bowl(d, 640, 720)
