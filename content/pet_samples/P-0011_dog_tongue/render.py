@@ -22,6 +22,10 @@ def base(card):
             bf = font(HEAVY, 64); bw = d.textlength(card["badge"], font=bf)
             d.rounded_rectangle([60, 40, 60 + bw + 60, 140], radius=50, fill=RED)
             d.text((90, 52), card["badge"], font=bf, fill="white")
+        if card.get("next"):
+            nf = font(BODY, 40); nw = d.textlength(card["next"], font=nf)
+            d.rounded_rectangle([W - nw - 110, 1215, W - 50, 1295], radius=40, outline=RED, width=5)
+            d.text((W - nw - 80, 1230), card["next"], font=nf, fill=RED)
         return c, d
     ctext(d, 960, card["line"], fit(d, card["line"], BODY, 64, W - 120), INK)
     ctext(d, 1060, card["punch"], fit(d, card["punch"], HEAVY, 110, W - 100), RED)
@@ -97,9 +101,12 @@ def pic(card, c, d):
         for yy in (250, 300): d.line([(650, yy+60), (650, yy)], fill=INK, width=6); d.polygon([(635, yy+5), (665, yy+5), (650, yy-20)], fill=INK)
         ctext(d, 820, "", font(BODY, 30), INK)
     elif p == "speed":
-        tongue_curl(d, 560, 330, 1.6)
-        for i, yy in enumerate((380, 470, 560)): d.line([(160 + i*40, yy), (440, yy)], fill=INK, width=8)
-        for x in (500, 620): d.line([(x, 300), (x, 140)], fill=INK, width=8); d.polygon([(x-22, 150), (x+22, 150), (x, 100)], fill=INK)
+        for k, yy in enumerate((520, 400, 280)):  # 잔상: 아래(흐림) → 위(진함)
+            col = tuple(int(255 - (255 - v) * (0.25 + 0.375 * k)) for v in RED)
+            d.line([(540, yy), (550, yy + 80), (545, yy + 160)], fill=col, width=30); d.arc([460, yy + 110, 550, yy + 210], 0, 180, fill=col, width=30)
+        for i, xx in enumerate((380, 700)):
+            for j in range(3): d.line([(xx + j*30, 330 + j*40), (xx + j*30, 600 + j*40)], fill=INK, width=6)
+        bowl(d, 540, 760, 0.9)
     elif p == "phone":
         d.rounded_rectangle([340, 120, 740, 860], radius=50, fill="white", outline=INK, width=9)
         d.rounded_rectangle([370, 190, 710, 760], radius=16, fill=PAPER, outline=INK, width=4)
