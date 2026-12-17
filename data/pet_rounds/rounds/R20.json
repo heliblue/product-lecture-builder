@@ -1,0 +1,15 @@
+{
+ "round": 20, "rule": "v3", "zone": 11, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"아이에게: 낯선 개가 오면 '나무처럼' 서기","myth":"개가 달려오면 도망쳐야 한다","fact":"AVMA 개 물림 예방 주간 행사에서 아이들에게 '나무처럼 서기' 교육(2017 보도자료). 어린이병원(CHOP)·아이오와주립대·오클라호마주립대 자료: 뛰거나 소리치지 말고 손 모아 발을 보며 가만히, 넘어지면 공처럼 웅크리기. 가만히 있으면 개가 흥미를 잃고 떠남","action":"오늘 아이와 '나무처럼 서기' 10초 연습","benefit":"그 자리에서 연습 완료(안전 보장 단정 아님)","hook":"개가 달려오면? 나무처럼 서","hook_type":"긍정반전형","target":"아이 키우는 부모","urls":["https://www.statefarm.com/content/dam/sf-library/en-us/newsroom-and-sf-blog/avmadogbitepressrelease2017.pdf","https://www.chop.edu/centers-programs/injury-prevention-program/dog-bite-prevention"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람(겨울방학 전)] '물림을 막는다' 단정 금지, '안전 수칙'으로만"},
+  {"tmp":"c02","origin":"FAQ:검색","track":"A","topic":"개에게 넘어지면 공처럼 웅크리기","myth":"넘어지면 손으로 밀어내야 한다","fact":"아이오와주립대 CFSPH·오클라호마주립대: 넘어지면 공처럼 웅크리고 가만히","action":"c01 연습에 포함","benefit":"c01과 같음","hook":"c01과 같음","hook_type":"사전알람형","target":"부모","urls":["https://www.cfsph.iastate.edu/Zoonoses_Textbook/Assets/dog_bite_prevention.pdf"],"verify":"원문확인","gates":[2,2,1,2,2,2,1],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01 카드 1장으로 합침","memo":"[축:사전알람]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 아이 키우는 부모(반려 여부 무관). A2 '뛰지 마'는 알려졌지만 '나무처럼 서기' 이름 붙은 교육법은 국내 보도 미확인. A3 안전 보장 단정 금지, 보호자 없는 개 신고·피하기도 함께. A4 AVMA 보도자료·CHOP·대학 확장교육 자료 일치. A5 효능 표현 없음. P-0019(어른 인사법)와 대상이 달라 별개.","a1":"부모","a2":"국내 보도 미확인","a3":"단정 금지","a4":"AVMA·CHOP·ISU","verify":"원문확인","target":"아이 키우는 부모","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"반려인 아니어도 해당, 10초 연습","compressed":"도망쳐라 → 나무처럼 서기 연습 → AVMA·어린이병원 교육법","win_line":"적용 대상이 부모 전체로 넓음"}
+ ],
+ "review": {
+  "md": "# 반려동물 루프 full_review R20 (2026-12-18 04:3x KST)\n\n- Q1 채점: R14~R16 생존 평균 13.0(1개), R17~R19 12.0(2개). 물러지지 않음.\n- Q2 쏠림: 생존 24개 중 구역8·9 각 6~7개(최대 29%). 휴식 없음.\n- Q3 훅=본문: P-0073(숫자 없음)·P-0070(숫자 없음) 문제 없음.\n- Q4 챔피언: 변동 없음. 이번 R20 c01(13점, 적용대상 넓이 2)이 방어전 후보.\n- Q5 사유: 구역10(경제·뉴스)은 3바퀴 연속 생존 0~1 → 반려 주제에서 구역10은 법·제도 확정 시점에만 소재가 남. 메모.\n",
+  "demote": [], "rest_zones": [],
+  "learned": ["반려 주제 구역10은 법 확정 시점에만 유효", "어른·아이 대상 분리하면 같은 안전 소재도 별개"]
+ }
+}
