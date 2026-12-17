@@ -1,12 +1,12 @@
 {
  "first_start": "2026-12-16 22:24",
- "active_min": 825,
+ "active_min": 826,
  "session_start": "2026-12-17 02:40",
- "round": 513,
+ "round": 514,
  "phase": "대기",
  "patterns": [],
  "champions": [],
- "zero_streak": 513,
+ "zero_streak": 514,
  "used_combos": [
   [
    1,
@@ -2055,6 +2055,10 @@
   [
    2,
    "M3"
+  ],
+  [
+   3,
+   "M4"
   ]
  ],
  "pause_log": [
@@ -2080,9 +2084,9 @@
    "사유": "720분 도달 후 DONE, 운영자 연장 지시 대기"
   }
  ],
- "next_id": 7696,
+ "next_id": 7711,
  "rest_zones": {},
- "counted_until": "2026-12-17 20:52",
+ "counted_until": "2026-12-17 20:53",
  "legacy_combos": [
   {
    "combo": [
