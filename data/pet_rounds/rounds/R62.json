@@ -1,0 +1,14 @@
+{
+ "round": 62, "rule": "v3", "zone": 5, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"고양이 사료 그릇 대신 집에 있는 통으로 만든 먹이 퍼즐","myth":"먹이 퍼즐은 사야 한다/밥은 그릇에","fact":"Dantas·Delgado·Johnson·Buffington 2016(JFMS 18(9):723-732): 집에서 만든 이동형·고정형 먹이 퍼즐 사진 소개, 도입·문제 해결법 제시. 사례에서 먹는 속도 느려지고 밥 조르는 울음 감소 관찰(사례 수준). 효과 연구는 초기 단계. 2019 설문: 보호자 30%가 사용","action":"구멍 낸 빈 통에 사료 몇 알 넣고 굴려 보기(처음엔 쉽게)","benefit":"0원(집에 있는 통)","hook":"밥그릇 대신 빈 통?","hook_type":"긍정반전형","target":"고양이 가구","urls":["https://pmc.ncbi.nlm.nih.gov/articles/PMC11148901/","https://www.ucdavis.edu/health/news/study-finds-nearly-third-cat-owners-use-food-puzzles"],"verify":"원문확인","gates":[2,2,2,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:혜택+모르는 정보] 체중·불안 효과 단정 금지(사례 보고). 휴지심 등 재료 특정은 논문 원문 확인 전 쓰지 않음. 삼킬 수 있는 조각 주의"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,2,2],"drop":false,"code":"","reason":"","memo":"A1 고양이 가구 전반. A2 70%가 안 씀(2019 설문) → 덜 알려짐. A3 효능 단정 없이 '사례 보고', 삼킴 주의. A4 JFMS 논문·UC Davis 원문.","a1":"고양이 가구","a2":"70% 미사용","a3":"사례 수준 표기","a4":"JFMS 원문","verify":"원문확인","target":"고양이 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"0원, 오늘 저녁 바로","compressed":"그릇 대신 빈 통 퍼즐 → 처음엔 쉽게 → JFMS 2016","win_line":"0원 놀이 밥상"}
+ ],
+ "review": {
+  "md": "# 반려동물 루프 full_review R62 (2026-12-18 06:34 KST)\n\n- Q1 채점: R59~R61 생존 2(P-0151 13, P-0152 12). 0원 행동 G6 2 기준 일관 적용.\n- Q2 쏠림: 13점이 고양이 집 안 행동에 집중(P-0121·P-0142·P-0151·이번). 개 소재는 12점에 머묾 → 다음 회차 개 쪽 0원 행동 탐색.\n- Q3 훅=본문: '밥그릇 대신 빈 통?' = 논문 '집에서 만든 퍼즐' 일치, 효과는 사례 수준으로만.\n- Q4 챔피언: 이번 결과 따라.\n- Q5 사유: 구역4·10에서 장면 드묾(G3 1)·긍정 반전 약함(G7 1) 반복.\n",
+  "demote": [], "rest_zones": [1],
+  "learned": ["개 소재로 13점 내려면 '0원 + 오늘 바로 + 반전' 3개 동시 필요 → 다음 회차 개 집중"]
+ }
+}
