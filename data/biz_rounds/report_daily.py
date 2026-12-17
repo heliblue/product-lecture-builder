@@ -3,7 +3,8 @@
 python3 report_daily.py            # 오늘(KST) 섹션을 갱신하고 md·xlsx 출력
 결과:
   - AI사업아이디어_결과.md  : 한 파일, 날짜별 섹션(최신 날짜가 위). 같은 날짜를 다시 돌리면 그 날짜 섹션만 교체.
-  - AI사업아이디어_결과.xlsx: ledger.py xlsx 결과 + '사고 과정' 시트 + 'B 등급 선택사유' 시트
+  - AI사업아이디어_결과.xlsx: 한 파일. '요약' 시트 + 일자별 시트(YYYY-MM-DD, 최신이 앞) + 사고 과정·B 등급·미니앱·기준 시트
+    (운영자 지시 2026-12-17: 파일은 엑셀 하나, 일자별 시트로 구분)
 """
 import csv, json, re, subprocess, datetime, collections, os
 
@@ -133,7 +134,7 @@ L.append("- 조합 세션은 최근 여러 회 연속 무작위 쌍만 뽑혀 �
 
 L.append("### 7. 다음 계획\n")
 L.append("- 손 검증 전에 경쟁 서비스 재확인. 남은 후보: B-1006(사전점검 결과 대조, 8점), B-1591(상담 녹음 ↔ 견적 대조, 7점).")
-L.append("- 루프는 종료 조건(활동 720분 또는 2026-12-18 22:24 KST)까지 계속.\n")
+L.append("- 루프는 종료 조건 없이 운영자가 멈추라고 할 때까지 계속(2026-12-17 20:47 KST 지시).\n")
 
 section = "\n".join(L)
 
@@ -145,11 +146,39 @@ secs = re.split(r"(?m)^(?=## \d{4}-\d\d-\d\d 업데이트)", old)
 keep = [s for s in secs if s.startswith("## ") and not s.startswith(f"## {today} ")]
 open(MD, "w", encoding="utf-8").write(header + section + "\n" + "".join(keep))
 
-# 엑셀: ledger xlsx + 시트 2개
+# 엑셀: 한 파일, 요약 시트 + 일자별 시트
 subprocess.run(["python3", "ledger.py", "xlsx"], check=True, stdout=subprocess.DEVNULL)
 import openpyxl
 from openpyxl.styles import Font
 wb = openpyxl.load_workbook("biz_ideas.xlsx")
+src = wb["전체 아이디어"]
+hdr = [c.value for c in src[1]]
+ti = hdr.index("생성시각")
+byday = collections.defaultdict(list)
+for r in src.iter_rows(min_row=2, values_only=True):
+    d = str(r[ti] or "")[:10] or "날짜없음"
+    byday[d].append(r)
+days = sorted(byday, reverse=True)
+sm = wb.create_sheet("요약", 0)
+sm.append(["날짜", "아이디어 수", "S", "A", "B", "C", "D", "보류", "라운드 범위"])
+gi, ri = hdr.index("등급"), hdr.index("라운드")
+for d in days:
+    rs = byday[d]
+    cnt = collections.Counter(str(r[gi] or "") for r in rs)
+    rn = [int(r[ri]) for r in rs if str(r[ri] or "").isdigit()]
+    sm.append([d, len(rs)] + [cnt.get(k, 0) for k in ("S", "A", "B", "C", "D", "보류")] + [f"R{min(rn)}~R{max(rn)}" if rn else ""])
+for k, d in enumerate(days):
+    ws = wb.create_sheet(d, 1 + k)
+    ws.append(hdr)
+    for r in byday[d]:
+        ws.append(list(r))
+    for c in ws[1]:
+        c.font = Font(bold=True)
+    ws.freeze_panes = "A2"
+wb.remove(src)
+for n in ("라운드 요약",):
+    if n in wb.sheetnames:
+        wb.move_sheet(n, offset=len(wb.sheetnames))
 ws = wb.create_sheet("사고 과정")
 ws.append(["라운드", "시각", "구역 x 방법", "기록 전문"])
 for b in blocks:
@@ -162,10 +191,10 @@ for i in ideas:
     if e and e["등급"] == "B":
         h = " → ".join(f"{x['이벤트']}({x['등급']})" for x in hist[i["ID"]])
         ws2.append([i["ID"], i["한줄정의"], gates(e), e["등급"], e["사유문장"], h])
-for w in (ws, ws2):
+for w in (sm, ws, ws2):
     for c in w[1]:
         c.font = Font(bold=True)
-    w.column_dimensions["D"].width = 90
-    w.column_dimensions["B"].width = 40
+ws.column_dimensions["D"].width = 90
+ws2.column_dimensions["B"].width = 40
 wb.save(XL)
-print(MD, XL, len(blocks), "라운드 사고 기록")
+print(MD, XL, len(days), "일자 시트", len(blocks), "라운드 사고 기록")
