@@ -85,6 +85,14 @@ def summary(b):
 # 섹션 작성
 L = []
 L.append(f"## {today} 업데이트 (R1~R{rnd}, 작성 {now.strftime('%H:%M')} KST)\n")
+own = [i for i in ideas if i.get("출처", "").startswith("운영자")]
+if own:
+    L.append("### ★ 운영자 아이디어(중요)\n")
+    L.append("| ID | 한줄정의 | 게이트(G1~G6) | 등급 | 판정 사유 |\n|---|---|---|---|---|")
+    for i in own:
+        e = last.get(i["ID"]) or {}
+        L.append(f"| **{i['ID']}** | **{i['한줄정의'][:80].replace('|','/')}** | {gates(e) if e else ''} | {e.get('등급','')} | {e.get('사유문장','')[:200].replace('|','/')} |")
+    L.append("")
 L.append("### 1. 숫자 요약\n")
 L.append("| 항목 | 값 |\n|---|---|")
 L.append(f"| 라운드 | {rnd} |")
@@ -167,11 +175,27 @@ for d in days:
     cnt = collections.Counter(str(r[gi] or "") for r in rs)
     rn = [int(r[ri]) for r in rs if str(r[ri] or "").isdigit()]
     sm.append([d, len(rs)] + [cnt.get(k, 0) for k in ("S", "A", "B", "C", "D", "보류")] + [f"R{min(rn)}~R{max(rn)}" if rn else ""])
+from openpyxl.styles import PatternFill
+FILL = PatternFill("solid", fgColor="FFE699")   # 운영자 아이디어 중요 음영 (2026-12-18 운영자 요청)
+oi = hdr.index("출처")
+def put(ws, r):
+    ws.append(list(r))
+    if str(r[oi] or "").startswith("운영자"):
+        for c in ws[ws.max_row]:
+            c.fill = FILL; c.font = Font(bold=True)
+mine = [r for d in days for r in byday[d] if str(r[oi] or "").startswith("운영자")]
+if mine:
+    wm = wb.create_sheet("운영자 아이디어(중요)", 1)
+    wm.append(hdr)
+    for r in mine: put(wm, r)
+    for c in wm[1]: c.font = Font(bold=True)
+    wm.freeze_panes = "A2"
+off = 2 if mine else 1
 for k, d in enumerate(days):
-    ws = wb.create_sheet(d, 1 + k)
+    ws = wb.create_sheet(d, off + k)
     ws.append(hdr)
     for r in byday[d]:
-        ws.append(list(r))
+        put(ws, r)
     for c in ws[1]:
         c.font = Font(bold=True)
     ws.freeze_panes = "A2"

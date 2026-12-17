@@ -162,6 +162,7 @@ def grade_reason(e):
     else: r, rule = f"합계 {tot}(5 이하) → D", "D"
     if rec and rec != rule: r += f" / 기록 등급 {rec}: 결정메모 참조"
     return r
+IMPORTANT_FILL = "FFE699"
 def xlsx(out=None):
     # 모든 아이디어 + 유지·탈락 사유 + 등급 사유를 엑셀로 (운영자 2026-12-17 요청)
     from openpyxl import Workbook
@@ -172,14 +173,14 @@ def xlsx(out=None):
         if e["이벤트"] != "생성": ev[e["ID"]] = e          # 마지막 판정 이벤트
     picks = {r["ID"]: r for r in rows("miniapp_picks.csv")} if os.path.exists(P("miniapp_picks.csv")) else {}
     wb = Workbook(); ws = wb.active; ws.title = "전체 아이디어"
-    H = ["ID","라운드","구역","방법","한줄정의","대상","지금쓰는대안","대안가격","10배근거","월수입산식","유형","갈고리",
+    H = ["ID","출처","라운드","구역","방법","한줄정의","대상","지금쓰는대안","대안가격","10배근거","월수입산식","유형","갈고리",
          "G1","G2","G3","G4","G5","G6","합계","등급","판정(유지/탈락)","사유코드","사유코드 뜻","유지·탈락 사유","등급 사유","결정메모",
          "미니앱 채택","검색어3개","출처URL","검증상태","생성시각"]
     ws.append(H)
     for r in rows("ideas.csv"):
         e = ev.get(r["ID"], {}); code = e.get("사유코드", "")
         verdict = "" if not e else ("탈락" if code.startswith("D-") or e["이벤트"] in ("1차탈락","중복","반박탈락") else "유지")
-        ws.append([r["ID"], int(r["라운드"]), f'{r["구역"]} {ZONES.get(int(r["구역"]), "")}', f'{r["방법"]} {METHODS.get(r["방법"], "")}',
+        ws.append([r["ID"], r["출처"], int(r["라운드"]), f'{r["구역"]} {ZONES.get(int(r["구역"]), "")}', f'{r["방법"]} {METHODS.get(r["방법"], "")}',
                    r["한줄정의"], r["대상"], r["지금쓰는대안"], r["대안가격"], r["10배근거"], r["월수입산식"], r["유형"], r["갈고리"]]
                   + [int(e[f"G{i}"]) if e.get(f"G{i}", "").strip() else None for i in range(1, 7)]
                   + [int(e["합계"]) if e.get("합계", "").strip() else None, e.get("등급", ""), verdict, code, CODE.get(code, ""),
@@ -206,6 +207,10 @@ def xlsx(out=None):
         s.freeze_panes = "B2"
         for col in s.columns:
             s.column_dimensions[col[0].column_letter].width = min(45, max(8, max(len(str(c.value or "")) for c in col[:60]) * 1.3))
+    # 운영자 아이디어(출처가 '운영자'로 시작)는 중요 표시: 행 전체 노란 음영 + 굵게 (운영자 2026-12-18 요청)
+    for row in ws.iter_rows(min_row=2):
+        if str(row[1].value or "").startswith("운영자"):
+            for c in row: c.fill = PatternFill("solid", fgColor=IMPORTANT_FILL); c.font = Font(bold=True)
     ws.auto_filter.ref = ws.dimensions
     wb.save(out); print(out, ws.max_row - 1, "행")
 def status():
