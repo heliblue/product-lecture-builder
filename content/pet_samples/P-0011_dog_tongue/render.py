@@ -1,0 +1,72 @@
+# P-0011 강아지 혀 샘플(제휴 없음, 운영자 OK 전). fifth_post_mirror 형식 재사용
+import json, math
+from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+HERE = Path(__file__).parent; F = HERE.parents[2] / "tools" / "fonts"
+HEAVY = str(F / "BlackHanSans-Regular.ttf"); BODY = str(F / "Pretendard-Bold.otf")
+W, H = 1080, 1350; RED = (229, 57, 53); INK = (25, 25, 25); GRAY = (150, 150, 150); PAPER = (250, 247, 240); BLUE = (120, 170, 220)
+cards = json.load(open(HERE / "script.json"))["cards"]; N = len(cards)
+def font(p, s): return ImageFont.truetype(p, s)
+def fit(d, s, p, size, maxw, mins=44):
+    while size > mins and d.textlength(s, font=font(p, size)) > maxw: size -= 4
+    return font(p, size)
+def ctext(d, y, s, f, fill, cx=W / 2): d.text((cx - d.textlength(s, font=f) / 2, y), s, font=f, fill=fill)
+def base(card):
+    c = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(c)
+    ctext(d, 960, card["line"], fit(d, card["line"], BODY, 64, W - 120), INK)
+    ctext(d, 1060, card["punch"], fit(d, card["punch"], HEAVY, 110, W - 100), RED)
+    ctext(d, 1240, card["source"], fit(d, card["source"], BODY, 28, W - 100, 20), GRAY)
+    d.text((W - 140, 50), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
+    return c, d
+def arc(d, box, a0, a1, w=7, fill=INK): d.arc(box, a0, a1, fill=fill, width=w)
+def dog(d, cx, cy, s=1.0):
+    # 옆모습 머리(오른쪽 보는) 라인아트
+    d.ellipse([cx-170*s, cy-150*s, cx+110*s, cy+120*s], fill=PAPER, outline=INK, width=7)
+    d.rounded_rectangle([cx+40*s, cy-20*s, cx+250*s, cy+90*s], radius=int(50*s), fill=PAPER, outline=INK, width=7)
+    d.ellipse([cx+215*s, cy-15*s, cx+265*s, cy+30*s], fill=INK)                       # 코
+    d.ellipse([cx+20*s, cy-60*s, cx+50*s, cy-30*s], fill=INK)                        # 눈
+    d.polygon([(cx-120*s,cy-120*s),(cx-40*s,cy-140*s),(cx-60*s,cy+40*s),(cx-140*s,cy+10*s)], fill=(230,220,200), outline=INK, width=6)  # 귀
+    d.line([(cx+90*s, cy+70*s), (cx+240*s, cy+70*s)], fill=INK, width=5)            # 입선
+def bowl(d, cx, cy, s=1.0):
+    d.ellipse([cx-220*s, cy-40*s, cx+220*s, cy+40*s], fill=BLUE, outline=INK, width=6)
+    d.polygon([(cx-220*s,cy),(cx+220*s,cy),(cx+170*s,cy+130*s),(cx-170*s,cy+130*s)], fill=PAPER, outline=INK, width=6)
+    d.ellipse([cx-220*s, cy-40*s, cx+220*s, cy+40*s], fill=BLUE, outline=INK, width=6)
+def tongue_curl(d, x, y, s=1.0):
+    # 아래로 내려가 뒤(왼쪽)로 말린 혀 = J자를 뒤집은 국자 반대
+    pts = [(x, y), (x+10*s, y+80*s), (x+5*s, y+160*s)]
+    d.line(pts, fill=RED, width=int(26*s), joint="curve")
+    arc(d, [x-80*s, y+110*s, x+10*s, y+210*s], 0, 180, int(26*s), RED)
+def pic(card, c, d):
+    p = card["pic"]
+    if p == "drink":
+        dog(d, 380, 300); tongue_curl(d, 560, 380, 0.9); bowl(d, 560, 700)
+        d.text((720, 140), "?", font=font(HEAVY, 200), fill=RED)
+    elif p == "curl":
+        # 왼쪽: 국자(X), 오른쪽: 말린 혀(O)
+        d.line([(170, 300), (330, 520)], fill=INK, width=10); d.ellipse([290, 480, 420, 600], outline=INK, width=10)
+        d.line([(160, 260), (440, 640)], fill=RED, width=16); d.line([(440, 260), (160, 640)], fill=RED, width=16)
+        ctext(d, 700, "국자", font(BODY, 48), GRAY, cx=300)
+        tongue_curl(d, 760, 260, 1.5)
+        ctext(d, 700, "실제 혀", font(BODY, 48), RED, cx=760)
+    elif p == "column":
+        bowl(d, 540, 720)
+        d.rounded_rectangle([500, 330, 580, 700], radius=40, fill=BLUE, outline=INK, width=5)  # 물기둥
+        tongue_curl(d, 560, 190, 0.9)
+        for yy in (250, 300): d.line([(650, yy+60), (650, yy)], fill=INK, width=6); d.polygon([(635, yy+5), (665, yy+5), (650, yy-20)], fill=INK)
+        ctext(d, 820, "", font(BODY, 30), INK)
+    elif p == "speed":
+        tongue_curl(d, 560, 330, 1.6)
+        for i, yy in enumerate((380, 470, 560)): d.line([(160 + i*40, yy), (440, yy)], fill=INK, width=8)
+        for x in (500, 620): d.line([(x, 300), (x, 140)], fill=INK, width=8); d.polygon([(x-22, 150), (x+22, 150), (x, 100)], fill=INK)
+    elif p == "phone":
+        d.rounded_rectangle([340, 120, 740, 860], radius=50, fill="white", outline=INK, width=9)
+        d.rounded_rectangle([370, 190, 710, 760], radius=16, fill=PAPER, outline=INK, width=4)
+        dog(d, 470, 380, 0.6); tongue_curl(d, 580, 430, 0.6); bowl(d, 580, 640, 0.6)
+        d.rounded_rectangle([390, 205, 560, 255], radius=20, fill=RED); d.text((405, 210), "SLO-MO", font=font(BODY, 30), fill="white")
+        d.ellipse([515, 790, 565, 840], outline=INK, width=6)
+for card in cards:
+    c, d = base(card); pic(card, c, d); c.save(HERE / f"{card['n']:02d}.png")
+ims = [Image.open(HERE / f"{i:02d}.png").resize((360, 450)) for i in range(1, N + 1)]
+sheet = Image.new("RGB", (360 * N + 20 * (N + 1), 490), (235, 235, 235))
+for i, im in enumerate(ims): sheet.paste(im, (20 + i * 380, 20))
+sheet.save(HERE / "한눈에보기.png")
