@@ -1,5 +1,5 @@
 {
- "round": 60,
+ "round": 61,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -52,7 +52,7 @@
    "round": 52
   }
  ],
- "zero_streak": 0,
+ "zero_streak": 1,
  "used_combos": [
   [
    8,
@@ -293,13 +293,17 @@
   [
    7,
    "M4"
+  ],
+  [
+   4,
+   "M4"
   ]
  ],
  "rest_zones": {
   "1": 0
  },
  "force_method_change": false,
- "next_id": 153,
+ "next_id": 154,
  "swaps": 8,
  "learned": [
   "고양이 0원 배치 시리즈(화장실·물그릇·스크래처)는 게시 간격 띄워 반복 피로 방지"

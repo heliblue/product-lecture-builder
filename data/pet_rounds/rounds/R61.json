@@ -1,0 +1,8 @@
+{
+ "round": 61, "rule": "v3", "zone": 4, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"도로에서 동물을 치었거나 봤다면: 고속도로 1588-2504, 일반도로 지역번호+120","myth":"그냥 지나가면 된다/어디 신고할지 모른다","fact":"정책브리핑·현대차그룹: 고속도로는 한국도로공사 콜센터 1588-2504(24시간), 국도·일반도로는 지역번호+120 또는 128. 살아 있으면 지역 야생동물 구조관리센터. 2026.11 말부터 고속도로 티맵 '로드킬' 제보 시범(국립생태원 시스템 자동 전송). 지자체 연락처 목록은 2020년 기준","action":"폰에 1588-2504 저장","benefit":"0원","hook":"고속도로에서 동물을 봤다면, 어디에 전화하지?","hook_type":"사전알람형","target":"운전자","urls":["https://www.korea.kr/news/visualNewsView.do?newsId=148876448","https://www.hyundaimotorgroup.com/ko/story/CONT0000000000000876","https://www.fnnews.com/news/202604081543038743"],"verify":"원문확인(일부 2020 기준)","gates":[2,2,1,2,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"10점, 장면 드묾·긍정 반전 약함","memo":"[축:모르는 정보+사전알람] P-0097(1577-0954)과 '저장해 둘 번호' 시리즈로 묶기. 차에서 내릴 땐 안전 먼저 문구 필수"}
+ ],
+ "attack": [],
+ "review": false
+}
