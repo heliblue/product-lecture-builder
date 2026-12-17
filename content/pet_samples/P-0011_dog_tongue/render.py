@@ -13,6 +13,12 @@ def fit(d, s, p, size, maxw, mins=44):
 def ctext(d, y, s, f, fill, cx=W / 2): d.text((cx - d.textlength(s, font=f) / 2, y), s, font=f, fill=fill)
 def base(card):
     c = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(c)
+    if card.get("cover"):  # 썸네일(표지): 굵은 글씨 2줄, 피드에서 읽히는 크기
+        ctext(d, 900, card["line"], fit(d, card["line"], HEAVY, 120, W - 100), INK)
+        ctext(d, 1050, card["punch"], fit(d, card["punch"], HEAVY, 150, W - 100), RED)
+        ctext(d, 1250, card["source"], fit(d, card["source"], BODY, 28, W - 100, 20), GRAY)
+        d.text((W - 140, 50), f"{card['n']}/{N}", font=font(BODY, 30), fill=GRAY)
+        return c, d
     ctext(d, 960, card["line"], fit(d, card["line"], BODY, 64, W - 120), INK)
     ctext(d, 1060, card["punch"], fit(d, card["punch"], HEAVY, 110, W - 100), RED)
     ctext(d, 1240, card["source"], fit(d, card["source"], BODY, 28, W - 100, 20), GRAY)
@@ -38,7 +44,9 @@ def tongue_curl(d, x, y, s=1.0):
     arc(d, [x-80*s, y+110*s, x+10*s, y+210*s], 0, 180, int(26*s), RED)
 def pic(card, c, d):
     p = card["pic"]
-    if p == "drink":
+    if card.get("cover"):
+        dog(d, 360, 260, 1.1); tongue_curl(d, 580, 350, 1.0); bowl(d, 580, 690, 1.0)
+    elif p == "drink":
         dog(d, 380, 300); tongue_curl(d, 560, 380, 0.9); bowl(d, 560, 700)
         d.text((720, 140), "?", font=font(HEAVY, 200), fill=RED)
     elif p == "curl":
