@@ -1,0 +1,13 @@
+{
+ "round": 16, "rule": "v3", "zone": 8, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"포인세티아, 반려동물에게 치명적 독은 아니다","myth":"포인세티아 잎 하나면 강아지·고양이가 위험하다","fact":"ASPCA 독성 식물 목록: 개·고양이에 독성 표시, 증상은 침 흘림·구토 등 입·위 자극이며 '독성이 대체로 과장됨'. AKC·Pet Poison Helpline: 치료가 필요한 경우 드묾","action":"연말 포인세티아 화분을 손 안 닿는 높이에 두기(토하면 수의사)","benefit":"그 자리에서 치우고 괜한 공포는 덜기","hook":"포인세티아, 생각보다 덜 위험해","hook_type":"긍정반전형","target":"연말 식물 있는 반려 가구","urls":["https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/poinsettia","https://mcgill.ca/oss/node/6840"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람+모르는 정보] '안전하다' 단정 금지, '먹으면 입·위 자극' 반드시 함께"},
+  {"tmp":"c02","origin":"FAQ:검색","track":"A","topic":"풀 먹는 개, 대부분 정상","myth":"개가 풀을 먹으면 아파서다","fact":"UC Davis 연구(AKC 인용): 견주 설문 1,571명 중 68%가 매일·매주 풀을 먹는다고 답, 먹기 전 아파 보인 개 약 9%·자주 토한 개 약 22%. 연구진: 정상 행동","action":"산책 때 농약·제초제 뿌린 잔디만 피하기","benefit":"괜한 걱정 덜기(효과는 며칠 관찰)","hook":"풀 먹는 개, 대부분 정상이래","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://www.akc.org/expert-advice/health/why-does-my-dog-eat-grass/","https://agris.fao.org/search/en/records/65de42de7c7033e84bea5ee4"],"verify":"원문확인","gates":[2,2,1,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] 자주 토하거나 기운 없으면 수의사"},
+  {"tmp":"c03","origin":"FAQ:검색","track":"A","topic":"포인세티아 독 소문은 1919년 오보에서","myth":"포인세티아는 옛날부터 독초","fact":"맥길대 OSS: 1919년 아이 사망을 잘못 연결한 데서 시작된 것으로 보임(확인 안 됨)","action":"c01과 같음","benefit":"c01과 같음","hook":"c01과 같음","hook_type":"와진짜형","target":"일반","urls":["https://mcgill.ca/oss/node/6840"],"verify":"원문확인","gates":[2,2,1,2,2,1,2],"dup":true,"dup_of":"c01","excluded":true,"code":"D-DUP","reason":"c01 캡션 1줄로 합침","memo":"[축:모르는 정보]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 연말에 포인세티아 두는 반려 가구. A2 미국 팩트체크 보도는 매년, 국내 반려 계정 다룸 미확인. A3 '덜 위험'이 방심으로 이어질 위험 → '먹으면 침·구토, 높이 두고 증상 있으면 수의사' 필수, 다른 연말 식물(백합 등)은 별개라고 명시. A4 ASPCA 공식 목록·맥길 OSS 일치. A5 효능 표현 없음.","a1":"연말 식물 가구","a2":"국내 미확인","a3":"방심 위험 → 문구 필수","a4":"ASPCA·맥길","verify":"원문확인","target":"연말 식물 있는 반려 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"공식 기관이 '과장'이라 쓴 긍정 반전 + 지금 시점","compressed":"포인세티아 치명적 → 높이 두기 → ASPCA '독성 대체로 과장'","win_line":"시점 맞는 긍정 반전, 공식 출처"},
+  {"tmp":"c02","gates":[2,1,1,2,1,2,2],"drop":true,"code":"D-A2","reason":"A2 '개가 풀 먹는 이유'는 국내 반려 글에 흔함(G2 1) → 11<12","memo":""}
+ ],
+ "review": false
+}

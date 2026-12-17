@@ -1,5 +1,5 @@
 {
- "round": 15,
+ "round": 16,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -48,7 +48,7 @@
    "round": 6
   }
  ],
- "zero_streak": 2,
+ "zero_streak": 0,
  "used_combos": [
   [
    8,
@@ -109,11 +109,15 @@
   [
    11,
    "M3"
+  ],
+  [
+   8,
+   "M4"
   ]
  ],
  "rest_zones": {},
- "force_method_change": true,
- "next_id": 67,
+ "force_method_change": false,
+ "next_id": 70,
  "swaps": 4,
  "learned": [
   "구역10×M3는 반려 주제에서 작은 행동이 안 붙음",
