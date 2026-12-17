@@ -1,0 +1,11 @@
+{
+ "round": 30, "rule": "v3", "zone": 5, "method": "M1",
+ "candidates": [
+  {"tmp":"c01","origin":"통념:검색","track":"A","topic":"아이폰 '사운드 인식'에 개·고양이 소리 알림이 있다","myth":"이어폰 끼면 개 짖는 소리를 놓친다","fact":"애플 iPhone 사용 설명서: 설정 > 손쉬운 사용 > 사운드 인식 켜고 소리 선택(목록에 고양이·개 포함, iOS 14부터). 기기 안에서 소리를 듣고 알림. 애플: 위험·응급 상황에 의존하지 말 것","action":"설정 > 손쉬운 사용 > 사운드 인식 > 개(고양이) 켜기","benefit":"그 자리에서 켜고 짖는 소리로 시험","hook":"이어폰 껴도 개 짖으면 폰이 알려줘","hook_type":"긍정반전형","target":"아이폰 쓰는 반려견·반려묘 가구","urls":["https://support.apple.com/en-la/guide/iphone/iphf2dc33312/16.0/ios/16.0","https://www.macrumors.com/how-to/sound-recognition-ios-14"],"verify":"원문확인","gates":[2,2,1,2,2,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] 배터리·정확도 단정 금지, 응급 의존 금지 문구"},
+  {"tmp":"c02","origin":"통념:검색","track":"A","topic":"애플은 에어태그를 반려동물 추적용으로 안 만들었다","myth":"에어태그 달면 반려동물 위치 추적 끝","fact":"애플 보도자료(신형 에어태그, Macworld 인용): '물건 추적 전용, 사람·반려동물 아님'. 2021 애플 임원: 범위 안에 있어야 함. 오래 떨어지면 추적 방지 알림 가능","action":"에어태그만 믿지 말고 동물등록·인식표","benefit":"손실형","hook":"에어태그는 반려동물용이 아니래","hook_type":"손실형","target":"에어태그 쓰는 반려 가구","urls":["https://www.macworld.com/article/3044185/apple-doesnt-want-airtag-2-tracking-pets-why-not.html","https://www.macrumors.com/2021/04/22/airtags-for-items-not-pets-children/"],"verify":"보도(애플 원문 미확인)","gates":[2,2,1,1,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"합계 9<12, 손실형, 애플 원문 미확인","memo":"[축:모르는 정보]"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,1,2,2,2,2],"drop":false,"code":"","reason":"","memo":"A1 아이폰 반려 가구, 갤럭시는 미확인. A2 2020 출시 때 IT 매체 다수 → G2 1. A3 해 없음, 응급 의존 금지 문구. A4 애플 설명서·MacRumors 일치.","a1":"아이폰 반려 가구","a2":"IT 매체","a3":"응급 의존 금지","a4":"애플 설명서","verify":"원문확인","target":"아이폰 쓰는 반려견·반려묘 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"가진 폰의 숨은 기능, 4번 터치","compressed":"이어폰 끼면 놓친다 → 사운드 인식 개 켜기 → 애플 설명서","win_line":"숨은 기능 반려 활용"}
+ ],
+ "review": false
+}
