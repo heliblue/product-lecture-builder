@@ -1,0 +1,107 @@
+{
+ "round": 96,
+ "rule": "v3",
+ "zone": 10,
+ "method": "M1",
+ "candidates": [
+  {
+   "tmp": "c01",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "찢어진 지폐는 3/4 남으면 전액 교환",
+   "myth": "찢어지면 못 쓴다",
+   "fact": "한국은행: 남은 면적 3/4 이상 전액, 2/5 이상 반액, 미만 무효",
+   "action": "은행·한국은행 창구 교환",
+   "benefit": "전액~반액",
+   "hook": "찢어진 돈도 3/4이면 전액",
+   "hook_type": "긍정반전형",
+   "target": "누구나",
+   "urls": [
+    "https://www.bok.or.kr/portal/main/contents.do?menuNo=200393"
+   ],
+   "verify": "원문확인",
+   "gates": [
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "dup": true,
+   "dup_of": "T-1024",
+   "excluded": false,
+   "code": "D-DUP",
+   "reason": "T-1024 찢어진 지폐 소재 있음",
+   "memo": ""
+  },
+  {
+   "tmp": "c02",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "100원 동전은 만드는 데 110원",
+   "myth": "동전은 액면보다 싸게 만든다",
+   "fact": "헤럴드경제 2026.1 기사 제목: 100원 동전 제조에 110원. 본문·한은 원문 미확인",
+   "action": "할 행동 없음",
+   "benefit": "행동 없음",
+   "hook": "100원 만드는 데 110원",
+   "hook_type": "비밀형",
+   "target": "누구나",
+   "urls": [
+    "https://www.heraldk.com/article/2026011518050706885"
+   ],
+   "verify": "보도1곳(미확인)",
+   "gates": [
+    2,
+    1,
+    2,
+    2,
+    0,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "G5=0 행동 없음, 수치 원문 미확인",
+   "memo": ""
+  },
+  {
+   "tmp": "c03",
+   "origin": "통념:검색",
+   "track": "A",
+   "topic": "은행에서 바꿔주는 돈은 원칙적으로 신권이 아니다",
+   "myth": "은행 가면 새 돈으로 바꿔준다",
+   "fact": "2022 한국은행 기준 변경: 교환 시 원칙적으로 사용화폐 지급, 신권은 예외",
+   "action": "명절 신권은 은행 공지 기간 확인",
+   "benefit": "기대 맞추기(수치 없음)",
+   "hook": "은행 교환, 새 돈 아닐 수 있어요",
+   "hook_type": "손실형",
+   "target": "명절 세뱃돈 준비하는 사람",
+   "urls": [
+    "https://economist.co.kr/2022/02/21/finance/bank/20220221143709648.html",
+    "https://www.bok.or.kr/portal/main/contents.do?menuNo=200393"
+   ],
+   "verify": "보도2곳일치",
+   "gates": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "dup": false,
+   "dup_of": "",
+   "excluded": false,
+   "code": "D-SCORE",
+   "reason": "합계 9<12, 손실형·계절성",
+   "memo": ""
+  }
+ ],
+ "attack": [],
+ "review": false
+}
