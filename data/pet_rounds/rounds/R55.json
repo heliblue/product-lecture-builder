@@ -1,0 +1,8 @@
+{
+ "round": 55, "rule": "v3", "zone": 6, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"고양이는 꼬리 시작 부분 쓰다듬기를 가장 싫어하고, 낯선 사람보다 주인에게 싫은 티를 더 낸다","myth":"주인이 만지면 어디든 좋아한다","fact":"Ellis 외 2015(Applied Animal Behaviour Science 173:60-67): 꼬리 쪽(caudal) 부위가 낯선 사람·주인 모두에서 부정 반응 최고, 주인 손길에서 부정 행동 점수 유의하게 더 높음, 만지는 순서는 영향 없음. Soennichsen 2002: 눈과 귀 사이(관자놀이) 선호. 표본 수는 출처마다 달라 원문 확인 필요","action":"오늘은 꼬리 쪽 대신 볼·관자놀이부터","benefit":"0원","hook":"집사가 만질 때 더 싫은 티를 낸다고?","hook_type":"긍정반전형","target":"고양이 가구","urls":["https://agris.fao.org/search/fr/records/65debad20f3e94b9e5d0b2ca","https://Gwern.net/doc/cat/psychology/2002-soennichsen.pdf"],"verify":"원문확인(초록)","gates":[2,2,2,2,2,1,2],"dup":true,"dup_of":"P-0018","excluded":false,"code":"D-DUP","reason":"P-0018 볼·턱 쪽 쓰다듬기와 같은 행동","memo":"[축:모르는 정보] '주인에게 더 싫은 티' 반전 문장을 P-0018 훅 후보로 보강(G7 강화)"}
+ ],
+ "attack": [],
+ "review": false
+}
