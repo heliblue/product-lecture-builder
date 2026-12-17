@@ -1,0 +1,4 @@
+# 연속 실행 중 계속 바뀌는 파일. 30분 스냅샷 때 git add -f 로 함께 커밋
+states/
+progress.jsonl
+accepted.jsonl
