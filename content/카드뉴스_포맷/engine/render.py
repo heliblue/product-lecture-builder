@@ -116,7 +116,10 @@ def render(s, outdir):
         badge = c["badge"]
         if badge:
             bf = font(HEAVY, 58); bw = d.textlength(badge, font=bf)
-            d.rounded_rectangle([M, top, M + bw + 60, top + 90], radius=45, fill=C.AC); d.text((M + 30, top + 14), badge, font=bf, fill=C.BG)
+            if s.get("badge_style") == "outline":
+                d.rounded_rectangle([M, top, M + bw + 60, top + 90], radius=45, outline=C.FG, width=4); d.text((M + 30, top + 14), badge, font=bf, fill=C.FG)
+            else:
+                d.rounded_rectangle([M, top, M + bw + 60, top + 90], radius=45, fill=C.AC); d.text((M + 30, top + 14), badge, font=bf, fill=C.BG)
         # 글 블록
         maxw = W - 2 * M
         if c["slot"] == "cover":

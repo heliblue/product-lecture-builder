@@ -36,7 +36,7 @@ def cards(s):
         pic, vs = SLOTS[k]; t, b, src, sub = vs[s["slots"].get(k, 0)]
         if k == "cat" and not s["use_cat_sub"]: sub = ""
         if k == "cta" and not s["use_cta_sub"]: sub = ""
-        out.append(dict(slot=k, pic=pic, badge="저장" if k in ("cta",) else "", title=t, body=b, source=src, sub=sub, source_short=SHORT_SRC.get(k, "")))
+        out.append(dict(slot=k, pic=pic, badge="저장" if k == "cta" and s.get("cta_badge", True) else "", title=t, body=b, source=src, sub=sub, source_short=SHORT_SRC.get(k, "")))
     return out
 def caption(s):
     parts = [CAP_FIRST[s["cap_first"]], CAP_BODY]
