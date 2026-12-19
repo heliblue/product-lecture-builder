@@ -175,6 +175,54 @@ dict(n=5, tag="참고", title="지시할 때 펼쳐 볼 한 장",
  next="2주차: 화면이 아니라 흐름을 본다. 서윤의 첫 사용자가 결제 직전에 나갔다."),
 ]
 
+# ── 5일차 개정판: '학습 가속 모드' 레퍼런스 반영 (핵심 지식 순서·단계별 과제·반복 방법·실력 점검 기준) ──
+DAYS[4] = dict(n=5, tag="참고", title="1주차 점검의 날",
+ screens=[
+  ("장면", '<p class="scene">1주차 마지막 날. 서윤이 노트를 넘기며 한숨을 쉬었다.</p>'
+   + talk("y","5일 공부했는데 늘긴 한 건지 모르겠어요. 숫자도 매번 다시 찾고요.")
+   + talk("h","그래서 오늘은 새로 배우지 않아. <b>펼쳐 볼 기준표</b>, <b>실력 재는 점검표</b>, <b>다시 볼 날짜</b>. 이 세 장이면 혼자서도 늘어.")),
+  ("기준값 표", tbl(["항목","기준","출처"],[
+    ["글자 대비","본문 4.5:1 이상<br>큰 글자 3:1 이상","WCAG 2.x"],
+    ["누르는 영역","44×44pt","Apple HIG"],
+    ["","48×48dp","Material"],
+    ["","최소 24×24px","WCAG 2.2"],
+    ["본문 크기","17pt (iOS 기본)","Apple HIG"],
+    ["","16sp (Body Large)","Material 3"],
+    ["여백 단위","4·8 배수 격자","Material"]], "ref")
+   + '<p class="note">외우지 말고 캡처해 두세요. 대신 <b>출처</b>는 기억하세요. AI가 엉뚱한 숫자를 쓰면 잡아낼 수 있어요.<br>“주요 버튼 1개”는 공식 수치가 아니라 관행이에요.</p>'),
+  ("실력 점검 기준", '<p class="cap">내 지시문은 몇 단계일까?</p>'
+   + tbl(["단계","지시문 모습","예"],[
+    ["Lv1","가리키기·형용사","“위에 그거 예쁘게”"],
+    ["Lv2","부품 이름","“앱바 제목 바꿔줘”"],
+    ["Lv3","+ 숫자·위계","“단가 28px, 주요 버튼은 CTA 하나”"],
+    ["Lv4","+ 목적·상태·유지 조건","“최저가 3초 안에 찾기가 목적. 결과 없으면 안내문. 탭바는 그대로”"]])
+   + '<div class="box good"><b>1주차 목표: Lv3</b> · 다음 쪽 점검표 5개 중 4개 이상</div>'),
+  ("점검표", '<p class="cap">내가 쓴 지시문 하나를 놓고 체크하세요</p>'
+   '<div class="box">☐ ① 화면 <b>목적</b>이 한 문장으로 있다</div>'
+   '<div class="box">☐ ② <b>부품 이름</b>이 3개 이상 있다</div>'
+   '<div class="box">☐ ③ <b>숫자</b>(크기·여백·높이)가 3개 이상 있다</div>'
+   '<div class="box">☐ ④ <b>주요 버튼</b>을 1개로 정했다</div>'
+   '<div class="box">☐ ⑤ <b>바꾸지 말 것</b>을 적었다 (“나머지는 그대로”)</div>'
+   '<p class="note"><b>4~5개</b> Lv3 통과 · <b>2~3개</b> D4 다시 보기 · <b>0~1개</b> D1부터 복습<br>매주 같은 표로 점수를 기록해 늘었는지 비교해요.</p>'),
+  ("단계별 실전 과제", '<p class="cap">같은 실력도 3단계로 올려야 내 것이 돼요</p>'
+   '<div class="box"><b>① 따라 쓰기</b> · 오늘 3분<br>D4 지시서를 그대로 AI에 넣고 결과 캡처</div>'
+   '<div class="box"><b>② 바꿔 쓰기</b> · 주말 선택 5분<br>같은 구조로 <b>다른 화면</b>(단가콕 상세 화면) 지시서 쓰기</div>'
+   '<div class="box"><b>③ 처음부터</b> · 주말 선택 10분<br>내 앱 화면 하나를 빈 종이에서 쓰고 점검표로 채점</div>'
+   '<p class="note">①만 해도 오늘 할 일은 끝이에요. ②③은 하루 10분을 넘기지 않게 주말에 하나씩만.</p>'),
+  ("반복 학습", '<p>읽기만 하면 금방 잊어요. <b>떠올리기</b>와 <b>간격 두고 다시 보기</b>를 같이 써요.</p>'
+   + tbl(["언제","무엇을"],[
+    ["오늘 D5","아래 4문제를 답 보기 전에 떠올리기"],
+    ["D7","틀린 문제만 다시"],
+    ["D12","점검표로 새 지시문 채점"],
+    ["D20","D4 지시서를 다시 써서 오늘 것과 비교"]])
+   + '<div class="box" style="font-size:15.5px">Q1 아래서 올라오는 옵션 판은?<br>Q2 시선 순서 4도구는?<br>Q3 해부 질문 중 가장 많이 배우는 것은?<br>Q4 수정 지시 3원칙은?</div>'
+   '<p class="note">머릿속으로 답한 뒤 <b>다음 화면</b>에서 정답을 확인하세요.</p>'),
+ ],
+ pre='<div class="yday"><b>복습 정답</b> · Q1 바텀시트 · Q2 크기·대비·위치·여백 · Q3 뺀 것 · Q4 틀린 곳만, 부품 이름으로, 유지할 것 명시</div>',
+ mission="오늘 쓴 지시문(또는 D4 지시서)을 점검표로 채점하고 점수 적기 (예: 1주차 3/5)",
+ quiz=("점검표 5개 중 AI가 다른 곳을 건드리지 않게 막는 항목은?", "⑤ 바꾸지 말 것 적기 (“나머지는 그대로”)"),
+ next="2주차: 화면이 아니라 흐름을 본다. 서윤의 첫 사용자가 결제 직전에 나갔다.")
+
 MAP = [
  ("1주","보는 눈 · 화면 해부",["화면 부품 이름","시선의 원리","화면 해부법","숫자로 지시하기","기준값 표"]),
  ("2주","흐름의 눈 · UX",["흐름·이탈 용어","인지 부하·멘탈 모델","경쟁 앱 흐름 분석","상태·피드백 지시서","UX 문구 사전"]),
@@ -288,7 +336,7 @@ for i, d in enumerate(DAYS):
     q, a = d["quiz"]; pct = round(n / 20 * 100)
     lastp = f"d{n}_{len(scr)-1}"
     nxt = f"d{n+1}" if i + 1 < len(DAYS) else "why"
-    S.append((f"d{n}_m", f'''<div class="s" id="d{n}_m"><div class="top"><span class="day">D{n}</span>{tagspan(d["tag"])}<span class="r">{total}/{total} 미션</span></div><h2>오늘의 미션</h2>
+    S.append((f"d{n}_m", f'''<div class="s" id="d{n}_m"><div class="top"><span class="day">D{n}</span>{tagspan(d["tag"])}<span class="r">{total}/{total} 미션</span></div><h2>오늘의 미션</h2>{d.get("pre","")}
 <div class="mission"><span class="tt">3분 미션</span>{d["mission"]}</div>
 <div class="quiz"><span class="tt">확인 퀴즈 · 정답은 내일</span>{q}</div>
 <div class="prog">진행도 Day {n}/20<div class="bar"><i style="width:{pct}%"></i></div></div>
@@ -302,7 +350,44 @@ S.append(("why", '''<div class="s" id="why"><div class="top"><span class="day">�
 <tr><td>매일 같은 순서</td><td>제이콥의 법칙: 익숙한 구조라 내용에만 집중</td></tr>
 <tr><td>퀴즈 정답 다음 날</td><td>떠올리는 연습(인출 연습)이 다시 읽기보다 기억에 유리하다는 연구 (Roediger &amp; Karpicke, 2006)</td></tr>
 <tr><td>스토리</td><td>같은 주인공·같은 앱으로 개념을 이어 붙여 맥락 기억</td></tr></table>
-<p class="note">한계: 실제 학습자 테스트는 아직 안 했어요. 읽다가 멈춘 곳을 알려 주시면 그게 다음 수정 1순위예요.</p>''' + nav("d5_m", None) + '</div>'))
+<p class="note">한계: 실제 학습자 테스트는 아직 안 했어요. 읽다가 멈춘 곳을 알려 주시면 그게 다음 수정 1순위예요.</p>''' + nav("d5_m", "laws") + '</div>'))
+
+LAWS = '''<div class="s" id="laws"><div class="top"><span class="day">부록</span></div><h2>UX 법칙 4가지</h2>
+<div class="box"><b>피츠의 법칙</b> · 크고 가까울수록 누르기 쉽다<br><span class="say">→ 주요 버튼은 크게, 엄지 닿는 아래쪽</span></div>
+<div class="box"><b>힉의 법칙</b> · 선택지가 많을수록 결정이 느려진다<br><span class="say">→ 필터·메뉴 개수를 줄인다</span></div>
+<div class="box"><b>제이콥의 법칙</b> · 사람은 다른 앱에서 익힌 방식을 기대한다<br><span class="say">→ 익숙한 위치·모양을 쓴다</span></div>
+<div class="box"><b>미적 사용성 효과</b> · 보기 좋으면 쓰기 쉽다고 느낀다<br><span class="say">→ 테스트 때 “예쁘다”에 속지 않는다</span></div>''' + nav("why", "refnote") + '</div>'
+REFNOTE = '''<div class="s" id="refnote"><div class="top"><span class="day">부록</span></div><h2>레퍼런스 반영 노트</h2>
+<p class="cap">‘학습 가속 모드’ 카드뉴스(@nexusbooks)를 걸러서 반영했어요</p>
+<div class="box good"><b>가져간 것</b><br>· 실력 점검 기준 → Lv1~4 단계 + 점검표 5개<br>· 단계별 실전 과제 → 따라 쓰기·바꿔 쓰기·처음부터<br>· 반복 학습 방법 → D7·D12·D20 다시 보기 일정<br>· 핵심 지식부터 → 이미 20일 지도에 반영돼 있음</div>
+<div class="box bad"><b>버린 것</b><br>· “남들보다 빠르게” → 남이 아니라 <b>지난주의 나</b>와 비교<br>· 학습 계획을 AI에게 통째로 맡기기 → 이 과정이 이미 계획이라 중복</div>
+<div class="box"><b>검증할 가설</b><br>점검표 점수가 오르면 AI에게 보내는 수정 요청 횟수가 줄어든다 → 매주 점수와 수정 횟수를 같이 기록</div>''' + nav("laws", "more") + '</div>'
+MORE = '''<div class="s" id="more"><div class="top"><span class="day">부록</span></div><h2>더 볼 곳</h2>''' + tbl(["자료","언제 보나"],[
+    ["Apple HIG","iOS 앱·미니앱 기준"],
+    ["Material 3","안드로이드·웹 부품 이름과 수치"],
+    ["WCAG 2.2","대비·크기 접근성 기준"],
+    ["NN/g 10가지 휴리스틱","화면 점검 체크리스트"],
+    ["Laws of UX","UX 법칙 모음"],
+    ["Refactoring UI (책)","비디자이너용 화면 개선"],
+    ["Mobbin","실제 앱 화면 모음"]]) + nav("refnote", None) + '</div>'
+S += [("laws", LAWS), ("refnote", REFNOTE), ("more", MORE)]
+
+import sys
+ONLY5 = sys.argv[1:] == ["5"]
+OUT = "말로만드는사람_5일차_샘플.pdf" if ONLY5 else "말로만드는사람_1주차_샘플.pdf"
+if ONLY5:
+    keep = [(i, h) for i, h in S if i.startswith("d5") or i in ("why", "laws", "refnote", "more")]
+    items = [("d5", "D5 장면"), ("d5_1", "기준값 표"), ("d5_2", "실력 점검 기준"), ("d5_3", "점검표"),
+             ("d5_4", "단계별 실전 과제"), ("d5_5", "반복 학습"), ("d5_m", "미션·퀴즈"),
+             ("why", "부록 · 설계 근거"), ("laws", "부록 · UX 법칙 4가지"), ("refnote", "부록 · 레퍼런스 반영 노트"), ("more", "부록 · 더 볼 곳")]
+    toc5 = "".join(f'<a href="#{i}"><em>{t}</em><i>›</i></a>' for i, t in items)
+    cover5 = f'''<div class="s cover" id="cover"><div class="legend">{"".join(f'<span style="background:{c}">{t}</span>' for t,c in TAG.items())}</div>
+<h1>말로 만드는 사람<br><span style="font-size:24px">5일차 · 1주차 점검의 날</span></h1>
+<p class="scene">UI/UX 스토리 시즌 2 · 하루 10분<br>‘학습 가속 모드’ 레퍼런스를 걸러 반영한 개정판</p>
+<div class="pro"><b>지난 4일 줄거리</b><br>1인 사업자 서윤은 AI로 미니앱 ‘단가콕’을 만든다. 선배 하나에게 부품 이름(D1), 시선 4도구(D2), 화면 해부(D3), 숫자로 지시하기(D4)를 배웠다.<br><br>오늘은 새로 배우지 않는다. <b>내 실력이 어디쯤인지 재는 날</b>이다.</div>
+<a class="cta" href="#d5">5일차 시작하기</a></div>'''
+    S = [("cover", cover5), ("toc", f'<div class="s" id="toc"><h1>5일차 목차</h1><div class="toc">{toc5}</div>{nav("cover","d5")}</div>')] + keep
+    S = [(i, h.replace('href="#d4_m"', 'href="#toc"')) for i, h in S]
 
 doc = f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(h for _,h in S)}</body></html>'
 open("season2.html", "w", encoding="utf-8").write(doc)
@@ -315,6 +400,6 @@ const ids=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));const bro
 const taps=[...document.querySelectorAll('.home a,.toc a,.cta,.map a')].map(a=>a.getBoundingClientRect().height);
 return {{bad:[...new Set(bad)],broken:[...new Set(broken)],minTap:Math.min(...taps),taps:taps.length}};}});
 console.log(JSON.stringify(r));if(r.bad.length||r.broken.length)process.exit(1);
-await p.pdf({{path:'말로만드는사람_1주차_샘플.pdf',width:'{W}px',height:'{H}px',printBackground:true}});await b.close();}})();"""
+await p.pdf({{path:'{OUT}',width:'{W}px',height:'{H}px',printBackground:true}});await b.close();}})();"""
 subprocess.run(["node", "-e", js], check=True)
 print("screens", len(S))
