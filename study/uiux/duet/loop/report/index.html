@@ -17,7 +17,7 @@ img{display:block;width:100%;height:auto}
 main{max-width:560px;margin:0 auto}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--hot)}
-.toc{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}
+.toc{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;padding:8px 16px;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}
 .toc a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--sub);text-decoration:none;font-size:14px;font-weight:700}
 .toc a.on{background:var(--ink);color:var(--bg)}
 .hero{background:var(--blue);color:#fff;padding:32px 20px 28px}
@@ -68,7 +68,6 @@ h3{font-size:18px;margin:28px 0 10px}
 .lb button{min-height:44px;min-width:44px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:700 15px "Noto Sans KR",sans-serif;padding:0 16px}
 .lb .ft{display:flex;justify-content:space-between;gap:8px}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 footer{padding:28px 20px 48px;color:var(--sub);font-size:14px}
 </style>
 </head>
@@ -197,8 +196,8 @@ toc.innerHTML = secs.map((s, i) => `<a href="#${s}" data-s="${s}">${names[i]}</a
 const pg = document.getElementById('pg');
 const onScroll = () => { const h = document.documentElement; pg.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
   let cur = secs[0]; for (const s of secs) { const e = document.getElementById(s); if (e && e.getBoundingClientRect().top < 120) cur = s; }
-  toc.querySelectorAll('a').forEach(a => { const on = a.dataset.s === cur; if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'center', block: 'nearest'}); a.classList.toggle('on', on); }); };
-addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  toc.querySelectorAll('a').forEach(a => { const on = a.dataset.s === cur; if (on && !a.classList.contains('on')) toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2; a.classList.toggle('on', on); }); };
+let tick = 0; addEventListener('scroll', () => { if (!tick) { tick = 1; requestAnimationFrame(() => { tick = 0; onScroll(); }); } }, {passive: true}); onScroll();
 
 const lb = document.getElementById('lb'), lbI = document.getElementById('lbI'), lbT = document.getElementById('lbT');
 let list = [], at = 0, opener = null;
