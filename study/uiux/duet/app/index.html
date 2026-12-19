@@ -11,7 +11,7 @@
    글자 4단계: 제목 24 / 강조 19 / 본문 17 / 보조 15 (px, 기본 크기 기준)
    모서리 3단계: 12 / 16 / 둥근 알약 */
 :root{color-scheme:light dark;--fs:1;
---t1:1.5rem;--t2:1.1875rem;--tb:1.0625rem;--tm:.9375rem;--r1:12px;--r2:16px;
+--t0:2rem;--t1:1.5rem;--t2:1.1875rem;--tb:1.0625rem;--tm:.9375rem;--rs:4px;--r0:8px;--r1:12px;--r2:16px;--r3:20px;--s4:4px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--fast:.15s;--mid:.24s;--slow:.6s;--ease:cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
 --bg:light-dark(#ffffff,#111315);--ink:light-dark(#191b1f,#eef0f3);--sub:light-dark(#5b6068,#a9afb8);
 --line:light-dark(#e4e6ea,#2c3036);--soft:light-dark(#f3f4f6,#1c1f23);--card:light-dark(#ffffff,#1c1f23);
 --blue:#2b59c3;--bluetx:light-dark(#2b59c3,#8fb0ff);--bluesoft:light-dark(#edf2fd,#18233a)}
@@ -24,190 +24,207 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--bluetx);outl
 button:disabled{opacity:.35;cursor:default}
 [hidden]{display:none!important}
 .app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative}
-.pad{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:var(--tm);color:var(--sub)}
-.tag{font-size:var(--tm);font-weight:700;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--sub);line-height:1.75}
-.dayb{font-size:var(--tm);font-weight:800;padding:0 10px;border-radius:999px;background:var(--ink);color:var(--bg);line-height:1.85}
-.ib{min-width:44px;height:44px;border:0;background:transparent;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;font-weight:700;padding:0 8px}
+.pad{padding-left:max(var(--s20),env(safe-area-inset-left));padding-right:max(var(--s20),env(safe-area-inset-right))}
+.meta{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap;font-size:var(--tm);color:var(--sub)}
+.tag{font-size:var(--tm);font-weight:700;padding:0 var(--s8);border-radius:999px;border:1.5px solid var(--line);color:var(--sub);line-height:1.75}
+.dayb{font-size:var(--tm);font-weight:800;padding:0 var(--s8);border-radius:999px;background:var(--ink);color:var(--bg);line-height:1.85}
+.ib{min-width:44px;height:44px;border:0;background:transparent;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;font-weight:700;padding:0 var(--s8)}
 .ib:active{background:var(--soft)}
-h2{font-size:var(--t1);line-height:1.35;margin:10px 0 16px;font-weight:800}
+h2{font-size:var(--t1);line-height:1.35;margin:var(--s8) 0 var(--s16);font-weight:800}
 /* 홈 */
-.hero{background:var(--blue);color:#fff;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:22px}
-.bar{display:flex;align-items:center;gap:4px;min-height:48px}
+.hero{background:var(--blue);color:#fff;padding-top:calc(var(--s8) + env(safe-area-inset-top));padding-bottom:var(--s20)}
+.bar{display:flex;align-items:center;gap:var(--s4);min-height:48px}
 .bar h1{font-size:var(--tb);margin:0;font-weight:800;flex:1}
 .hero .ib{color:#fff}.hero .ib:active{background:rgba(255,255,255,.15)}
 .fsb{gap:1px;align-items:baseline;font-size:var(--t2)}.fsb small{font-size:.72em}
-.prog{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
-.prog b{font-size:2rem;line-height:1.1;font-weight:800;display:block}
+.prog{display:flex;align-items:center;gap:var(--s12);margin:var(--s8) 0 var(--s16)}
+.prog b{font-size:var(--t0);line-height:1.1;font-weight:800;display:block}
 .prog span{font-size:var(--tm);opacity:.92}
-.today{background:var(--card);color:var(--ink);border-radius:20px;padding:20px}
-.today h2{margin:10px 0 4px}
-.today p{margin:0 0 16px;color:var(--sub);font-size:var(--tm)}
+.today{background:var(--card);color:var(--ink);border-radius:var(--r3);padding:var(--s20)}
+.today h2{margin:var(--s8) 0 var(--s4)}
+.today p{margin:0 0 var(--s16);color:var(--sub);font-size:var(--tm)}
 .cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:var(--r2);background:var(--blue);color:#fff;font-weight:800;font-size:var(--tb)}
 .cta:active,.next:active{filter:brightness(.9)}
-.cta2{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--bg);font-weight:700;margin-top:10px}
-.sec{padding-top:24px}
-.sec h3{font-size:var(--t2);margin:0 0 12px}
-.alert{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:var(--r2);padding:14px;background:var(--bg);margin-top:16px;min-height:64px}
+.cta2{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--bg);font-weight:700;margin-top:var(--s8)}
+.sec{padding-top:var(--s24)}
+.sec h3{font-size:var(--t2);margin:0 0 var(--s12)}
+.alert{display:flex;gap:var(--s12);align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12);background:var(--bg);margin-top:var(--s16);min-height:64px}
 .alert .n{width:36px;height:36px;border-radius:50%;background:var(--bluesoft);color:var(--bluetx);display:grid;place-items:center;font-weight:800;flex:none}
 .alert b{display:block}.alert .s{color:var(--sub);font-size:var(--tm)}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px;gap:4px}
-.seg button{min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:var(--tm);color:var(--sub)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-radius:var(--r1);padding:var(--s4);gap:var(--s4)}
+.seg button{min-height:44px;border:0;border-radius:var(--r0);background:transparent;font-weight:700;font-size:var(--tm);color:var(--sub)}
 .seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.wtheme{color:var(--sub);font-size:var(--tm);margin:14px 0 2px}
-.row{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.wtheme{color:var(--sub);font-size:var(--tm);margin:var(--s12) 0 2px}
+.row{display:flex;align-items:center;gap:var(--s4);border-bottom:1px solid var(--line)}
 .row .d{width:52px;height:64px;border:0;background:transparent;display:grid;place-items:center;flex:none;padding:0}
-.row .d i{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:var(--tm);font-style:normal;transition:transform .12s}
+.row .d i{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:var(--tm);font-style:normal;transition:transform var(--fast) var(--spring)}
 .row .d:active i{transform:scale(.9)}
 .row.done .d i{background:var(--blue);border-color:var(--blue);color:#fff}
 .row.now .d i{border:2.5px solid var(--blue);color:var(--bluetx)}
-.row .op{flex:1;display:flex;align-items:center;gap:8px;min-height:68px;border:0;background:transparent;text-align:left;padding:8px 0}
+.row .op{flex:1;display:flex;align-items:center;gap:var(--s8);min-height:68px;border:0;background:transparent;text-align:left;padding:var(--s8) 0}
 .row .op span.t{flex:1}.row .op b{display:block;line-height:1.4}.row .op small{font-size:var(--tm);color:var(--sub)}
-.row .op .ch{color:var(--sub);font-size:1.25rem}
-.hint{color:var(--sub);font-size:var(--tm);margin:10px 0 0}
-.foot{color:var(--sub);font-size:var(--tm);text-align:center;padding:24px 0 calc(24px + env(safe-area-inset-bottom))}
+.row .op .ch{color:var(--sub);font-size:var(--t2)}
+.hint{color:var(--sub);font-size:var(--tm);margin:var(--s8) 0 0}
+.foot{color:var(--sub);font-size:var(--tm);text-align:center;padding:var(--s24) 0 calc(var(--s24) + env(safe-area-inset-bottom))}
 /* 학습 */
 .player{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;max-width:480px;margin:0 auto}
 .ph{padding-top:calc(2px + env(safe-area-inset-top))}
-.ph .bar{gap:6px}
-.home{color:var(--bluetx);font-size:var(--tm);margin-left:-8px}
+.ph .bar{gap:var(--s4)}
+.home{color:var(--bluetx);font-size:var(--tm);margin-left:calc(-1 * var(--s8))}
 .ph .ttl{flex:1;font-size:var(--tm);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .ph .cnt{font-size:var(--tm);color:var(--sub);min-width:44px;text-align:right}
-.segs{display:flex;gap:4px;padding-bottom:4px}
-.segs{margin:-10px 0 -6px}.segs button{flex:1;height:44px;border:0;background:transparent;padding:19px 0;display:block}
-.segs button i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.segs{display:flex;gap:var(--s4);padding-bottom:var(--s4)}
+.segs{margin:calc(-1 * var(--s8)) 0 calc(-1 * var(--s4))}.segs button{flex:1;height:44px;border:0;background:transparent;padding:var(--s20) 0;display:block}
+.segs button i{display:block;height:6px;border-radius:var(--rs);background:var(--line)}
 .segs button.past i{background:var(--blue);opacity:.45}
 .segs button.cur i{background:var(--blue)}
 .stage{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.stage .in{padding-top:8px;padding-bottom:28px}
-.p{margin:0 0 16px}.scene{color:var(--sub)}
-.talk{display:flex;gap:10px;margin:12px 0;align-items:flex-start}
-.talk.cont{margin-top:-4px}.talk.cont .av{visibility:hidden;height:0}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:.8125rem;font-weight:800;flex:none;background:var(--ink);color:var(--bg)}
+.stage .in{padding-top:var(--s8);padding-bottom:var(--s24)}
+.p{margin:0 0 var(--s16)}.scene{color:var(--sub)}
+.talk{display:flex;gap:var(--s8);margin:var(--s12) 0;align-items:flex-start}
+.talk.cont{margin-top:calc(-1 * var(--s4))}.talk.cont .av{visibility:hidden;height:0}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:var(--tm);font-weight:800;flex:none;background:var(--ink);color:var(--bg)}
 .talk.r{flex-direction:row-reverse}.talk.r .av{background:var(--blue);color:#fff}
 .talk.u .av{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
-.bub{background:var(--soft);border-radius:4px var(--r2) var(--r2) var(--r2);padding:11px 15px;flex:1}
-.talk.r .bub{border-radius:var(--r2) 4px var(--r2) var(--r2);background:var(--bluesoft)}
-.key{border:2px solid var(--ink);border-radius:var(--r2);padding:18px 16px 20px;margin:0 0 18px}
-.key small{display:block;font-size:var(--tm);color:var(--sub);font-weight:700;margin-bottom:4px}
+.bub{background:var(--soft);border-radius:var(--rs) var(--r2) var(--r2) var(--r2);padding:var(--s12) var(--s16);flex:1}
+.talk.r .bub{border-radius:var(--r2) var(--rs) var(--r2) var(--r2);background:var(--bluesoft)}
+.key{border:2px solid var(--ink);border-radius:var(--r2);padding:var(--s16) var(--s16) var(--s20);margin:0 0 var(--s16)}
+.key small{display:block;font-size:var(--tm);color:var(--sub);font-weight:700;margin-bottom:var(--s4)}
 .key div{font-size:var(--t2);font-weight:800;line-height:1.5}
-.quote{border-left:3px solid var(--ink);padding:4px 0 4px 14px;margin:0 0 16px;color:var(--sub)}
-.box{border-radius:var(--r2);padding:13px 15px;margin:0 0 12px}
+.quote{border-left:3px solid var(--ink);padding:var(--s4) 0 var(--s4) var(--s12);margin:0 0 var(--s16);color:var(--sub)}
+.box{border-radius:var(--r2);padding:var(--s12) var(--s16);margin:0 0 var(--s12)}
 .box small{display:block;font-size:var(--tm);font-weight:800;margin-bottom:2px}
 .box.bad{border:1.5px dashed var(--sub);background:var(--soft);color:var(--sub)}
 .box.good{border:2px solid var(--blue);background:var(--bluesoft)}.box.good small{color:var(--bluetx)}
-.note{background:var(--soft);border-radius:var(--r1);padding:12px 14px;color:var(--sub);margin:0 0 12px;font-size:var(--tm)}
-.tw{overflow-x:auto;margin:0 0 16px;border-radius:var(--r2);border:1px solid var(--line)}
+.note{background:var(--soft);border-radius:var(--r1);padding:var(--s12) var(--s12);color:var(--sub);margin:0 0 var(--s12);font-size:var(--tm)}
+.tw{overflow-x:auto;margin:0 0 var(--s16);border-radius:var(--r2);border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:var(--tm);line-height:1.5}
-th{background:var(--soft);text-align:left;padding:10px 12px;color:var(--sub);font-weight:700}
-td{border-top:1px solid var(--line);padding:11px 12px;vertical-align:top}
+th{background:var(--soft);text-align:left;padding:var(--s8) var(--s12);color:var(--sub);font-weight:700}
+td{border-top:1px solid var(--line);padding:var(--s12) var(--s12);vertical-align:top}
 td:first-child{font-weight:800;white-space:nowrap}
-.list{margin:0 0 16px;padding-left:22px}.list li{margin:8px 0;white-space:pre-line}
-.prompt{border-radius:var(--r2);background:var(--soft);margin:0 0 16px;overflow:hidden;border:1px solid var(--line)}
-.prompt .hd{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 2px 14px;font-size:var(--tm);color:var(--sub);font-weight:700;border-bottom:1px solid var(--line)}
-.prompt pre{margin:0;padding:13px 15px;white-space:pre-wrap;font:var(--tm)/1.75 "Noto Sans KR",ui-monospace,monospace}
-.copy{min-height:44px;min-width:76px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:var(--tm);color:var(--bluetx)}
-.chk{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
-.ci{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:52px;text-align:left;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--bg);padding:13px 15px}
-.bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--sub);flex:none;display:grid;place-items:center;font-size:.875rem;font-weight:800;margin-top:2px}
+.list{margin:0 0 var(--s16);padding-left:var(--s20)}.list li{margin:var(--s8) 0;white-space:pre-line}
+.prompt{border-radius:var(--r2);background:var(--soft);margin:0 0 var(--s16);overflow:hidden;border:1px solid var(--line)}
+.prompt .hd{display:flex;align-items:center;justify-content:space-between;padding:2px var(--s4) 2px var(--s12);font-size:var(--tm);color:var(--sub);font-weight:700;border-bottom:1px solid var(--line)}
+.prompt pre{margin:0;padding:var(--s12) var(--s16);white-space:pre-wrap;font:var(--tm)/1.75 "Noto Sans KR",ui-monospace,monospace}
+.copy{min-height:44px;min-width:76px;border:0;border-radius:var(--r0);background:transparent;font-weight:800;font-size:var(--tm);color:var(--bluetx)}
+.chk{display:flex;flex-direction:column;gap:var(--s8);margin:0 0 var(--s16)}
+.ci{display:flex;gap:var(--s12);align-items:flex-start;width:100%;min-height:52px;text-align:left;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--bg);padding:var(--s12) var(--s16)}
+.bx{width:24px;height:24px;border-radius:var(--rs);border:2px solid var(--sub);flex:none;display:grid;place-items:center;font-size:var(--tm);font-weight:800;margin-top:2px}
 .ci[aria-pressed=true]{border-color:var(--blue);background:var(--bluesoft)}
 .ci[aria-pressed=true] .bx{background:var(--blue);border-color:var(--blue);color:#fff}
 .ci .sub{display:block;font-size:var(--tm);color:var(--sub)}
-.ans{display:block;margin-top:6px;font-weight:700}
-.tg{border:0;background:transparent;color:var(--bluetx);font-weight:700;font-size:var(--tm);min-height:44px;padding:0 4px}
-.score{font-size:var(--tm);color:var(--sub);margin:0 0 10px}.score b{color:var(--ink);font-size:var(--t2)}
-.yday{background:var(--soft);border-radius:var(--r2);padding:14px 15px;margin:0 0 18px;font-size:var(--tm)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ans{display:block;margin-top:var(--s4);font-weight:700}
+.tg{border:0;background:transparent;color:var(--bluetx);font-weight:700;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
+.score{font-size:var(--tm);color:var(--sub);margin:0 0 var(--s8)}.score b{color:var(--ink);font-size:var(--t2)}
+.yday{background:var(--soft);border-radius:var(--r2);padding:var(--s12) var(--s16);margin:0 0 var(--s16);font-size:var(--tm)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);margin-top:var(--s8)}
 .two button{min-height:48px;border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:var(--tm)}
 .two button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
-.lb{display:block;font-weight:800;font-size:var(--tm);color:var(--sub);margin-bottom:4px}
-.mission{background:var(--soft);border-radius:var(--r2);padding:16px;margin:0 0 14px}
-textarea{width:100%;min-height:96px;margin-top:10px;border:1.5px solid var(--line);border-radius:var(--r1);padding:11px 13px;font:16px/1.55 "Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
-.saved{font-size:var(--tm);color:var(--sub);margin-top:6px;min-height:1.5em}
-.quiz{border:1.5px dashed var(--sub);border-radius:var(--r2);padding:16px;margin:0 0 14px}
-.teaser{border-radius:var(--r2);padding:16px;font-weight:700;background:var(--bluesoft)}
-.nexthint{display:flex;align-items:center;gap:8px;width:100%;margin-top:22px;padding:14px 0 0;border:0;border-top:1px dashed var(--line);background:transparent;color:var(--sub);font-size:var(--tm);text-align:left;min-height:44px}
+.lb{display:block;font-weight:800;font-size:var(--tm);color:var(--sub);margin-bottom:var(--s4)}
+.mission{background:var(--soft);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
+textarea{width:100%;min-height:96px;margin-top:var(--s8);border:1.5px solid var(--line);border-radius:var(--r1);padding:var(--s12) var(--s12);font:16px/1.55 "Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+.saved{font-size:var(--tm);color:var(--sub);margin-top:var(--s4);min-height:1.5em}
+.quiz{border:1.5px dashed var(--sub);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
+.teaser{border-radius:var(--r2);padding:var(--s16);font-weight:700;background:var(--bluesoft)}
+.nexthint{display:flex;align-items:center;gap:var(--s8);width:100%;margin-top:var(--s20);padding:var(--s12) 0 0;border:0;border-top:1px dashed var(--line);background:transparent;color:var(--sub);font-size:var(--tm);text-align:left;min-height:44px}
 .nexthint b{color:var(--ink);font-weight:700}
-.nav{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--bg)}
+.nav{display:grid;grid-template-columns:104px 1fr;gap:var(--s8);padding:var(--s8) max(var(--s16),env(safe-area-inset-right)) calc(var(--s8) + env(safe-area-inset-bottom)) max(var(--s16),env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--bg)}
 .nav button{min-height:56px;border-radius:var(--r2);font-weight:800;font-size:var(--tb)}
 .prev{border:1.5px solid var(--line);background:var(--bg)}
 .next{border:0;background:var(--blue);color:#fff}
 body.typing .nav{display:none}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 18px;border-radius:999px;font-size:var(--tm);z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 32px);min-height:44px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:var(--s4) var(--s16);border-radius:999px;font-size:var(--tm);z-index:9;opacity:0;transition:opacity var(--fast) var(--ease);pointer-events:none;display:flex;align-items:center;gap:var(--s4);width:max-content;max-width:calc(100vw - 32px);min-height:44px}
 body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
-.toast.on{opacity:1;pointer-events:auto}.toast.act{padding-right:6px}
-.toast button{border:0;background:transparent;color:var(--bg);font-weight:800;text-decoration:underline;min-height:36px;padding:0 12px}
-.coach{position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
-.coach>div{background:var(--card);border-radius:20px;padding:20px;max-width:440px;width:100%}
-.coach h3{margin:0 0 8px;font-size:var(--t2)}.coach ul{margin:0 0 16px;padding-left:20px;color:var(--sub)}.coach li{margin:4px 0}
-.finov{position:fixed;inset:0;z-index:8;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px max(24px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom))}
+.toast.on{opacity:1;pointer-events:auto}.toast.act{padding-right:var(--s4)}
+.toast button{border:0;background:transparent;color:var(--bg);font-weight:800;text-decoration:underline;min-height:36px;padding:0 var(--s12)}
+.coach{position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:var(--s20) var(--s16) calc(var(--s40) + env(safe-area-inset-bottom))}
+.coach>div{background:var(--card);border-radius:var(--r3);padding:var(--s20);max-width:440px;width:100%}
+.coach h3{margin:0 0 var(--s8);font-size:var(--t2)}.coach ul{margin:0 0 var(--s16);padding-left:var(--s20);color:var(--sub)}.coach li{margin:var(--s4) 0}
+.finov{position:fixed;inset:0;z-index:8;background:var(--bg);display:grid;place-items:center;text-align:center;padding:var(--s24) max(var(--s24),env(safe-area-inset-right)) calc(var(--s24) + env(safe-area-inset-bottom))}
 .finov>div{width:100%;max-width:400px}
-.finov .big{width:88px;height:88px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:2.75rem;font-weight:800;margin:0 auto 18px;animation:pop .45s ease-out}
-.finov p{color:var(--sub);margin:0 0 22px}
-.undo{border:0;background:transparent;color:var(--sub);text-decoration:underline;min-height:44px;margin-top:6px;font-size:var(--tm)}
+.finov .big{width:88px;height:88px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:var(--t0);font-weight:800;margin:0 auto var(--s16);animation:pop var(--slow) var(--spring)}
+.finov p{color:var(--sub);margin:0 0 var(--s20)}
+.undo{border:0;background:transparent;color:var(--sub);text-decoration:underline;min-height:44px;margin-top:var(--s4);font-size:var(--tm)}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
-.sl{animation:sl .22s ease-out}.sr{animation:sr .22s ease-out}
+.sl{animation:sl var(--mid) var(--ease)}.sr{animation:sr var(--mid) var(--ease)}
 @keyframes sl{from{opacity:.3;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes sr{from{opacity:.3;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.week7{display:flex;gap:6px;margin:-6px 0 16px}
-.week7 span{flex:1;text-align:center;font-size:.8125rem;opacity:.9}
-.week7 i{display:block;margin:4px auto 0;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.45);font-style:normal;line-height:22px;font-weight:800}
+.week7{display:flex;gap:var(--s4);margin:calc(-1 * var(--s4)) 0 var(--s16)}
+.week7 span{flex:1;text-align:center;font-size:var(--tm);opacity:.9}
+.week7 i{display:block;margin:var(--s4) auto 0;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.45);font-style:normal;line-height:22px;font-weight:800}
 .week7 i.on{background:#fff;color:var(--blue);border-color:#fff}.week7 i.td{border-color:#fff;border-style:dashed}
-.todayart{background:var(--soft);border-radius:var(--r1);display:flex;justify-content:center;align-items:center;height:132px;margin:0 0 14px;padding:10px;overflow:hidden}
+.todayart{background:var(--soft);border-radius:var(--r1);display:flex;justify-content:center;align-items:center;height:132px;margin:0 0 var(--s12);padding:var(--s8);overflow:hidden}
 .todayart svg{height:100%;width:auto;max-width:100%}.todayart svg.wide,.todayart svg.big{width:100%;height:auto;max-height:100%}
-.map{display:flex;flex-direction:column;gap:6px;margin:0 0 6px}
-.mrow{display:grid;grid-template-columns:40px repeat(5,1fr);align-items:center;gap:4px}
+.map{display:flex;flex-direction:column;gap:var(--s4);margin:0 0 var(--s4)}
+.mrow{display:grid;grid-template-columns:40px repeat(5,1fr);align-items:center;gap:var(--s4)}
 .mrow>span{font-size:var(--tm);color:var(--sub);font-weight:700}
 .node{height:48px;border:0;background:transparent;display:grid;place-items:center;padding:0;position:relative}
-.node i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:var(--tm);background:var(--soft);color:var(--sub);transition:transform .15s}
+.node i{width:38px;height:38px;border-radius:var(--r1);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:var(--tm);background:var(--soft);color:var(--sub);transition:transform var(--fast) var(--spring)}
 .node.done i{background:var(--blue);color:#fff;border-radius:50%}
-.node.now i{width:46px;height:46px;border-radius:16px;background:var(--bg);color:var(--bluetx);box-shadow:0 0 0 3px var(--blue);font-size:var(--tb)}
+.node.now i{width:46px;height:46px;border-radius:var(--r2);background:var(--bg);color:var(--bluetx);box-shadow:0 0 0 3px var(--blue);font-size:var(--tb)}
 .node.wk i{outline:2px solid var(--ink);outline-offset:2px}
 .node:active i{transform:scale(.9)}
-.mlegend{display:flex;gap:14px;font-size:var(--tm);color:var(--sub);margin:4px 0 14px;flex-wrap:wrap}
-.mlegend b{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue);vertical-align:-1px;margin-right:4px}
-.mlegend b.o{background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--blue);border-radius:4px}.mlegend b.n{background:var(--soft);border-radius:4px}
+.mlegend{display:flex;gap:var(--s12);font-size:var(--tm);color:var(--sub);margin:var(--s4) 0 var(--s12);flex-wrap:wrap}
+.mlegend b{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue);vertical-align:-1px;margin-right:var(--s4)}
+.mlegend b.o{background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--blue);border-radius:var(--rs)}.mlegend b.n{background:var(--soft);border-radius:var(--rs)}
 svg .bp{fill:var(--blue);filter:brightness(.72)}
-.burst{position:relative;width:88px;height:88px;margin:0 auto 18px}
+.burst{position:relative;width:88px;height:88px;margin:0 auto var(--s16)}
 .burst .big{margin:0}
-.burst em{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:3px;background:var(--blue);opacity:0;animation:fly .9s ease-out .15s forwards}
+.burst em{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:var(--rs);background:var(--blue);opacity:0;animation:fly var(--slow) var(--ease) .15s forwards}
 @keyframes fly{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(200deg)}}
-.finov .week7{justify-content:center;margin:0 auto 20px;max-width:300px}.finov .week7 span{color:var(--sub)}
+.finov .week7{justify-content:center;margin:0 auto var(--s20);max-width:300px}.finov .week7 span{color:var(--sub)}
 .finov .week7 i{border-color:var(--line);color:var(--sub)}.finov .week7 i.on{background:var(--blue);border-color:var(--blue);color:#fff}.finov .week7 i.td{border-color:var(--blue)}
-.bubs{flex:1;display:flex;flex-direction:column;gap:6px}.talk.r .bubs{align-items:stretch}
+.bubs{flex:1;display:flex;flex-direction:column;gap:var(--s4)}.talk.r .bubs{align-items:stretch}
 .note .gap{display:block;height:6px}
 .box.think{display:block;width:100%;text-align:left;border:2px dashed var(--blue);background:var(--bg);min-height:72px}
 .box.think small{color:var(--bluetx)}.box.think b{display:block;font-size:var(--tb)}.box.think span{display:block;color:var(--sub);font-size:var(--tm);margin-top:2px}
-.qbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:var(--tm);color:var(--sub)}
-.qtg{min-height:44px;border:1.5px solid var(--blue);border-radius:999px;background:var(--bg);color:var(--bluetx);font-weight:800;font-size:var(--tm);padding:0 14px;flex:none}
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s8);margin:0 0 var(--s8);font-size:var(--tm);color:var(--sub)}
+.qtg{min-height:44px;border:1.5px solid var(--blue);border-radius:999px;background:var(--bg);color:var(--bluetx);font-weight:800;font-size:var(--tm);padding:0 var(--s12);flex:none}
 .qtg[aria-pressed=true]{background:var(--blue);color:#fff}
 .fgrid.qz .fc{cursor:pointer;position:relative}
 .fgrid.qz .fc:not(.open) .tx2{visibility:hidden}
 .fgrid.qz .fc:not(.open)::after{content:"눌러서 확인";position:absolute;left:12px;right:12px;bottom:14px;top:calc(100% - 92px);border-radius:var(--r1);background:var(--soft);color:var(--sub);display:grid;place-items:center;font-size:var(--tm);font-weight:700}
 .fgrid.qz .fc.open{box-shadow:0 0 0 2px var(--blue)}
-.qm{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:.8125rem;z-index:1}
+.qm{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:var(--tm);z-index:1}
 .fc .art:has(svg.tall){height:160px}
+.logo{width:30px;height:30px;flex:none;margin-right:var(--s4)}
+.chev{color:var(--sub);font-size:var(--t2)}
+.lvrow,.goal{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16);margin-top:var(--s12)}
+.lvrow div{display:flex;align-items:baseline;gap:var(--s8);flex-wrap:wrap;margin-top:var(--s4)}
+.lvrow b{font-size:var(--t2);color:var(--bluetx)}.lvrow small{color:var(--sub);font-size:var(--tm)}.lvrow i{font-style:normal;color:var(--sub)}
+.gchips{display:flex;gap:var(--s8);flex-wrap:wrap;margin-top:var(--s8)}
+.gchip,.lvb button{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);padding:0 var(--s16);font-weight:700;font-size:var(--tm)}
+.gchip[aria-pressed=true],.lvb button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
+.lvq{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
+.lvb{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4);margin-top:var(--s8)}.lvb button{padding:0}
+.kind{font-size:var(--tm);color:var(--bluetx);font-weight:700}
+.mrow .wk{height:44px;border:0;background:transparent;font-weight:700;font-size:var(--tm);color:var(--sub);border-radius:var(--r0);padding:0}
+.mrow.sel .wk{background:var(--ink);color:var(--bg)}
+.ci.pop .bx{animation:pop var(--slow) var(--spring)}
+.finov.mile .big{width:104px;height:104px;font-size:var(--t0)}
+.finov.mile h2{color:var(--bluetx)}
 /* 그림 */
-.fig{margin:0 0 16px}
-.fig .art{background:var(--soft);border-radius:var(--r2);padding:14px;display:flex;justify-content:center}
+.fig{margin:0 0 var(--s16)}
+.fig .art{background:var(--soft);border-radius:var(--r2);padding:var(--s12);display:flex;justify-content:center}
 .fig .art svg{width:100%;height:auto;max-height:260px;display:block}
 .fig .art svg.big{max-width:420px}
-.fig figcaption{font-size:var(--tm);color:var(--sub);margin-top:8px}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.fig figcaption{font-size:var(--tm);color:var(--sub);margin-top:var(--s8)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);margin:0 0 var(--s16)}
 .fc{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--bg)}
-.fc .art{background:var(--soft);display:flex;justify-content:center;align-items:center;padding:10px;height:128px}
+.fc .art{background:var(--soft);display:flex;justify-content:center;align-items:center;padding:var(--s8);height:128px}
 .fc .art svg{height:100%;width:auto;max-width:100%;display:block}
 .fc .art svg.wide{width:100%;height:auto;max-height:100%}
-.fc .tx2{padding:10px 12px 12px;font-size:var(--tm);line-height:1.5}
+.fc .tx2{padding:var(--s8) var(--s12) var(--s12);font-size:var(--tm);line-height:1.5}
 .fc .tx2 b{display:block;font-size:var(--tb);margin-bottom:2px}
-.fc .tx2 span{display:block;color:var(--sub);margin-top:4px}
+.fc .tx2 span{display:block;color:var(--sub);margin-top:var(--s4)}
 .fc .tx2 em{font-style:normal;font-weight:700;color:var(--sub)}
-.flist{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.flist{display:flex;flex-direction:column;gap:var(--s8);margin:0 0 var(--s16)}
 .flist .fc{display:grid;grid-template-columns:132px 1fr}
 .flist .fc .art{height:auto;min-height:100px}
 .flist .fc .art svg.tall{height:96px}
-svg .fr{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .card{fill:var(--card)}
-svg .g{fill:var(--line)}svg .s{fill:var(--sub)}svg .k{fill:var(--ink)}svg .b{fill:var(--blue)}svg .bd{fill:#1e3f8c}svg .bs{fill:var(--bluesoft)}svg .w{fill:#fff}
+svg .fr{fill:var(--card);stroke:light-dark(var(--line),#4a5059);stroke-width:1.5}svg .card{fill:var(--card)}
+svg .g{fill:light-dark(var(--line),#3d434b)}svg .s{fill:var(--sub)}svg .k{fill:var(--ink)}svg .b{fill:var(--blue)}svg .bd{fill:#1e3f8c}svg .bs{fill:var(--bluesoft)}svg .w{fill:#fff}
 svg .sk{fill:var(--soft)}svg .dim{fill:#000;opacity:.28}svg .tap{fill:var(--blue);opacity:.3}svg .sw{stroke:var(--line);stroke-width:1}
 svg .ln{fill:none;stroke:var(--sub);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}svg .ln2{fill:none;stroke:var(--sub);stroke-width:2}
 svg .lb,svg .lb2{fill:none;stroke:var(--bluetx);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}svg .lb2{stroke-width:2.4}
@@ -224,7 +241,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
 <div class="app">
 <div id="homeV">
   <header class="hero"><div class="pad">
-    <div class="bar"><h1>말로 만드는 사람</h1><button class="ib fsb" id="fsBtn" aria-label="글자 크기 바꾸기"><small>가</small>가</button><claude-share></claude-share></div>
+    <div class="bar"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H14l-7 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fff"/><rect x="8" y="10" width="9" height="3" rx="1.5" fill="#2b59c3"/><rect x="8" y="16" width="14" height="3" rx="1.5" fill="#2b59c3" opacity=".45"/><path d="M21 9l4 4-4 4" fill="none" stroke="#2b59c3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>말로 만드는 사람</h1><button class="ib fsb" id="fsBtn" aria-label="글자 크기 바꾸기"><small>가</small>가</button><claude-share></claude-share></div>
     <div class="prog" id="prog"></div>
     <div class="today" id="today"></div>
   </div></header>
@@ -232,7 +249,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
     <div id="review"></div>
     <section class="sec">
       <h3>20일 과정</h3>
-      <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>오늘 할 차례</span><span><b class="n"></b>남은 날</span></div><div class="seg" role="tablist" id="weeks"></div>
+      <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>오늘 할 차례</span><span><b class="n"></b>남은 날</span></div>
       <p class="wtheme" id="wtheme"></p>
       <div id="days"></div>
       <p class="hint">번호를 누르면 완료·미완료가 바뀌어요. 제목을 누르면 열려요.</p>
@@ -441,7 +458,7 @@ const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') 
 const today = () => ymd(new Date());
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
 const KEY = 'malro-v1', FS = [1, 1.12, 1.25];
-let S = {v:1, t:0, done:{}, pos:{}, quiz:{}, checks:{}, notes:{}, seen:{}, fs:0, coach:0};
+let S = {v:1, t:0, done:{}, pos:{}, quiz:{}, checks:{}, notes:{}, seen:{}, fs:0, coach:0, rvd:{}, lv:{}, goal:''};
 try { const l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (l && l.v === 1) S = {...S, ...l}; } catch (e) {}
 const applyFs = () => document.documentElement.style.setProperty('--fs', FS[S.fs || 0]);
 applyFs();
@@ -455,6 +472,11 @@ async function push() {
 }
 const opened = new Set(), quizOn = new Set(), revealed = new Set();
 let cur = null, idx = 0, week = 0, pushed = false, dir = 0, want = null;
+const GAPS = [1, 3, 7];
+function dueList() { const t = today(); return DAYS.filter(x => { const dd = S.done[x.id], st = (S.rvd || {})[x.id] || 0; if (!dd || st >= GAPS.length) return false; const d = new Date(dd + 'T00:00:00'); d.setDate(d.getDate() + GAPS[st]); return ymd(d) <= t; }); }
+const wrongList = () => DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
+const GOALS = ['내 미니앱', '쇼핑몰 화면', '업무용 툴', '포트폴리오'];
+let popKey = null;
 const doneCount = () => DAYS.filter(d => S.done[d.id]).length;
 const nextDay = () => DAYS.find(d => !S.done[d.id]) || DAYS[DAYS.length - 1];
 const screens = d => [...d.screens, {type:'end', title:'오늘의 미션'}];
@@ -479,19 +501,24 @@ function renderHome() {
     <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>${firstFig(d) ? `<div class="todayart">${firstFig(d)}</div>` : ''}
     <button class="cta" id="go">${all ? '처음부터 다시 보기' : at > 0 ? `이어서 하기 · ${at + 1}/${total}` : todayDone ? `D${d.day} 미리 보기` : n === 0 ? '1일차 시작하기' : '오늘 학습 시작'}</button>`;
   $('go').onclick = () => openDay(all ? DAYS[0] : d, all ? 0 : at);
-  const wrong = DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
-  $('review').innerHTML = wrong.length ? `<button class="alert" id="rv"><span class="n">${wrong.length}</span><span style="flex:1"><b>다시 볼 퀴즈 ${wrong.length}개</b><span class="s">틀렸다고 표시한 퀴즈를 다시 떠올려 봐요</span></span><span style="color:var(--sub);font-size:1.25rem">›</span></button>` : '';
-  if (wrong.length) $('rv').onclick = openReview;
+  const wrong = wrongList(), due = dueList().filter(x => !wrong.includes(x)), nr = wrong.length + due.length;
+  const lvs = DAYS.filter(x => S.lv && S.lv[x.id]).map(x => [x.day, S.lv[x.id]]);
+  $('review').innerHTML = (nr ? `<button class="alert" id="rv"><span class="n">${nr}</span><span style="flex:1"><b>오늘의 복습 ${nr}개</b><span class="s">${[due.length ? `간격 복습 ${due.length}` : '', wrong.length ? `틀린 퀴즈 ${wrong.length}` : ''].filter(Boolean).join(' · ')} · 1분이면 끝나요</span></span><span class="chev">›</span></button>` : '')
+    + (lvs.length ? `<div class="lvrow" aria-label="내 실력 단계 추이"><span class="lb">내 실력 단계</span><div>${lvs.map(([d, v], k) => `${k ? '<i>→</i>' : ''}<b>Lv${v}</b><small>D${d}</small>`).join('')}</div></div>` : '')
+    + `<div class="goal"><span class="lb">${S.goal ? `내 목표 · ${esc(S.goal)} 화면을 말로 만들기` : '무엇을 만들고 싶어요? 고르면 미션이 내 목표에 맞춰져요'}</span><div class="gchips">${GOALS.map(g => `<button class="gchip" data-goal="${g}" aria-pressed="${S.goal === g}">${g}</button>`).join('')}</div></div>`;
+  if (nr) $('rv').onclick = openReview;
+  $('review').querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = S.goal === b.dataset.goal ? '' : b.dataset.goal; save(); buzz(); renderHome(); toast(S.goal ? `목표를 “${S.goal}”로 정했어요` : '목표를 지웠어요'); });
   renderWeek();
 }
 function renderWeek() {
   const nd = nextDay(), all = doneCount() === 20;
-  $('map').innerHTML = [1, 2, 3, 4].map(w => `<div class="mrow"><span>${w}주</span>` + DAYS.filter(x => x.week === w).map(x => { const dn = !!S.done[x.id], now = x.id === nd.id && !all;
+  $('map').innerHTML = [1, 2, 3, 4].map(w => `<div class="mrow${week === w ? ' sel' : ''}"><button class="wk" data-wk="${w}" aria-pressed="${week === w}" aria-label="${w}주차 목록 보기">${w}주</button>` + DAYS.filter(x => x.week === w).map(x => { const dn = !!S.done[x.id], now = x.id === nd.id && !all;
     return `<button class="node${dn ? ' done' : ''}${now ? ' now' : ''}" data-m="${x.id}" aria-label="D${x.day} ${esc(x.title)}${dn ? ' 완료' : now ? ' 오늘 할 차례' : ''}"><i>${dn ? '✓' : x.day}</i></button>`; }).join('') + `</div>`).join('');
+  $('map').querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { week = +b.dataset.wk; renderWeek(); });
   $('map').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const x = DAYS.find(y => y.id === b.dataset.m); openDay(x, startAt(x)); });
-  $('weeks').innerHTML = [1,2,3,4].map(w => { const dn = DAYS.filter(x => x.week === w && S.done[x.id]).length;
+  if (false) [1,2,3,4].map(w => { const dn = DAYS.filter(x => x.week === w && S.done[x.id]).length;
     return `<button role="tab" aria-selected="${week === w}" data-w="${w}">${w}주 ${dn === 5 ? '✓' : `<span style="font-weight:400">${dn}/5</span>`}</button>`; }).join('');
-  $('weeks').querySelectorAll('button').forEach(b => b.onclick = () => { week = +b.dataset.w; renderWeek(); });
+
   const list = DAYS.filter(x => x.week === week);
   $('wtheme').textContent = list[0].week_theme;
   $('days').innerHTML = list.map(x => { const dn = !!S.done[x.id], now = x.id === nd.id && !all;
@@ -516,7 +543,7 @@ function block(b, si, bi, prev) {
         const qk = `${cur.id}-${si}-${bi}`, qz = quizOn.has(qk);
         return `<div class="qbar"><span>${qz ? '그림만 보고 이름을 떠올린 뒤 카드를 눌러요' : `${T.rows.length}개 · 외웠는지 확인해 볼까요?`}</span><button class="qtg" data-qz2="${qk}" aria-pressed="${qz}">${qz ? '가리기 끝' : '이름 가리고 맞히기'}</button></div><div class="${short ? 'fgrid' : 'flist'}${qz ? ' qz' : ''}">` + T.rows.map((r, ri) => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')], open = qz && revealed.has(qk + '-' + ri);
           return `<div class="fc${open ? ' open' : ''}"${qz ? ` role="button" tabindex="0" data-rvc="${qk}-${ri}" aria-label="${open ? esc(r[0]) : '눌러서 이름 확인'}"` : ''}>${qz && !open ? '<i class="qm">?</i>' : ''}<div class="art">${f ? f() : ''}</div><div class="tx2"><b>${md(r[0])}</b>${r.slice(1).map((c, k) => !c ? '' : k === 0 ? md(c) : `<span><em>${esc(T.headers[k + 1].replace(/^[❌✅]$/, m => m === '❌' ? '✕' : '○'))}</em> · ${md(c)}</span>`).join('')}</div></div>`; }).join('') + `</div>`; }
-      const f = F[b.id]; return f ? `<figure class="fig"><div class="art">${f()}</div>${b.caption ? `<figcaption>${md(b.caption)}</figcaption>` : ''}</figure>` : ''; }
+      const f = F[b.id]; return f ? `<figure class="fig" role="img" aria-label="${esc((b.caption || b.id).replace(/\*\*/g, ''))}"><div class="art">${f()}</div>${b.caption ? `<figcaption>${md(b.caption)}</figcaption>` : ''}</figure>` : ''; }
     case 'key': return `<div class="key"><small>핵심 한 줄</small><div>${md(b.text)}</div></div>`;
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
@@ -528,7 +555,7 @@ function block(b, si, bi, prev) {
     case 'prompt': return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
     case 'checklist': { const quiz = b.items.some(i => i.answer), on = b.items.filter((_, k) => S.checks[id + '-' + k]).length;
       return (quiz ? '' : `<p class="score">체크 <b>${on}</b> / ${b.items.length}</p>`) + `<div class="chk">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
-        return `<div><button class="ci" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${it.answer && sh ? `<span class="ans">정답 · ${md(it.answer)}</span>` : ''}</span></button>${it.answer ? `<button class="tg" data-rv="${ck}">${sh ? '정답 숨기기' : '정답 보기'}</button>` : ''}</div>`; }).join('') + `</div>`; }
+        return `<div><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${it.answer && sh ? `<span class="ans">정답 · ${md(it.answer)}</span>` : ''}</span></button>${it.answer ? `<button class="tg" data-rv="${ck}">${sh ? '정답 숨기기' : '정답 보기'}</button>` : ''}</div>`; }).join('') + `</div>`; }
   }
   return '';
 }
@@ -539,8 +566,9 @@ function renderScreen() {
   $('cnt').textContent = `${idx + 1}/${list.length}`;
   let h = `<div class="meta"><span class="dayb">D${cur.day}</span><span class="tag">${esc(cur.type)}지식</span></div><h2>${esc(idx === 0 ? cur.title : s.title)}</h2>`;
   if (s.type === 'end') {
-    h += `<button class="ci" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">${done ? '한 번 더 누르면 완료가 취소돼요' : '아래 버튼으로도 완료할 수 있어요'}</span></span></button>`
-      + `<div class="mission"><span class="lb">3분 미션</span>${md(cur.mission)}<textarea id="memo" placeholder="해 본 것을 한두 줄 적어 두세요. 20일차에 다시 봐요.">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div></div>`
+    h += `<button class="ci${popKey === 'doneT' && done ? ' pop' : ''}" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">${done ? '한 번 더 누르면 완료가 취소돼요' : '아래 버튼으로도 완료할 수 있어요'}</span></span></button>`
+      + `<div class="mission"><span class="lb">3분 미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요</span>` : ''}<textarea id="memo" placeholder="해 본 것을 한두 줄 적어 두세요. 20일차에 다시 봐요.">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div></div>`
+      + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계? (D5 실력 단계표)</span><div class="lvb">${[1, 2, 3, 4, 5].map(v => `<button data-lv="${v}" aria-pressed="${(S.lv || {})[cur.id] === v}">Lv${v}</button>`).join('')}</div></div>` : '')
       + (cur.review.length ? `<div class="note"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}</div>` : '')
       + `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`
       + `<div class="teaser"><span class="lb">다음 화</span>${md(cur.next_teaser)}</div>`;
@@ -550,7 +578,7 @@ function renderScreen() {
     h += s.blocks.map((b, bi) => block(b, idx, bi, s.blocks[bi - 1])).join('');
     h += `<button class="nexthint" id="nh">다음 <b>${esc(list[idx + 1].title)}</b><span style="margin-left:auto">›</span></button>`;
   }
-  const sc = $('screen'); sc.innerHTML = h; sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
+  const sc = $('screen'); sc.innerHTML = h; setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
   const first = cur.day === 1 && idx === 0;
   $('prev').disabled = first; $('prev').textContent = idx === 0 && !first ? '‹ 전날' : '이전';
   $('next').textContent = last ? (done ? '홈으로' : '오늘 학습 완료') : '다음';
@@ -560,17 +588,18 @@ function renderScreen() {
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }
 function bind(sc) {
   sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
-  sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = 1; save(); buzz(); keep(renderScreen); });
+  sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; popKey = k; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = 1; save(); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { const k = b.dataset.rv; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { const pid = DAYS[cur.day - 2].id, v = b.dataset.qz, curv = S.quiz[pid] === 'fixed' ? 'wrong' : S.quiz[pid];
     if (curv === v) { delete S.quiz[pid]; toast('선택을 취소했어요'); } else { S.quiz[pid] = v; toast(v === 'right' ? '좋아요! 기억이 단단해졌어요' : '복습 목록에 넣어 둘게요'); }
     save(); buzz(); keep(renderScreen); });
-  const dt = $('doneT'); if (dt) dt.onclick = () => { const on = !S.done[cur.id]; setDone(cur, on); if (!on) S.pos[cur.id] = idx; keep(renderScreen);
+  const dt = $('doneT'); if (dt) dt.onclick = () => { const on = !S.done[cur.id]; popKey = on ? 'doneT' : null; setDone(cur, on); if (!on) S.pos[cur.id] = idx; keep(renderScreen);
     toast(on ? '완료로 표시했어요' : '완료를 취소했어요', '되돌리기', () => { setDone(cur, !on); keep(renderScreen); }); };
   const memo = $('memo'); if (memo) { let mt = 0;
     memo.oninput = () => { S.notes[cur.id] = memo.value; save(); $('savedT').textContent = '저장 중…'; clearTimeout(mt); mt = setTimeout(() => $('savedT').textContent = '저장했어요 ✓', 700); };
     memo.onfocus = () => document.body.classList.add('typing'); memo.onblur = () => document.body.classList.remove('typing'); }
   const nh = $('nh'); if (nh) nh.onclick = () => go(1);
+  sc.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.lv = S.lv || {}; const v = +b.dataset.lv; if (S.lv[cur.id] === v) delete S.lv[cur.id]; else S.lv[cur.id] = v; save(); buzz(); keep(renderScreen); toast(S.lv[cur.id] ? `Lv${v}로 기록했어요. 홈에서 추이를 볼 수 있어요` : '기록을 지웠어요'); });
   sc.querySelectorAll('[data-think]').forEach(b => b.onclick = () => { opened.add(b.dataset.think); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz2]').forEach(b => b.onclick = () => { const k = b.dataset.qz2; if (quizOn.has(k)) { quizOn.delete(k); } else { quizOn.add(k); [...revealed].forEach(x => x.startsWith(k + '-') && revealed.delete(x)); } buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rvc]').forEach(b => { const fn = () => { const k = b.dataset.rvc; revealed.has(k) ? revealed.delete(k) : revealed.add(k); buzz(); keep(renderScreen);
@@ -594,7 +623,9 @@ function go(step) {
 }
 function finish() {
   setDone(cur, true); const n = doneCount(), nx = DAYS.find(d => !S.done[d.id]);
-  $('ft').textContent = n === 20 ? '20일 완주! 말로 만드는 사람' : `${cur.day}일차 완료!`;
+  const wkDone = DAYS.filter(x => x.week === cur.week).every(x => S.done[x.id]);
+  $('ft').textContent = n === 20 ? '20일 완주! 말로 만드는 사람' : wkDone ? `${cur.week}주차 완주! “${cur.week_theme.split('·')[0].trim()}”을 얻었어요` : `${cur.day}일차 완료!`;
+  $('fin').classList.toggle('mile', wkDone || n === 20);
   $('fp').textContent = n === 20 ? 'D4에 쓴 첫 지시서와 오늘의 요청서를 나란히 비교해 보세요.' : `${n}/20일 · 다음은 “${nx ? nx.title : ''}”`;
   $('fnext').hidden = !nx; $('fnext').textContent = nx ? `D${nx.day} 미리 보기` : '';
   $('fnext').onclick = () => nx && switchDay(nx, startAt(nx));
@@ -607,17 +638,18 @@ $('fhome').onclick = goHome;
 $('fundo').onclick = () => { setDone(cur, false); S.pos[cur.id] = screens(cur).length - 1; save(); $('fin').hidden = true; $('player').hidden = false; renderScreen(); toast('완료를 취소했어요'); };
 /* 복습 */
 function openReview() { cur = {id:'review'}; document.body.classList.remove('onhome'); $('homeV').hidden = true; $('player').hidden = false; renderReview(); }
+const rvOk = new Set();
 function renderReview() {
-  const wrong = DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
-  $('segs').innerHTML = ''; $('ttl').textContent = '다시 볼 퀴즈'; $('cnt').textContent = `${wrong.filter(x => S.quiz[x.id] === 'fixed').length}/${wrong.length}`;
-  $('screen').innerHTML = `<div class="meta"><span class="tag">복습</span></div><h2>다시 볼 퀴즈</h2><div class="note">먼저 머릿속으로 답한 뒤 정답을 열어 보세요. 기억났으면 체크해요. 다시 누르면 취소돼요.</div><div class="chk">`
-    + wrong.map(x => { const ok = S.quiz[x.id] === 'fixed', sh = !!S.seen['rv-' + x.id];
-      return `<div><button class="ci" data-fx="${x.id}" aria-pressed="${ok}"><span class="bx">${ok ? '✓' : ''}</span><span><b>D${x.day}</b> · ${md(x.quiz.q)}${sh ? `<span class="ans">정답 · ${md(x.quiz.a)}</span>` : ''}</span></button><button class="tg" data-rs="${x.id}">${sh ? '정답 숨기기' : '정답 보기'}</button></div>`; }).join('') + `</div>`;
+  const wl = wrongList(), dl = dueList().filter(x => !wl.includes(x)), wrong = [...wl, ...dl];
+  $('segs').innerHTML = ''; $('ttl').textContent = '다시 볼 퀴즈'; $('cnt').textContent = `${wrong.filter(x => S.quiz[x.id] === 'fixed' || rvOk.has(x.id)).length}/${wrong.length}`;
+  $('screen').innerHTML = `<div class="meta"><span class="tag">복습</span></div><h2>오늘의 복습</h2><div class="note">먼저 머릿속으로 답한 뒤 정답을 열어 보세요. 기억났으면 체크해요. 다시 누르면 취소돼요.</div><div class="chk">`
+    + wrong.map(x => { const isW = wl.includes(x), ok = isW ? S.quiz[x.id] === 'fixed' : rvOk.has(x.id), sh = !!S.seen['rv-' + x.id], st = (S.rvd || {})[x.id] || 0;
+      return `<div><button class="ci" data-fx="${x.id}" data-kind="${isW ? 'w' : 'd'}" aria-pressed="${ok}"><span class="bx">${ok ? '✓' : ''}</span><span><b>D${x.day}</b> <small class="kind">${isW ? '틀린 퀴즈' : `${GAPS[st]}일 뒤 복습`}</small><br>${md(x.quiz.q)}${sh ? `<span class="ans">정답 · ${md(x.quiz.a)}</span>` : ''}</span></button><button class="tg" data-rs="${x.id}">${sh ? '정답 숨기기' : '정답 보기'}</button></div>`; }).join('') + `</div>`;
   $('prev').disabled = false; $('prev').textContent = '홈'; $('next').textContent = '복습 끝내기';
-  $('screen').querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { const k = b.dataset.fx; S.quiz[k] = S.quiz[k] === 'fixed' ? 'wrong' : 'fixed'; save(); buzz(); keep(renderReview); });
+  $('screen').querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { const k = b.dataset.fx; if (b.dataset.kind === 'w') { S.quiz[k] = S.quiz[k] === 'fixed' ? 'wrong' : 'fixed'; save(); } else { rvOk.has(k) ? rvOk.delete(k) : rvOk.add(k); } buzz(); keep(renderReview); });
   $('screen').querySelectorAll('[data-rs]').forEach(b => b.onclick = () => { const k = 'rv-' + b.dataset.rs; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderReview); });
 }
-function endReview() { const n = DAYS.filter(x => S.quiz[x.id] === 'fixed').length; DAYS.forEach(x => { if (S.quiz[x.id] === 'fixed') S.quiz[x.id] = 'right'; }); save(); history.replaceState(null, '', '#home'); toHome(); if (n) toast(`${n}개를 기억해 냈어요. 복습 목록에서 뺐어요`); }
+function endReview() { const n = DAYS.filter(x => S.quiz[x.id] === 'fixed').length + rvOk.size; DAYS.forEach(x => { if (S.quiz[x.id] === 'fixed') S.quiz[x.id] = 'right'; }); S.rvd = S.rvd || {}; rvOk.forEach(k => S.rvd[k] = (S.rvd[k] || 0) + 1); rvOk.clear(); save(); history.replaceState(null, '', '#home'); toHome(); if (n) toast(`${n}개를 기억해 냈어요. 복습 목록에서 뺐어요`); }
 $('close').onclick = () => cur?.id === 'review' ? endReview() : goHome();
 $('prev').onclick = () => cur?.id === 'review' ? endReview() : go(-1);
 $('next').onclick = () => cur?.id === 'review' ? endReview() : go(1);
