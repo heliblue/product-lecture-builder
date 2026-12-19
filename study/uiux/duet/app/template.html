@@ -174,6 +174,19 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 @keyframes fly{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(200deg)}}
 .finov .week7{justify-content:center;margin:0 auto 20px;max-width:300px}.finov .week7 span{color:var(--sub)}
 .finov .week7 i{border-color:var(--line);color:var(--sub)}.finov .week7 i.on{background:var(--blue);border-color:var(--blue);color:#fff}.finov .week7 i.td{border-color:var(--blue)}
+.bubs{flex:1;display:flex;flex-direction:column;gap:6px}.talk.r .bubs{align-items:stretch}
+.note .gap{display:block;height:6px}
+.box.think{display:block;width:100%;text-align:left;border:2px dashed var(--blue);background:var(--bg);min-height:72px}
+.box.think small{color:var(--bluetx)}.box.think b{display:block;font-size:var(--tb)}.box.think span{display:block;color:var(--sub);font-size:var(--tm);margin-top:2px}
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:var(--tm);color:var(--sub)}
+.qtg{min-height:44px;border:1.5px solid var(--blue);border-radius:999px;background:var(--bg);color:var(--bluetx);font-weight:800;font-size:var(--tm);padding:0 14px;flex:none}
+.qtg[aria-pressed=true]{background:var(--blue);color:#fff}
+.fgrid.qz .fc{cursor:pointer;position:relative}
+.fgrid.qz .fc:not(.open) .tx2{visibility:hidden}
+.fgrid.qz .fc:not(.open)::after{content:"눌러서 확인";position:absolute;left:12px;right:12px;bottom:14px;top:calc(100% - 92px);border-radius:var(--r1);background:var(--soft);color:var(--sub);display:grid;place-items:center;font-size:var(--tm);font-weight:700}
+.fgrid.qz .fc.open{box-shadow:0 0 0 2px var(--blue)}
+.qm{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:.8125rem;z-index:1}
+.fc .art:has(svg.tall){height:160px}
 /* 그림 */
 .fig{margin:0 0 16px}
 .fig .art{background:var(--soft);border-radius:var(--r2);padding:14px;display:flex;justify-content:center}
@@ -265,6 +278,7 @@ async function push() {
   catch (e) { $('save').textContent = '계정 저장이 안 돼서 이 기기에만 저장하고 있어요.'; }
   saving = false; if (again) { again = false; push(); }
 }
+const opened = new Set(), quizOn = new Set(), revealed = new Set();
 let cur = null, idx = 0, week = 0, pushed = false, dir = 0, want = null;
 const doneCount = () => DAYS.filter(d => S.done[d.id]).length;
 const nextDay = () => DAYS.find(d => !S.done[d.id]) || DAYS[DAYS.length - 1];
@@ -313,22 +327,27 @@ function renderWeek() {
 }
 $('fsBtn').onclick = () => { S.fs = ((S.fs || 0) + 1) % FS.length; applyFs(); save(); toast(['글자 크기: 기본', '글자 크기: 크게', '글자 크기: 아주 크게'][S.fs]); };
 /* 블록 */
+const sents = t => String(t).split(/(?<=[.?!])\s+(?=\S)/);
+function chunk(t, lim) { if (t.replace(/\*\*/g, '').length <= lim) return [t]; const ss = sents(t), out = []; let cur = '';
+  for (const x of ss) { if (cur && (cur + ' ' + x).replace(/\*\*/g, '').length > lim) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; } if (cur) out.push(cur); return out; }
 function block(b, si, bi, prev) {
   const id = `${cur.id}-${si}-${bi}`;
   switch (b.type) {
-    case 'paragraph': return `<p class="p${si === 0 ? ' scene' : ''}">${md(b.text)}</p>`;
+    case 'paragraph': return chunk(b.text, 70).map(x => `<p class="p${si === 0 ? ' scene' : ''}">${md(x)}</p>`).join('');
     case 'dialogue': { const cont = prev && prev.type === 'dialogue' && prev.speaker === b.speaker;
-      return `<div class="talk${b.speaker === '서윤' ? ' r' : b.speaker === '하나' ? '' : ' u'}${cont ? ' cont' : ''}"><div class="av" aria-hidden="${cont}">${esc(b.speaker)}</div><div class="bub">${md(b.text)}</div></div>`; }
+      return `<div class="talk${b.speaker === '서윤' ? ' r' : b.speaker === '하나' ? '' : ' u'}${cont ? ' cont' : ''}"><div class="av" aria-hidden="${cont}">${esc(b.speaker)}</div><div class="bubs">${chunk(b.text, 56).map((x, k) => `<div class="bub${k ? ' more' : ''}">${md(x)}</div>`).join('')}</div></div>`; }
     case 'figure': {
       if (b.table) { const T = b.table, short = true;
-        return `<div class="${short ? 'fgrid' : 'flist'}">` + T.rows.map(r => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')];
-          return `<div class="fc"><div class="art">${f ? f() : ''}</div><div class="tx2"><b>${md(r[0])}</b>${r.slice(1).map((c, k) => !c ? '' : k === 0 ? md(c) : `<span><em>${esc(T.headers[k + 1].replace(/^[❌✅]$/, m => m === '❌' ? '✕' : '○'))}</em> · ${md(c)}</span>`).join('')}</div></div>`; }).join('') + `</div>`; }
+        const qk = `${cur.id}-${si}-${bi}`, qz = quizOn.has(qk);
+        return `<div class="qbar"><span>${qz ? '그림만 보고 이름을 떠올린 뒤 카드를 눌러요' : `${T.rows.length}개 · 외웠는지 확인해 볼까요?`}</span><button class="qtg" data-qz2="${qk}" aria-pressed="${qz}">${qz ? '가리기 끝' : '이름 가리고 맞히기'}</button></div><div class="${short ? 'fgrid' : 'flist'}${qz ? ' qz' : ''}">` + T.rows.map((r, ri) => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')], open = qz && revealed.has(qk + '-' + ri);
+          return `<div class="fc${open ? ' open' : ''}"${qz ? ` role="button" tabindex="0" data-rvc="${qk}-${ri}" aria-label="${open ? esc(r[0]) : '눌러서 이름 확인'}"` : ''}>${qz && !open ? '<i class="qm">?</i>' : ''}<div class="art">${f ? f() : ''}</div><div class="tx2"><b>${md(r[0])}</b>${r.slice(1).map((c, k) => !c ? '' : k === 0 ? md(c) : `<span><em>${esc(T.headers[k + 1].replace(/^[❌✅]$/, m => m === '❌' ? '✕' : '○'))}</em> · ${md(c)}</span>`).join('')}</div></div>`; }).join('') + `</div>`; }
       const f = F[b.id]; return f ? `<figure class="fig"><div class="art">${f()}</div>${b.caption ? `<figcaption>${md(b.caption)}</figcaption>` : ''}</figure>` : ''; }
     case 'key': return `<div class="key"><small>핵심 한 줄</small><div>${md(b.text)}</div></div>`;
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
-    case 'good': return `<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`;
-    case 'note': return `<div class="note">${md(b.text)}</div>`;
+    case 'good': { const k = `${cur.id}-${si}-${bi}`, hide = prev && prev.type === 'bad' && !opened.has(k);
+      return hide ? `<button class="box think" data-think="${k}"><small>○ 이렇게 말해요</small><b>내가 지시한다면? 먼저 떠올려 보세요</b><span>머릿속으로 한 문장 만들고 눌러서 비교</span></button>` : `<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`; }
+    case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
     case 'prompt': return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
@@ -377,6 +396,11 @@ function bind(sc) {
     memo.oninput = () => { S.notes[cur.id] = memo.value; save(); $('savedT').textContent = '저장 중…'; clearTimeout(mt); mt = setTimeout(() => $('savedT').textContent = '저장했어요 ✓', 700); };
     memo.onfocus = () => document.body.classList.add('typing'); memo.onblur = () => document.body.classList.remove('typing'); }
   const nh = $('nh'); if (nh) nh.onclick = () => go(1);
+  sc.querySelectorAll('[data-think]').forEach(b => b.onclick = () => { opened.add(b.dataset.think); buzz(); keep(renderScreen); });
+  sc.querySelectorAll('[data-qz2]').forEach(b => b.onclick = () => { const k = b.dataset.qz2; if (quizOn.has(k)) { quizOn.delete(k); } else { quizOn.add(k); [...revealed].forEach(x => x.startsWith(k + '-') && revealed.delete(x)); } buzz(); keep(renderScreen); });
+  sc.querySelectorAll('[data-rvc]').forEach(b => { const fn = () => { const k = b.dataset.rvc; revealed.has(k) ? revealed.delete(k) : revealed.add(k); buzz(); keep(renderScreen);
+      const qk = k.replace(/-\d+$/, ''), all = sc.querySelectorAll(`[data-rvc^="${qk}-"]`).length, n = [...revealed].filter(x => x.startsWith(qk + '-')).length; if (n === all) toast(`${all}개 모두 확인했어요`); };
+    b.onclick = fn; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; });
 }
 $('segs').onclick = e => { const b = e.target.closest('[data-go]'); if (b) { const t = +b.dataset.go; dir = t > idx ? 1 : -1; idx = t; renderScreen(); } };
 /* 화면 전환: 뒤로 가기 버튼과 연동 */
