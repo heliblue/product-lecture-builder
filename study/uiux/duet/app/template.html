@@ -149,6 +149,36 @@ body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 .sl{animation:sl .22s ease-out}.sr{animation:sr .22s ease-out}
 @keyframes sl{from{opacity:.3;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes sr{from{opacity:.3;transform:translateX(-24px)}to{opacity:1;transform:none}}
+/* 그림 */
+.fig{margin:0 0 16px}
+.fig .art{background:var(--soft);border-radius:var(--r2);padding:14px;display:flex;justify-content:center}
+.fig .art svg{width:100%;height:auto;max-height:260px;display:block}
+.fig .art svg.big{max-width:420px}
+.fig figcaption{font-size:var(--tm);color:var(--sub);margin-top:8px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.fc{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--bg)}
+.fc .art{background:var(--soft);display:flex;justify-content:center;align-items:center;padding:10px;height:128px}
+.fc .art svg{height:100%;width:auto;max-width:100%;display:block}
+.fc .art svg.wide{width:100%;height:auto;max-height:100%}
+.fc .tx2{padding:10px 12px 12px;font-size:var(--tm);line-height:1.5}
+.fc .tx2 b{display:block;font-size:var(--tb);margin-bottom:2px}
+.fc .tx2 span{display:block;color:var(--sub);margin-top:4px}
+.fc .tx2 em{font-style:normal;font-weight:700;color:var(--sub)}
+.flist{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.flist .fc{display:grid;grid-template-columns:132px 1fr}
+.flist .fc .art{height:auto;min-height:100px}
+.flist .fc .art svg.tall{height:96px}
+svg .fr{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .card{fill:var(--card)}
+svg .g{fill:var(--line)}svg .s{fill:var(--sub)}svg .k{fill:var(--ink)}svg .b{fill:var(--blue)}svg .bd{fill:#1e3f8c}svg .bs{fill:var(--bluesoft)}svg .w{fill:#fff}
+svg .sk{fill:var(--soft)}svg .dim{fill:#000;opacity:.28}svg .tap{fill:var(--blue);opacity:.3}svg .sw{stroke:var(--line);stroke-width:1}
+svg .ln{fill:none;stroke:var(--sub);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}svg .ln2{fill:none;stroke:var(--sub);stroke-width:2}
+svg .lb,svg .lb2{fill:none;stroke:var(--bluetx);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}svg .lb2{stroke-width:2.4}
+svg .lbx{fill:none;stroke:var(--bluetx);stroke-width:1.5}svg .lbx2{fill:none;stroke:var(--bluetx);stroke-width:2.2}
+svg .lbd{fill:none;stroke:var(--bluetx);stroke-width:1.3;stroke-dasharray:3 2}
+svg .lw,svg .lw2{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round}svg .lw2{stroke-width:2}
+svg .lsub{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg .lsub2{fill:var(--sub);opacity:.5}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .tw{fill:#fff}svg .tl{fill:light-dark(#c9ccd1,#4a4f57)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -184,9 +214,11 @@ body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 <div class="coach" id="coach" hidden><div><h3>이렇게 써요</h3><ul><li>아래 <b>다음·이전</b> 버튼, 또는 화면을 <b>옆으로 밀기</b></li><li>위쪽 막대를 누르면 그 화면으로 바로 이동</li><li>휴대폰 <b>뒤로 가기</b>를 누르면 홈으로</li><li>체크·완료는 <b>한 번 더 누르면 취소</b></li></ul><button class="cta" id="coachOk">알겠어요</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tact" hidden></button></div>
 </div>
+<script>/*FIGS*/</script>
 <script id="course" type="application/json">/*COURSE*/</script>
 <script>
 {
+const F = window.FIGS;
 const C = JSON.parse(document.getElementById('course').textContent);
 const DAYS = C.days;
 const $ = id => document.getElementById(id);
@@ -254,6 +286,11 @@ function block(b, si, bi, prev) {
     case 'paragraph': return `<p class="p${si === 0 ? ' scene' : ''}">${md(b.text)}</p>`;
     case 'dialogue': { const cont = prev && prev.type === 'dialogue' && prev.speaker === b.speaker;
       return `<div class="talk${b.speaker === '서윤' ? ' r' : b.speaker === '하나' ? '' : ' u'}${cont ? ' cont' : ''}"><div class="av" aria-hidden="${cont}">${esc(b.speaker)}</div><div class="bub">${md(b.text)}</div></div>`; }
+    case 'figure': {
+      if (b.table) { const T = b.table, short = true;
+        return `<div class="${short ? 'fgrid' : 'flist'}">` + T.rows.map(r => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')];
+          return `<div class="fc"><div class="art">${f ? f() : ''}</div><div class="tx2"><b>${md(r[0])}</b>${r.slice(1).map((c, k) => !c ? '' : k === 0 ? md(c) : `<span><em>${esc(T.headers[k + 1].replace(/^[❌✅]$/, m => m === '❌' ? '✕' : '○'))}</em> · ${md(c)}</span>`).join('')}</div></div>`; }).join('') + `</div>`; }
+      const f = F[b.id]; return f ? `<figure class="fig"><div class="art">${f()}</div>${b.caption ? `<figcaption>${md(b.caption)}</figcaption>` : ''}</figure>` : ''; }
     case 'key': return `<div class="key"><small>핵심 한 줄</small><div>${md(b.text)}</div></div>`;
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;

@@ -58,6 +58,8 @@ duet/
 | 좋은 예 | `✅ 문장` | 초록 테두리 상자 |
 | 팁·주의 | `💡 문장` | 회색 노트 |
 | 지시문 템플릿 | ```` ```prompt ```` 코드 블록 | 복사 버튼 달린 상자 |
+| 그림 카드 | `🖼 묶음이름` 줄 바로 다음에 표 | 표의 행마다 그림 + 글 카드 (그림은 `app/figures.js`의 `묶음이름/첫칸`) |
+| 단독 그림 | `🖼 그림이름` 또는 `🖼 그림이름 | 설명` | 그림 한 장 + 설명 (표가 뒤에 와도 표는 그대로) |
 | 체크 항목 | `- [ ] 문장` | 체크박스 (앱에 저장 가능) |
 | 복습 문제 | `- [ ] 문제 → 정답` | 체크박스 + 눌러야 보이는 정답 |
 | 목록 | `- 항목` / `1. 항목` (들여쓴 줄은 앞 항목에 붙음) | 글머리 목록 |
@@ -88,9 +90,16 @@ duet/
               quiz{q,a}, mission, review[], next_teaser, sources[],
               screens: [ { type, title, blocks: [ … ] } ] } ] }
 ```
-블록 type: `paragraph` `dialogue{speaker,text}` `key` `quote` `bad` `good` `note` `prompt` `table{headers,rows}` `list{ordered,items}` `checklist{items[{text,answer}]}`
+블록 type: `paragraph` `dialogue{speaker,text}` `key` `quote` `bad` `good` `note` `prompt` `table{headers,rows}` `list{ordered,items}` `checklist{items[{text,answer}]}` `figure{id,caption,table?}`
 
 ## 6. 콘텐츠를 고칠 때
 1. `days/dNN.md`를 고친다
 2. `python3 tools/course_md_to_json.py study/uiux/duet` 실행 → 오류 0이어야 함
 3. 앱은 새 `course.json`을 읽는다
+
+
+## 그림 원칙
+- 화면·부품·배치처럼 **눈으로 봐야 하는 개념은 표 대신 그림 카드**로 쓴다
+- 실전 화면의 ❌/✅는 가능하면 `🖼 실전/dNN` 전후 그림을 먼저 보여준다
+- 그림 색은 파랑(강조) + 회색(나머지)만. 바뀌는 곳·핵심 부품만 파랑
+- 검사기는 `🖼` 이름과 표의 각 행이 그림 사전에 있는지 확인한다

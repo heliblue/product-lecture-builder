@@ -11,6 +11,8 @@ REQ = {"id": str, "day": int, "week": int, "week_theme": str, "type": str, "titl
        "goal": str, "quiz": dict, "mission": str, "review": list, "next_teaser": str, "sources": list}
 MAX_BLOCKS = 7
 
+FIGS = set(); SOLO = set()  # 앱 그림 사전의 이름. app/figures.json에서 읽는다
+
 def split_front(text):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     if not m: raise ValueError("앞머리(--- … ---)가 없음")
@@ -37,6 +39,10 @@ def parse_blocks(body, speakers, errs, where):
             widths = {len(r) for r in rows}
             if len(widths) != 1: errs.append(f"{where}: 표의 칸 수가 줄마다 다름")
             push({"type": "table", "headers": rows[0], "rows": rows[1:]}); continue
+        if ln.startswith("🖼 "):
+            fid, _, cap = ln[2:].strip().partition(" | ")
+            if fid not in FIGS: errs.append(f"{where}: 모르는 그림 이름 '{fid}' (허용: {', '.join(sorted(FIGS))})")
+            push({"type": "figure", "id": fid, "caption": cap or None}); i += 1; continue
         m = re.match(r"^- (\S+?): (.+)$", ln)
         if m and m.group(1) in speakers:
             push({"type": "dialogue", "speaker": m.group(1), "text": m.group(2)}); i += 1; continue
@@ -58,13 +64,27 @@ def parse_blocks(body, speakers, errs, where):
                 push({"type": typ, "text": ln[len(mark):]}); i += 1; break
         else:
             buf = []
-            while i < len(lines) and lines[i].strip() and not re.match(r"^(```|\||- |\d+\. |> |❌ |✅ |💡 )", lines[i]):
+            while i < len(lines) and lines[i].strip() and not re.match(r"^(```|\||- |\d+\. |> |❌ |✅ |💡 |🖼 )", lines[i]):
                 buf.append(lines[i]); i += 1
             push({"type": "paragraph", "text": " ".join(buf)})
-    return blocks
+    out = []
+    for b in blocks:  # 그림 바로 뒤 표는 그림 카드의 글로 합친다
+        if b["type"] == "table" and out and out[-1]["type"] == "figure" and "table" not in out[-1] and out[-1]["id"] not in SOLO:
+            out[-1]["table"] = {"headers": b["headers"], "rows": b["rows"]}
+            for r in b["rows"]:
+                k = out[-1]["id"] + "/" + r[0].replace("**", "")
+                if k not in FIGS: errs.append(f"{where}: 그림 '{k}'가 그림 사전에 없음")
+            continue
+        out.append(b)
+    return out
 
 def main(root):
     root = pathlib.Path(root); errs = []; warns = []
+    fj = root / "app" / "figures.js"
+    if fj.exists():
+        for k in re.findall(r"^\s*'([^']+)'\s*:", fj.read_text(encoding="utf-8"), re.M):
+            FIGS.add(k); FIGS.add(k.split("/")[0])
+            if "/" not in k: SOLO.add(k)
     cmeta, cbody = split_front((root / "course.md").read_text(encoding="utf-8"))
     speakers = {c["name"] for c in cmeta["characters"]}
     days = []
