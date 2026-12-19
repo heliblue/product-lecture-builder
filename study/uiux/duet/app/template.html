@@ -74,7 +74,7 @@ h2{font-size:var(--t1);line-height:1.35;margin:10px 0 16px;font-weight:800}
 .ph .ttl{flex:1;font-size:var(--tm);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .ph .cnt{font-size:var(--tm);color:var(--sub);min-width:44px;text-align:right}
 .segs{display:flex;gap:4px;padding-bottom:4px}
-.segs button{flex:1;height:24px;border:0;background:transparent;padding:9px 0;display:block}
+.segs{margin:-10px 0 -6px}.segs button{flex:1;height:44px;border:0;background:transparent;padding:19px 0;display:block}
 .segs button i{display:block;height:6px;border-radius:3px;background:var(--line)}
 .segs button.past i{background:var(--blue);opacity:.45}
 .segs button.cur i{background:var(--blue)}
@@ -149,6 +149,31 @@ body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 .sl{animation:sl .22s ease-out}.sr{animation:sr .22s ease-out}
 @keyframes sl{from{opacity:.3;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes sr{from{opacity:.3;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.week7{display:flex;gap:6px;margin:-6px 0 16px}
+.week7 span{flex:1;text-align:center;font-size:.8125rem;opacity:.9}
+.week7 i{display:block;margin:4px auto 0;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.45);font-style:normal;line-height:22px;font-weight:800}
+.week7 i.on{background:#fff;color:var(--blue);border-color:#fff}.week7 i.td{border-color:#fff;border-style:dashed}
+.todayart{background:var(--soft);border-radius:var(--r1);display:flex;justify-content:center;align-items:center;height:132px;margin:0 0 14px;padding:10px;overflow:hidden}
+.todayart svg{height:100%;width:auto;max-width:100%}.todayart svg.wide,.todayart svg.big{width:100%;height:auto;max-height:100%}
+.map{display:flex;flex-direction:column;gap:6px;margin:0 0 6px}
+.mrow{display:grid;grid-template-columns:40px repeat(5,1fr);align-items:center;gap:4px}
+.mrow>span{font-size:var(--tm);color:var(--sub);font-weight:700}
+.node{height:48px;border:0;background:transparent;display:grid;place-items:center;padding:0;position:relative}
+.node i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:var(--tm);background:var(--soft);color:var(--sub);transition:transform .15s}
+.node.done i{background:var(--blue);color:#fff;border-radius:50%}
+.node.now i{width:46px;height:46px;border-radius:16px;background:var(--bg);color:var(--bluetx);box-shadow:0 0 0 3px var(--blue);font-size:var(--tb)}
+.node.wk i{outline:2px solid var(--ink);outline-offset:2px}
+.node:active i{transform:scale(.9)}
+.mlegend{display:flex;gap:14px;font-size:var(--tm);color:var(--sub);margin:4px 0 14px;flex-wrap:wrap}
+.mlegend b{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue);vertical-align:-1px;margin-right:4px}
+.mlegend b.o{background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--blue);border-radius:4px}.mlegend b.n{background:var(--soft);border-radius:4px}
+svg .bp{fill:var(--blue);filter:brightness(.72)}
+.burst{position:relative;width:88px;height:88px;margin:0 auto 18px}
+.burst .big{margin:0}
+.burst em{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:3px;background:var(--blue);opacity:0;animation:fly .9s ease-out .15s forwards}
+@keyframes fly{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(200deg)}}
+.finov .week7{justify-content:center;margin:0 auto 20px;max-width:300px}.finov .week7 span{color:var(--sub)}
+.finov .week7 i{border-color:var(--line);color:var(--sub)}.finov .week7 i.on{background:var(--blue);border-color:var(--blue);color:#fff}.finov .week7 i.td{border-color:var(--blue)}
 /* 그림 */
 .fig{margin:0 0 16px}
 .fig .art{background:var(--soft);border-radius:var(--r2);padding:14px;display:flex;justify-content:center}
@@ -194,7 +219,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
     <div id="review"></div>
     <section class="sec">
       <h3>20일 과정</h3>
-      <div class="seg" role="tablist" id="weeks"></div>
+      <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>오늘 할 차례</span><span><b class="n"></b>남은 날</span></div><div class="seg" role="tablist" id="weeks"></div>
       <p class="wtheme" id="wtheme"></p>
       <div id="days"></div>
       <p class="hint">번호를 누르면 완료·미완료가 바뀌어요. 제목을 누르면 열려요.</p>
@@ -210,7 +235,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
   <div class="stage" id="stage"><div class="in pad" id="screen"></div></div>
   <div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></div>
 </div>
-<div class="finov" id="fin" hidden><div><div class="big">✓</div><h2 id="ft"></h2><p id="fp"></p><button class="cta" id="fnext"></button><button class="cta2" id="fhome">홈으로</button><br><button class="undo" id="fundo">완료 취소하고 다시 보기</button></div></div>
+<div class="finov" id="fin" hidden><div><div class="burst" id="burst"><div class="big">✓</div></div><div class="week7" id="fweek"></div><h2 id="ft"></h2><p id="fp"></p><button class="cta" id="fnext"></button><button class="cta2" id="fhome">홈으로</button><br><button class="undo" id="fundo">완료 취소하고 다시 보기</button></div></div>
 <div class="coach" id="coach" hidden><div><h3>이렇게 써요</h3><ul><li>아래 <b>다음·이전</b> 버튼, 또는 화면을 <b>옆으로 밀기</b></li><li>위쪽 막대를 누르면 그 화면으로 바로 이동</li><li>휴대폰 <b>뒤로 가기</b>를 누르면 홈으로</li><li>체크·완료는 <b>한 번 더 누르면 취소</b></li></ul><button class="cta" id="coachOk">알겠어요</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tact" hidden></button></div>
 </div>
@@ -249,15 +274,20 @@ function streak() { const set = new Set(Object.values(S.done)); let n = 0; const
 let tt = 0, tfn = null;
 function toast(m, act, fn) { $('tmsg').textContent = m; const b = $('tact'); b.hidden = !act; b.textContent = act || ''; tfn = fn || null; $('toast').classList.toggle('act', !!act); $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), act ? 4000 : 1800); }
 $('tact').onclick = () => { $('toast').classList.remove('on'); tfn && tfn(); };
+function week7() { const now = new Date(), set = new Set(Object.values(S.done)), dow = (now.getDay() + 6) % 7; let h = '';
+  for (let k = 0; k < 7; k++) { const d = new Date(now); d.setDate(now.getDate() - dow + k); const on = set.has(ymd(d)), td = k === dow;
+    h += `<span>${'월화수목금토일'[k]}<i class="${on ? 'on' : td ? 'td' : ''}">${on ? '✓' : ''}</i></span>`; } return h; }
+function firstFig(d) { for (const s of d.screens) for (const b of s.blocks) if (b.type === 'figure') { const k = b.table ? b.id + '/' + b.table.rows[0][0].replace(/\*\*/g, '') : b.id; if (F[k]) return F[k](); } return ''; }
 function setDone(d, on) { if (on) { S.done[d.id] = today(); delete S.pos[d.id]; } else { delete S.done[d.id]; } save(); buzz(); }
 /* 홈 */
 function renderHome() {
   const n = doneCount(), st = streak(), r = 28, c = 2 * Math.PI * r, todayDone = Object.values(S.done).includes(today());
   const d = nextDay(), all = n === 20, at = S.pos[d.id] || 0, total = screens(d).length;
   $('prog').innerHTML = `<svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="35" cy="35" r="${r}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - n / 20)}" transform="rotate(-90 35 35)"/></svg><div><b>${n}/20일</b><span>${all ? '수료! 정말 수고했어요' : todayDone ? `오늘 학습 끝! ${st > 1 ? st + '일 연속이에요' : '내일 또 만나요'}` : st > 0 ? st + '일 연속 공부 중' : '오늘 10분이면 하루 끝'}</span></div>`;
+  const w7 = $('w7') || (() => { const e = document.createElement('div'); e.id = 'w7'; e.className = 'week7'; $('prog').after(e); return e; })(); w7.innerHTML = week7(); w7.setAttribute('aria-label', '이번 주 공부한 날');
   const left = Math.max(1, Math.ceil(d.minutes * (1 - at / total)));
   $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span class="tag">${esc(d.type)}지식</span><span>${at > 0 && !all ? `약 ${left}분 남음` : `${d.week}주차 · ${d.minutes}분`}</span></div>
-    <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>
+    <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>${firstFig(d) ? `<div class="todayart">${firstFig(d)}</div>` : ''}
     <button class="cta" id="go">${all ? '처음부터 다시 보기' : at > 0 ? `이어서 하기 · ${at + 1}/${total}` : todayDone ? `D${d.day} 미리 보기` : n === 0 ? '1일차 시작하기' : '오늘 학습 시작'}</button>`;
   $('go').onclick = () => openDay(all ? DAYS[0] : d, all ? 0 : at);
   const wrong = DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
@@ -267,6 +297,9 @@ function renderHome() {
 }
 function renderWeek() {
   const nd = nextDay(), all = doneCount() === 20;
+  $('map').innerHTML = [1, 2, 3, 4].map(w => `<div class="mrow"><span>${w}주</span>` + DAYS.filter(x => x.week === w).map(x => { const dn = !!S.done[x.id], now = x.id === nd.id && !all;
+    return `<button class="node${dn ? ' done' : ''}${now ? ' now' : ''}" data-m="${x.id}" aria-label="D${x.day} ${esc(x.title)}${dn ? ' 완료' : now ? ' 오늘 할 차례' : ''}"><i>${dn ? '✓' : x.day}</i></button>`; }).join('') + `</div>`).join('');
+  $('map').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const x = DAYS.find(y => y.id === b.dataset.m); openDay(x, startAt(x)); });
   $('weeks').innerHTML = [1,2,3,4].map(w => { const dn = DAYS.filter(x => x.week === w && S.done[x.id]).length;
     return `<button role="tab" aria-selected="${week === w}" data-w="${w}">${w}주 ${dn === 5 ? '✓' : `<span style="font-weight:400">${dn}/5</span>`}</button>`; }).join('');
   $('weeks').querySelectorAll('button').forEach(b => b.onclick = () => { week = +b.dataset.w; renderWeek(); });
@@ -366,6 +399,9 @@ function finish() {
   $('fp').textContent = n === 20 ? 'D4에 쓴 첫 지시서와 오늘의 요청서를 나란히 비교해 보세요.' : `${n}/20일 · 다음은 “${nx ? nx.title : ''}”`;
   $('fnext').hidden = !nx; $('fnext').textContent = nx ? `D${nx.day} 미리 보기` : '';
   $('fnext').onclick = () => nx && switchDay(nx, startAt(nx));
+  $('fweek').innerHTML = week7();
+  $('burst').querySelectorAll('em').forEach(e => e.remove());
+  for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, e = document.createElement('em'); e.style.setProperty('--x', Math.cos(a) * 70 + 'px'); e.style.setProperty('--y', Math.sin(a) * 70 + 'px'); if (k % 2) e.style.borderRadius = '50%'; $('burst').appendChild(e); }
   $('player').hidden = true; $('fin').hidden = false; $('fhome').focus();
 }
 $('fhome').onclick = goHome;
