@@ -206,7 +206,19 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .finov.mile h2{color:var(--bluetx)}
 .pchk{margin-top:var(--s12);border-top:1px dashed var(--line);padding-top:var(--s12)}
 .pchk small{font-weight:400}.pchk ul{list-style:none;margin:var(--s8) 0 0;padding:0;display:grid;gap:var(--s4);font-size:var(--tm)}
-.pchk li b{font-weight:700}.pchk li.y b{color:var(--bluetx)}.pchk li.n b{color:var(--sub)}.pchk li span{color:var(--sub);margin-left:var(--s8)}
+.pchk li b{font-weight:700}.pchk li.y b{color:var(--bluetx)}.pchk li.n b{color:var(--sub)}.pchk li.l{color:var(--sub);opacity:.8}.pchk li span{color:var(--sub);margin-left:var(--s8)}
+.reveal{display:block;width:100%;min-height:48px;margin-top:var(--s8);border:1.5px solid var(--blue);border-radius:var(--r1);background:var(--bg);color:var(--bluetx);font-weight:800;font-size:var(--tm)}
+.reveal.big{min-height:52px;font-size:var(--tb);background:var(--blue);color:#fff}
+.think{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16) var(--s16);margin:0 0 var(--s12)}.think p{margin:0;color:var(--sub);font-size:var(--tm)}
+.rvcard{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.rvcard p{margin:0}.rvcard .ans{margin:var(--s8) 0;font-weight:700}
+.coach{background:transparent;align-items:flex-end;pointer-events:none;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.coach>div{pointer-events:auto;display:flex;align-items:center;gap:var(--s8);background:var(--ink);color:var(--bg);border-radius:var(--r2);padding:var(--s8) var(--s8) var(--s8) var(--s16);font-size:var(--tm);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.coach>div span{flex:1}.coach button{min-height:44px;border:0;border-radius:var(--r1);background:var(--blue);color:#fff;font-weight:800;padding:0 var(--s12);font-size:var(--tm);flex:none}
+.more{position:absolute;left:0;right:0;bottom:calc(77px + env(safe-area-inset-bottom));min-height:44px;border:0;background:linear-gradient(to bottom,transparent,var(--bg) 70%);color:var(--bluetx);font-size:var(--tm);font-weight:700;padding:var(--s16) 0 0;z-index:2;text-align:center}
+.hint.top{margin:var(--s4) 0 var(--s8)}
+.fgrid.qz .fc:not(.open)::after{background:var(--bluesoft);color:var(--bluetx);border:1.5px solid var(--blue)}
+.fkey{text-align:left;margin:0 0 var(--s20)}
+.cta.soft{background:var(--bluesoft);color:var(--bluetx)}
 /* 그림 */
 .fig{margin:0 0 var(--s16)}
 .fig .art{background:var(--soft);border-radius:var(--r2);padding:var(--s12);display:flex;justify-content:center}
@@ -254,8 +266,8 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
       <h3>20일 과정</h3>
       <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>오늘 할 차례</span><span><b class="n"></b>남은 날</span></div>
       <p class="wtheme" id="wtheme"></p>
-      <div id="days"></div>
-      <p class="hint">번호를 누르면 완료·미완료가 바뀌어요. 제목을 누르면 열려요.</p>
+      <p class="hint top">목록의 <b>번호</b>를 누르면 완료·미완료가 바뀌어요(되돌리기 가능). 제목을 누르면 열려요.</p><div id="days"></div>
+      
     </section>
     <p class="foot" id="save">진행 상황은 이 기기에 저장돼요.</p>
   </main>
@@ -266,10 +278,10 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
     <div class="segs" id="segs"></div>
   </div>
   <div class="stage" id="stage"><div class="in pad" id="screen"></div></div>
-  <div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></div>
+  <button class="more" id="more" hidden aria-label="아래로 더 보기">아래에 더 있어요 ↓</button><div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></div>
 </div>
-<div class="finov" id="fin" hidden><div><div class="burst" id="burst"><div class="big">✓</div></div><div class="week7" id="fweek"></div><h2 id="ft"></h2><p id="fp"></p><button class="cta" id="fnext"></button><button class="cta2" id="fhome">홈으로</button><br><button class="undo" id="fundo">완료 취소하고 다시 보기</button></div></div>
-<div class="coach" id="coach" hidden><div><h3>이렇게 써요</h3><ul><li>아래 <b>다음·이전</b> 버튼, 또는 화면을 <b>옆으로 밀기</b></li><li>위쪽 막대를 누르면 그 화면으로 바로 이동</li><li>휴대폰 <b>뒤로 가기</b>를 누르면 홈으로</li><li>체크·완료는 <b>한 번 더 누르면 취소</b></li></ul><button class="cta" id="coachOk">알겠어요</button></div></div>
+<div class="finov" id="fin" hidden><div><div class="burst" id="burst"><div class="big">✓</div></div><div class="week7" id="fweek"></div><h2 id="ft"></h2><p id="fp"></p><div class="key fkey" id="fkey"></div><button class="cta" id="fnext"></button><button class="cta2" id="fhome">홈으로</button><br><button class="undo" id="fundo">완료 취소하고 다시 보기</button></div></div>
+<div class="coach" id="coach" hidden role="status"><div><span>💡 옆으로 밀어도 넘어가요 · 체크는 다시 누르면 취소</span><button id="coachOk">알겠어요</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tact" hidden></button></div>
 </div>
 <script>/*FIGS*/</script>
@@ -300,9 +312,9 @@ async function push() {
 }
 const opened = new Set(), quizOn = new Set(), revealed = new Set();
 let cur = null, idx = 0, week = 0, pushed = false, dir = 0, want = null;
-const PCHK = [['부품 이름', /(앱바|탭바|카드|리스트|칩|CTA|바텀시트|모달|토스트|FAB|버튼|검색창|필터|패널)/, '“위에 그거” 대신 부품 이름으로'], ['숫자', /\d+\s*(px|개|단계|%|초|열|줄)/, '형용사 대신 px·개수로'], ['목적', /(목적|위해|하려고|찾기|고르기|목표|과업)/, '이 화면이 무엇을 하라는지 한 줄'], ['상태', /(빈|로딩|에러|0건|실패|없을 때)/, '잘 안 될 때 화면도'], ['유지', /(그대로|유지|바꾸지)/, '바꾸지 말 것을 명시']];
-function pcheck(t) { if (!t || t.trim().length < 12) return ''; const res = PCHK.map(([n, re, tip]) => [n, re.test(t), tip]), ok = res.filter(x => x[1]).length;
-  return `<div class="pchk" aria-live="polite"><span class="lb">내 지시문 자동 점검 · ${ok}/5 <small>(단어 기준이라 참고만)</small></span><ul>${res.map(([n, y, tip]) => `<li class="${y ? 'y' : 'n'}"><b>${y ? '○' : '✕'} ${n}</b>${y ? '' : `<span>${tip}</span>`}</li>`).join('')}</ul></div>`; }
+const PCHK = [['부품 이름', 1, /(앱바|탭바|카드|리스트|칩|CTA|바텀시트|모달|토스트|FAB|버튼|검색창|필터|패널)/, '“위에 그거” 대신 부품 이름으로'], ['숫자', 4, /\d+\s*(px|개|단계|%|초|열|줄)/, '형용사 대신 px·개수로'], ['목적', 3, /(목적|위해|하려고|찾기|고르기|목표|과업)/, '이 화면이 무엇을 하라는지 한 줄'], ['상태', 9, /(빈|로딩|에러|0건|실패|없을 때)/, '잘 안 될 때 화면도'], ['유지', 1, /(그대로|유지|바꾸지)/, '바꾸지 말 것을 명시']];
+function pcheck(t, day) { if (!t || t.trim().length < 12) return ''; const res = PCHK.map(([n, d0, re, tip]) => [n, d0 <= day, re.test(t), tip, d0]), L = res.filter(x => x[1]), ok = L.filter(x => x[2]).length;
+  return `<div class="pchk" aria-live="polite"><span class="lb">내 지시문 자동 점검 · 배운 것 ${ok}/${L.length} <small>(단어 기준이라 참고만)</small></span><ul>${res.map(([n, learned, y, tip, d0]) => !learned ? `<li class="l"><b>· ${n}</b><span>D${d0}에서 배워요</span></li>` : `<li class="${y ? 'y' : 'n'}"><b>${y ? '○' : '△'} ${n}</b>${y ? '' : `<span>${tip}</span>`}</li>`).join('')}</ul></div>`; }
 const GAPS = [1, 3, 7];
 function dueList() { const t = today(); return DAYS.filter(x => { const dd = S.done[x.id], st = (S.rvd || {})[x.id] || 0; if (!dd || st >= GAPS.length) return false; const d = new Date(dd + 'T00:00:00'); d.setDate(d.getDate() + GAPS[st]); return ymd(d) <= t; }); }
 const wrongList = () => DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
@@ -319,7 +331,7 @@ $('tact').onclick = () => { $('toast').classList.remove('on'); tfn && tfn(); };
 function week7() { const now = new Date(), set = new Set(Object.values(S.done)), dow = (now.getDay() + 6) % 7; let h = '';
   for (let k = 0; k < 7; k++) { const d = new Date(now); d.setDate(now.getDate() - dow + k); const on = set.has(ymd(d)), td = k === dow;
     h += `<span>${'월화수목금토일'[k]}<i class="${on ? 'on' : td ? 'td' : ''}">${on ? '✓' : ''}</i></span>`; } return h; }
-function firstFig(d) { for (const s of d.screens) for (const b of s.blocks) if (b.type === 'figure') { const k = b.table ? b.id + '/' + b.table.rows[0][0].replace(/\*\*/g, '') : b.id; if (F[k]) return F[k](); } return ''; }
+function firstFig(d) { for (const s of d.screens) for (const b of s.blocks) if (b.type === 'figure') { if (!b.table) continue; const k = b.id + '/' + b.table.rows[0][0].replace(/\*\*/g, ''); if (F[k]) return F[k](); } return ''; }
 function setDone(d, on) { if (on) { S.done[d.id] = today(); delete S.pos[d.id]; } else { delete S.done[d.id]; } save(); buzz(); }
 /* 홈 */
 function renderHome() {
@@ -330,12 +342,12 @@ function renderHome() {
   const left = Math.max(1, Math.ceil(d.minutes * (1 - at / total)));
   $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span class="tag">${esc(d.type)}지식</span><span>${at > 0 && !all ? `약 ${left}분 남음` : `${d.week}주차 · ${d.minutes}분`}</span></div>
     <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>${firstFig(d) ? `<div class="todayart">${firstFig(d)}</div>` : ''}
-    <button class="cta" id="go">${all ? '처음부터 다시 보기' : at > 0 ? `이어서 하기 · ${at + 1}/${total}` : todayDone ? `D${d.day} 미리 보기` : n === 0 ? '1일차 시작하기' : '오늘 학습 시작'}</button>`;
-  $('go').onclick = () => openDay(all ? DAYS[0] : d, all ? 0 : at);
+    <button class="cta${todayDone && at === 0 && !all && !(dueList().length || wrongList().length) ? ' soft' : ''}" id="go">${all ? '처음부터 다시 보기' : at > 0 ? `이어서 하기 · ${at + 1}/${total}` : todayDone ? (dueList().length || wrongList().length ? '복습 1분 하기' : `D${d.day} 미리 보기 (내일 분량)`) : n === 0 ? '1일차 시작하기' : '오늘 학습 시작'}</button>`;
+  $('go').onclick = () => (todayDone && at === 0 && !all && (dueList().length || wrongList().length)) ? openReview() : openDay(all ? DAYS[0] : d, all ? 0 : at);
   const wrong = wrongList(), due = dueList().filter(x => !wrong.includes(x)), nr = wrong.length + due.length;
   const lvs = DAYS.filter(x => S.lv && S.lv[x.id]).map(x => [x.day, S.lv[x.id]]);
   $('review').innerHTML = (nr ? `<button class="alert" id="rv"><span class="n">${nr}</span><span style="flex:1"><b>오늘의 복습 ${nr}개</b><span class="s">${[due.length ? `간격 복습 ${due.length}` : '', wrong.length ? `틀린 퀴즈 ${wrong.length}` : ''].filter(Boolean).join(' · ')} · 1분이면 끝나요</span></span><span class="chev">›</span></button>` : '')
-    + (lvs.length ? `<div class="lvrow" aria-label="내 실력 단계 추이"><span class="lb">내 실력 단계</span><div>${lvs.map(([d, v], k) => `${k ? '<i>→</i>' : ''}<b>Lv${v}</b><small>D${d}</small>`).join('')}</div></div>` : '')
+    + (lvs.length ? `<div class="lvrow" aria-label="내 실력 단계 추이"><span class="lb">내 실력 단계 <small>(점검의 날 자기 평가 · Lv5가 최고)</small></span><div>${lvs.map(([d, v], k) => `${k ? '<i>→</i>' : ''}<b>Lv${v}</b><small>D${d}</small>`).join('')}</div></div>` : '')
     + `<div class="goal"><span class="lb">${S.goal ? `내 목표 · ${esc(S.goal)} 화면을 말로 만들기` : '무엇을 만들고 싶어요? 고르면 미션이 내 목표에 맞춰져요'}</span><div class="gchips">${GOALS.map(g => `<button class="gchip" data-goal="${g}" aria-pressed="${S.goal === g}">${g}</button>`).join('')}</div></div>`;
   if (nr) $('rv').onclick = openReview;
   $('review').querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = S.goal === b.dataset.goal ? '' : b.dataset.goal; save(); buzz(); renderHome(); toast(S.goal ? `목표를 “${S.goal}”로 정했어요` : '목표를 지웠어요'); });
@@ -372,14 +384,14 @@ function block(b, si, bi, prev) {
     case 'figure': {
       if (b.table) { const T = b.table, short = true;
         const qk = `${cur.id}-${si}-${bi}`, qz = quizOn.has(qk);
-        return `<div class="qbar"><span>${qz ? '그림만 보고 이름을 떠올린 뒤 카드를 눌러요' : `${T.rows.length}개 · 외웠는지 확인해 볼까요?`}</span><button class="qtg" data-qz2="${qk}" aria-pressed="${qz}">${qz ? '가리기 끝' : '이름 가리고 맞히기'}</button></div><div class="${short ? 'fgrid' : 'flist'}${qz ? ' qz' : ''}">` + T.rows.map((r, ri) => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')], open = qz && revealed.has(qk + '-' + ri);
+        return `<div class="qbar"><span>${qz ? '그림만 보고 이름을 떠올린 뒤 카드를 눌러요' : `${T.rows.length}개 · 외웠는지 확인해 볼까요?`}</span><button class="qtg" data-qz2="${qk}" aria-pressed="${qz}">${qz ? '정답 모두 보기' : '이름 가리고 맞히기'}</button></div><div class="${short ? 'fgrid' : 'flist'}${qz ? ' qz' : ''}">` + T.rows.map((r, ri) => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')], open = qz && revealed.has(qk + '-' + ri);
           return `<div class="fc${open ? ' open' : ''}"${qz ? ` role="button" tabindex="0" data-rvc="${qk}-${ri}" aria-label="${open ? esc(r[0]) : '눌러서 이름 확인'}"` : ''}>${qz && !open ? '<i class="qm">?</i>' : ''}<div class="art">${f ? f() : ''}</div><div class="tx2"><b>${md(r[0])}</b>${r.slice(1).map((c, k) => !c ? '' : k === 0 ? md(c) : `<span><em>${esc(T.headers[k + 1].replace(/^[❌✅]$/, m => m === '❌' ? '✕' : '○'))}</em> · ${md(c)}</span>`).join('')}</div></div>`; }).join('') + `</div>`; }
       const f = F[b.id]; return f ? `<figure class="fig" role="img" aria-label="${esc((b.caption || b.id).replace(/\*\*/g, ''))}"><div class="art">${f()}</div>${b.caption ? `<figcaption>${md(b.caption)}</figcaption>` : ''}</figure>` : ''; }
     case 'key': return `<div class="key"><small>핵심 한 줄</small><div>${md(b.text)}</div></div>`;
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
     case 'good': { const k = `${cur.id}-${si}-${bi}`, hide = prev && prev.type === 'bad' && !opened.has(k);
-      return hide ? `<button class="box think" data-think="${k}"><small>○ 이렇게 말해요</small><b>내가 지시한다면? 먼저 떠올려 보세요</b><span>머릿속으로 한 문장 만들고 눌러서 비교</span></button>` : `<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`; }
+      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 떠올린 뒤 눌러 보세요</p><button class="reveal big" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`; }
     case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
@@ -397,25 +409,32 @@ function renderScreen() {
   $('cnt').textContent = `${idx + 1}/${list.length}`;
   let h = `<div class="meta"><span class="dayb">D${cur.day}</span><span class="tag">${esc(cur.type)}지식</span></div><h2>${esc(idx === 0 ? cur.title : s.title)}</h2>`;
   if (s.type === 'end') {
-    h += `<button class="ci${popKey === 'doneT' && done ? ' pop' : ''}" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">${done ? '한 번 더 누르면 완료가 취소돼요' : '아래 버튼으로도 완료할 수 있어요'}</span></span></button>`
-      + `<div class="mission"><span class="lb">3분 미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요</span>` : ''}<textarea id="memo" placeholder="해 본 것을 한두 줄 적어 두세요. 20일차에 다시 봐요.">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id])}</div></div>`
+    h += (done ? `<button class="ci${popKey === 'doneT' && done ? ' pop' : ''}" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">한 번 더 누르면 완료가 취소돼요</span></span></button>` : '')
+      + `<div class="mission"><span class="lb">3분 미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요</span>` : ''}<textarea id="memo" placeholder="해 본 것을 한두 줄 적어 두세요 (캡처는 사진첩에). 20일차에 다시 봐요.">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id], cur.day)}</div></div>`
       + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계? (D5 실력 단계표)</span><div class="lvb">${[1, 2, 3, 4, 5].map(v => `<button data-lv="${v}" aria-pressed="${(S.lv || {})[cur.id] === v}">Lv${v}</button>`).join('')}</div></div>` : '')
       + (cur.review.length ? `<div class="note"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}</div>` : '')
       + `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`
       + `<div class="teaser"><span class="lb">다음 화</span>${md(cur.next_teaser)}</div>`;
   } else {
     if (idx === 0 && cur.yesterday_answer) { const pv = DAYS[cur.day - 2], q = S.quiz[pv.id];
-      h += `<div class="yday"><b>어제 퀴즈</b> · ${md(pv.quiz.q)}<br><b>정답</b> · ${md(cur.yesterday_answer)}<div class="two"><button data-qz="right" aria-pressed="${q === 'right'}">맞혔어요</button><button data-qz="wrong" aria-pressed="${q === 'wrong' || q === 'fixed'}">틀렸어요</button></div></div>`; }
+      const ys = !!S.seen['y-' + cur.id] || !!q;
+      h += `<div class="yday"><b>어제 퀴즈</b> · ${md(pv.quiz.q)}${ys ? `<br><b>정답</b> · ${md(cur.yesterday_answer)}<div class="two">` : `<button class="reveal" data-yr="${cur.id}">먼저 떠올리고 정답 보기</button><div class="two" hidden>`}<button data-qz="right" aria-pressed="${q === 'right'}">맞혔어요</button><button data-qz="wrong" aria-pressed="${q === 'wrong' || q === 'fixed'}">틀렸어요</button></div></div>`; }
     h += s.blocks.map((b, bi) => block(b, idx, bi, s.blocks[bi - 1])).join('');
-    h += `<button class="nexthint" id="nh">다음 <b>${esc(list[idx + 1].title)}</b><span style="margin-left:auto">›</span></button>`;
+
   }
   const sc = $('screen'); sc.innerHTML = h; setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
   const first = cur.day === 1 && idx === 0;
-  $('prev').disabled = first; $('prev').textContent = idx === 0 && !first ? '‹ 전날' : '이전';
+  $('prev').disabled = first; $('prev').textContent = '이전';
   $('next').textContent = last ? (done ? '홈으로' : '오늘 학습 완료') : '다음';
-  bind(sc);
+  bind(sc); setTimeout(moreHint, 50);
   if (!done) { S.pos[cur.id] = idx; save(); }
 }
+/* 키보드가 실제로 열렸을 때만 아래 버튼 숨김 (포커스만으로는 숨기지 않음) */
+function kbd() { const vv = window.visualViewport, on = !!vv && document.activeElement && document.activeElement.tagName === 'TEXTAREA' && vv.height < window.innerHeight * 0.75; document.body.classList.toggle('typing', on); }
+if (window.visualViewport) visualViewport.addEventListener('resize', kbd);
+function moreHint() { const st = $('stage'); $('more').hidden = st.scrollTop > 24 || !(st.scrollHeight - st.clientHeight - st.scrollTop > 60); }
+$('stage').addEventListener('scroll', moreHint, {passive:true});
+$('more').onclick = () => $('stage').scrollBy({top: $('stage').clientHeight * 0.7, behavior: 'smooth'});
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }
 function bind(sc) {
   sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
@@ -427,10 +446,11 @@ function bind(sc) {
   const dt = $('doneT'); if (dt) dt.onclick = () => { const on = !S.done[cur.id]; popKey = on ? 'doneT' : null; setDone(cur, on); if (!on) S.pos[cur.id] = idx; keep(renderScreen);
     toast(on ? '완료로 표시했어요' : '완료를 취소했어요', '되돌리기', () => { setDone(cur, !on); keep(renderScreen); }); };
   const memo = $('memo'); if (memo) { let mt = 0;
-    memo.oninput = () => { S.notes[cur.id] = memo.value; save(); $('savedT').textContent = '저장 중…'; clearTimeout(mt); mt = setTimeout(() => { $('savedT').textContent = '저장했어요 ✓'; $('pchk').innerHTML = pcheck(memo.value); }, 700); };
-    memo.onfocus = () => document.body.classList.add('typing'); memo.onblur = () => document.body.classList.remove('typing'); }
+    memo.oninput = () => { S.notes[cur.id] = memo.value; save(); $('savedT').textContent = '저장 중…'; clearTimeout(mt); mt = setTimeout(() => { $('savedT').textContent = '저장했어요 ✓'; $('pchk').innerHTML = pcheck(memo.value, cur.day); }, 700); };
+    memo.onfocus = kbd; memo.onblur = () => document.body.classList.remove('typing'); }
   const nh = $('nh'); if (nh) nh.onclick = () => go(1);
   sc.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.lv = S.lv || {}; const v = +b.dataset.lv; if (S.lv[cur.id] === v) delete S.lv[cur.id]; else S.lv[cur.id] = v; save(); buzz(); keep(renderScreen); toast(S.lv[cur.id] ? `Lv${v}로 기록했어요. 홈에서 추이를 볼 수 있어요` : '기록을 지웠어요'); });
+  sc.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => { S.seen['y-' + b.dataset.yr] = 1; save(); keep(renderScreen); });
   sc.querySelectorAll('[data-think]').forEach(b => b.onclick = () => { opened.add(b.dataset.think); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz2]').forEach(b => b.onclick = () => { const k = b.dataset.qz2; if (quizOn.has(k)) { quizOn.delete(k); } else { quizOn.add(k); [...revealed].forEach(x => x.startsWith(k + '-') && revealed.delete(x)); } buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rvc]').forEach(b => { const fn = () => { const k = b.dataset.rvc; revealed.has(k) ? revealed.delete(k) : revealed.add(k); buzz(); keep(renderScreen);
@@ -440,7 +460,7 @@ function bind(sc) {
 $('segs').onclick = e => { const b = e.target.closest('[data-go]'); if (b) { const t = +b.dataset.go; dir = t > idx ? 1 : -1; idx = t; renderScreen(); } };
 /* 화면 전환: 뒤로 가기 버튼과 연동 */
 function openDay(d, i) { want = [d.id, i]; if (location.hash !== '#' + d.id) { pushed = true; location.hash = d.id; } else show(d, i); }
-function show(d, i) { cur = d; idx = Math.max(0, Math.min(i || 0, screens(d).length - 1)); document.body.classList.remove('onhome', 'typing'); $('homeV').hidden = true; $('fin').hidden = true; $('player').hidden = false; renderScreen(); if (!S.coach) $('coach').hidden = false; }
+function show(d, i) { cur = d; idx = Math.max(0, Math.min(i || 0, screens(d).length - 1)); document.body.classList.remove('onhome', 'typing'); $('homeV').hidden = true; $('fin').hidden = true; $('player').hidden = false; renderScreen(); if (!S.coach) { $('coach').hidden = false; setTimeout(() => { if (!$('coach').hidden) { S.coach = 1; save(); $('coach').hidden = true; } }, 6000); } }
 function switchDay(d, i) { history.replaceState(null, '', '#' + d.id); show(d, i); }
 function goHome() { if (pushed) { pushed = false; history.back(); } else { history.replaceState(null, '', '#home'); toHome(); } }
 function toHome() { const was = cur; cur = null; $('player').hidden = true; $('fin').hidden = true; $('coach').hidden = true; $('homeV').hidden = false; document.body.classList.add('onhome'); document.body.classList.remove('typing');
@@ -460,6 +480,7 @@ function finish() {
   $('fp').textContent = n === 20 ? 'D4에 쓴 첫 지시서와 오늘의 요청서를 나란히 비교해 보세요.' : `${n}/20일 · 다음은 “${nx ? nx.title : ''}”`;
   $('fnext').hidden = !nx; $('fnext').textContent = nx ? `D${nx.day} 미리 보기` : '';
   $('fnext').onclick = () => nx && switchDay(nx, startAt(nx));
+  const ks = cur.screens.flatMap(x => x.blocks).find(b => b.type === 'key'); $('fkey').innerHTML = ks ? `<small>오늘의 핵심 한 줄</small><div>${md(ks.text)}</div>` : ''; $('fkey').hidden = !ks;
   $('fweek').innerHTML = week7();
   $('burst').querySelectorAll('em').forEach(e => e.remove());
   for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, e = document.createElement('em'); e.style.setProperty('--x', Math.cos(a) * 70 + 'px'); e.style.setProperty('--y', Math.sin(a) * 70 + 'px'); if (k % 2) e.style.borderRadius = '50%'; $('burst').appendChild(e); }
@@ -473,9 +494,9 @@ const rvOk = new Set();
 function renderReview() {
   const wl = wrongList(), dl = dueList().filter(x => !wl.includes(x)), wrong = [...wl, ...dl];
   $('segs').innerHTML = ''; $('ttl').textContent = '다시 볼 퀴즈'; $('cnt').textContent = `${wrong.filter(x => S.quiz[x.id] === 'fixed' || rvOk.has(x.id)).length}/${wrong.length}`;
-  $('screen').innerHTML = `<div class="meta"><span class="tag">복습</span></div><h2>오늘의 복습</h2><div class="note">먼저 머릿속으로 답한 뒤 정답을 열어 보세요. 기억났으면 체크해요. 다시 누르면 취소돼요.</div><div class="chk">`
+  $('screen').innerHTML = `<div class="meta"><span class="tag">복습</span></div><h2>오늘의 복습</h2><div class="note">먼저 머릿속으로 답한 뒤 정답을 열어요. 기억났으면 ‘기억났어요’를 눌러요. 다시 누르면 취소돼요.</div><div class="chk">`
     + wrong.map(x => { const isW = wl.includes(x), ok = isW ? S.quiz[x.id] === 'fixed' : rvOk.has(x.id), sh = !!S.seen['rv-' + x.id], st = (S.rvd || {})[x.id] || 0;
-      return `<div><button class="ci" data-fx="${x.id}" data-kind="${isW ? 'w' : 'd'}" aria-pressed="${ok}"><span class="bx">${ok ? '✓' : ''}</span><span><b>D${x.day}</b> <small class="kind">${isW ? '틀린 퀴즈' : `${GAPS[st]}일 뒤 복습`}</small><br>${md(x.quiz.q)}${sh ? `<span class="ans">정답 · ${md(x.quiz.a)}</span>` : ''}</span></button><button class="tg" data-rs="${x.id}">${sh ? '정답 숨기기' : '정답 보기'}</button></div>`; }).join('') + `</div>`;
+      return `<div class="rvcard"><p><b>D${x.day}</b> <small class="kind">${isW ? '틀린 퀴즈' : `${GAPS[st]}일 뒤 복습`}</small><br>${md(x.quiz.q)}</p>${sh ? `<p class="ans">정답 · ${md(x.quiz.a)}</p><button class="ci" data-fx="${x.id}" data-kind="${isW ? 'w' : 'd'}" aria-pressed="${ok}"><span class="bx">${ok ? '✓' : ''}</span><span>기억났어요</span></button>` : `<button class="reveal" data-rs="${x.id}">떠올린 뒤 정답 보기</button>`}</div>`; }).join('') + `</div>`;
   $('prev').disabled = false; $('prev').textContent = '홈'; $('next').textContent = '복습 끝내기';
   $('screen').querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { const k = b.dataset.fx; if (b.dataset.kind === 'w') { S.quiz[k] = S.quiz[k] === 'fixed' ? 'wrong' : 'fixed'; save(); } else { rvOk.has(k) ? rvOk.delete(k) : rvOk.add(k); } buzz(); keep(renderReview); });
   $('screen').querySelectorAll('[data-rs]').forEach(b => b.onclick = () => { const k = 'rv-' + b.dataset.rs; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderReview); });
@@ -484,7 +505,7 @@ function endReview() { const n = DAYS.filter(x => S.quiz[x.id] === 'fixed').leng
 $('close').onclick = () => cur?.id === 'review' ? endReview() : goHome();
 $('prev').onclick = () => cur?.id === 'review' ? endReview() : go(-1);
 $('next').onclick = () => cur?.id === 'review' ? endReview() : go(1);
-$('coachOk').onclick = () => { S.coach = 1; save(); $('coach').hidden = true; $('next').focus(); };
+$('coachOk').onclick = () => { S.coach = 1; save(); $('coach').hidden = true; };
 document.addEventListener('keydown', e => { if ($('player').hidden || !cur || cur.id === 'review' || /TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Escape') goHome(); });
 let sx = 0, sy = 0;
 $('stage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
