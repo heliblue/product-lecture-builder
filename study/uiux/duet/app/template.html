@@ -234,6 +234,14 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .more::before{content:'더 보기 ↓';white-space:nowrap;font-size:var(--tm);font-weight:700;background:var(--bg);color:var(--bluetx);border:1.5px solid var(--line);border-radius:999px;padding:var(--s4) var(--s12);line-height:1.2}
 .player:has(.more:not([hidden])) .stage{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
 .hint.top{margin:var(--s4) 0 var(--s8)}
+.edbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s8);margin:var(--s4) 0 var(--s4)}.edbar .hint{margin:0;flex:1}
+.edb{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:700;font-size:var(--tm);padding:0 var(--s12);flex:none}
+.edb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#days.ed .row{background:var(--soft);border-radius:var(--r1);border-bottom:0;margin-bottom:var(--s4)}
+.row .tg{color:var(--ink);flex:1;display:flex;align-items:center;gap:var(--s4);min-height:68px;border:0;background:transparent;text-align:left;padding:0 var(--s12) 0 0}
+.row .tg .d{display:grid}.row .tg .bx2{width:28px;height:28px;border-radius:var(--r0);border:2px solid var(--sub);display:grid;place-items:center;font-weight:800;flex:none;color:#fff}
+.row.done .tg .bx2{background:var(--blue);border-color:var(--blue)}
+.row .op .d{width:44px;height:44px}
 .fgrid.qz .fc:not(.open)::after{background:var(--bluesoft);color:var(--bluetx);border:1.5px solid var(--blue)}
 .fkey{text-align:left;margin:0 0 var(--s20)}
 .cta.soft{background:var(--bluesoft);color:var(--bluetx)}
@@ -286,7 +294,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
       <h3>20일 과정</h3>
       <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>오늘 할 차례</span><span><b class="n"></b>남은 날</span><span><b class="m"></b>점검의 날</span></div>
       <p class="wtheme" id="wtheme"></p>
-      <p class="hint top">목록의 <b>번호</b>를 누르면 완료·미완료가 바뀌어요(되돌리기 가능). 제목을 누르면 열려요.</p><div id="days"></div>
+      <div class="edbar"><p class="hint" id="edhint"></p><button class="edb" id="edb" aria-pressed="false">완료 기록 고치기</button></div><div id="days"></div>
       
     </section>
     <p class="foot" id="save">진행 상황은 이 기기에 저장돼요.</p>
@@ -339,7 +347,7 @@ const GAPS = [1, 3, 7];
 function dueList() { const t = today(); return DAYS.filter(x => { const dd = S.done[x.id], st = (S.rvd || {})[x.id] || 0; if (!dd || st >= GAPS.length) return false; const d = new Date(dd + 'T00:00:00'); d.setDate(d.getDate() + GAPS[st]); return ymd(d) <= t; }); }
 const wrongList = () => DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
 const GOALS = ['내 미니앱', '쇼핑몰 화면', '업무용 툴', '포트폴리오'];
-let goalEdit = false;
+let goalEdit = false, editRec = false;
 let popKey = null;
 const doneCount = () => DAYS.filter(d => S.done[d.id]).length;
 const nextDay = () => DAYS.find(d => !S.done[d.id]) || DAYS[DAYS.length - 1];
@@ -389,12 +397,20 @@ function renderWeek() {
 
   const list = DAYS.filter(x => x.week === week);
   $('wtheme').textContent = list[0].week_theme;
+  const ed = editRec;
+  $('days').classList.toggle('ed', ed);
+  $('edb').setAttribute('aria-pressed', ed); $('edb').textContent = ed ? '다 고쳤어요' : '완료 기록 고치기';
+  $('edhint').textContent = ed ? '줄을 누르면 완료·미완료가 바뀌어요' : '완료는 각 일차 마지막 화면에서 표시돼요';
   $('days').innerHTML = list.map(x => { const dn = !!S.done[x.id], now = x.id === nd.id && !all;
-    return `<div class="row${dn ? ' done' : ''}${now ? ' now' : ''}"><button class="d" data-tg="${x.id}" aria-pressed="${dn}" aria-label="D${x.day} ${dn ? '완료 취소' : '완료로 표시'}"><i>${dn ? '✓' : x.day}</i></button><button class="op" data-d="${x.id}"><span class="t"><b>${esc(x.title)}</b><small>D${x.day} · ${esc(x.type)}지식${dn ? ' · 완료' : now ? ' · 오늘 할 차례' : S.pos[x.id] ? ` · ${S.pos[x.id] + 1}/${screens(x).length}까지 봄` : ''}</small></span><span class="ch">›</span></button></div>`; }).join('');
+    const meta = `D${x.day} · ${esc(x.type)}지식${dn ? ' · 완료' : now ? ' · 오늘 할 차례' : S.pos[x.id] ? ` · ${S.pos[x.id] + 1}/${screens(x).length}까지 봄` : ''}`;
+    return ed
+      ? `<div class="row${dn ? ' done' : ''}"><button class="tg" data-tg="${x.id}" role="checkbox" aria-checked="${dn}" aria-label="D${x.day} ${esc(x.title)} 완료"><span class="d"><span class="bx2">${dn ? '✓' : ''}</span></span><span class="t" style="flex:1"><b style="display:block;line-height:1.4">${esc(x.title)}</b><small style="font-size:var(--tm);color:var(--sub)">${meta}</small></span></button></div>`
+      : `<div class="row${dn ? ' done' : ''}${now ? ' now' : ''}"><button class="op" data-d="${x.id}"><span class="d" aria-hidden="true"><i>${dn ? '✓' : x.day}</i></span><span class="t"><b>${esc(x.title)}</b><small>${meta}</small></span><span class="ch">›</span></button></div>`; }).join('');
   $('days').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const x = DAYS.find(y => y.id === b.dataset.d); openDay(x, startAt(x)); });
   $('days').querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { const x = DAYS.find(y => y.id === b.dataset.tg), on = !S.done[x.id];
     setDone(x, on); renderHome(); toast(on ? `D${x.day} 완료로 표시했어요` : `D${x.day} 완료를 취소했어요`, '되돌리기', () => { setDone(x, !on); renderHome(); }); });
 }
+$('edb').onclick = () => { editRec = !editRec; buzz(); renderWeek(); };
 $('fsBtn').onclick = () => { S.fs = ((S.fs || 0) + 1) % FS.length; applyFs(); save(); toast(['글자 크기: 기본', '글자 크기: 크게', '글자 크기: 아주 크게'][S.fs]); };
 /* 블록 */
 const sents = t => String(t).split(/(?<=[.?!])\s+(?=\S)/);
