@@ -39,3 +39,12 @@ v1 = 16 * 390 / 794    # 12pt = 16px, A4 전체 폭이 390px로 줄어듦
 print(f"  v1 (A4 문서, 본문 12pt): 약 {v1:.1f}px")
 print(f"  v2 (폰 크기 페이지 390px, 본문 18px): 18.0px")
 print("  참고: iOS 기본 본문 글자 17pt (Apple HIG Typography)")
+
+check("시즌2", [
+    ("기본지식 태그", "#ffffff", "#2b59c3", False), ("배경지식 태그", "#ffffff", "#6a3fb5", False),
+    ("학습지식 태그", "#ffffff", "#1f7a4d", False), ("실전지식 태그", "#ffffff", "#b5401f", False),
+    ("참고지식 태그", "#ffffff", "#4a4a4a", False), ("서윤 이름표", "#ffffff", "#1f7a4d", False),
+    ("하나 말풍선", "#1a1a1a", "#fff4d6", False), ("지시하는 말(초록)", "#1f5a3a", "#ffffff", False),
+    ("노트 글자", "#4a4a4a", "#f2f3f6", False), ("미션 제목", "#7a4a00", "#fff4d6", False),
+    ("나쁜 예 상자", "#1a1a1a", "#fdf3f0", False), ("좋은 예 상자", "#1a1a1a", "#f1f8f4", False),
+])
