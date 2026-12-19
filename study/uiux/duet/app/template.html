@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말로 만드는 사람</title>
+<meta name="claude:search" content="하루 10분, 20일 동안 AI에게 화면을 말로 지시하는 법을 배우는 UI/UX 학습 미니앱. 이야기 속 인물들의 대화와 핵심 한 줄, 나쁜 지시와 좋은 지시 비교, 복사할 수 있는 지시문, 퀴즈와 점검표로 공부하고 진행 상황이 저장된다. 스토리형 마이크로러닝, 카드 넘기기식 학습 앱.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1a1a,#eceef1);--sub:light-dark(#555555,#b4b9c1);
+--line:light-dark(#e3e5e8,#2c3036);--soft:light-dark(#f2f3f6,#1d2025);--blue:#2b59c3;--blueink:light-dark(#2b59c3,#8fb0ff);
+--bluesoft:light-dark(#eaf0fc,#1a2540);--amber:#f5b52e;--ambersoft:light-dark(#fff4d6,#2e2610);--amberink:light-dark(#7a4a00,#f5c766);
+--good:light-dark(#1f7a4d,#5fd39a);--goodsoft:light-dark(#f1f8f4,#13261c);--bad:light-dark(#b5401f,#ff8f6e);--badsoft:light-dark(#fdf3f0,#2c1712)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blueink);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 32px max(16px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
+/* 홈 */
+.hero{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 28px}
+.hero .wrap{padding-bottom:0}
+.top{display:flex;align-items:center;gap:10px;min-height:44px}
+.top h1{font-size:18px;margin:0;font-weight:800;flex:1}
+.ring{display:flex;align-items:center;gap:14px;margin:18px 0 20px}
+.ring svg{flex:none}
+.ring b{font-size:34px;line-height:1.05;font-weight:800;display:block}
+.ring span{font-size:15px;opacity:.92}
+.today{background:light-dark(#fff,#1d2025);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.today .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.today h2{font-size:26px;line-height:1.25;margin:10px 0 6px;font-weight:800}
+.today p{margin:0 0 16px;color:var(--sub);font-size:15.5px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-weight:800;font-size:18px}
+.cta:active{filter:brightness(.92)}
+.tag{display:inline-block;color:#fff;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.dayb{display:inline-block;background:#1a1a1a;color:#fff;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+:root[data-theme=dark] .dayb{background:#eceef1;color:#121417}
+.sec{margin-top:26px}
+.sec h3{font-size:19px;margin:0 0 4px}
+.sec .cap{color:var(--sub);font-size:14.5px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cell{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;padding:4px;position:relative}
+.cell b{font-size:16px}
+.cell.done{background:var(--goodsoft);border-color:var(--good)}
+.cell.done::after{content:"✓";position:absolute;top:3px;right:6px;font-weight:800;color:var(--good);font-size:13px}
+.cell.now{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluesoft)}
+.cell i{width:8px;height:8px;border-radius:50%;display:block}
+.wk{font-size:14px;color:var(--sub);margin:14px 0 6px;font-weight:700}
+.card{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:10px;display:flex;gap:14px;align-items:center;width:100%;background:var(--bg);text-align:left}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:800}
+.card b{display:block}.card span{color:var(--sub);font-size:14.5px}.card .tag{color:#fff;font-size:13.5px;flex:none}
+.foot{color:var(--sub);font-size:13.5px;text-align:center;margin-top:28px}
+/* 학습 화면 */
+.player{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5}
+.pbar{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+.x{width:44px;height:44px;border:0;background:transparent;border-radius:12px;font-size:26px;line-height:1;flex:none}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.segs i.on{background:var(--blue)}
+.cnt{font-size:14px;color:var(--sub);width:44px;text-align:right;flex:none}
+.stage{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.stage .wrap{padding-top:8px;padding-bottom:24px}
+.chip{display:flex;gap:6px;align-items:center;margin:4px 0 8px;flex-wrap:wrap}
+.chip small{color:var(--sub);font-size:14px}
+.stage h2{font-size:25px;line-height:1.3;margin:6px 0 14px;font-weight:800}
+.p{margin:0 0 14px}
+.scene{color:var(--sub)}
+.talk{display:flex;gap:10px;margin:12px 0;align-items:flex-start}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:800;flex:none}
+.bub{background:var(--soft);border-radius:4px 16px 16px 16px;padding:10px 14px;flex:1}
+.talk.r{flex-direction:row-reverse}.talk.r .bub{border-radius:16px 4px 16px 16px;background:var(--bluesoft)}
+.key{border:3px solid var(--ink);border-radius:18px;padding:22px 14px;font-size:22px;font-weight:800;text-align:center;line-height:1.45;margin:4px 0 18px}
+.quote{border-left:4px solid var(--blueink);padding:6px 0 6px 14px;margin:0 0 14px;color:var(--sub)}
+.box{border:2px solid;border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.box.bad{border-color:var(--bad);background:var(--badsoft)}.box.good{border-color:var(--good);background:var(--goodsoft)}
+.box .lb{display:block;font-size:13.5px;font-weight:800;margin-bottom:2px}
+.box.bad .lb{color:var(--bad)}.box.good .lb{color:var(--good)}
+.note{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:15.5px;color:var(--sub);margin:0 0 12px}
+.tw{overflow-x:auto;margin:0 0 14px;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th{background:var(--soft);text-align:left;padding:9px 10px;font-size:14px;color:var(--sub);font-weight:700}
+td{border-top:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td:first-child{font-weight:700}
+.list{margin:0 0 14px;padding-left:22px}.list li{margin:6px 0;white-space:pre-line}
+.prompt{border-radius:14px;background:var(--soft);margin:0 0 14px;overflow:hidden;border:1px solid var(--line)}
+.prompt .ph{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 14px;font-size:13.5px;color:var(--sub);font-weight:700;border-bottom:1px solid var(--line)}
+.prompt pre{margin:0;padding:12px 14px;white-space:pre-wrap;font:14.5px/1.65 "Noto Sans KR",ui-monospace,monospace;overflow-x:auto}
+.copy{min-height:44px;min-width:76px;border:0;border-radius:10px;background:var(--bg);font-weight:700;font-size:14.5px;color:var(--blueink)}
+.chk{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.ci{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:52px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px}
+.ci .bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--sub);flex:none;display:grid;place-items:center;font-size:15px;font-weight:800;margin-top:1px}
+.ci.on{border-color:var(--good);background:var(--goodsoft)}.ci.on .bx{background:var(--good);border-color:var(--good);color:#fff}
+.ans{display:block;margin-top:6px;font-size:15px;color:var(--good);font-weight:700}
+.reveal{border:0;background:var(--bluesoft);color:var(--blueink);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700;margin-top:6px;min-height:36px}
+.score{font-size:15px;color:var(--sub);margin:-4px 0 14px}
+.score b{color:var(--good);font-size:18px}
+.yday{background:var(--bluesoft);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:15.5px}
+.yday .q{display:flex;gap:8px;margin-top:10px}
+.yday .q button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:15px}
+.yday .q button.sel{border-color:var(--blueink);color:var(--blueink)}
+.mission{background:var(--ambersoft);border-radius:16px;padding:16px;margin:0 0 14px}
+.mission .lb,.quiz .lb{display:block;font-weight:800;font-size:14.5px;margin-bottom:4px;color:var(--amberink)}
+textarea{width:100%;min-height:96px;margin-top:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.5 "Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+.quiz{border:2px dashed var(--blueink);border-radius:16px;padding:16px;margin:0 0 14px}
+.quiz .lb{color:var(--blueink)}
+.teaser{background:var(--blue);color:#fff;border-radius:16px;padding:16px;font-weight:700}
+.teaser small{display:block;font-weight:400;font-size:14px;opacity:.9}
+.nav{display:flex;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--bg)}
+.nav button{min-height:56px;border-radius:16px;font-weight:800;font-size:17px}
+.prev{flex:0 0 96px;border:2px solid var(--line);background:var(--bg)}
+.next{flex:1;border:0;background:var(--blue);color:#fff}
+.next.fin{background:var(--good)}
+:root[data-theme=dark] .next.fin{background:#1f7a4d}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.finov{position:fixed;inset:0;z-index:8;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
+.finov .big{width:96px;height:96px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:52px;font-weight:800;margin:0 auto 18px;animation:pop .45s ease-out}
+.finov h2{font-size:28px;margin:0 0 6px}.finov p{color:var(--sub);margin:0 0 22px}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fade{animation:fd .22s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+claude-share{margin-left:auto}
+</style>
+</head>
+<body>
+<div id="home">
+  <header class="hero">
+    <div class="wrap">
+      <div class="top"><h1>말로 만드는 사람</h1><claude-share></claude-share></div>
+      <div class="ring" id="ring"></div>
+      <div class="today" id="today"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="review"></div>
+    <section class="sec">
+      <h3>20일 지도</h3>
+      <p class="cap">순서대로 권하지만, 어느 날이든 열어 볼 수 있어요.</p>
+      <div id="map"></div>
+    </section>
+    <section class="sec">
+      <h3>지식 종류</h3>
+      <p class="cap">요일마다 한 종류씩, 매주 같은 순서로 돌아요.</p>
+      <div id="types"></div>
+    </section>
+    <p class="foot" id="save">진행 상황은 이 기기에 저장돼요.</p>
+  </main>
+</div>
+<div class="player" id="player" hidden>
+  <div class="pbar"><button class="x" id="close" aria-label="학습 닫기">×</button><div class="segs" id="segs"></div><div class="cnt" id="cnt"></div></div>
+  <div class="stage" id="stage"><div class="wrap" id="screen"></div></div>
+  <div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></div>
+</div>
+<div class="finov" id="done" hidden><div><div class="big">✓</div><h2 id="dt"></h2><p id="dp"></p><button class="cta" id="dhome">홈으로</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="course" type="application/json">/*COURSE*/</script>
+<script>
+{
+const C = JSON.parse(document.getElementById('course').textContent);
+const DAYS = C.days, TC = {"기본":"#2b59c3","배경":"#6a3fb5","학습":"#1f7a4d","실전":"#b5401f","참고":"#4a4a4a"};
+const CH = Object.fromEntries(C.course.characters.map(c => [c.name, c]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const KEY = 'malro-v1';
+let S = {v:1, t:0, done:{}, pos:{}, quiz:{}, checks:{}, notes:{}, seen:{}};
+try { const l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (l && l.v === 1) S = {...S, ...l}; } catch (e) {}
+let db = null, docRef = null, saving = false, again = false, timer = 0;
+function save() {
+  S.t = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  clearTimeout(timer); timer = setTimeout(push, 800);
+}
+async function push() {
+  if (!docRef) return;
+  if (saving) { again = true; return; }
+  saving = true;
+  try { await docRef.set(JSON.parse(JSON.stringify(S))); $('save').textContent = '진행 상황이 계정에 저장돼요. 다른 기기에서도 이어서 할 수 있어요.'; }
+  catch (e) { $('save').textContent = '계정 저장이 안 돼서 이 기기에만 저장하고 있어요.'; }
+  saving = false; if (again) { again = false; push(); }
+}
+let cur = null, idx = 0;
+const doneCount = () => DAYS.filter(d => S.done[d.id]).length;
+const nextDay = () => DAYS.find(d => !S.done[d.id]) || DAYS[DAYS.length - 1];
+function streak() {
+  const set = new Set(Object.values(S.done)); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate() - 1);
+  for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); if (!set.has(k)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function renderHome() {
+  const n = doneCount(), pct = n / 20, r = 30, c = 2 * Math.PI * r, st = streak();
+  $('ring').innerHTML = `<svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="#f5b52e" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}" transform="rotate(-90 38 38)"/></svg><div><b>${n}/20일</b><span>${n === 20 ? '수료했어요. 축하해요!' : st > 0 ? `${st}일 연속 공부 중` : '오늘 10분이면 하루 끝'}</span></div>`;
+  const d = nextDay(), allDone = n === 20, started = S.pos[d.id] > 0 && !S.done[d.id];
+  $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span class="tag" style="background:${TC[d.type]}">${esc(d.type)}지식</span><span>${d.week}주차 · ${d.minutes}분</span></div>
+  <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>
+  <button class="cta" id="go">${allDone ? '처음부터 다시 보기' : started ? '이어서 하기' : n === 0 ? '1일차 시작하기' : '오늘 학습 시작'}</button>`;
+  $('go').onclick = () => open(allDone ? DAYS[0] : d, allDone ? 0 : (S.pos[d.id] || 0));
+  const wrong = DAYS.filter(x => S.quiz[x.id] === 'wrong');
+  $('review').innerHTML = wrong.length ? `<button class="card" id="rv"><span class="ic" style="background:var(--ambersoft);color:var(--amberink)">${wrong.length}</span><span><b>다시 볼 퀴즈 ${wrong.length}개</b><span>틀렸다고 표시한 퀴즈를 다시 떠올려 봐요</span></span></button>` : '';
+  if (wrong.length) $('rv').onclick = openReview;
+  const themes = [...new Set(DAYS.map(x => x.week + '|' + x.week_theme))];
+  $('map').innerHTML = themes.map(t => { const [w, name] = t.split('|');
+    return `<div class="wk">${w}주 · ${esc(name)}</div><div class="grid">` + DAYS.filter(x => String(x.week) === w).map(x =>
+      `<button class="cell${S.done[x.id] ? ' done' : ''}${x.id === d.id && !allDone ? ' now' : ''}" data-d="${x.id}" aria-label="${x.day}일차 ${esc(x.title)}${S.done[x.id] ? ', 완료' : ''}"><i style="background:${TC[x.type]}"></i><b>${x.day}</b>${esc(x.type)}</button>`).join('') + '</div>'; }).join('');
+  $('map').querySelectorAll('.cell').forEach(b => b.onclick = () => { const x = DAYS.find(y => y.id === b.dataset.d); open(x, S.done[x.id] ? 0 : (S.pos[x.id] || 0)); });
+  $('types').innerHTML = Object.entries(C.course.knowledge_types).map(([k, v]) => `<div class="card" style="padding:12px 14px"><span class="tag" style="background:${TC[k]}">${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+}
+function block(b, si, bi) {
+  const id = `${cur.id}-${si}-${bi}`;
+  switch (b.type) {
+    case 'paragraph': return `<p class="p${si === 0 ? ' scene' : ''}">${md(b.text)}</p>`;
+    case 'dialogue': { const ch = CH[b.speaker] || {color:'#555'}; const fg = ch.color === '#f5b52e' ? '#1a1a1a' : '#fff';
+      return `<div class="talk${b.speaker === '서윤' ? ' r' : ''}"><div class="av" style="background:${ch.color};color:${fg}">${esc(b.speaker)}</div><div class="bub">${md(b.text)}</div></div>`; }
+    case 'key': return `<div class="key">${md(b.text)}</div>`;
+    case 'quote': return `<div class="quote">${md(b.text)}</div>`;
+    case 'bad': return `<div class="box bad"><span class="lb">이렇게 말하면</span>${md(b.text.replace(/^❌\s*/, ''))}</div>`;
+    case 'good': return `<div class="box good"><span class="lb">이렇게 말해요</span>${md(b.text.replace(/^✅\s*/, ''))}</div>`;
+    case 'note': return `<div class="note">${md(b.text)}</div>`;
+    case 'table': return `<div class="tw"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
+    case 'prompt': return `<div class="prompt"><div class="ph">지시문<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
+    case 'checklist': { const on = b.items.filter((_, k) => S.checks[id + '-' + k]).length; const quiz = b.items.some(i => i.answer);
+      return (quiz ? '' : `<p class="score">체크 <b>${on}</b> / ${b.items.length}</p>`) + `<div class="chk">${b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck];
+        return `<div><button class="ci${o ? ' on' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${it.answer ? (S.seen[ck] ? `<span class="ans">정답 · ${md(it.answer)}</span>` : '') : ''}</span></button>${it.answer && !S.seen[ck] ? `<button class="reveal" data-rv="${ck}">정답 보기</button>` : ''}</div>`; }).join('')}</div>`; }
+  }
+  return '';
+}
+function screens(d) { return [...d.screens, {type:'end'}]; }
+function renderScreen() {
+  const list = screens(cur), s = list[idx], last = idx === list.length - 1;
+  $('segs').innerHTML = list.map((_, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('');
+  $('cnt').textContent = `${idx + 1}/${list.length}`;
+  const head = `<div class="chip"><span class="dayb">D${cur.day}</span><span class="tag" style="background:${TC[cur.type]}">${esc(cur.type)}지식</span><small>${esc(s.type === 'end' ? '미션' : s.title)}</small></div>`;
+  let h = head;
+  if (s.type === 'end') {
+    h += `<h2>오늘의 미션</h2><div class="mission"><span class="lb">3분 미션</span>${md(cur.mission)}<textarea id="memo" placeholder="해 본 것을 한두 줄 적어 두세요. 20일차에 다시 봐요.">${esc(S.notes[cur.id] || '')}</textarea></div>`
+      + (cur.review.length ? `<div class="note"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}</div>` : '')
+      + `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`
+      + `<div class="teaser"><small>다음 화</small>${md(cur.next_teaser)}</div>`;
+  } else {
+    h += idx === 0 ? `<h2>${esc(cur.title)}</h2>` : '';
+    if (idx === 0 && cur.yesterday_answer) { const prev = DAYS[cur.day - 2], q = S.quiz[prev.id];
+      h += `<div class="yday"><b>어제 퀴즈</b> · ${md(prev.quiz.q)}<br><b>정답</b> · ${md(cur.yesterday_answer)}<div class="q"><button data-qz="right" class="${q === 'right' ? 'sel' : ''}">맞혔어요</button><button data-qz="wrong" class="${q === 'wrong' ? 'sel' : ''}">틀렸어요</button></div></div>`; }
+    h += s.blocks.map((b, bi) => block(b, idx, bi)).join('');
+  }
+  const sc = $('screen'); sc.innerHTML = h; sc.classList.remove('fade'); void sc.offsetWidth; sc.classList.add('fade');
+  $('stage').scrollTop = 0;
+  $('prev').disabled = idx === 0; $('prev').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  const nx = $('next'); nx.textContent = last ? (S.done[cur.id] ? '완료한 날이에요 · 홈으로' : '오늘 학습 완료') : '다음'; nx.classList.toggle('fin', last);
+  sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); toast('지시문을 복사했어요'); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
+  sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; S.checks[k] = !S.checks[k]; save(); renderScreen(); });
+  sc.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { S.seen[b.dataset.rv] = 1; save(); renderScreen(); });
+  sc.querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { S.quiz[DAYS[cur.day - 2].id] = b.dataset.qz; save(); renderScreen(); toast(b.dataset.qz === 'right' ? '좋아요! 기억이 단단해졌어요' : '괜찮아요. 복습 목록에 넣어 둘게요'); });
+  const memo = $('memo'); if (memo) memo.oninput = () => { S.notes[cur.id] = memo.value; save(); };
+  if (!S.done[cur.id]) { S.pos[cur.id] = idx; save(); }
+}
+function open(d, i) { cur = d; idx = Math.min(i || 0, screens(d).length - 1); $('home').hidden = true; $('player').hidden = false; if (location.hash !== '#' + d.id) history.replaceState(null, '', '#' + d.id); renderScreen(); $('next').focus({preventScroll:true}); }
+function close() { cur = null; $('player').hidden = true; $('home').hidden = false; history.replaceState(null, '', '#home'); renderHome(); window.scrollTo(0, 0); }
+function go(step) { const n = screens(cur).length; if (step > 0 && idx === n - 1) return finish(); idx = Math.max(0, Math.min(n - 1, idx + step)); renderScreen(); }
+function finish() {
+  if (S.done[cur.id]) return close();
+  S.done[cur.id] = today(); delete S.pos[cur.id]; save();
+  const n = doneCount();
+  $('dt').textContent = n === 20 ? '20일 완주! 말로 만드는 사람' : `${cur.day}일차 완료!`;
+  $('dp').textContent = n === 20 ? 'D4에 쓴 첫 지시서와 오늘의 요청서를 나란히 비교해 보세요.' : `${n}/20일 · 내일은 “${DAYS.find(d => !S.done[d.id])?.title || ''}”`;
+  $('player').hidden = true; $('done').hidden = false; $('dhome').focus();
+}
+function openReview() {
+  const wrong = DAYS.filter(x => S.quiz[x.id] === 'wrong');
+  cur = {id:'review', day:0, type:'참고', title:'다시 볼 퀴즈', screens:[{type:'check', title:'틀렸던 퀴즈', blocks:[
+    {type:'note', text:'먼저 머릿속으로 답한 뒤 정답을 열어 보세요. 다 기억나면 체크해서 목록에서 빼요.'},
+    {type:'checklist', items: wrong.map(x => ({text:`D${x.day} · ${x.quiz.q}`, answer:x.quiz.a, id:x.id}))}]}], mission:'', review:[], quiz:{q:''}, next_teaser:''};
+  $('home').hidden = true; $('player').hidden = false; idx = 0; renderReview();
+}
+function renderReview() {
+  const items = cur.screens[0].blocks[1].items;
+  $('segs').innerHTML = '<i class="on"></i>'; $('cnt').textContent = '';
+  $('screen').innerHTML = `<div class="chip"><span class="tag" style="background:#4a4a4a">복습</span></div><h2>다시 볼 퀴즈</h2><div class="note">먼저 머릿속으로 답한 뒤 정답을 열어 보세요. 기억나면 ‘기억났어요’를 눌러 목록에서 빼요.</div>`
+   + items.map(it => `<div class="quiz"><span class="lb">${esc(it.text.split(' · ')[0])}</span>${md(it.text.split(' · ').slice(1).join(' · '))}<div id="a-${it.id}" hidden><span class="ans">정답 · ${md(it.answer)}</span><button class="reveal" data-ok="${it.id}">기억났어요</button></div><br><button class="reveal" data-show="${it.id}">정답 보기</button></div>`).join('');
+  $('prev').style.visibility = 'hidden'; $('next').textContent = '홈으로'; $('next').classList.remove('fin');
+  $('screen').querySelectorAll('[data-show]').forEach(b => b.onclick = () => { $('a-' + b.dataset.show).hidden = false; b.hidden = true; });
+  $('screen').querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { S.quiz[b.dataset.ok] = 'right'; save(); toast('복습 완료!'); b.closest('.quiz').remove(); });
+}
+let tt = 0; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+$('close').onclick = close;
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => cur?.id === 'review' ? close() : go(1);
+$('dhome').onclick = () => { $('done').hidden = true; close(); };
+document.addEventListener('keydown', e => { if ($('player').hidden || /TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Escape') close(); });
+let sx = 0, sy = 0;
+$('stage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$('stage').addEventListener('touchend', e => { if (!cur || cur.id === 'review') return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('.tw,pre,textarea')) go(dx < 0 ? 1 : -1); }, {passive:true});
+function route() { const h = location.hash.slice(1), d = DAYS.find(x => x.id === h); if (d) { if (cur?.id !== d.id) open(d, S.done[d.id] ? 0 : (S.pos[d.id] || 0)); } else if (cur) close(); else renderHome(); }
+addEventListener('hashchange', route);
+route();
+addEventListener('claude:export', e => e.detail.setRows('#map', DAYS.map(d => ({'일차': d.day, '주제': d.title, '지식': d.type, '완료': S.done[d.id] || '', '퀴즈': S.quiz[d.id] || '', '메모': S.notes[d.id] || ''}))));
+(async () => {
+  try {
+    const [dbx, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]);
+    if (!dbx || !user) return;
+    const uid = await user.id(); if (!uid) return;
+    db = dbx; docRef = db.doc('data/users/' + uid + '/state');
+    const snap = await docRef.get();
+    if (snap.exists) { const r = snap.data(); if (r && r.v === 1 && (r.t || 0) > (S.t || 0)) { S = {...S, ...JSON.parse(JSON.stringify(r))}; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (cur) renderScreen(); else renderHome(); } else if (S.t) push(); }
+    else if (!snap.metadata?.fromCache && S.t) push();
+    $('save').textContent = '진행 상황이 계정에 저장돼요. 다른 기기에서도 이어서 할 수 있어요.';
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>
