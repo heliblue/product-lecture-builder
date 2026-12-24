@@ -51,6 +51,7 @@
 - 반대 근거 3개: ① 금융·개인정보라 신뢰를 얻는 비용이 큼 ② "금융 판단은 안 한다"는 선을 넘으면 D-EXC(금융) ③ 70대 이상 디지털 역량이 29.4%라 부모가 사진을 보내는 것부터 막힐 수 있음 ([2025 디지털정보격차](https://numbers.coroke.net/p/ai-u-digital-divide-vulnerable-2025/))
 - 자문자답(이게 정말 필요한가): 종이 통상우편은 2021년 26억 통 → 2025년 21억 통으로 19.2% 줄었음 ([국민일보](https://www.kukinews.com/article/view/kuk202610270129)). 종이 고지서만 보면 시장이 줄어드는 중이라, 1단계부터 문자·카톡 고지 캡처도 함께 받는 것으로 범위를 넓혀야 함
 - 재검색(07:33): 고지서 사진을 AI로 할 일·마감·금액으로 정리하는 공모전 출품 웹서비스가 1건 있음 ([GitHub](https://github.com/sihyun051019-a11y/pureojum)). 상용 앱은 여전히 못 찾았지만, 기능 자체는 누구나 만들 수 있어 진입장벽이 낮음. 카카오페이 청구서는 전자 고지의 마감 알림·가족 대신 납부를 이미 함 ([앱스토리](https://news.appstory.co.kr/apps9321)) → 우리 몫은 종이와 문자가 섞인 부분의 요약으로 좁혀짐
+- 의심 확인(07:37): 개인정보 동의. 우편물의 정보주체는 부모이고, 가족이라는 사실만으로 대리가 인정되지는 않음 ([생활법령](https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?csmSeq=1257&ccfNo=2&cciNo=1&cnpClsNo=2&menuType=cnpcls)). 요약에 외부 AI를 쓰면 처리 위탁 공개가 필요함 ([클라스한결](http://www.hklaw.co.kr/news/news_letter_view2.asp?seq=220)) → 1단계부터 부모 본인 동의와 위탁 고지가 필수. 적용 범위는 전문가 확인이 필요하며 이 리포트는 법률 판단을 하지 않음
 - 수요 신호: 용산구가 고령층이 작은 글씨 고지서의 핵심을 못 본다며 큰 글씨 고지서로 바꿈 ([시정일보](https://www.sijung.co.kr/news/articleView.html?idxno=408967)). 우체국 안부살핌 서비스(58개 지자체)는 방문·안부 확인까지만 하고 우편물 내용 요약은 하지 않음 ([한국일보](https://www.hankookilbo.com/news/article/A2026110420570005548)) → 경쟁이자 제휴 후보
 
 ### F5 식당 운영 기록

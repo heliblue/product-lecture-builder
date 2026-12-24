@@ -62,3 +62,5 @@ F2,가격 기준: 휴대폰 가족보호(통신 3사),"월 3,300원(VAT 포함)"
 F2,가격 기준: AI가족안부전화,"월 4,950원(일할 계산)",공식 사이트,https://www.familycarecall.com/,AI가 부모에게 정기 안부 전화
 F2,가격 기준: 여보세요 AI 안부 전화,"월 9,900원·19,900원·29,900원(업체 페이지)",업체 페이지,https://yeoboseyo.netlify.app/,홍보 페이지라 실제 판매 여부 미확인
 F5,의심 확인: POS 메뉴별 매출 내보내기,토스포스 매출 리포트 엑셀 내보내기(최대 6개월·상품별 판매 현황),토스플레이스 공식 가이드,https://guide.tossplace.com/operate/sales-report,입력 데이터 확보 가능(토스포스 기준). OKPOS도 웹 매출 확인 제공(https://okpos.gitbook.io/okpos/undefined-5/undefined/revenue/revenue_web). 배민포스는 미확인
+F2,의심 확인: 개인정보 동의·대리,수집 시 정보주체 동의(목적·항목·보유기간·거부권 고지). 대리인은 '명백히 대리 범위 내'일 때만 제3자에서 제외,찾기쉬운 생활법령·표준 개인정보 보호지침,https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?csmSeq=1257&ccfNo=2&cciNo=1&cnpClsNo=2&menuType=cnpcls,가족이라는 사실만으로 대리가 인정되지 않음 → 부모 본인 동의를 직접 받아야 함. 지침 원문 https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000257592
+F2,의심 확인: 처리 위탁 공개,AI·클라우드에 처리를 맡기면 위탁 문서와 수탁자 공개 의무,법무법인 뉴스레터,http://www.hklaw.co.kr/news/news_letter_view2.asp?seq=220,요약에 외부 AI를 쓰면 위탁 고지가 필요. 실제 적용은 전문가 확인 필요(법률 판단 아님)
