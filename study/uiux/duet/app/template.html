@@ -93,15 +93,15 @@ h2{font-size:var(--t1);line-height:1.35;margin:var(--s8) 0 var(--s16);font-weigh
 .talk.u .av{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
 .bub{background:var(--soft);border-radius:var(--rs) var(--r2) var(--r2) var(--r2);padding:var(--s12) var(--s16);flex:1}
 .talk.r .bub{border-radius:var(--r2) var(--rs) var(--r2) var(--r2);background:var(--bluesoft)}
-.key{border:2px solid var(--ink);border-radius:var(--r2);padding:var(--s16) var(--s16) var(--s20);margin:0 0 var(--s16)}
+.key{border:0;border-left:4px solid var(--blue);background:var(--soft);border-radius:var(--r1);padding:var(--s12) var(--s16);margin:0 0 var(--s16)}
 .key small{display:block;font-size:var(--tm);color:var(--sub);font-weight:700;margin-bottom:var(--s4)}
-.key div{font-size:var(--t2);font-weight:800;line-height:1.5}
+.key div{font-size:var(--tb);font-weight:800;line-height:1.5}
 .quote{border-left:3px solid var(--ink);padding:var(--s4) 0 var(--s4) var(--s12);margin:0 0 var(--s16);color:var(--sub)}
 .box{border-radius:var(--r2);padding:var(--s12) var(--s16);margin:0 0 var(--s12)}
 .box small{display:block;font-size:var(--tm);font-weight:800;margin-bottom:2px}
 .box.bad{border:1.5px dashed var(--sub);background:var(--soft);color:var(--sub)}
 .box.good{border:2px solid var(--blue);background:var(--bluesoft)}.box.good small{color:var(--bluetx)}
-.note{background:var(--soft);border-radius:var(--r1);padding:var(--s12) var(--s12);color:var(--sub);margin:0 0 var(--s12);font-size:var(--tm)}
+.note{background:var(--soft);border-radius:var(--r1);padding:var(--s12) var(--s12);color:var(--ink);margin:0 0 var(--s12);font-size:var(--tm)}
 .tw{overflow-x:auto;margin:0 0 var(--s16);border-radius:var(--r2);border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:var(--tm);line-height:1.5}
 th{background:var(--soft);text-align:left;padding:var(--s8) var(--s12);color:var(--sub);font-weight:700}
@@ -111,7 +111,7 @@ td:first-child{font-weight:800;white-space:nowrap}
 .prompt{border-radius:var(--r2);background:var(--soft);margin:0 0 var(--s16);overflow:hidden;border:1px solid var(--line)}
 .prompt .hd{display:flex;align-items:center;justify-content:space-between;padding:2px var(--s4) 2px var(--s12);font-size:var(--tm);color:var(--sub);font-weight:700;border-bottom:1px solid var(--line)}
 .prompt pre{margin:0;padding:var(--s12) var(--s16);white-space:pre-wrap;font:var(--tm)/1.75 "Noto Sans KR",ui-monospace,monospace}
-.copy{min-height:44px;min-width:76px;border:0;border-radius:var(--r0);background:transparent;font-weight:800;font-size:var(--tm);color:var(--bluetx)}
+.copy{min-height:44px;min-width:76px;border:1.5px solid var(--blue);border-radius:999px;background:var(--bg);font-weight:800;font-size:var(--tm);color:var(--bluetx)}
 .chk{display:flex;flex-direction:column;gap:var(--s8);margin:0 0 var(--s16)}
 .ci{display:flex;gap:var(--s12);align-items:flex-start;width:100%;min-height:52px;text-align:left;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--bg);padding:var(--s12) var(--s16)}
 .bx{width:24px;height:24px;border-radius:var(--rs);border:2px solid var(--sub);flex:none;display:grid;place-items:center;font-size:var(--tm);font-weight:800;margin-top:2px}
@@ -210,6 +210,10 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .rest{border-radius:var(--r1);background:var(--bluesoft);padding:var(--s16);display:flex;flex-direction:column;gap:var(--s4)}.rest b{color:var(--bluetx);font-size:var(--tb)}.rest span{color:var(--sub);font-size:var(--tm)}
 .lnk{border:0;background:transparent;color:var(--sub);text-decoration:underline;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
 .mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
+.lvb{grid-template-columns:1fr!important}.lvb button{display:flex!important;border-radius:var(--r1)!important;align-items:center;gap:var(--s12);text-align:left;min-height:48px;padding:var(--s8) var(--s12)!important}.lvb button b{flex:none;width:44px}.lvb button span{font-size:var(--tm);font-weight:500}
+.gset{margin:var(--s8) 0}
+.qlist{display:grid;gap:var(--s8);margin:0 0 var(--s16)}.qi{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.qi.ok{border-color:var(--blue)}.qi .qq{margin:0 0 var(--s8);font-weight:700}.qi .ans{margin:0 0 var(--s8);color:var(--bluetx);font-weight:700}.qi .reveal{width:100%}.qa{display:flex;gap:var(--s8);align-items:center}.qa .ci{flex:1;margin:0}
+textarea::placeholder,input::placeholder{color:var(--sub);opacity:1}
 .lvq{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
 .lvb{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4);margin-top:var(--s8)}.lvb button{padding:0}
 .kind{font-size:var(--tm);color:var(--bluetx);font-weight:700}.kind.w{background:var(--ink);color:var(--bg);border-radius:999px;padding:1px var(--s8)}
@@ -251,6 +255,8 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);margin:0 0 var(--s16)}
 .fgrid>.fc:last-child:nth-child(odd){grid-column:1/-1}
 .fgrid>.fc:last-child:nth-child(odd) .art{height:112px}
+/* 카드 7장 이상이면 그림 칸을 낮춰 화면 길이를 줄인다 */
+.fgrid:has(>.fc:nth-child(7)) .fc .art{height:100px}.fgrid:has(>.fc:nth-child(7)) .fc .art:has(svg.tall){height:128px}.fgrid:has(>.fc:nth-child(7)) .fc .tx2{padding:var(--s8) var(--s12) var(--s8)}
 .fc{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--bg)}
 .fc .art{background:var(--soft);display:flex;justify-content:center;align-items:center;padding:var(--s8);height:128px}
 .fc .art svg{height:100%;width:auto;max-width:100%;display:block}
@@ -349,7 +355,14 @@ let editRec = false, lastFk = '';
 let popKey = null;
 const doneCount = () => DAYS.filter(d => S.done[d.id]).length;
 const nextDay = () => DAYS.find(d => !S.done[d.id]) || DAYS[DAYS.length - 1];
-const screens = d => [...d.screens, {type:'end', title:'오늘의 미션'}];
+/* '핵심 한 줄'만 있는 화면은 다음 화면 맨 위에 붙인다(빈 화면 줄이기). 블록 키(_k)는 원래 번호를 유지해 저장 데이터와 맞춘다 */
+const keyAt = d => d.screens.findIndex(s => s.blocks.length && s.blocks.every(b => b.type === 'key' || b.type === 'note') && s.blocks.some(b => b.type === 'key'));
+const screens = d => d._sc || (d._sc = (() => { const o = [], k = keyAt(d);
+  d.screens.forEach((s, i) => { const bl = s.blocks.map((b, bi) => ({...b, _k: i + '-' + bi}));
+    if (i === k && d.screens[i + 1]) return; if (i === k + 1 && k >= 0) { const ks = d.screens[k].blocks.map((b, bi) => ({...b, _k: k + '-' + bi})); o.push({...s, blocks: [...ks, ...bl]}); return; } o.push({...s, blocks: bl}); });
+  o.push({type:'end', title:'오늘의 미션'}); return o; })());
+/* 2차 루프: 핵심 화면을 합치면서 화면 번호가 하나 당겨짐 → 예전 위치 보정(한 번만) */
+if (!S.m2) { for (const id in S.pos || {}) { const d = DAYS.find(x => x.id === id), k = d ? keyAt(d) : -1; if (k >= 0 && S.pos[id] > k) S.pos[id]--; } S.m2 = 1; }
 const startAt = d => S.done[d.id] ? 0 : (S.pos[d.id] || 0);
 function streak() { const set = new Set(Object.values(S.done)); let n = 0; const d = new Date(); if (!set.has(ymd(d))) d.setDate(d.getDate() - 1); while (set.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
 let tt = 0, tfn = null;
@@ -367,7 +380,7 @@ function renderHome() {
   $('prog').innerHTML = `<svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="35" cy="35" r="${r}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - n / 20)}" transform="rotate(-90 35 35)"/></svg><div><small class="cum">누적</small><b>${n}/20일</b><span>${all ? '수료! 정말 수고했어요' : todayDone ? '오늘 학습 끝! 내일 또 만나요' : n > 0 ? `${20 - n}일 남았어요 · 오늘 10분` : '오늘 10분이면 하루 끝'}</span></div>`;
   const w7 = $('w7') || (() => { const e = document.createElement('div'); e.id = 'w7'; e.className = 'week7'; $('prog').after(e); return e; })(); w7.innerHTML = week7(); w7.setAttribute('aria-label', '이번 주 공부한 날'); w7.dataset.l = st > 0 ? `이번 주 · ${st}일 연속` : '이번 주';
   const left = Math.max(1, Math.ceil(d.minutes * (1 - at / total)));
-  $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span class="tag">${esc(d.type)}지식</span><span>${todayDone && !all ? '내일 볼 내용' : at > 0 && !all ? `약 ${left}분 남음` : `${d.week}주차 · ${d.minutes}분`}</span></div>
+  $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span>${todayDone && !all ? '내일 볼 내용' : at > 0 && !all ? `약 ${left}분 남음` : `${d.week}주차 · ${d.minutes}분`}</span></div>
     <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>${firstFig(d) ? `<div class="todayart">${firstFig(d)}</div>` : ''}
     ${todayDone && !all ? `<div class="rest" id="go" role="status"><b>오늘 분량 끝 ✓</b><span>${dueList().length || wrongList().length ? '아래 복습만 1분 하면 오늘 끝이에요.' : `내일 D${d.day}에서 만나요. 하루 10분이면 충분해요.`}</span></div>` : `<button class="cta" id="go">${all ? '처음부터 다시 보기' : at > 0 ? `이어서 하기 · ${at + 1}/${total}` : n === 0 ? '1일차 시작하기' : '오늘 학습 시작'}</button>`}`;
   if ($('go').tagName === 'BUTTON') $('go').onclick = () => openDay(all ? DAYS[0] : d, all ? 0 : at);
@@ -390,7 +403,7 @@ function renderWeek() {
   $('edb').setAttribute('aria-pressed', ed); $('edb').textContent = ed ? '다 고쳤어요' : '완료 기록 고치기';
   $('edhint').textContent = ed ? '줄을 누르면 완료·미완료가 바뀌어요' : '완료는 각 일차 마지막 화면에서 표시돼요';
   $('days').innerHTML = list.map(x => { const dn = !!S.done[x.id], now = x.id === nd.id && !all;
-    const meta = `D${x.day} · ${esc(x.type)}지식${dn ? ' · 완료' : now ? ' · 오늘 할 차례' : S.pos[x.id] ? ` · ${S.pos[x.id] + 1}/${screens(x).length}까지 봄` : ''}`;
+    const meta = `D${x.day}${dn ? ' · 완료' : now ? ' · 오늘 할 차례' : S.pos[x.id] ? ` · ${S.pos[x.id] + 1}/${screens(x).length}까지 봄` : ''}`;
     return ed
       ? `<div class="row${dn ? ' done' : ''}"><button class="tg" data-tg="${x.id}" role="checkbox" aria-checked="${dn}" aria-label="D${x.day} ${esc(x.title)} 완료"><span class="d"><span class="bx2">${dn ? '✓' : ''}</span></span><span class="t" style="flex:1"><b style="display:block;line-height:1.4">${esc(x.title)}</b><small style="font-size:var(--tm);color:var(--sub)">${meta}</small></span></button></div>`
       : `<div class="row${dn ? ' done' : ''}${now ? ' now' : ''}"><button class="op" data-d="${x.id}"><span class="d" aria-hidden="true"><i>${dn ? '✓' : x.day}</i></span><span class="t"><b>${esc(x.title)}</b><small>${meta}</small></span><span class="ch">›</span></button></div>`; }).join('');
@@ -404,29 +417,33 @@ $('fsBtn').onclick = () => { S.fs = ((S.fs || 0) + 1) % FS.length; applyFs(); sa
 const sents = t => String(t).split(/(?<=[.?!])\s+(?=\S)/);
 function chunk(t, lim) { if (t.replace(/\*\*/g, '').length <= lim) return [t]; const ss = sents(t), out = []; let cur = '';
   for (const x of ss) { if (cur && (cur + ' ' + x).replace(/\*\*/g, '').length > lim) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; } if (cur) out.push(cur); return out; }
+let hideP = false, gOpen = false;
+const LV = ['가리키기·형용사로 말함 (“위에 그거 예쁘게”)', '부품 이름으로 말함 (“앱바 제목 바꿔 줘”)', '+ 숫자·위계 (“단가 28px, 주요 버튼 하나”)', '+ 목적·상태·바꾸지 말 것까지', '+ 규칙 블록·검수·사용자 테스트까지 (D20 목표)'];
 function block(b, si, bi, prev) {
-  const id = `${cur.id}-${si}-${bi}`;
+  const id = `${cur.id}-${b._k || si + '-' + bi}`;
   switch (b.type) {
     case 'paragraph': return chunk(b.text, 70).map(x => `<p class="p${si === 0 ? ' scene' : ''}">${md(x)}</p>`).join('');
     case 'dialogue': { const cont = prev && prev.type === 'dialogue' && prev.speaker === b.speaker;
       return `<div class="talk${b.speaker === '서윤' ? ' r' : b.speaker === '하나' ? '' : ' u'}${cont ? ' cont' : ''}"><div class="av" aria-hidden="${cont}">${esc(b.speaker)}</div><div class="bubs">${chunk(b.text, 56).map((x, k) => `<div class="bub${k ? ' more' : ''}">${md(x)}</div>`).join('')}</div></div>`; }
     case 'figure': {
       if (b.table) { const T = b.table, short = true;
-        const qk = `${cur.id}-${si}-${bi}`, qz = quizOn.has(qk);
+        const qk = id, qz = quizOn.has(qk);
         return `<div class="qbar"><span>${qz ? '그림만 보고 이름을 떠올린 뒤 카드를 눌러요' : `${T.rows.length}개 · 외웠는지 확인해 볼까요?`}</span><button class="qtg" data-qz2="${qk}" aria-pressed="${qz}">${qz ? '정답 모두 보기' : '이름 가리고 맞히기'}</button></div><div class="${short ? 'fgrid' : 'flist'}${qz ? ' qz' : ''}">` + T.rows.map((r, ri) => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')], open = qz && revealed.has(qk + '-' + ri);
           return `<div class="fc${open ? ' open' : ''}"${qz ? ` role="button" tabindex="0" data-rvc="${qk}-${ri}" aria-label="${open ? esc(r[0]) : '눌러서 이름 확인'}"` : ''}>${qz && !open ? '<i class="qm">?</i>' : ''}<div class="art"${qz && !open ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(r[0].replace(/\*\*/g, ''))} 예시 그림"`}>${f ? f() : ''}</div><div class="tx2"><b>${md(r[0])}</b>${r.slice(1).map((c, k) => !c ? '' : k === 0 ? md(c) : `<span><em>${esc(T.headers[k + 1].replace(/^[❌✅]$/, m => m === '❌' ? '✕' : '○'))}</em> · ${md(c)}</span>`).join('')}</div></div>`; }).join('') + `</div>`; }
       const f = F[b.id]; return f ? `<figure class="fig" role="img" aria-label="${esc((b.caption || b.id).replace(/\*\*/g, ''))}"><div class="art">${f()}</div>${b.caption ? `<figcaption>${md(b.caption)}</figcaption>` : ''}</figure>` : ''; }
     case 'key': return `<div class="key"><small>핵심 한 줄</small><div>${md(b.text)}</div></div>`;
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
-    case 'good': { const k = `${cur.id}-${si}-${bi}`, hide = prev && prev.type === 'bad' && !opened.has(k);
+    case 'good': { const k = id, hide = prev && prev.type === 'bad' && !opened.has(k);
       return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 떠올린 뒤 눌러 보세요</p><button class="reveal" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`; }
     case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw" tabindex="0" role="region" aria-label="표 · 옆으로 밀어 보기"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
-    case 'prompt': return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
+    case 'prompt': if (hideP) return ''; return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
     case 'checklist': { const quiz = b.items.some(i => i.answer), on = b.items.filter((_, k) => S.checks[id + '-' + k]).length;
-      return (quiz ? '' : `<p class="score">체크 <b>${on}</b> / ${b.items.length}</p>`) + `<div class="chk">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
+      if (quiz) return `<p class="score">먼저 떠올린 뒤 정답을 열어요 · 맞힌 문제 <b>${on}</b> / ${b.items.length}</p><div class="qlist">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
+        return `<div class="qi${o ? ' ok' : ''}"><p class="qq">${md(it.text)}</p>${sh ? `<p class="ans">정답 · ${md(it.answer)}</p><div class="qa"><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>맞혔어요</span></button><button class="lnk" data-rv="${ck}">정답 숨기기</button></div>` : `<button class="reveal" data-rv="${ck}">정답 보기</button>`}</div>`; }).join('') + `</div>`;
+      return `<p class="score">체크 <b>${on}</b> / ${b.items.length}</p>` + `<div class="chk">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
         return `<div><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${it.answer && sh ? `<span class="ans">정답 · ${md(it.answer)}</span>` : ''}</span></button>${it.answer ? `<button class="tg" data-rv="${ck}">${sh ? '정답 숨기기' : '정답 보기'}</button>` : ''}</div>`; }).join('') + `</div>`; }
   }
   return '';
@@ -437,18 +454,20 @@ function renderScreen() {
   $('sl').innerHTML = list.map((x, i) => `<li><button data-go="${i}"${i === idx ? ' aria-current="step" class="on"' : ''}><b>${i + 1}</b><span>${esc(x.title)}</span>${i === idx ? '<em>지금</em>' : ''}</button></li>`).join('');
   $('ttl').textContent = `D${cur.day} · ${cur.title}`;
   $('cnt').textContent = `${idx + 1}/${list.length}`;
-  let h = `<div class="meta"><span class="dayb">D${cur.day}</span><span class="tag">${esc(cur.type)}지식</span></div><h2>${esc(idx === 0 ? cur.title : s.title)}</h2>`;
+  let h = `<div class="meta"><span class="dayb">D${cur.day}</span></div><h2>${esc(idx === 0 ? cur.title : s.title)}</h2>`;
   if (s.type === 'end') {
     h += (done ? `<button class="ci${popKey === 'doneT' && done ? ' pop' : ''}" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">한 번 더 누르면 완료가 취소돼요</span></span></button>` : '')
-      + `<div class="mission"><span class="lb">3분 미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요 <button class="lnk" data-mgx>목표 바꾸기</button></span>` : `<div class="mgq"><span class="mgoal">만들고 싶은 게 있나요? 고르면 다음 미션부터 맞춰 드려요 (선택)</span><div class="gchips">${GOALS.map(g => `<button class="gchip" data-mg="${g}">${g}</button>`).join('')}</div></div>`}<textarea id="memo" placeholder="해 본 것을 한두 줄 적어 두세요 (캡처는 사진첩에). 20일차에 다시 봐요.">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id], cur.day)}</div></div>`
-      + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계? (D5 실력 단계표)${(() => { const pv = DAYS.filter(x => x.day < cur.day && S.lv && S.lv[x.id]).pop(); return pv ? ` <small>· 지난번 D${pv.day}엔 Lv${S.lv[pv.id]}</small>` : ''; })()}</span><div class="lvb">${[1, 2, 3, 4, 5].map(v => `<button data-lv="${v}" aria-pressed="${(S.lv || {})[cur.id] === v}">Lv${v}</button>`).join('')}</div></div>` : '')
-      + (cur.review.length ? `<div class="note"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}</div>` : '')
-      + `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`
+      + `<div class="mission"><span class="lb">미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요 <button class="lnk" data-mgx>목표 바꾸기</button></span>` : (cur.day === 20 ? '' : (cur.day <= 2 || gOpen) ? `<div class="mgq"><span class="mgoal">만들고 싶은 게 있나요? 고르면 다음 미션부터 맞춰 드려요 (선택)</span><div class="gchips">${GOALS.map(g => `<button class="gchip" data-mg="${g}">${g}</button>`).join('')}</div></div>` : `<button class="lnk gset" data-mgo>내 목표 정하기 (선택)</button>`)}<textarea id="memo" placeholder="${cur.day === 20 ? '마지막 기록이에요. D4에 쓴 지시서와 비교해 달라진 점을 한두 줄 적어 두세요.' : '해 본 것을 한두 줄 적어 두세요 (캡처는 사진첩에). 20일차에 다시 봐요.'}">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id], cur.day)}</div></div>`
+      + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계? (D5 실력 단계표)${(() => { const pv = DAYS.filter(x => x.day < cur.day && S.lv && S.lv[x.id]).pop(); return pv ? ` <small>· 지난번 D${pv.day}엔 Lv${S.lv[pv.id]}</small>` : ''; })()}</span><div class="lvb">${LV.map((t, k) => `<button data-lv="${k + 1}" aria-pressed="${(S.lv || {})[cur.id] === k + 1}"><b>Lv${k + 1}</b><span>${t}</span></button>`).join('')}</div></div>` : '')
+      + (cur.review.length ? (() => { const n = wrongList().length + dueList().length; return `<div class="note rvn"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}${n ? `<button class="reveal" data-orv>복습 열기 · ${n}개</button>` : ''}</div>`; })() : '')
+      + (cur.day === 20 ? `<div class="quiz"><span class="lb">마지막 확인 퀴즈</span>${md(cur.quiz.q)}${S.seen['q-' + cur.id] ? `<p class="ans">정답 · ${md(cur.quiz.a)}</p>` : `<button class="reveal" data-rv="q-${cur.id}">떠올린 뒤 정답 보기</button>`}</div>` : `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`)
       + `<div class="teaser"><span class="lb">다음 화</span>${md(cur.next_teaser)}</div>`;
   } else {
     if (idx === 0 && cur.yesterday_answer) { const pv = DAYS[cur.day - 2], q = S.quiz[pv.id];
       const ys = !!S.seen['y-' + cur.id] || !!q;
       h += `<div class="yday"><b>어제 퀴즈</b> · ${md(pv.quiz.q)}${ys ? `${S.ans && S.ans['y-' + cur.id] ? `<br><b>내 답</b> · ${esc(S.ans['y-' + cur.id])}` : ''}<br><b>정답</b> · ${md(cur.yesterday_answer)}<div class="two">` : `<input class="ya" id="ya" placeholder="내 답을 짧게 적어 보세요" aria-label="어제 퀴즈 내 답" autocomplete="off"><button class="reveal" data-yr="${cur.id}">적었으면 정답 확인 (몰라도 눌러요)</button><div class="two" hidden>`}<button data-qz="right" aria-pressed="${q === 'right'}">맞혔어요</button><button data-qz="wrong" aria-pressed="${q === 'wrong' || q === 'fixed'}">틀렸어요</button></div></div>`; }
+    /* 좋은 지시문을 떠올리기 전에는 같은 화면의 완성 지시문(복사 상자)도 숨긴다 */
+    hideP = s.blocks.some((b, bi) => b.type === 'good' && s.blocks[bi - 1] && s.blocks[bi - 1].type === 'bad' && !opened.has(`${cur.id}-${b._k}`));
     h += s.blocks.map((b, bi) => block(b, idx, bi, s.blocks[bi - 1])).join('');
 
   }
@@ -475,6 +494,8 @@ function bind(sc) {
     save(); buzz(); keep(renderScreen); });
   const dt = $('doneT'); if (dt) dt.onclick = () => { const on = !S.done[cur.id]; popKey = on ? 'doneT' : null; setDone(cur, on); if (!on) S.pos[cur.id] = idx; keep(renderScreen);
     toast(on ? '완료로 표시했어요' : '완료를 취소했어요', '되돌리기', () => { setDone(cur, !on); keep(renderScreen); }); };
+  $('screen').querySelectorAll('[data-orv]').forEach(b => b.onclick = openReview);
+  $('screen').querySelectorAll('[data-mgo]').forEach(b => b.onclick = () => { gOpen = true; keep(renderScreen); });
   $('screen').querySelectorAll('[data-mgx]').forEach(b => b.onclick = () => { S.goal = ''; save(); keep(renderScreen); });
   $('screen').querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { S.goal = b.dataset.mg; save(); buzz(); const q = b.closest('.mgq'); q.outerHTML = `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요</span>`; toast(`목표를 “${S.goal}”로 정했어요`, '취소', () => { S.goal = ''; save(); renderHome(); }); });
   const memo = $('memo'); if (memo) { let mt = 0;

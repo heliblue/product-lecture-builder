@@ -9,7 +9,7 @@ const FAST = process.argv[3] === '1';
 
 const probe = () => {
   const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden]'); };
-  const out = {over: [], small: [], svgSmall: [], touch: [], squash: [], len: 0};
+  const out = {over: [], small: [], svgSmall: [], touch: [], squash: [], svgClip: [], len: 0};
   if (document.documentElement.scrollWidth > 390) out.over.push('doc:' + document.documentElement.scrollWidth);
   for (const e of document.querySelectorAll('body *')) {
     if (!vis(e) || e.closest('svg')) continue;
@@ -27,6 +27,8 @@ const probe = () => {
     if (!t.getClientRects().length || !t.textContent.trim() || t.closest('[hidden]')) continue;
     const m = t.getScreenCTM(); if (!m) continue;
     const px = parseFloat(getComputedStyle(t).fontSize) * m.a; if (px < 10) out.svgSmall.push(px.toFixed(1) + ':' + t.textContent.slice(0, 10));
+    const sv = t.closest('svg').getBoundingClientRect(), tr = t.getBoundingClientRect();
+    if (tr.left < sv.left - 1 || tr.right > sv.right + 1 || tr.top < sv.top - 1 || tr.bottom > sv.bottom + 1) out.svgClip.push((t.closest('[data-fig]')?.dataset.fig || '') + ':' + t.textContent.trim().slice(0, 10));
   }
   for (const e of document.querySelectorAll('button,a[href],input,select,textarea,[role=button],[role=checkbox],[role=tab],[role=switch]')) {
     if (!vis(e)) continue; const r = e.getBoundingClientRect();
@@ -40,7 +42,7 @@ const probe = () => {
 
 (async () => {
   const b = await chromium.launch();
-  const res = {renders: 0, over: [], small: [], svgSmall: [], touch: [], squash: [], long: [], axe: [], errs: [], tAxe: 0};
+  const res = {renders: 0, over: [], small: [], svgSmall: [], touch: [], squash: [], svgClip: [], long: [], axe: [], errs: [], tAxe: 0};
   const combos = FAST ? [['light', 0]] : [['light', 0], ['dark', 0], ['light', 2], ['dark', 2]];
   for (const [scheme, f] of combos) {
     const ctx = await b.newContext({viewport: {width: 390, height: 844}, reducedMotion: 'reduce', colorScheme: scheme});
@@ -53,7 +55,7 @@ const probe = () => {
     const check = async tag => {
       res.renders++;
       const r = await p.evaluate(probe);
-      for (const k of ['over', 'small', 'svgSmall', 'touch', 'squash']) for (const x of new Set(r[k])) res[k].push(tag + ' ' + x);
+      for (const k of ['over', 'small', 'svgSmall', 'touch', 'squash', 'svgClip']) for (const x of new Set(r[k])) res[k].push(tag + ' ' + x);
       if (scheme === 'light' && f === 0 && r.len > 1266) res.long.push(tag + ' ' + r.len);
       const t = Date.now();
       const ax = await p.evaluate(async () => { const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']}, resultTypes: ['violations']}); return r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical' || v.id === 'color-contrast').map(v => v.id + '(' + v.impact + ')×' + v.nodes.length + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')); });
@@ -73,7 +75,7 @@ const probe = () => {
     await ctx.close();
   }
   await b.close();
-  const sum = {renders: res.renders, C1_over: res.over.length, C1_squash: res.squash.length, C2_small: res.small.length, C2_svg: res.svgSmall.length, C3C4_axe: res.axe.length, C5_touch: res.touch.length, C6_errs: res.errs.length, C7_long: res.long.length, axeSec: Math.round(res.tAxe / 1000)};
+  const sum = {renders: res.renders, C1_over: res.over.length, C1_squash: res.squash.length, C2_small: res.small.length, C2_svg: res.svgSmall.length, C2_svgClip: res.svgClip.length, C3C4_axe: res.axe.length, C5_touch: res.touch.length, C6_errs: res.errs.length, C7_long: res.long.length, axeSec: Math.round(res.tAxe / 1000)};
   fs.writeFileSync(OUT, JSON.stringify({sum, ...res}, null, 1));
   console.log(JSON.stringify(sum));
 })();
