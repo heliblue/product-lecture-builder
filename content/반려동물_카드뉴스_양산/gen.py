@@ -32,16 +32,35 @@ def wrap(d, s, f, maxw):
         if len(prev) > 1: lines[-2], lines[-1] = " ".join(prev[:-1]), prev[-1] + " " + lines[-1]
     return lines
 
+def balanced(d, s, f, maxw, nlines):
+    """단어를 nlines줄로 나눌 때 가장 긴 줄이 가장 짧아지게(들쭉날쭉 최소)"""
+    ws = s.split(" "); n = len(ws)
+    if nlines <= 1 or n <= 1: return [s] if tw(d, s, f) <= maxw else None
+    best = None
+    import itertools
+    for cuts in itertools.combinations(range(1, n), nlines - 1):
+        parts, prev = [], 0
+        for c in list(cuts) + [n]: parts.append(" ".join(ws[prev:c])); prev = c
+        widths = [tw(d, p, f) for p in parts]
+        if max(widths) > maxw: continue
+        score = (max(widths), max(widths) - min(widths))
+        if best is None or score < best[0]: best = (score, parts)
+    return best[1] if best else None
+
 def fit(d, s, path, size, maxw, max_lines, min_size):
     while size >= min_size:
-        f = font(path, size); ls = wrap(d, s, f, maxw)
-        if len(ls) <= max_lines and all(tw(d, l, f) <= maxw for l in ls): return f, ls
+        f = font(path, size)
+        for nl in range(1, max_lines + 1):
+            if len(s.split(" ")) > 12: break
+            ls = balanced(d, s, f, maxw, nl)
+            if ls: return f, ls
         size -= 4
     f = font(path, min_size); return f, wrap(d, s, f, maxw)
 
 def center(d, y, ls, f, fill, gap=1.22):
     lh = f.size * gap
     for l in ls:
+        if tw(d, l, f) > W - 2 * M + 4: LAYOUT_WARN.append(f"가로 넘침: '{l}'")
         d.text(((W - tw(d, l, f)) / 2, y), l, font=f, fill=fill); y += lh
     return y
 

@@ -32,7 +32,7 @@ def check(path):
     for i, c in enumerate(s["cards"], 1):
         for k in ("title", "sub", "setup", "punch", "badge", "src"):
             v = c.get(k)
-            if v: texts.append((i, k, v))
+            if v: texts.append((i, "title" if (k == "sub" and c.get("kind") == "cover") else k, v))
         ic = c.get("icon") or {}
         for k in ("v", "a", "b"):
             if ic.get(k): texts.append((i, "icon", str(ic[k])))
@@ -43,7 +43,7 @@ def check(path):
             if b in v: out["errors"].append(f"{i}장 {k}: 금지어 '{b}'")
         for n in nums(v):
             if k == "src": continue
-            if n not in refn and n.replace(",", "") not in refn:
+            if not re.search(r"(?<!\d)" + re.escape(n) + r"(?!\d)", ref) and n.replace(",", "") not in refn and n not in s.get("allow_nums", []):
                 out["errors"].append(f"{i}장 {k}: 숫자 '{n}'이 장부 사실 문장에 없음")
         if k not in ("src", "caption"):
             for w in re.findall(r"[A-Za-z][A-Za-z.]+", v):

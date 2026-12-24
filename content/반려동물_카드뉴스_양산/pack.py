@@ -1,0 +1,74 @@
+# 묶음 산출: 표지 모아보기(covers.png), 엑셀(목록·숫자대조·캡션·대체텍스트·게시순서)
+import csv, json, re
+from pathlib import Path
+from PIL import Image
+import openpyxl
+from openpyxl.styles import Font, PatternFill, Alignment
+from check import check, LEDGER, nums
+
+B = Path(__file__).parent
+scripts = sorted((B / "scripts").glob("*.json"))
+S = [json.load(open(p, encoding="utf-8")) for p in scripts]
+R = {r["id"]: r for r in (check(p) for p in scripts)}
+
+# 1) 표지 모아보기
+cols, tw, th = 8, 270, 338
+rows = (len(S) + cols - 1) // cols
+sheet = Image.new("RGB", (cols * (tw + 14) + 14, rows * (th + 14) + 14), (235, 235, 235))
+for k, s in enumerate(S):
+    im = Image.open(B / "out" / s["id"] / "01.png").resize((tw, th))
+    sheet.paste(im, (14 + (k % cols) * (tw + 14), 14 + (k // cols) * (th + 14)))
+sheet.save(B / "covers.png")
+
+# 2) 게시 순서: 겨울·연말 시즌 먼저, 같은 시리즈(고양이 0원 배치 / 개 신호)는 사이 띄우기
+SEASON = {"P-0054", "P-0088", "P-0067", "P-0125", "P-0136", "P-0041", "P-0073", "P-0156"}
+SERIES = {"고양이 배치": {"P-0121", "P-0142", "P-0151", "P-0154", "P-0085"}, "개 신호": {"P-0156", "P-0159", "P-0001"}}
+def series_of(i):
+    for k, v in SERIES.items():
+        if i in v: return k
+    return None
+ready = [s for s in S if R[s["id"]]["status"] == "통과"]
+hold = [s for s in S if R[s["id"]]["status"] != "통과"]
+pool = sorted(ready, key=lambda s: (s["id"] not in SEASON, s["id"]))
+order, last = [], None
+while pool:
+    pick = next((s for s in pool if series_of(s["id"]) is None or series_of(s["id"]) != last), pool[0])
+    pool.remove(pick); order.append(pick); last = series_of(pick["id"])
+order += hold
+
+# 3) 엑셀
+wb = openpyxl.Workbook()
+H = Font(bold=True, color="FFFFFF"); HF = PatternFill("solid", fgColor="222222")
+def head(ws, cols, widths):
+    ws.append(cols)
+    for c in ws[1]: c.font, c.fill = H, HF
+    for i, w in enumerate(widths): ws.column_dimensions[chr(65 + i)].width = w
+ws = wb.active; ws.title = "목록"
+head(ws, ["게시순서", "ID", "제목", "장수", "검수", "승인 필요 사항", "장부 검증상태", "출처URL", "표지 제목"], [8, 9, 22, 6, 10, 50, 12, 60, 36])
+for n, s in enumerate(order, 1):
+    r = LEDGER.get(s["id"], {}); ck = R[s["id"]]
+    ws.append([n if ck["status"] == "통과" else "보류", s["id"], s["title"], ck["cards"], ck["status"], " / ".join(ck["approval"]), r.get("검증상태", ""), r.get("출처URL", ""), s["cards"][0].get("title", "")])
+    fill = {"통과": "E8F5E9", "승인 필요": "FFF8E1", "보류": "FFEBEE"}[ck["status"]]
+    for c in ws[ws.max_row]: c.fill = PatternFill("solid", fgColor=fill); c.alignment = Alignment(wrap_text=True, vertical="top")
+ws2 = wb.create_sheet("숫자대조")
+head(ws2, ["ID", "장", "칸", "원고 숫자", "장부 사실 문장에서 찾은 위치(앞뒤 20자)"], [9, 5, 8, 10, 80])
+for s in S:
+    fact = " ".join(LEDGER[s["id"]].get(k, "") for k in ("주제", "통념", "사실", "행동", "훅", "혜택숫자"))
+    for i, c in enumerate(s["cards"], 1):
+        for k in ("title", "sub", "setup", "punch"):
+            for n in nums(c.get(k, "")):
+                j = fact.find(n)
+                ctx = fact[max(0, j - 20): j + len(n) + 20] if j >= 0 else ("허용: " + s.get("allow_reason", "")) if n in s.get("allow_nums", []) else "못 찾음"
+                ws2.append([s["id"], i, k, n, ctx])
+ws3 = wb.create_sheet("캡션·대체텍스트")
+head(ws3, ["ID", "캡션(첫 줄 훅)", "대체텍스트(장별)"], [9, 80, 80])
+for s in S:
+    alt = " | ".join(f"{i}장: " + " ".join(x for x in (c.get("title"), c.get("setup"), c.get("punch"), c.get("sub")) if x) for i, c in enumerate(s["cards"], 1))
+    ws3.append([s["id"], s["caption"], alt])
+    for c in ws3[ws3.max_row]: c.alignment = Alignment(wrap_text=True, vertical="top")
+ws4 = wb.create_sheet("검수 상세")
+head(ws4, ["ID", "상태", "오류", "경고"], [9, 10, 60, 60])
+for s in S:
+    ck = R[s["id"]]; ws4.append([s["id"], ck["status"], " / ".join(ck["errors"]), " / ".join(ck["warns"])])
+wb.save(B / "카드뉴스_양산_목록.xlsx")
+print(len(S), "세트,", sum(1 for s in S if R[s["id"]]["status"] == "통과"), "통과,", sum(R[s["id"]]["cards"] for s in S), "장")
