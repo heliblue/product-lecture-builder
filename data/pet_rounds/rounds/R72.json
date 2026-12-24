@@ -1,0 +1,7 @@
+{
+ "round": 72, "rule": "v3", "zone": 4, "method": "M1",
+ "candidates": [
+  {"tmp":"c01","origin":"통념:검색","track":"A","topic":"1577-0954는 신고만? 기본 사육·관리 상담도","myth":"유기동물 신고 번호일 뿐이다","fact":"데일리벳(오래된 자료): 동물보호·복지 상담센터(1577-0954)는 가까운 동물병원 안내 등 기본적인 사육·관리 상담. 현재 운영 범위·시간은 최신 공지 확인 필요(R47 검색)","action":"없음(현재 운영 확인 전)","benefit":"0원 상담","hook":"그 번호, 상담도 된다고?","hook_type":"긍정반전형","target":"반려 가구","urls":["https://www.dailyvet.co.kr/?p=98130"],"verify":"보도(오래됨)","gates":[2,2,2,1,1,1,2],"dup":true,"dup_of":"P-0097","excluded":false,"code":"D-DUP","reason":"P-0097 번호 소재 확장, 현재 운영 범위 미확인","memo":"[축:혜택] 공식 안내 확인되면 P-0097 2탄"}
+ ],
+ "attack": [], "review": false
+}

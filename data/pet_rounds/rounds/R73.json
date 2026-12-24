@@ -1,0 +1,10 @@
+{
+ "round": 73, "rule": "v3", "zone": 5, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"이갈이 강아지, 냉동실 젖은 수건·당근이 씹을 거리","myth":"이갈이용 장난감을 사야 한다","fact":"AKC(강아지가 씹어도 되는 것): 얼린 젖은 수건·얼음은 싸고 쉬운 선택, 얼려 쓰는 장난감도 대안. AKC(당근): 일부 수의사는 이갈이 강아지에게 차갑거나 얼린 당근을 권함. dvm360 팁: 섬유질 많아 하루 통당근 1개 이하. 수건은 삼킬 수 있어 지켜보기","action":"젖은 수건을 매듭지어 얼려 주고, 씹는 동안 지켜보기","benefit":"0원","hook":"이갈이 장난감, 냉동실에 이미 있다고?","hook_type":"긍정반전형","target":"이갈이 강아지 가구","urls":["https://www.akc.org/expert-advice/training/what-puppy-can-safely-chew/","https://www.akc.org/expert-advice/health/can-dogs-eat-carrots/","https://dvm360.com/view/top-5-tips-teething-puppies"],"verify":"원문확인(AKC 검색 요약)","gates":[2,2,1,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:혜택] '통증 완화' 단정 금지, '씹을 거리'로만. 삼킴 주의·지켜보기 필수. 사람 진통제 금지(R45 연결)"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,1,2,1,2,2],"drop":false,"code":"","reason":"","memo":"A1 이갈이 시기 강아지만(좁음) → G3 1. A2 냉동실 활용 덜 알려짐. A3 삼킴 위험 문구, 효능 단정 없음. A4 AKC 2건(검색 요약)·dvm360.","a1":"강아지 시기","a2":"냉동실 활용","a3":"삼킴 주의","a4":"AKC","verify":"원문확인","target":"이갈이 강아지 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"0원, 오늘 바로","compressed":"이갈이 장난감 X → 얼린 수건·당근 → AKC","win_line":"안 사도 되는 반려템 5"}
+ ],
+ "review": false
+}
