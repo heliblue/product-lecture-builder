@@ -1,0 +1,14 @@
+{
+ "round": 77, "rule": "v3", "zone": 9, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"약 숨기는 땅콩버터, 라벨에 '자일리톨·자작나무 설탕'만 없으면","myth":"땅콩버터는 다 괜찮다 / 아예 주면 안 된다","fact":"FDA 'Paws Off Xylitol'(2021): 일부 땅콩·견과 버터에 자일리톨, 간식·약 숨길 때 쓰면 라벨 먼저 확인. 개는 먹은 뒤 10~60분 안에 인슐린 급증으로 저혈당 가능, 일부는 12~24시간 뒤 증상. 고양이는 덜 위험해 보임. 자일리톨은 '자작나무 설탕'(birch sugar)으로도 표기(2차 출처)","action":"땅콩버터 라벨에서 자일리톨·자작나무 설탕 확인","benefit":"없음","hook":"약 먹일 때 땅콩버터, 라벨만 보면 OK?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs","https://www.snopes.com/fact-check/xylitol-birch-sugar-dog-deaths/"],"verify":"원문확인(FDA)","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람] P-0131 사람 치약 자일리톨과 '자일리톨 체크' 묶음. 먹었으면 바로 수의사. 국내 제품 표기명(자일리톨)으로 안내, birch sugar는 2차 출처라 보조 표기"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 약 먹이거나 간식 주는 견주 전반. A2 땅콩버터 속 자일리톨 덜 알려짐. A3 '라벨 확인하면 써도 된다'는 FDA 권고 범위, 먹었으면 수의사. A4 FDA 원문, 자작나무 설탕 표기는 2차 출처.","a1":"견주 전반","a2":"땅콩버터 자일리톨","a3":"수의사 문구","a4":"FDA","verify":"원문확인","target":"반려견 가구","breadth":3,"hook_strength":3,"keep_code":"K-V3","keep_reason":"라벨 확인 10초","compressed":"땅콩버터 라벨 → 자일리톨 없으면 OK → FDA","win_line":"10초 라벨 체크"}
+ ],
+ "review": {
+  "md": "# 반려동물 루프 full_review R77 (2026-12-25 07:5x KST)\n\n- Q1 채점: R74~R76 생존 1(P-0170 12). 11점 탈락(R76)은 행동 없음이라 정당.\n- Q2 쏠림: 오늘 재개 뒤 생존 6개 모두 12점 → 13점 공식(오해 반전+오늘 바로+넓은 대상) 중 G5(바로 체감)가 계속 1 → 효능 단정 회피 때문. 정상.\n- Q3 훅=본문: c01 '라벨만 보면 OK?' = FDA '라벨 먼저 확인' 일치.\n- Q4 챔피언: 변동 없음.\n- Q5 사유: 비공식 출처만 있는 소재(꼬리 흔들기)는 그 부분을 빼고 공식 근거 부분만 카드화하는 방식이 유효.\n",
+  "demote": [], "rest_zones": [1, 8],
+  "learned": ["근거 수준이 섞인 소재는 공식 근거 부분만 잘라 카드화"]
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "round": 76, "rule": "v3", "zone": 8, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"개는 얼굴 반쪽만 봐도 웃는 얼굴과 화난 얼굴을 구별","myth":"개는 사람 표정을 모른다","fact":"Müller 외 2015(Current Biology, 빈 수의대): 터치스크린 훈련 후 얼굴 위·아래 반쪽만 보여 줘도 처음 보는 얼굴의 기쁨·화남을 우연보다 높게 구별. 화난 얼굴 고르기 학습이 더 느림. 무엇을 이해하는지는 밝히지 못함. 표본 20마리 중 11마리가 시험 단계(보도마다 다름)","action":"없음(지식형)","benefit":"없음","hook":"반쪽 얼굴만 봐도 안다고?","hook_type":"충격형","target":"반려견 가구","urls":["https://pubmed.ncbi.nlm.nih.gov/25683806/","https://www.eurekalert.org/news-releases/731268"],"verify":"원문확인(초록)","gates":[2,2,2,1,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"11점, 행동·혜택 약함","memo":"[축:모르는 정보] '개가 보내는 신호' 반대편 '개가 읽는 신호' 시리즈 후보"}
+ ],
+ "attack": [], "review": false
+}
