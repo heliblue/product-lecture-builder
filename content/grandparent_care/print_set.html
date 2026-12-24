@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>손주 돌봄 인쇄 세트 (시안)</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; color: #1d1b18; }
+  .page { page-break-after: always; min-height: 260mm; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 22pt; margin: 0 0 2mm; }
+  .sub { font-size: 10pt; color: #6b645a; margin: 0 0 6mm; }
+  .accent { color: #d8362a; }
+  table { width: 100%; border-collapse: collapse; }
+  .cal td, .cal th { border: 1.2pt solid #1d1b18; height: 30mm; vertical-align: top; padding: 1.5mm; font-size: 9pt; width: 14.28%; }
+  .cal th { height: auto; background: #fbf6ec; font-size: 10pt; }
+  .cal .line { border-bottom: 0.6pt dotted #999; height: 5.5mm; }
+  .sum td { border: 1.2pt solid #1d1b18; padding: 3mm; font-size: 11pt; }
+  .box { border: 1.5pt solid #1d1b18; border-radius: 4mm; padding: 5mm; margin: 4mm 0; }
+  .row { display: flex; gap: 4mm; }
+  .row > div { flex: 1; }
+  .fill { border-bottom: 1pt solid #1d1b18; height: 9mm; margin-bottom: 3mm; font-size: 10pt; padding-top: 3mm; }
+  .label { font-size: 10pt; font-weight: 700; margin-top: 3mm; }
+  .card { border: 1.5pt dashed #1d1b18; border-radius: 3mm; padding: 4mm; height: 80mm; }
+  .foot { font-size: 8pt; color: #6b645a; margin-top: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- 1쪽: 한 달 돌봄 달력 -->
+<section class="page">
+  <h1>____월 손주 돌봄 달력</h1>
+  <p class="sub">돌봐 주신 시간을 칸에 적어 주세요. 쉬는 날은 <span class="accent">빨간 동그라미</span>. 지자체 돌봄수당 신청할 때 시간 확인에도 쓸 수 있어요(제출 서류 아님).</p>
+  <table class="cal">
+    <tr><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <table class="sum" style="margin-top:5mm">
+    <tr><td>이번 달 합계: ______ 시간</td><td>쉬신 날: ______ 일</td><td>다음 달 바꿀 점: ______________________</td></tr>
+  </table>
+</section>
+
+<!-- 2쪽: 우리 집 돌봄 약속 -->
+<section class="page">
+  <h1>우리 집 돌봄 약속</h1>
+  <p class="sub">정답은 없어요. 가족이 같이 앉아 빈칸을 채우고, 석 달마다 다시 봐요.</p>
+  <div class="box">
+    <div class="label">돌봐 주시는 요일·시간</div><div class="fill"></div>
+    <div class="label">매달 드리는 돈 / 드리는 날</div><div class="fill"></div>
+    <div class="label">쉬시는 날 (한 달에) / 그날 맡을 사람</div><div class="fill"></div>
+    <div class="label">부모님이 아프시거나 일정이 있을 때</div><div class="fill"></div>
+    <div class="label">밥·간식·영상 시청 같은 생활 규칙 (꼭 지킬 것 3개만)</div><div class="fill"></div><div class="fill"></div>
+    <div class="label">부모님이 우리에게 바라는 것</div><div class="fill"></div>
+    <div class="label">다시 이야기할 날</div><div class="fill"></div>
+  </div>
+  <div class="row">
+    <div class="box"><div class="label">부모님 서명</div><div class="fill"></div></div>
+    <div class="box"><div class="label">우리 서명</div><div class="fill"></div></div>
+  </div>
+</section>
+
+<!-- 3쪽: 냉장고에 붙이는 연락·응급 카드 -->
+<section class="page">
+  <h1>냉장고 카드</h1>
+  <p class="sub">잘라서 냉장고나 현관에 붙여 두세요.</p>
+  <div class="row">
+    <div class="card">
+      <div class="label">아이 이름 / 생년월일</div><div class="fill"></div>
+      <div class="label">알레르기 · 먹으면 안 되는 것</div><div class="fill"></div>
+      <div class="label">평소 먹는 약 / 열날 때 약</div><div class="fill"></div>
+      <div class="label">다니는 소아과 · 전화</div><div class="fill"></div>
+    </div>
+    <div class="card">
+      <div class="label">엄마 전화</div><div class="fill"></div>
+      <div class="label">아빠 전화</div><div class="fill"></div>
+      <div class="label">연락 안 될 때 다음 사람</div><div class="fill"></div>
+      <div class="label">응급: 119 / 가까운 응급실</div><div class="fill"></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:4mm">
+    <div class="card">
+      <div class="label">낮잠 시간 · 재우는 방법</div><div class="fill"></div><div class="fill"></div>
+      <div class="label">달래는 방법 (좋아하는 노래·인형)</div><div class="fill"></div><div class="fill"></div>
+    </div>
+    <div class="card">
+      <div class="label">하루 순서 (일어남 → 밥 → 놀이 → 낮잠 …)</div>
+      <div class="fill"></div><div class="fill"></div><div class="fill"></div><div class="fill"></div>
+    </div>
+  </div>
+  <p class="foot">이 세트는 의료·법률 조언이 아닙니다. 지자체 돌봄수당 자격과 돌봄 확인 방법은 사는 곳 공고를 따르세요.</p>
+</section>
+
+</body>
+</html>
