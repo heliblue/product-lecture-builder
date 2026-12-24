@@ -235,6 +235,12 @@ def threads_text(sc):
     return "\n".join(lines) + "\n"
 
 
+def edge_ink(im):
+    """글자 영역(아래쪽) 좌우 40px 띠에 잉크가 있으면 넘침으로 본다."""
+    g = im.convert("L")
+    return any(g.crop((a, 860, b, 1300)).getextrema()[0] < 200 for a, b in ((0, 40), (W - 40, W)))
+
+
 def build(sc, row, png=True):
     out = BASE / "packages" / sc["id"]
     out.mkdir(parents=True, exist_ok=True)
@@ -244,6 +250,8 @@ def build(sc, row, png=True):
         for n, c in enumerate(sc["cards"], 1):
             im, _ = card(c, n, len(sc["cards"]), zone, out / "illust" / f"{n:02d}.png")
             im.save(out / f"{n:02d}.png", optimize=True)
+            if edge_ink(im):
+                sc.setdefault("_render_probs", []).append(f"{n}장: 글자가 가장자리까지 넘침")
             ims.append(im)
         sheet = Image.new("RGB", (5 * 216 + 60, 290), "white")
         for i, im in enumerate(ims):
@@ -254,7 +262,7 @@ def build(sc, row, png=True):
     pm += [f"## {n:02d}\n{prompt_for(c, sc['title'])}\n" for n, c in enumerate(sc["cards"], 1)]
     (out / "prompts.md").write_text("\n".join(pm), encoding="utf-8")
     (out / "threads.txt").write_text(threads_text(sc), encoding="utf-8")
-    probs = check(sc, row)
+    probs = check(sc, row) + sc.pop("_render_probs", [])
     md = [f"# {sc['id']} {sc['title']} — 자동 점검", "",
           f"- 장부 점수 {row.get('점수')} / 검증상태 {row.get('검증상태')} / 구역 {row.get('구역')} {zone}",
           f"- 결과: {'통과' if not probs else '문제 ' + str(len(probs)) + '건'}", ""]

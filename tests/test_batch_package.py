@@ -53,6 +53,13 @@ class CheckTest(unittest.TestCase):
             im, _ = bp.card({"big": "우유", "line": "매울 땐", "punch": "우유", "src": "x"}, 1, 5, "", p)
             self.assertEqual(im.getpixel((540, 520)), (0, 128, 0))
 
+    def test_edge_overflow_detected(self):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (bp.W, bp.H), "white")
+        self.assertFalse(bp.edge_ink(im))
+        ImageDraw.Draw(im).rectangle([0, 1000, 30, 1050], fill="black")
+        self.assertTrue(bp.edge_ink(im))
+
     def test_efficacy_flagged(self):
         self.assertTrue(any("효능" in p for p in bp.check(script(caption="이거 하면 피부가 좋아진다"), ROW)))
 
