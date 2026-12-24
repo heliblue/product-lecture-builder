@@ -1,0 +1,139 @@
+# 원고(JSON) → 1080x1350 카드 N장 + sheet.png. P-0011 최종 포맷(검정·노랑, 상단 띠, 순번, 화살표, 출처 한 줄)
+import json, sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+F = Path(__file__).resolve().parents[2] / "tools" / "fonts"
+HEAVY, BOLD, REG = str(F / "BlackHanSans-Regular.ttf"), str(F / "Pretendard-Bold.otf"), str(F / "Pretendard-Regular.otf")
+W, H, M = 1080, 1350, 80
+BG, FG, AC = (18, 18, 18), (245, 245, 245), (255, 210, 0)
+DIM = (150, 150, 150)
+HANDLE, SERIES = "@계정아이디", "반려동물 와 진짜?"
+_fc = {}
+def font(p, s):
+    k = (p, int(s))
+    if k not in _fc: _fc[k] = ImageFont.truetype(p, int(s))
+    return _fc[k]
+def tw(d, s, f): return d.textlength(s, font=f)
+
+def wrap(d, s, f, maxw):
+    words, lines, cur = s.split(" "), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if tw(d, t, f) <= maxw: cur = t
+        else:
+            if cur: lines.append(cur)
+            cur = w
+    if cur: lines.append(cur)
+    # 고아 단어 방지: 마지막 줄이 한 단어면 앞 줄과 균형
+    if len(lines) >= 2 and " " not in lines[-1] and len(lines[-1]) <= 3:
+        prev = lines[-2].split(" ")
+        if len(prev) > 1: lines[-2], lines[-1] = " ".join(prev[:-1]), prev[-1] + " " + lines[-1]
+    return lines
+
+def fit(d, s, path, size, maxw, max_lines, min_size):
+    while size >= min_size:
+        f = font(path, size); ls = wrap(d, s, f, maxw)
+        if len(ls) <= max_lines and all(tw(d, l, f) <= maxw for l in ls): return f, ls
+        size -= 4
+    f = font(path, min_size); return f, wrap(d, s, f, maxw)
+
+def center(d, y, ls, f, fill, gap=1.22):
+    lh = f.size * gap
+    for l in ls:
+        d.text(((W - tw(d, l, f)) / 2, y), l, font=f, fill=fill); y += lh
+    return y
+
+def icon(d, ic, cx, cy):
+    """아이콘: 큰 글자 카드(숫자·단어) 또는 기호. ic = {'t': 'big', 'v': '2m'} 등"""
+    t, v = ic.get("t", "big"), str(ic.get("v", "?"))
+    if t == "big":
+        f = font(HEAVY, 190 if len(v) <= 3 else 150 if len(v) <= 5 else 110)
+        w = max(tw(d, v, f) + 120, 360)
+        d.rounded_rectangle([cx - w / 2, cy - 150, cx + w / 2, cy + 150], radius=40, outline=FG, width=8)
+        d.text((cx - tw(d, v, f) / 2, cy - f.size * 0.62), v, font=f, fill=AC)
+    elif t == "check":
+        items = ic.get("items", [])[:4]
+        bw, bh = 520, 90 * len(items) + 60
+        d.rounded_rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], radius=30, outline=FG, width=8)
+        f = font(HEAVY, 56); y = cy - bh / 2 + 40
+        for it in items:
+            d.rounded_rectangle([cx - bw / 2 + 40, y, cx - bw / 2 + 92, y + 52], radius=8, outline=AC, width=7)
+            d.line([(cx - bw / 2 + 50, y + 26), (cx - bw / 2 + 64, y + 42), (cx - bw / 2 + 86, y + 10)], fill=AC, width=8)
+            d.text((cx - bw / 2 + 120, y - 4), it, font=f, fill=FG); y += 90
+    elif t == "q":
+        d.ellipse([cx - 150, cy - 150, cx + 150, cy + 150], outline=FG, width=8)
+        f = font(HEAVY, 220); d.text((cx - tw(d, "?", f) / 2, cy - 140), "?", font=f, fill=AC)
+    elif t == "warn":
+        d.polygon([(cx, cy - 160), (cx + 180, cy + 140), (cx - 180, cy + 140)], outline=FG, width=8)
+        f = font(HEAVY, 200); d.text((cx - tw(d, "!", f) / 2, cy - 110), "!", font=f, fill=AC)
+    elif t == "vs":
+        a, b = ic.get("a", "전"), ic.get("b", "후")
+        f = font(HEAVY, 72)
+        for k, (s, col) in enumerate(((a, DIM), (b, AC))):
+            x0 = cx - 400 + k * 440
+            d.rounded_rectangle([x0, cy - 120, x0 + 360, cy + 120], radius=30, outline=col, width=8)
+            ff, ls = fit(d, s, HEAVY, 72, 300, 2, 40)
+            yy = cy - len(ls) * ff.size * 0.6
+            for l in ls: d.text((x0 + 180 - tw(d, l, ff) / 2, yy), l, font=ff, fill=col); yy += ff.size * 1.15
+        d.polygon([(cx - 20, cy - 30), (cx + 20, cy), (cx - 20, cy + 30)], fill=FG)
+    elif t == "phone":
+        d.rounded_rectangle([cx - 110, cy - 190, cx + 110, cy + 190], radius=30, outline=FG, width=8)
+        f = font(HEAVY, 80); s = v[:4]; d.text((cx - tw(d, s, f) / 2, cy - 50), s, font=f, fill=AC)
+        d.ellipse([cx - 14, cy + 150, cx + 14, cy + 178], outline=FG, width=5)
+
+def card(c, i, n, meta):
+    im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
+    # 상단 띠
+    d.rectangle([0, 0, W, 72], fill=AC)
+    d.text((M - 30, 20), SERIES, font=font(BOLD, 30), fill=BG)
+    d.text((W - M + 30 - tw(d, HANDLE, font(BOLD, 26)), 23), HANDLE, font=font(BOLD, 26), fill=BG)
+    # 순번
+    pn = f"{i}/{n}"; pf = font(BOLD, 28)
+    d.rounded_rectangle([W - M - 70, 100, W - M, 144], radius=22, outline=FG, width=3)
+    d.text((W - M - 35 - tw(d, pn, pf) / 2, 106), pn, font=pf, fill=FG)
+    # 배지(표지만, 테두리형)
+    if c.get("badge"):
+        bf = font(HEAVY, 44); bw = tw(d, c["badge"], bf) + 56
+        d.rounded_rectangle([M - 20, 100, M - 20 + bw, 166], radius=33, outline=FG, width=4)
+        d.text((M + 8, 108), c["badge"], font=bf, fill=FG)
+    maxw = W - 2 * M
+    if c.get("kind") == "cover":
+        if c.get("icon"): icon(d, c["icon"], W / 2, 340)
+        f, ls = fit(d, c["title"], HEAVY, 140, maxw, 3, 84)
+        y = 560 if c.get("icon") else 380
+        y = center(d, y, ls, f, FG, 1.18)
+        if c.get("sub"):
+            f2, l2 = fit(d, c["sub"], HEAVY, 76, maxw, 2, 50); center(d, y + 18, l2, f2, AC, 1.15)
+    else:
+        if c.get("icon"): icon(d, c["icon"], W / 2, 420)
+        y = 720 if c.get("icon") else 520
+        if c.get("setup"):
+            f1, l1 = fit(d, c["setup"], BOLD, 64, maxw, 2, 44); y = center(d, y, l1, f1, FG) + 10
+        f2, l2 = fit(d, c["punch"], HEAVY, 96, maxw, 2, 60); y = center(d, y, l2, f2, AC, 1.15) + 14
+        if c.get("sub"):
+            f3, l3 = fit(d, c["sub"], BOLD, 44, maxw, 2, 32); y = center(d, y, l3, f3, FG) + 6
+        if c.get("src"):
+            f4, l4 = fit(d, "출처: " + c["src"], REG, 32, maxw, 1, 24); center(d, max(y, 1150), l4, f4, DIM)
+    # 화살표(마지막 장 제외), 하단
+    if i < n:
+        d.ellipse([W - M - 60, 1190, W - M, 1250], fill=AC)
+        d.line([(W - M - 44, 1220), (W - M - 16, 1220)], fill=BG, width=6)
+        d.polygon([(W - M - 26, 1206), (W - M - 12, 1220), (W - M - 26, 1234)], fill=BG)
+    d.line([(M - 30, 1270), (W - M + 30, 1270)], fill=(70, 70, 70), width=2)
+    d.text((M - 30, 1285), SERIES, font=font(REG, 26), fill=DIM)
+    if meta.get("affiliate"): d.text((W / 2 - 150, 1285), "이 게시물은 제휴 활동으로 수수료를 받을 수 있음", font=font(REG, 22), fill=DIM)
+    return im
+
+def build(script, out):
+    s = json.load(open(script, encoding="utf-8")); out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    cs = s["cards"]; ims = []
+    for i, c in enumerate(cs, 1):
+        im = card(c, i, len(cs), s); im.save(out / f"{i:02d}.png"); ims.append(im)
+    tw_, th = 360, 450; sheet = Image.new("RGB", (tw_ * len(ims) + 20 * (len(ims) + 1), th + 40), (235, 235, 235))
+    for k, im in enumerate(ims): sheet.paste(im.resize((tw_, th)), (20 + k * (tw_ + 20), 20))
+    sheet.save(out / "sheet.png")
+    return len(ims)
+
+if __name__ == "__main__":
+    print(build(sys.argv[1], sys.argv[2]))
