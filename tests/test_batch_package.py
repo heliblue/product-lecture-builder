@@ -44,6 +44,15 @@ class CheckTest(unittest.TestCase):
         c = [{"line": "매울 땐", "punch": "우유", "src": "오늘 바로"}] + script()["cards"][1:]
         self.assertTrue(any("출처 자리" in p for p in bp.check(script(c), ROW)))
 
+    def test_illust_dropin_replaces_box(self):
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "01.png"
+            Image.new("RGB", (800, 640), (0, 128, 0)).save(p)
+            im, _ = bp.card({"big": "우유", "line": "매울 땐", "punch": "우유", "src": "x"}, 1, 5, "", p)
+            self.assertEqual(im.getpixel((540, 520)), (0, 128, 0))
+
     def test_efficacy_flagged(self):
         self.assertTrue(any("효능" in p for p in bp.check(script(caption="이거 하면 피부가 좋아진다"), ROW)))
 

@@ -106,10 +106,31 @@ def big_mark(d, text, n, total):
     d.line([340, 812, 740, 806], fill=RED, width=6)
 
 
-def card(c, n, total, zone):
+STYLE = ("Minimal black line art illustration, single-weight clean ink outlines, white background, "
+         "one small red accent only, friendly simple people with round faces, no shading, no gradients, "
+         "no text, no letters, no numbers, no logos, square-ish 5:4 composition, lots of white space.")
+
+
+def prompt_for(c, title):
+    """카드 한 장의 그림 생성 프롬프트(운영자가 이미지 도구에 붙여 넣는 용도). 사실 주장은 넣지 않는다."""
+    return (f"{STYLE} Scene (Korean context): '{clean(c['line'])}' → '{clean(c['punch'])}'. "
+            f"Key prop that explains it at a glance: {clean(c.get('big') or title)}. Topic: {title}.")
+
+
+def paste_illust(im, path):
+    """illust/0N.png가 있으면 그림 자리(800x640)에 맞춰 넣는다."""
+    il = Image.open(path).convert("RGB")
+    il.thumbnail((800, 640))
+    im.paste(il, (540 - il.width // 2, 520 - il.height // 2))
+
+
+def card(c, n, total, zone, illust=None):
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
-    big_mark(d, c.get("big") or str(n), n, total)
+    if illust and illust.exists():
+        paste_illust(im, illust)
+    else:
+        big_mark(d, c.get("big") or str(n), n, total)
     line, punch = clean(c["line"]), clean(c["punch"])
     lf = font(BODY, 64)
     lines = wrap(d, line, lf, W - 140)
@@ -221,7 +242,7 @@ def build(sc, row, png=True):
     if png:
         ims = []
         for n, c in enumerate(sc["cards"], 1):
-            im, _ = card(c, n, len(sc["cards"]), zone)
+            im, _ = card(c, n, len(sc["cards"]), zone, out / "illust" / f"{n:02d}.png")
             im.save(out / f"{n:02d}.png", optimize=True)
             ims.append(im)
         sheet = Image.new("RGB", (5 * 216 + 60, 290), "white")
@@ -229,6 +250,9 @@ def build(sc, row, png=True):
             sheet.paste(im.resize((216, 270)), (10 + i * 226, 10))
         sheet.save(out / "한눈에보기.png", optimize=True)
     (out / "caption.txt").write_text(caption_text(sc, row), encoding="utf-8")
+    pm = [f"# {sc['id']} 그림 프롬프트", "", "만든 그림을 이 폴더의 illust/01.png~05.png로 넣고 다시 돌리면 상자 대신 그림이 들어갑니다.", ""]
+    pm += [f"## {n:02d}\n{prompt_for(c, sc['title'])}\n" for n, c in enumerate(sc["cards"], 1)]
+    (out / "prompts.md").write_text("\n".join(pm), encoding="utf-8")
     (out / "threads.txt").write_text(threads_text(sc), encoding="utf-8")
     probs = check(sc, row)
     md = [f"# {sc['id']} {sc['title']} — 자동 점검", "",
