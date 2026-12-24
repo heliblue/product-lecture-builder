@@ -47,6 +47,7 @@
 | 1만 | 건당 처리 원가가 결제액의 20% 이하, 운영자 손 0 | 사진→문자 추출→요약 자동화 | 개발 착수, 보관 기간 정책 |
 | 10만 | 고령 가구 0.12% 침투 | 유통 제휴 필요(채널은 미정) | 제휴·계약 |
 - 반대 근거 3개: ① 금융·개인정보라 신뢰를 얻는 비용이 큼 ② "금융 판단은 안 한다"는 선을 넘으면 D-EXC(금융) ③ 70대 이상 디지털 역량이 29.4%라 부모가 사진을 보내는 것부터 막힐 수 있음 ([2025 디지털정보격차](https://numbers.coroke.net/p/ai-u-digital-divide-vulnerable-2025/))
+- 자문자답(이게 정말 필요한가): 종이 통상우편은 2021년 26억 통 → 2025년 21억 통으로 19.2% 줄었음 ([국민일보](https://www.kukinews.com/article/view/kuk202610270129)). 종이 고지서만 보면 시장이 줄어드는 중이라, 1단계부터 문자·카톡 고지 캡처도 함께 받는 것으로 범위를 넓혀야 함
 - 수요 신호: 용산구가 고령층이 작은 글씨 고지서의 핵심을 못 본다며 큰 글씨 고지서로 바꿈 ([시정일보](https://www.sijung.co.kr/news/articleView.html?idxno=408967)). 우체국 안부살핌 서비스(58개 지자체)는 방문·안부 확인까지만 하고 우편물 내용 요약은 하지 않음 ([한국일보](https://www.hankookilbo.com/news/article/A2026110420570005548)) → 경쟁이자 제휴 후보
 
 ### F1 학교 알림 → 이번 주 한 장
@@ -117,7 +118,7 @@
 | F8 중개사 매물 소개글 | 국내 AI 광고문 도구 이미 다수 ([서울경제TV](https://www.sentv.co.kr/article/view/sentv202612140180)) |
 | 위생 기록 단독 상품 | 국내 위생등급제 신청률 2.9% → 미끼 기능으로 강등 |
 | F7 영상 자막 단독 | 유튜브·CapCut 자동 자막이 무료 ([CapCut](https://www.capcut.com/resource/add-captions-with-ai)) |
-| F9 숙소 체크아웃 사진 비교 | 접지 않음. 호스트 550만+ ([Airbnb](https://news.airbnb.com/about/))로 모수는 크지만 해외(영어) 시장 전제라 6위 예비 후보 |
+| F9 숙소 체크아웃 사진 비교 | 호스트 550만+ ([Airbnb](https://news.airbnb.com/about/))로 모수는 크지만 Turno·Breezeway·Properly(숙소당 월 $12.99) 등 유료 도구가 이미 많음 ([비교 기사](https://www.rakidzich.com/articles/best-airbnb-cleaning-turnover-software-2026)) → 접음 |
 | F10 전기차 충전 요금 최적화 | 등록 82만 2,081대 ([한국경제](https://www.hankyung.com/article/2025100996841))로 모수는 되지만 무료 요금 비교 앱이 여럿 ([충전왕](https://apps.apple.com/kr/app/%EC%B6%A9%EC%A0%84%EC%99%95-%EC%A0%84%EA%B8%B0%EC%B0%A8-%EC%B6%A9%EC%A0%84%EC%9D%84-%EC%B5%9C%EC%A0%80%EA%B0%80%EC%97%90-%EB%A7%9E%EC%B6%A4-%EC%B6%A9%EC%A0%84%EC%86%8C-%EC%B6%94%EC%B2%9C/id1592635649) 등) → 접음 |
 
 ## 9. 저장·업로드
