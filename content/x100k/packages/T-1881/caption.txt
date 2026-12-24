@@ -1,0 +1,10 @@
+다크모드만 켜면 배터리가 확 오래갈 것 같지만, 실내에선 차이가 작아요.
+
+퍼듀대 연구(2021, MobiSys)에서 OLED 폰을 실내 자동 밝기 수준(30~50%)으로 쓸 때 다크모드 절약은 3~9%, 최대 밝기(야외)에서는 39~47%였어요. 연구진은 밝기가 또 하나의 큰 손잡이라고 했어요.
+
+반대로 볼 점: OLED 화면 기준이에요. LCD 화면은 다크모드 절약이 더 작을 수 있어요. 앱과 사용 패턴에 따라 달라요.
+
+출처: 원문확인
+- https://www.purdue.edu/newsroom/releases/2021/Q3/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think,-but-there-are-a-few-silver-linings.html
+
+#배터리 #다크모드 #폰꿀팁
