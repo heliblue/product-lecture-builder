@@ -1,0 +1,10 @@
+{
+ "round": 78, "rule": "v3", "zone": 11, "method": "M1",
+ "candidates": [
+  {"tmp":"c01","origin":"통념:검색","track":"A","topic":"임신하면 고양이를 보내야 할까? CDC는 '화장실 관리법'을 안내한다","myth":"임신하면 고양이를 떠나보내야 한다","fact":"CDC(톡소플라스마, 위험군): 가능하면 다른 사람이 화장실 청소, 어렵다면 일회용 장갑 끼고 비누로 손 씻기, 화장실은 매일 치우기(기생충은 감염력이 생기는 데 하루 넘게 걸림), 임신 중 새 고양이 들이기는 권하지 않음, 고양이는 실내에서. FDA·루이지애나 보건부: 배설 후 1~5일 뒤 감염력. CDC가 '키우던 고양이를 보내지 않아도 된다'고 직접 쓰진 않음","action":"화장실 청소는 가족에게, 어렵다면 장갑+매일+손 씻기","benefit":"고양이와 계속 살 방법","hook":"임신하면 고양이 보내야 해?","hook_type":"긍정반전형","target":"임신·임신 준비 고양이 가구","urls":["https://www.cdc.gov/toxoplasmosis/risk-factors/index.html","https://www.cdc.gov/parasites/toxoplasmosis/toxoplasmosis_catowners.html","https://www.fda.gov/food/people-risk-foodborne-illness/toxoplasma-prevention-you-become-pregnant-food-safety-moms-be"],"verify":"원문확인","gates":[2,2,1,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] 사람 건강 소재 → '보내지 않아도 된다' 단정 금지, CDC 문장만. 개인 상황은 산부인과·수의사 상담 문구 필수"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,1,2,1,2,2],"drop":false,"code":"","reason":"","memo":"A1 임신·임신 준비 고양이 가구(좁음) → G3 1. A2 '보내야 한다' 통념 강함. A3 사람 건강 영역 → CDC 문장 그대로, 상담 문구, 단정 금지. A4 CDC·FDA 원문.","a1":"임신 가구","a2":"통념 반전","a3":"상담 문구","a4":"CDC·FDA","verify":"원문확인","target":"임신·임신 준비 고양이 가구","breadth":1,"hook_strength":3,"keep_code":"K-V3","keep_reason":"파양 고민 장면에 공식 관리법","compressed":"보내기 전에 → 화장실 관리법(가족·장갑·매일) → CDC","win_line":"공식 관리법"}
+ ],
+ "review": false
+}
