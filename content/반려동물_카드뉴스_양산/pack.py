@@ -46,14 +46,14 @@ def head(ws, cols, widths):
 ws = wb.active; ws.title = "목록"
 head(ws, ["게시순서", "ID", "제목", "장수", "검수", "승인 필요 사항", "장부 검증상태", "출처URL", "표지 제목"], [8, 9, 22, 6, 10, 50, 12, 60, 36])
 for n, s in enumerate(order, 1):
-    r = LEDGER.get(s["id"], {}); ck = R[s["id"]]
+    r = LEDGER.get(s["id"], {"검증상태": "묶음(" + ", ".join(s.get("ids", [])) + ")", "출처URL": ""}); ck = R[s["id"]]
     ws.append([n if ck["status"] == "통과" else "보류", s["id"], s["title"], ck["cards"], ck["status"], " / ".join(ck["approval"]), r.get("검증상태", ""), r.get("출처URL", ""), s["cards"][0].get("title", "")])
     fill = {"통과": "E8F5E9", "승인 필요": "FFF8E1", "보류": "FFEBEE"}[ck["status"]]
     for c in ws[ws.max_row]: c.fill = PatternFill("solid", fgColor=fill); c.alignment = Alignment(wrap_text=True, vertical="top")
 ws2 = wb.create_sheet("숫자대조")
 head(ws2, ["ID", "장", "칸", "원고 숫자", "장부 사실 문장에서 찾은 위치(앞뒤 20자)"], [9, 5, 8, 10, 80])
 for s in S:
-    fact = " ".join(LEDGER[s["id"]].get(k, "") for k in ("주제", "통념", "사실", "행동", "훅", "혜택숫자"))
+    fact = " ".join(LEDGER.get(i, {}).get(k, "") for i in s.get("ids", [s["id"]]) for k in ("주제", "통념", "사실", "행동", "훅", "혜택숫자"))
     for i, c in enumerate(s["cards"], 1):
         for k in ("title", "sub", "setup", "punch"):
             for n in nums(c.get(k, "")):

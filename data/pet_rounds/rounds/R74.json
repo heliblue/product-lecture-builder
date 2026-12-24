@@ -1,0 +1,12 @@
+{
+ "round": 74, "rule": "v3", "zone": 6, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"노즈워크 2주 하면 '낙관적' 판단이 늘었다","myth":"산책은 걷기 운동","fact":"Duranton·Horowitz 2019(Applied Animal Behaviour Science): 개 20마리, 2주 매일 노즈워크 뒤 인지 편향 검사에서 낙관적 판단 증가(비교: 따라 걷기 훈련). 후속 지적: 냄새 구별 훈련량 차이가 섞였을 수 있음","action":"산책 중 냄새 맡는 시간 주기","benefit":"없음","hook":"냄새 맡게 두면 더 낙관적?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://caninewelfare.centers.purdue.edu/resource/let-me-sniff-nosework-induces-positive-judgment-bias-in-pet-dogs","https://pmc.ncbi.nlm.nih.gov/articles/PMC11263577"],"verify":"원문확인(초록)","gates":[2,2,2,2,1,1,2],"dup":true,"dup_of":"P-0021","excluded":false,"code":"D-DUP","reason":"P-0021 산책 냄새 맡을 시간과 같은 행동","memo":"[축:모르는 정보] P-0021 보강 근거(20마리·2주·혼동 변수 이견)"}
+ ],
+ "attack": [],
+ "review": {
+  "md": "# 반려동물 루프 full_review R74 (2026-12-25 07:5x KST)\n\n- Q1 채점: R71~R73 생존 2(P-0166·P-0168 12). '0원' G6 2 기준 일관, 효능 G5는 보수적으로 1.\n- Q2 쏠림: '안 사도 되는 반려템' 5개째(P-0085·P-0136·P-0162·P-0166·P-0168) → 시리즈 1회차 묶음 가능.\n- Q3 훅=본문: P-0168 '냉동실에 이미?' = AKC '얼린 젖은 수건' 일치.\n- Q4 챔피언: 변동 없음.\n- Q5 사유: 중복이 다시 주 탈락 사유(장부 168개). 동의어 grep 유지.\n",
+  "demote": [], "rest_zones": [1, 8],
+  "learned": ["'안 사도 되는 반려템' 5개 모임 → 시리즈 묶음 산출"]
+ }
+}
