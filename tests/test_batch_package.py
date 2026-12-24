@@ -36,6 +36,14 @@ class CheckTest(unittest.TestCase):
         c = [{"line": "콧볼을", "punch": "10~15분", "src": ""}] + script()["cards"][1:]
         self.assertEqual(bp.check(script(c), row), [])
 
+    def test_formula_reversal_big_flagged(self):
+        c = script()["cards"][:4] + [{"big": "반전", "line": "근데", "punch": "우유", "src": "x"}]
+        self.assertTrue(any("'반전'" in p for p in bp.check(script(c), ROW)))
+
+    def test_non_source_src_flagged(self):
+        c = [{"line": "매울 땐", "punch": "우유", "src": "오늘 바로"}] + script()["cards"][1:]
+        self.assertTrue(any("출처 자리" in p for p in bp.check(script(c), ROW)))
+
     def test_efficacy_flagged(self):
         self.assertTrue(any("효능" in p for p in bp.check(script(caption="이거 하면 피부가 좋아진다"), ROW)))
 

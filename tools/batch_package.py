@@ -135,7 +135,6 @@ def card(c, n, total, zone):
     if src:
         ctext(d, 1250, wrap(d, src, sf, W - 100)[0], sf, GRAY)
     d.text((W - 140, 50), f"{n}/{total}", font=font(BODY, 30), fill=GRAY)
-    d.text((80, 50), zone, font=font(BODY, 30), fill=GRAY)
     return im, d
 
 
@@ -179,6 +178,12 @@ def check(sc, row, imgs_d=None):
     if not row.get("출처URL", "").strip():
         probs.append("장부 출처 URL 없음")
     for i, c in enumerate(cards, 1):
+        if c.get("big", "").strip() == "반전":
+            probs.append(f"{i}장: 큰 글자가 '반전'(공식 반복) → 내용 낱말로")
+        if c.get("big", "").strip() and not re.match(r"^[\d.,%]+", c["big"]) and c.get("big", "").strip() == c["punch"].strip():
+            probs.append(f"{i}장: 큰 글자와 펀치 줄이 같음")
+        if re.search(r"(오늘|그날|이번|내일|다음)\s*(바로|밤|저녁|주|달|연말|모임|주유|비행|눈)|^\d+분$|^\d+분이면|바로$", c.get("src", "").strip()):
+            probs.append(f"{i}장: 출처 자리에 출처 아닌 문구 '{c.get('src')}'")
         if len(c["punch"].replace("|", "")) > 22:
             probs.append(f"{i}장: 펀치 줄 {len(c['punch'])}자(22자 이하 권장)")
         if len(c["line"]) > 30:

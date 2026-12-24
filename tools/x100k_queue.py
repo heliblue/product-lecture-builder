@@ -33,6 +33,11 @@ WINTER = set("T-1863 T-1864 T-1900 T-1901 T-1915 T-1950 T-1951 T-1948 T-1964 T-1
 NEEDS_RECHECK = {"T-1930": "2027년 대상·백신 변경 추진"}
 
 
+# 독립 비평·재확인에서 보류 권장(장부 보강 필요·얻는 것 약함·2차 출처에 효능처럼 읽힘)
+HOLD = {"T-1967": "핵심 행동(물로 헹구기)이 장부 사실 칸에 없음", "T-1964": "독자가 얻는 것이 약함",
+        "T-1948": "2차 출처, 환기가 졸음 해결로 읽힐 위험"}
+
+
 def main():
     pool = {r["ID"]: r for r in json.loads((BASE / "pool.json").read_text(encoding="utf-8"))}
     scripts = {}
@@ -41,6 +46,8 @@ def main():
             scripts[s["id"]] = s
     rows = []
     for i, r in pool.items():
+        if i in HOLD:
+            continue
         v = {"원문확인": 2, "보도2곳일치": 1}.get(r["검증상태"], 0)
         t = 10 if i in ("T-1907", "T-1940", "T-1930") else 5 if i in FIXED else 2 if i in WINTER else 0
         rows.append({"ID": i, "제목": scripts[i]["title"], "구역": r["구역"], "장부점수": r["점수"] or 0,
@@ -85,6 +92,7 @@ def main():
             i = plan[d]
             w.writerow([d.isoformat(), "월화수목금토일"[d.weekday()], i, by[i]["제목"], pool[i]["구역"],
                         pool[i]["검증상태"], by[i]["시기"], NEEDS_RECHECK.get(i, ""), ""])
+    print("보류:", " ".join(f"{k}({v})" for k, v in HOLD.items()))
     print(f"승인 큐 {len(q)}편, 일정 {len(days)}일 ({days[0]}~{days[-1]}), 예비 {len(reserve)}편: {' '.join(reserve)}")
     zs = [pool[plan[d]]["구역"] for d in days]
     print("연속 같은 구역:", sum(1 for a, b in zip(zs, zs[1:]) if a == b))
