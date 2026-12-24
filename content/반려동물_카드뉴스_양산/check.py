@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LEDGER = {r["ID"]: r for r in csv.DictReader(open(ROOT / "data/pet_rounds/ideas.csv", encoding="utf-8-sig"))}
 F = ROOT / "tools" / "fonts"
 FONTS = [ImageFont.truetype(str(F / n), 60) for n in ("BlackHanSans-Regular.ttf", "Pretendard-Bold.otf", "Pretendard-Regular.otf")]
+COMMON = set("""정리 저장용 너네 오늘 그래서 댓글로 이렇게 근데 알아 친구한테 보내 있어 알려 바로 반전 알았지 개는 견주 전에 지금 되지 같이 반응 개도 실험 따로 하는 이건 우리 거지 공유해 같은 기준 안내 번호 번만 계속 얼마나 하지 있는 수의사 영상 알고 결과 보기 초만 좋아 체크 어때 보면 내는 동네 하나 이러면 아직 볼래 평소 옮겨 미국켄넬클럽 미국수의사회 고양이 강아지 집사 줬어 이야 그래 생각했지 해도 봐줘 모아 자랑해 확인해 확인 사진 찍어 찍을 할까 해봐 있으면 없어 이런 그럴 때는 그럼 언제 왜냐면 왜냐하면 하나만 들어 몰라 아니 맞아 연구 조사 하면 됐어 해요 돼요 되나 나와 넣어 날까 할래 둘게 둬요 줘요 주세요 갔어 줄게 해줘 보여 볼까 그거 필요 정도 참고 처음 다음 사람 알아봐""".split())
 BANNED = ["좋아진다", "좋아져", "예방된", "예방해", "치료된", "치료해", "낫는", "나아진", "완치", "효과가 있", "효과 있", "개선된", "개선돼", "무조건", "100%", "확실히", "반드시 낫"]
 
 def missing_glyphs(s, k):
@@ -53,6 +54,13 @@ def check(path):
         if mg: out["errors"].append(f"{i}장 {k}: 폰트에 없는 글자 {mg}")
         if k == "punch" and len(v) > 22: out["warns"].append(f"{i}장 punch {len(v)}자(22자 초과, 글자 작아짐)")
         if k == "title" and len(v) > 24: out["warns"].append(f"표지 제목 {len(v)}자(24자 초과)")
+    refall = ref + " " + " ".join(c.get("src", "") for c in s["cards"])
+    rare = set()
+    for c in s["cards"]:
+        for k in ("setup", "punch", "sub"):
+            for w in re.findall(r"[가-힣]{2,}", c.get(k, "")):
+                if w[:2] not in refall and w not in COMMON and w[:2] not in {x[:2] for x in COMMON}: rare.add(w)
+    out["offledger"] = sorted(rare)
     if not any(c.get("src") for c in s["cards"]): out["errors"].append("출처 줄이 있는 장이 없음")
     if s["cards"][0].get("kind") != "cover": out["errors"].append("1장이 표지가 아님")
     if not s["cards"][0].get("badge"): out["warns"].append("표지 배지 없음")

@@ -72,3 +72,10 @@ for s in S:
     ck = R[s["id"]]; ws4.append([s["id"], ck["status"], " / ".join(ck["errors"]), " / ".join(ck["warns"])])
 wb.save(B / "카드뉴스_양산_목록.xlsx")
 print(len(S), "세트,", sum(1 for s in S if R[s["id"]]["status"] == "통과"), "통과,", sum(R[s["id"]]["cards"] for s in S), "장")
+
+# 4) 세트 폴더마다 게시 준비 파일(캡션·대체텍스트·검수 결과)
+for s in S:
+    o = B / "out" / s["id"]; ck = R[s["id"]]
+    (o / "caption.txt").write_text(s["caption"] + "\n", encoding="utf-8")
+    (o / "alt.txt").write_text("\n".join(f"{i}장: " + " ".join(x for x in (c.get("title"), c.get("setup"), c.get("punch"), c.get("sub")) if x) for i, c in enumerate(s["cards"], 1)) + "\n", encoding="utf-8")
+    (o / "check.txt").write_text(f"상태: {ck['status']}\n승인 필요: {' / '.join(ck['approval']) or '없음'}\n오류: {' / '.join(ck['errors']) or '없음'}\n경고: {' / '.join(ck['warns']) or '없음'}\n", encoding="utf-8")
