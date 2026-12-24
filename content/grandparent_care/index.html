@@ -95,6 +95,20 @@
       <button type="button" class="ghost" onclick="window.print()">인쇄하기</button>
       <p class="note noprint" id="msg"></p>
     </div>
+
+    <div class="card">
+      <b>④ 이번 달 시간 카드 (부모님께 보내는 사실 한 장)</b>
+      <p class="note" style="margin:6px 0">숫자는 계산기가, 마음 한 줄은 직접 써 주세요. AI 문장은 넣지 않아요.</p>
+      <label for="who">누구께 (예: 엄마, 아버님)</label>
+      <input id="who" type="text" maxlength="12" value="엄마">
+      <label for="kid">아이 이름이나 애칭</label>
+      <input id="kid" type="text" maxlength="12" value="우리 아이">
+      <label for="line">직접 쓰는 한 줄 (비워 두면 빈칸으로 나와요)</label>
+      <input id="line" type="text" maxlength="40" placeholder="예: 덕분에 이번 달도 버텼어요">
+      <canvas id="tc" width="1080" height="1350" style="width:100%;border:1.5px solid var(--line);border-radius:10px;margin-top:12px;background:#fbf6ec"></canvas>
+      <button type="button" id="mkcard">카드 다시 그리기</button>
+      <button type="button" class="ghost" id="savecard">그림으로 저장하기</button>
+    </div>
     <p class="note">이 계산기는 시제품입니다. 감사 인사나 편지는 대신 써 드리지 않아요. 그건 직접 하실 때 가장 잘 전해지니까요.</p>
   </section>
 </main>
@@ -180,8 +194,41 @@ $("go").addEventListener("click", () => {
   $("gov").innerHTML = govHtml(r);
   $("promise").textContent = promiseText(r);
   $("out").classList.remove("hidden");
+  drawCard();
   $("out").scrollIntoView({ behavior: "smooth" });
 });
+
+
+function drawCard() {
+  const r = calc();
+  const c = $("tc"), x = c.getContext("2d");
+  x.fillStyle = "#fbf6ec"; x.fillRect(0, 0, 1080, 1350);
+  x.strokeStyle = "#1d1b18"; x.lineWidth = 6; x.strokeRect(60, 60, 960, 1230);
+  x.fillStyle = "#1d1b18"; x.textAlign = "center";
+  const font = w => `${w} "Noto Sans KR", "Apple SD Gothic Neo", sans-serif`;
+  x.font = font("700 56px");
+  x.fillText(`${($("who").value || "").slice(0, 12)}께`, 540, 230);
+  x.font = font("400 44px");
+  x.fillText(`이번 달 ${($("kid").value || "").slice(0, 12)} 곁에 있어 주신 시간`, 540, 400);
+  x.fillStyle = "#d8362a"; x.font = font("800 230px");
+  x.fillText(String(Math.round(r.mh)), 540, 680);
+  x.fillStyle = "#1d1b18"; x.font = font("700 64px");
+  x.fillText("시간", 540, 790);
+  x.font = font("400 40px");
+  x.fillText(`(주 ${r.hours}시간 × 4.345주)`, 540, 860);
+  x.lineWidth = 3; x.beginPath(); x.moveTo(200, 960); x.lineTo(880, 960); x.stroke();
+  const line = ($("line").value || "").slice(0, 40);
+  x.font = font("500 44px");
+  if (line) {
+    let half = [line];
+    if (line.length > 18) { let k = line.lastIndexOf(" ", 20); if (k < 8) k = 20; half = [line.slice(0, k).trim(), line.slice(k).trim()]; }
+    half.forEach((t, i) => x.fillText(t, 540, 1090 + i * 60));
+  } else {
+    x.fillStyle = "#6b645a"; x.fillText("(여기에 직접 한 줄)", 540, 1100);
+  }
+  x.fillStyle = "#6b645a"; x.font = font("400 30px");
+  x.fillText("손주 돌봄 약속 계산기", 540, 1250);
+}
 
 $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("promise").textContent); $("msg").textContent = "복사했어요."; }
@@ -191,6 +238,12 @@ $("share").addEventListener("click", async () => {
   const text = $("promise").textContent;
   if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} }
   else { $("msg").textContent = "이 브라우저는 공유를 지원하지 않아요. '글로 복사하기'를 눌러 주세요."; }
+});
+["who","kid","line"].forEach(id => $(id).addEventListener("input", drawCard));
+$("mkcard").addEventListener("click", drawCard);
+$("savecard").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.download = "이번달_돌봄시간.png"; a.href = $("tc").toDataURL("image/png"); a.click();
 });
 </script>
 </body>
