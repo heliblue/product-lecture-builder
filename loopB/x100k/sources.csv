@@ -39,3 +39,9 @@ V,기본판정 표본: 두발미용업 사업체 수,"115,310곳",2024 전국사
 V,기본판정 표본: 세탁소 수,"2만 404곳",보건복지부 자료 인용 보도,https://www.wikitree.co.kr/articles/796317,×12 = 24.5만 < 100만 → 동네 가게 알림 묶음 X1 △ 판정과 일치
 V,기본판정 표본: 태권도장 수,"9,488곳",2024-12-31 대한태권도협회(보도),https://news.nate.com/view/20250228n17774,×12 = 11.4만 < 100만 → 소업종 기본판정과 일치
 V,기본판정 표본: 꽃가게 수,"2만 398곳",2016-12 국세청 사업자현황(오래됨),https://farminsight.net/news/articleView.html?idxno=171,×12 = 24.5만 < 100만 → 소업종 기본판정과 일치. 수치가 오래됨
+F10,전기차 누적 등록,"82만 2,081대",2025-08 국토부 등록통계(보도),https://www.hankyung.com/article/2025100996841,월 구독 8334명 = 1.01%
+F7,무료 자동 자막: CapCut,웹 자동 자막 무료 시작(업체 주장),CapCut 공식,https://www.capcut.com/resource/add-captions-with-ai,유튜브 자체 자동 자막도 무료 → 자막 단독 상품은 접음
+F9,Airbnb 호스트 수,550만 명 이상(공식),Airbnb 뉴스룸,https://news.airbnb.com/about/,월 구독 8334명 = 0.15%. 해외(영어) 시장 전제
+F2,수요 신호: 70대 이상 디지털 역량,종합 53.6% / 역량 29.4%(일반 국민=100),2025 디지털정보격차 실태조사(2026-03 발표),https://numbers.coroke.net/p/ai-u-digital-divide-vulnerable-2025/,문제는 실재. 반대로 부모가 사진을 보내는 행동 자체가 어려울 수 있음. 원문 https://nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=81623&bcIdx=29168
+F2,수요 신호: 지자체 큰 글씨 고지서,용산구가 작은 글씨 때문에 고령층이 핵심 내용을 못 본다며 개선,시정일보,https://www.sijung.co.kr/news/articleView.html?idxno=408967,
+F2,공공 유사: 우체국 안부살핌 우편서비스,집배원 월 2회 이상 방문·안부 확인 전국 58개 지자체,한국일보 2026-11,https://www.hankookilbo.com/news/article/A2026110420570005548,무료 공공 서비스 = 경쟁이자 제휴 후보. 우편물 내용 요약은 하지 않음
