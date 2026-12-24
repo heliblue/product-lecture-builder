@@ -22,7 +22,7 @@ F1,해외 경쟁: Sense AI 가족 캘린더,학교 메일 읽어 일정 자동 �
 F2,국내 유사 서비스 검색 결과,부모 우편물·고지서 대신 확인 전용 서비스 확인 안 됨,2026-12-25 검색,https://www.datanet.co.kr/news/articleView.html?idxno=110339,못 찾음 ≠ 없음
 F2,해외 유사: La Poste Veiller sur mes parents,집배원 방문 리포트 + 청구서 확인 기능,Google Play,https://play.google.com/store/apps/details?id=com.laposte.vsmp&hl=en_US,우편 사업자가 직접 하는 사례
 F4,국내 경쟁: 안심이,입퇴거 사진 해시 봉인·비교 리포트(세입자 기본 무료),홍보 페이지,http://ansim2.com/,국내에도 무료 경쟁 존재 → 반대 근거
-F5,가격 기준: 캐시노트 베이직2 멤버십,월 16,500원(VAT 포함) 매출 리포트·상권 분석,캐시노트 공식 도움말,https://cashnote.zendesk.com/hc/ko/articles/360003495872-%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8-%EC%9D%B4%EC%9A%A9%EB%A3%8C%EA%B0%80-%EC%9E%88%EB%82%98%EC%9A%94-,사장님이 매출 분석에 매달 돈을 낸다는 근거이자 경쟁
+F5,가격 기준: 캐시노트 베이직2 멤버십,"월 16,500원(VAT 포함)",매출 리포트·상권 분석 / 캐시노트 공식 도움말,https://cashnote.zendesk.com/hc/ko/articles/360003495872-%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8-%EC%9D%B4%EC%9A%A9%EB%A3%8C%EA%B0%80-%EC%9E%88%EB%82%98%EC%9A%94-,사장님이 매출 분석에 매달 돈을 낸다는 근거이자 경쟁
 F6,해외 가격: Pulpit AI,월 $39~$129(제3자 집계),Oreate AI·FindSkill,https://discover.oreateai.com/discover/pulpit-ai-pricing-breakdown-and-subscription-value-analysis-for-ministries,공식 가격 미대조
 F6,해외 가격: Pastors.ai·SermonStack,월 약 $30(5편)·$27부터(10편),Capterra,https://www.capterra.com/p/10048632/SermonStack/,교회가 설교 재가공에 매달 돈을 낸다는 근거이자 경쟁
 F8,국내 경쟁: 부동산이지·공모·대표의책상,AI 매물 광고 설명글·필수 표시사항 누락 알림,보도·홍보 페이지,https://www.sentv.co.kr/article/view/sentv202612140180,국내 경쟁 이미 다수 → 후순위
@@ -35,3 +35,7 @@ F2,반대 검색: Carefull 현황,폐업·인수 보도 없음. 시리즈A 1650�
 F5,반대 검색: 위생등급제 참여율,누적 4만566곳 / 대상 89만5172곳 = 4.5%. 신청률 2023 2.0% · 2024 2.4% · 2025 2.9%,국회 보건복지위(식약처 자료),https://www.medicaldaily.co.kr/post/121972,국내는 자율 제도라 기록 동기가 약함 → 일본 의무 HACCP 구독 모델이 그대로 통하지 않을 수 있음
 F6,반대 검색: 교회 AI 인식,담임목사 설교 AI 사용 17%→58%. 성도 65% 'AI 설교문 작성 부적절',목회데이터연구소(국민일보 보도),https://www.kmib.co.kr/article/view.asp?arcid=0029650839&code=61221111&sid1=chr,설교 '작성'은 반발. 우리 안은 '재가공(요약·질문지)'만
 F1,반대 검색: 학교 메일 요약 앱 오류 불만,오류 불만 보도는 못 찾음. 대신 앱이 이미 다수,2026-12-25 검색,https://itbrief.co.uk/story/schooldone-app-turns-school-messages-into-family-plan,못 찾음 ≠ 오류 없음
+V,기본판정 표본: 두발미용업 사업체 수,"115,310곳",2024 전국사업체조사(인용),https://www.growthmate.co.kr/info/hair-salon-startup-numbers,×12 = 연 138만 결제 기회 → 소업종 아님. 미용 묶음은 기본판정이 아니라 개별 판정(○)이었음 = 일치
+V,기본판정 표본: 세탁소 수,"2만 404곳",보건복지부 자료 인용 보도,https://www.wikitree.co.kr/articles/796317,×12 = 24.5만 < 100만 → 동네 가게 알림 묶음 X1 △ 판정과 일치
+V,기본판정 표본: 태권도장 수,"9,488곳",2024-12-31 대한태권도협회(보도),https://news.nate.com/view/20250228n17774,×12 = 11.4만 < 100만 → 소업종 기본판정과 일치
+V,기본판정 표본: 꽃가게 수,"2만 398곳",2016-12 국세청 사업자현황(오래됨),https://farminsight.net/news/articleView.html?idxno=171,×12 = 24.5만 < 100만 → 소업종 기본판정과 일치. 수치가 오래됨
