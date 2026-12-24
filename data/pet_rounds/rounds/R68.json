@@ -1,0 +1,14 @@
+{
+ "round": 68, "rule": "v3", "zone": 11, "method": "M4",
+ "candidates": [
+  {"tmp":"c01","origin":"FAQ:검색","track":"A","topic":"노령견 미끄럼, 온 집 말고 자주 다니는 길만 러그","myth":"미끄러지면 집 전체에 매트를 깔아야 한다","fact":"VCA(움직임 불편한 개의 집): 집 전체 카펫 대신 자주 쓰는 곳에 러그·러너, 미끄럼 방지·모서리 들뜸 없는 것. Dog Aging Project: 발톱 짧게, 바닥이 잘 잡히는 러그. Zoetis: 관절염 개는 비닐·타일·원목 바닥에서 힘들어함, 말리는 러그는 뒷다리 약한 개가 걸림","action":"현관~물그릇~잠자리 길에만 미끄럼 방지 러그 깔기, 모서리 확인","benefit":"집 전체 매트 안 사도 됨","hook":"노령견 미끄럼, 집 전체에 매트 깔아야 할까?","hook_type":"긍정반전형","target":"노령견·관절 약한 개 가구","urls":["https://vcahospitals.com/know-your-pet/pet-health-articles/creating-a-comfortable-home-for-your-mobility-compromised-dog","https://content.dogagingproject.org/?p=1694","https://www.zoetispetcare.com/blog/article/arthritis-friendly-home-dog"],"verify":"원문확인(VCA는 검색 요약 기반)","gates":[2,1,2,2,2,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:혜택] 안 사도 되는 것 패턴. P-0141 발톱과 연결. '관절이 좋아진다' 단정 금지"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,2,2,2,1,2],"drop":false,"code":"","reason":"","memo":"A1 노령견·관절 약한 개(한국 마루 주거). A2 '자주 다니는 길만'은 덜 알려짐 → G2 1. A3 효능 단정 없음, 미끄러짐 심하면 통증 신호일 수 있어 수의사(PetPlace) 문구. A4 VCA(검색 요약)·Dog Aging Project·Zoetis.","a1":"노령견 가구","a2":"길만 깔기","a3":"단정 금지","a4":"VCA·DAP","verify":"원문확인","target":"노령견·관절 약한 개 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"0원~소액, 오늘 바로 걸음 관찰","compressed":"집 전체 X → 자주 다니는 길만 러그 → VCA","win_line":"안 사도 되는 노령견템"}
+ ],
+ "review": {
+  "md": "# 반려동물 루프 full_review R68 (2026-12-25 07:4x KST)\n\n- Q1 채점: 일시정지 뒤 재개. R66~R67 생존 1(P-0159 13). 깎지 않음.\n- Q2 쏠림: 장부 생존 47개 → 카드뉴스 46세트로 전부 제작(양산 작업). 새 소재는 기존 시리즈(고양이 배치·개 신호·겨울·노령견)에 붙는 것 우선.\n- Q3 훅=본문: 해당 회차 c01 '집 전체?' 물음 = VCA '자주 쓰는 곳만' 일치.\n- Q4 챔피언: 변동 없음 예상(12점).\n- Q5 사유: R67은 네트워크 차단(aaha.org)으로 원문 확인 실패 → 상업 출처만으로는 통과 금지 원칙 유지.\n",
+  "demote": [], "rest_zones": [1, 8],
+  "learned": ["원문 사이트 접속이 막히면 상업 출처로 대체하지 않고 D-A4", "생존 소재는 바로 카드뉴스 원고로 넘겨 양산 파이프라인에 연결"]
+ }
+}

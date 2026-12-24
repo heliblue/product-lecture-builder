@@ -1,0 +1,8 @@
+{
+ "round": 67, "rule": "v3", "zone": 3, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"고양이 모래, 향 있는 것보다 무향·매일 치우기","myth":"향 있는 모래가 냄새를 잡아 준다","fact":"검색 결과는 상업 출처(Purina·Chewy·Bissell): 깊이 약 5~10cm, 매일 덩어리 치우기, 무향 선호. AAFP/ISFM 배변 가이드라인 원문은 네트워크 차단(aaha.org)으로 확인 못 함","action":"없음(근거 미확인)","benefit":"없음","hook":"향 좋은 모래, 고양이는 싫을 수도?","hook_type":"긍정반전형","target":"고양이 가구","urls":["https://www.chewy.com/education/how-much-cat-litter-should-i-use","https://www.purina.com/articles/cat/behavior/litter/how-often-to-clean-litter-box"],"verify":"미확인(상업 출처)","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"D-A4","reason":"수의 기관 원문 미확인(상업 출처뿐, aaha.org 네트워크 차단)","memo":"[축:모르는 정보] AAFP/ISFM 원문 읽히면 재도전(P-0121 화장실 시리즈)"},
+  {"tmp":"c02","origin":"관심:검색","track":"A","topic":"심장사상충약, 겨울에도 거르지 않기","myth":"모기 없는 겨울엔 쉬어도 된다","fact":"미국심장사상충학회(AHS): 겨울엔 전파가 줄지만 0이 아닐 수 있고 예측 어려움 → 연중 복용 권고, 모든 계절에 진단 사례. 반대: 매우 추운 지역은 계절 투여 수의사도 있음(Worms & Germs 2014). 국내 기준 미확인","action":"수의사와 우리 지역 투여 기간 상의","benefit":"없음","hook":"겨울엔 모기 없으니 쉬어도?","hook_type":"사전알람형","target":"반려견 가구","urls":["https://www.heartwormsociety.org/resources/clinical-faqs/can-you-outsmart-a-mosquito","https://www.wormsandgermsblog.com/2014/02/articles/animals/dogs/the-ongoing-heartworm-controversy/"],"verify":"원문확인(미국 기준)","gates":[2,1,2,1,0,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"8점, 약 효능·진료 판단 영역(국내 기준 미확인)","memo":"[축:사전알람] 의약품 권고라 카드화 금지 쪽"}
+ ],
+ "attack": [], "review": false
+}
