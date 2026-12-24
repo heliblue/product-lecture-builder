@@ -1,0 +1,6229 @@
+{
+ "file": "/home/user/product-lecture-builder/uiux_100k/dist/index.html",
+ "when": "2026-12-24T22:23:55.474Z",
+ "sum": {
+  "states": 252,
+  "axe": 104,
+  "contrast": 11,
+  "small": 6,
+  "smallSvg": 416,
+  "target": 306,
+  "overflow": 0,
+  "consoleErrors": 0,
+  "byRule": {
+   "axe:label-content-name-mismatch": 94,
+   "axe:color-contrast": 10
+  }
+ },
+ "errors": [],
+ "states": [
+  {
+   "cfg": "light/fs0/390",
+   "name": "home-fresh",
+   "axe": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 25,
+     "targets": [
+      "#fsBtn",
+      "button[data-wk=\"1\"]",
+      "button[data-m=\"d01\"]",
+      "button[data-m=\"d02\"]"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [
+    {
+     "el": ". \"가\"",
+     "px": 13.7
+    }
+   ],
+   "target": [
+    {
+     "el": ".wk \"1주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"2주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"3주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"4주\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "home-mid",
+   "axe": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 22,
+     "targets": [
+      "#fsBtn",
+      "button[data-wk=\"1\"]",
+      "button[data-m=\"d04\"]",
+      "button[data-m=\"d05\"]"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [
+    {
+     "el": ". \"가\"",
+     "px": 13.7
+    }
+   ],
+   "target": [
+    {
+     "el": ".wk \"1주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"2주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"3주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"4주\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d01-s1",
+   "axe": [],
+   "contrast": [
+    {
+     "el": "#prev.prev \"이전\"",
+     "ratio": 2.19,
+     "need": 4.5,
+     "px": 17
+    }
+   ],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d01-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d01-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"시작하기\"",
+     "px": 10.8,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d01-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d01-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d01-s6",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      ".l"
+     ]
+    }
+   ],
+   "contrast": [
+    {
+     "el": ".l \"앞으로 배울 기준 · 숫자(D4), 목적(D\"",
+     "ratio": 3.73,
+     "need": 4.5,
+     "px": 15
+    }
+   ],
+   "small": [
+    {
+     "el": ". \"(단어 기준이라 참고만)\"",
+     "px": 12.5
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d02-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d02-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tb \"28px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"주요 버튼\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d02-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d02-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d02-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d02-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d03-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d03-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d03-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d03-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d03-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d04-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d04-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"8\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"16\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"13\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"48px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d04-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d04-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d04-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".cur \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s3",
+   "axe": [],
+   "contrast": [
+    {
+     "el": "svg .tl \"가\"",
+     "ratio": 1.61,
+     "need": 3,
+     "px": 23.1,
+     "svg": true
+    }
+   ],
+   "small": [
+    {
+     "el": "svg .tx \"글자 대비\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 4.5:1 이상\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 흐림\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"누르는 영역\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"24px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"최소\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"44pt\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"iOS\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"48dp\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"Android\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"여백은 8의 배수\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"8px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"16px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"24px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"32px\"",
+     "px": 10.9,
+     "svg": true
+    }
+   ],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 약함\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"위에 그거 예쁘게\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"가리키기·형용사\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"△ 보통\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"앱바\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"제목 바꿔줘\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"+ 부품 이름\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 좋음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"CTA\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"하나만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"단가 28px\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"+ 숫자·위계\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"◎ 최고\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"목적\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"상태\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"유지\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"+ 목적·상태·유지\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s7",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d05-s8",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d06-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d06-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d06-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tk \"가장 싼\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"물티슈 사기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"결과 0건\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"공유 링크\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"검색 5명\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"구매처 1명\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"나감\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"구매처 ✓\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d06-s4",
+   "axe": [],
+   "contrast": [
+    {
+     "el": "#tmsg. \"D5 8번째 화면까지 저장했어요\"",
+     "ratio": 1.13,
+     "need": 4.5,
+     "px": 15
+    }
+   ],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d06-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d06-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d07-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d07-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d07-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 한 번에 9개\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 결정 1개\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"← 검색은\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"늘 맨 위\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"최근 검색\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"물티슈\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"키친타월\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"세제\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"묶음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"단품\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"브랜드\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"+ 더보기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"나머지 9개는 눌러야 보여요\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d07-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [
+    {
+     "el": "#tmsg. \"D6 6번째 화면까지 저장했어요\"",
+     "ratio": 1.01,
+     "need": 4.5,
+     "px": 15
+    }
+   ],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d07-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d07-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d08-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d08-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d08-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d08-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d08-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d08-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d09-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d09-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d09-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"다시 시도\"",
+     "px": 10.1,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d09-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"눌림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"누르자마자 색이 바뀜\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"표시 없이 바로 다음 화면\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"스켈레톤으로 자리 보여주기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"불러오는 중 62%\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"취소\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d09-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d09-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d10-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d10-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d10-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tk \"인터넷이 끊겼어요\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"연결 후 다시 시도해 주세요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"아직 비교한 상품이 없어요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"검색해 볼까요?\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"비교 목록을 지울까요?\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"그대로 두기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"지우기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"12,900원 · 80매\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d10-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d10-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d10-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d10-s7",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d11-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d11-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d11-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"0\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"600\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"1024\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"폰\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"태블릿\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"PC\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"← 처음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"보이는 곳\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"이 안에만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"버튼 두기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"설치\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"앱스토어에서 설치\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"호스트 앱\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"미니앱\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d11-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d11-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d11-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d12-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d12-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d12-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"시각·팔 등 장기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"부상·수술 후 잠깐\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"햇빛·한 손·소음\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d12-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [
+    {
+     "el": "svg .tl \"가\"",
+     "ratio": 1.61,
+     "need": 3,
+     "px": 28,
+     "svg": true
+    }
+   ],
+   "small": [
+    {
+     "el": "svg .tb \"○ 4.5:1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 흐림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 색만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 색 + 글자·아이콘\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"재고 있음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"가나다\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"200%여도 안 잘림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"아이콘은 작아도 영역은 44\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"alt: 물티슈\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"80매 사진\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d12-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d12-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d13-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d13-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d13-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"primary\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"space-2\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"버튼\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d13-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"채움\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"테두리\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"글자\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"주요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"보조\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"약함\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"기본\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"눌림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"비활성\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"포커스\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"← 채움은\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"1개만\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d13-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d13-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d14-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d14-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d14-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tb \"24px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"18px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"가나다\"",
+     "px": 10.3,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"13px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"4\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"8\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"16\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"32\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"8px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"최저가 보기\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"48\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d14-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d14-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".cur \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s7",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s8",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d15-s9",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d16-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d16-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d16-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"최저가 보기\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"누가 · 무엇을\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"· 왜\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"이번에 할 것\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"결제\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d16-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d16-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d16-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d17-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d17-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d17-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 흔한 화면\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 해부 노트대로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"161원\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 3번 빠짐\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"2\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"3\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"4\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 반영 표 보고\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"2\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"3\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"4\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 전부 바뀜\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 한 곳만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 지어낸 숫자\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"★4.9\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"1,234개 리뷰\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 예시 표시\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"예시\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"6,900원\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 잘 될 때만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 5가지 상태\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 대화마다 다름\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 규칙 블록\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d17-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d17-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d18-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d18-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d18-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"무슨 화면?\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"끝까지 눌러지나\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"주인공 1개\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"가장 먼저 보이나\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"빈\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"로딩\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"에러\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"세 상태가 있나\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"44\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"대비·크기·간격\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"확인\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"지우기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"버튼이 결과를 말하나\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d18-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d18-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d18-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d19-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d19-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"큰 틀\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"구조\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"다듬기\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d19-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d19-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d19-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d19-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d20-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d20-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d20-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"가리고 묻기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"찾아 주세요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"말없이 지켜보기\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d20-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d20-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "d20-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "review",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "light/fs0/390",
+   "name": "finish",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "home-fresh",
+   "axe": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 25,
+     "targets": [
+      "#fsBtn",
+      "button[data-wk=\"1\"]",
+      "button[data-m=\"d01\"]",
+      "button[data-m=\"d02\"]"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [
+    {
+     "el": ". \"가\"",
+     "px": 13.7
+    }
+   ],
+   "target": [
+    {
+     "el": ".wk \"1주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"2주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"3주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"4주\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "home-mid",
+   "axe": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 22,
+     "targets": [
+      "#fsBtn",
+      "button[data-wk=\"1\"]",
+      "button[data-m=\"d04\"]",
+      "button[data-m=\"d05\"]"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [
+    {
+     "el": ". \"가\"",
+     "px": 13.7
+    }
+   ],
+   "target": [
+    {
+     "el": ".wk \"1주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"2주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"3주\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".wk \"4주\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d01-s1",
+   "axe": [],
+   "contrast": [
+    {
+     "el": "#prev.prev \"이전\"",
+     "ratio": 2.97,
+     "need": 4.5,
+     "px": 17
+    }
+   ],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d01-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d01-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"시작하기\"",
+     "px": 10.8,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d01-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d01-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d01-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": ". \"(단어 기준이라 참고만)\"",
+     "px": 12.5
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d02-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d02-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tb \"28px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"주요 버튼\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d02-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d02-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d02-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d02-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d03-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d03-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d03-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d03-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d03-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d04-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d04-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"8\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"16\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"13\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"48px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 말로만\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 숫자로\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d04-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d04-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d04-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".cur \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s3",
+   "axe": [],
+   "contrast": [
+    {
+     "el": "svg .tl \"가\"",
+     "ratio": 2.01,
+     "need": 3,
+     "px": 23.1,
+     "svg": true
+    }
+   ],
+   "small": [
+    {
+     "el": "svg .tx \"글자 대비\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 4.5:1 이상\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 흐림\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"누르는 영역\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"24px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"최소\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"44pt\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"iOS\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"48dp\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"Android\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"여백은 8의 배수\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"8px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"16px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"24px\"",
+     "px": 10.9,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"32px\"",
+     "px": 10.9,
+     "svg": true
+    }
+   ],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 약함\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"위에 그거 예쁘게\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"가리키기·형용사\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"△ 보통\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"앱바\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"제목 바꿔줘\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"+ 부품 이름\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 좋음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"CTA\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"하나만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"단가 28px\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"+ 숫자·위계\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"◎ 최고\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"목적\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"상태\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"유지\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"+ 목적·상태·유지\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s7",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d05-s8",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 기준값 표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 실력 단계\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: 1주차 점검표\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 단계별 과제\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".past \"7번째 화면: 1주차 복습\"",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "el": ".cur \"8번째 화면: 오늘의 미션\"",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d06-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d06-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d06-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tk \"가장 싼\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"물티슈 사기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"결과 0건\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"공유 링크\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"검색 5명\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"구매처 1명\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"나감\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"구매처 ✓\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d06-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d06-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d06-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d07-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d07-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d07-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 한 번에 9개\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 결정 1개\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"← 검색은\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"늘 맨 위\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"최근 검색\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"물티슈\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"키친타월\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"세제\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"묶음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"단품\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"브랜드\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"+ 더보기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"나머지 9개는 눌러야 보여요\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d07-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d07-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d07-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d08-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d08-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d08-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d08-s4",
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "#tmsg"
+     ]
+    }
+   ],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d08-s5",
+   "axe": [],
+   "contrast": [
+    {
+     "el": "svg .tw \"?\"",
+     "ratio": 2.21,
+     "need": 4.5,
+     "px": 14.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"?\"",
+     "ratio": 2.21,
+     "need": 4.5,
+     "px": 14.2,
+     "svg": true
+    }
+   ],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d08-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d09-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d09-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d09-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"다시 시도\"",
+     "px": 10.1,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d09-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"눌림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"누르자마자 색이 바뀜\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"표시 없이 바로 다음 화면\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"스켈레톤으로 자리 보여주기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"불러오는 중 62%\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"취소\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d09-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d09-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d10-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d10-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d10-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tk \"인터넷이 끊겼어요\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"연결 후 다시 시도해 주세요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"아직 비교한 상품이 없어요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"검색해 볼까요?\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"비교 목록을 지울까요?\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"그대로 두기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"지우기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"12,900원 · 80매\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d10-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d10-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d10-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d10-s7",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d11-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d11-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d11-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"0\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"600\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"1024\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"폰\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"태블릿\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"PC\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"← 처음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"보이는 곳\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"이 안에만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"버튼 두기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"설치\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"앱스토어에서 설치\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"호스트 앱\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"미니앱\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d11-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d11-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d11-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d12-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d12-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d12-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"시각·팔 등 장기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"부상·수술 후 잠깐\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"햇빛·한 손·소음\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d12-s4",
+   "axe": [],
+   "contrast": [
+    {
+     "el": "svg .tl \"가\"",
+     "ratio": 2.01,
+     "need": 3,
+     "px": 28,
+     "svg": true
+    }
+   ],
+   "small": [
+    {
+     "el": "svg .tb \"○ 4.5:1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 흐림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 색만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 색 + 글자·아이콘\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"재고 있음\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"가나다\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"200%여도 안 잘림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"아이콘은 작아도 영역은 44\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"alt: 물티슈\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"80매 사진\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d12-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d12-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d13-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d13-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d13-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"primary\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"space-2\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"버튼\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d13-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"채움\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"테두리\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"글자\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"주요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"보조\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"약함\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"기본\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"눌림\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"비활성\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"포커스\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"← 채움은\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"1개만\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d13-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d13-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d14-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d14-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d14-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tb \"24px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"18px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"가나다\"",
+     "px": 10.3,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"13px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"4\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"8\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"16\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"24\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"32\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"8px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"16px\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"최저가 보기\"",
+     "px": 10.4,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"48\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d14-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d14-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".cur \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s7",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s8",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ". \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d15-s9",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [
+    {
+     "el": ".past \"1번째 화면: 장면\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"2번째 화면: 핵심\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"3번째 화면: 체크리스트를 지시로\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"4번째 화면: 폰\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"5번째 화면: PC\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"6번째 화면: 미니앱\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"7번째 화면: 3주차 점검표\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".past \"8번째 화면: 3주차 복습\"",
+     "w": 35,
+     "h": 44
+    },
+    {
+     "el": ".cur \"9번째 화면: 오늘의 미션\"",
+     "w": 35,
+     "h": 44
+    }
+   ],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d16-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d16-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d16-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tw \"최저가 보기\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"누가 · 무엇을\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"· 왜\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"✓\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"이번에 할 것\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"결제\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d16-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d16-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d16-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d17-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d17-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d17-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"✕ 흔한 화면\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 해부 노트대로\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"161원\"",
+     "px": 10.8,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 3번 빠짐\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"2\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"3\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"4\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 반영 표 보고\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"1\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"2\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"3\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"4\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 전부 바뀜\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 한 곳만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 지어낸 숫자\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"★4.9\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"1,234개 리뷰\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 예시 표시\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"예시\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"6,900원\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 잘 될 때만\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 5가지 상태\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"✕ 대화마다 다름\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"○ 규칙 블록\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d17-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d17-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d18-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d18-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d18-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"무슨 화면?\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"끝까지 눌러지나\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"주인공 1개\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"가장 먼저 보이나\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"빈\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"로딩\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"에러\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"세 상태가 있나\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"44\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"대비·크기·간격\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tk \"확인\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tw \"지우기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"버튼이 결과를 말하나\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d18-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d18-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d18-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d19-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d19-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"큰 틀\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"구조\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"다듬기\"",
+     "px": 10.4,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d19-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d19-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d19-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d19-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d20-s1",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d20-s2",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d20-s3",
+   "axe": [],
+   "contrast": [],
+   "small": [
+    {
+     "el": "svg .tx \"가리고 묻기\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tb \"찾아 주세요\"",
+     "px": 10.2,
+     "svg": true
+    },
+    {
+     "el": "svg .tx \"말없이 지켜보기\"",
+     "px": 10.2,
+     "svg": true
+    }
+   ],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d20-s4",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d20-s5",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "d20-s6",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "review",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  },
+  {
+   "cfg": "dark/fs0/390",
+   "name": "finish",
+   "axe": [],
+   "contrast": [],
+   "small": [],
+   "target": [],
+   "overflow": []
+  }
+ ]
+}
