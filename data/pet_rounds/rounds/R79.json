@@ -1,0 +1,7 @@
+{
+ "round": 79, "rule": "v3", "zone": 11, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"순한 우리 개라도 어린아이와 둘만 두지 않기","myth":"우리 개는 순해서 괜찮다","fact":"AVMA 물림 예방 주간 자료: 어린아이를 익숙한 반려견과도 둘만 두지 말 것, '적극적 감독'이 중요. 텍사스 보건부: 같은 방에서 부모가 자는 건 감독이 아님. 오클라호마주립대: 아이 물림은 대부분 익숙한 개와 일상 중, 5~9세 부상률 최고. AVMA 2017: 미국 연 450만 명 중 절반이 14세 이하","action":"아이와 개가 함께 있을 땐 어른이 깨어 지켜보기","benefit":"없음","hook":"우리 개는 순해서 괜찮지?","hook_type":"사전알람형","target":"어린아이 있는 반려견 가구","urls":["https://www.prnewswire.com/news-releases/national-dog-bite-prevention-week-april-1218-avma-emphasizes-protecting-children-through-education-and-supervision-302740647.html","https://www.dshs.texas.gov/es/node/19521","https://extension.okstate.edu/fact-sheets/canine-bite-prevention"],"verify":"원문확인","gates":[2,2,2,2,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"11점, 경고형(긍정 반전 약함)","memo":"[축:사전알람] P-0079 '나무처럼 서기'와 아이 안전 시리즈 묶음용 근거"}
+ ],
+ "attack": [], "review": false
+}

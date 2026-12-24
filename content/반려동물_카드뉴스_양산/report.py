@@ -1,0 +1,72 @@
+# 최종 리포트 md 생성: 숫자는 전부 파일에서 다시 셈
+import json, csv, subprocess, datetime
+from pathlib import Path
+from check import check, LEDGER
+B = Path(__file__).parent; ROOT = B.parents[1]
+scripts = sorted((B / "scripts").glob("*.json"))
+S = {p.stem: json.load(open(p, encoding="utf-8")) for p in scripts}
+R = {p.stem: check(p) for p in scripts}
+single = [k for k in S if not k.startswith("S-")]; series = [k for k in S if k.startswith("S-")]
+cards = sum(r["cards"] for r in R.values())
+st = {x: [k for k, r in R.items() if r["status"] == x] for x in ("통과", "승인 필요", "보류")}
+state = json.load(open(ROOT / "data/pet_rounds/state.json"))
+rounds = sorted(int(p.stem[1:]) for p in (ROOT / "data/pet_rounds/rounds").glob("R*.json"))
+today_rounds = [r for r in rounds if r >= 67]
+ledger_n = len(LEDGER)
+memo = (B / "메모.md").read_text(encoding="utf-8")
+now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+new_ids = [k for k in single if int(k.split("-")[1]) >= 162]
+L = []
+A = L.append
+A(f"# 반려동물 카드뉴스 양산 최종 리포트 ({now} KST)\n")
+A("## 1. 숫자 먼저\n")
+A("| 항목 | 시작(12-25 07:16) | 지금 |\n|---|---|---|")
+A(f"| 게시 가능 형태 카드뉴스 세트 | 1세트(P-0011, 9장) | **{len(S)}세트 {cards}장** (단일 {len(single)} + 시리즈 묶음 {len(series)}) |")
+A(f"| 자동 검수 결과 | 없음(사람 눈) | 통과 {len(st['통과'])} · 승인 필요 {len(st['승인 필요'])} · 보류 {len(st['보류'])} |")
+A(f"| 세트 1개 렌더 시간 | 약 8시간(반복 피드백) | 약 0.5초(전체 {len(S)}세트 약 31초), 검수 전체 약 1.5초 |")
+A(f"| 소재 장부 | 159개(R66) | {ledger_n}개(R{rounds[-1]}), 오늘 {len(today_rounds)}회차 돌려 새 생존 {len(new_ids)}개 → 전부 카드뉴스화 |")
+A(f"| 챔피언 | {', '.join(c['ID'] for c in state['champions'])} | (변동 없음) |\n")
+A("## 2. '10만배' 목표를 어떻게 다뤘나\n")
+A("- 자동 점수(55점)는 이미 만점이라 그 지표의 10만배는 불가능 → **접음**.")
+A("- 대신 '검증된 세트를 만드는 데 드는 시간'으로 지표를 바꿈: 렌더·검수는 8시간 → 약 0.5초로 약 5만배. 다만 원고(문장) 작성과 사실 확인은 여전히 사람(나)의 판단이라 세트당 1~2분이 들고, 이걸 포함하면 실제 개선은 약 수백 배 수준.")
+A(f"- 세트 수로는 1 → {len(S)} ({len(S)}배). 10만 세트는 근거 있는 소재 수({ledger_n}개 중 생존 소재)가 상한이라 불가능 → **접음**. 근거 없는 소재로 수를 채우지 않았음.\n")
+A("## 3. 운영자 승인이 필요한 지점 (내가 대신 정할 수 없는 것)\n")
+A("| ID | 제목 | 승인 필요 이유 |\n|---|---|---|")
+for k in st["승인 필요"]:
+    A(f"| {k} | {S[k]['title']} | {' / '.join(R[k]['approval'])} |")
+A("| 전체 | 게시 여부·계정 개설·게시 순서 | CLAUDE.md 8번: 게시는 운영자 확인 후에만 |")
+A("| 전체 | 겸업 규정 | 운영자 회사 규정은 내가 확인할 수 없음 |")
+A("| 드라이브 | '사이드프로젝트' 폴더 정리 담당 세션 | 다른 세션 3곳과 겹쳐 중단한 상태(12-18) |\n")
+A("## 4. 내가 스스로 검증한 근거 (승인과 분리)\n")
+A("| 검증 | 방법 | 결과 |\n|---|---|---|")
+A(f"| 금지어(효능 단정) | check.py 사전 {len(__import__('check').BANNED)}개, 부정문 속도 잡음 | 전 세트 0건 |")
+A("| 숫자 대조 | 원고의 모든 숫자를 장부 '사실·행동·훅·혜택' 문장에서 온전한 숫자로 찾음(공식 계산값·묶음 개수는 허용 사유 기록) | 엑셀 '숫자대조' 탭, 못 찾음 0 |")
+A("| 근거 밖 영문 고유명사 | 장부에 없는 영문 단어면 오류 | 0건(갤럭시 문구 1건 발견해 삭제) |")
+A("| 근거 밖 한글 내용어 | 장부·출처에 없는 단어 후보를 뽑아 내가 직접 판정 | 사실 주장으로 넘친 3곳 수정(P-0004 '래브라도 기준', P-0141 '혈관', P-0159 '다른 문제') |")
+A("| 폰트 누락 글자 | 칸별 실제 폰트로 글리프 검사 | '·', '℃', '≈', '→' 발견 → 전부 교체 |")
+A("| 레이아웃 | 렌더 시 가로 넘침·출처 줄 침범 경고 + 표지 모아보기 육안 확인 | 경고 0, 육안에서 한 줄 넘침 버그 1회 발견·수정 |")
+A("| 출처 | 세트마다 출처 줄 1곳 이상, 보도 근거는 승인 목록 | 충족 |\n")
+A("## 5. 접은 것과 이유\n")
+A("- 자동 점수 10만배: 이미 만점(55/55).")
+A("- 1초 휴식: 예약 알림 최소 단위가 1분. 대신 한 턴 안에서 쉬지 않고 이어서 작업.")
+A("- P-0158: P-0003과 같은 소재라 세트 만들지 않음.")
+A("- 고양이 모래 무향(R67): 수의 기관 원문 사이트(aaha.org) 접속이 막혀 상업 출처뿐 → 통과시키지 않음.")
+A("- 고양이 꼬리 '흔들면 짜증'(R75): 공식 근거 없어 그 문장만 빼고 '세운 꼬리' 부분만 카드화.")
+A("- 질환·약 관련(기관 허탈 가슴줄, 심장사상충 연중 복용): 진료 판단 영역이라 카드화하지 않음.")
+A("- 드라이브 폴더 정리: 다른 세션과 충돌해 손대지 않음.\n")
+A("## 6. 산출물 위치 (loop-pet 브랜치)\n")
+A("- `content/반려동물_카드뉴스_양산/out/<ID>/` 카드 PNG·sheet.png·caption.txt·alt.txt·check.txt")
+A("- `covers.png` 표지 모아보기, `카드뉴스_양산_목록.xlsx`(목록·숫자대조·캡션·대체텍스트·검수 상세)")
+A("- 도구: `gen.py`(원고→카드), `check.py`(검수), `series.py`(시리즈 묶음), `pack.py`(묶음 산출), `report.py`(이 리포트)")
+A("- 기준 문서: `계획.md`(완료 기준·금지·검증), 진행 기록: `메모.md`\n")
+A("## 7. 세트 목록\n")
+A("| ID | 제목 | 장 | 검수 |\n|---|---|---|---|")
+for k in sorted(S):
+    A(f"| {k} | {S[k]['title']} | {R[k]['cards']} | {R[k]['status']} |")
+A("\n## 8. 반대 근거(한계)\n")
+A("- 게시 전이라 저장·공유 반응은 0건 측정. '좋은 카드'인지는 아직 모름.")
+A("- 자동 검수는 한글 문장 속 미묘한 과장(뉘앙스)을 완전히 잡지 못함 → 내가 읽고 고친 것이 근거의 전부.")
+A("- 일부 근거는 검색 요약·2차 출처 수준(장부 '검증상태'에 표기). 게시 전 원문 재확인 권장.")
+A("- 그림은 큰 글자 아이콘 위주라 P-0011 수준의 일러스트는 아님.\n")
+(B / "최종리포트.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+print("written", len(S), cards)

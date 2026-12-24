@@ -1,5 +1,5 @@
 {
- "round": 78,
+ "round": 80,
  "patterns": [
   "R4 P-0013>P-0001(합계): 법이 보장하는 권리를 한 마디로 씀",
   "R5 P-0019>P-0003(합계): 반려인 아닌 사람도 겪는 장면",
@@ -54,7 +54,7 @@
    "round": 66
   }
  ],
- "zero_streak": 0,
+ "zero_streak": 2,
  "used_combos": [
   [
    8,
@@ -367,16 +367,24 @@
   [
    11,
    "M1"
+  ],
+  [
+   11,
+   "M6"
+  ],
+  [
+   1,
+   "M1"
   ]
  ],
  "rest_zones": {
-  "1": 0,
-  "8": 0
+  "1": 2,
+  "8": 1
  },
- "force_method_change": false,
- "next_id": 174,
+ "force_method_change": true,
+ "next_id": 176,
  "swaps": 10,
  "learned": [
-  "근거 수준이 섞인 소재는 공식 근거 부분만 잘라 카드화"
+  "사람 건강 소재는 자동 통과라도 승인 목록으로 분리"
  ]
 }
