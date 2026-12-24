@@ -21,9 +21,63 @@
   "status": "승인 필요"
  },
  {
+  "id": "P-0121",
+  "title": "고양이 화장실 수+1",
+  "cards": 8,
+  "errors": [],
+  "warns": [],
+  "approval": [],
+  "status": "통과"
+ },
+ {
+  "id": "P-0125",
+  "title": "전기장판 수건 한 장",
+  "cards": 8,
+  "errors": [],
+  "warns": [],
+  "approval": [],
+  "status": "통과"
+ },
+ {
+  "id": "P-0126",
+  "title": "간식 하루 한도",
+  "cards": 9,
+  "errors": [],
+  "warns": [],
+  "approval": [],
+  "status": "통과"
+ },
+ {
+  "id": "P-0130",
+  "title": "양치 주 몇 번",
+  "cards": 8,
+  "errors": [],
+  "warns": [],
+  "approval": [],
+  "status": "통과"
+ },
+ {
   "id": "P-0142",
   "title": "고양이 물그릇 위치",
   "cards": 8,
+  "errors": [],
+  "warns": [],
+  "approval": [],
+  "status": "통과"
+ },
+ {
+  "id": "P-0151",
+  "title": "스크래처 위치",
+  "cards": 8,
+  "errors": [],
+  "warns": [],
+  "approval": [],
+  "status": "통과"
+ },
+ {
+  "id": "P-0154",
+  "title": "빈 통 먹이 퍼즐",
+  "cards": 9,
   "errors": [],
   "warns": [],
   "approval": [],
