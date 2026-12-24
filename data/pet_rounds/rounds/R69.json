@@ -1,0 +1,11 @@
+{
+ "round": 69, "rule": "v3", "zone": 11, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"연말 꽃다발 백합, 꽃가루·꽃병 물도 고양이에게 위험","myth":"꽃만 안 먹으면 괜찮다","fact":"FDA: 백합(나리)·원추리류는 고양이에게 매우 위험, 잎·꽃잎 조금, 털에 묻은 꽃가루 핥기, 꽃병 물로도 치명적 신부전 가능. 18시간 이상 치료 지연 시 대개 비가역. 개는 가벼운 위장 증상","action":"꽃다발에서 백합 빼기","benefit":"없음","hook":"꽃병 물까지 위험?","hook_type":"사전알람형","target":"고양이 가구","urls":["https://www.fda.gov/animalveterinary/resourcesforyou/animalhealthliteracy/ucm206751.htm"],"verify":"원문확인","gates":[2,1,1,2,1,2,1],"dup":true,"dup_of":"P-0089","excluded":false,"code":"D-DUP","reason":"P-0089와 같음","memo":"[축:사전알람] P-0089 보강: 꽃병 물·꽃가루 경로, 18시간(FDA)"},
+  {"tmp":"c02","origin":"관심:검색","track":"A","topic":"설 귀성길, 반려견은 조수석·무릎 말고 앞좌석 뒤 바닥에 이동장 고정","myth":"안고 타면 제일 안전하다","fact":"AVMA 여행 안내서: 에어백 있는 차는 조수석 금지, 운전자 무릎 절대 금지. AVMA 정책: 고정 안 된 채 화물칸 운송은 안전하지 않음, 크기 맞는 고정된 이동장. 휴메인 소사이어티: 조수석은 이동장 안이어도 에어백에 다칠 수 있음. 코넬 수의대: 충돌 시험 제품이 없으면 이동장을 앞좌석 뒤 바닥에 고정. AVMA: 반려동물 고정 장치엔 표준·시험이 없음","action":"이동장을 앞좌석 뒤 바닥에 두고 움직이지 않게 고정","benefit":"없음","hook":"안고 타는 게 제일 안전할까?","hook_type":"긍정반전형","target":"명절 귀성 반려 가구","urls":["https://ebusiness.avma.org/files/productdownloads/LR_COM_ClientBroch_TravelingWPet_0216.pdf","https://www.avma.org/policies/safe-transport-pets-motor-vehicles","https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/traveling-safely-with-your-dog-cars-planes-and-pet-friendly-stays"],"verify":"원문확인","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:사전알람] 설(2027.2) 시즌. 국내 도로교통법 조항은 미확인이라 언급 금지"}
+ ],
+ "attack": [
+  {"tmp":"c02","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 차로 이동하는 반려 가구 전반(명절). A2 조수석 에어백 위험 덜 알려짐. A3 안전 쪽 권고, 효능 단정 없음. A4 AVMA·코넬·휴메인 소사이어티 원문. 국내 법 조항 미확인 → 카드에 넣지 않음.","a1":"차 이동 가구","a2":"에어백 위험","a3":"단정 없음","a4":"AVMA·코넬","verify":"원문확인","target":"명절 귀성 반려 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"설 시즌, 출발 전 바로 할 행동","compressed":"안고 타기 X → 앞좌석 뒤 바닥 고정 → AVMA·코넬","win_line":"명절 차 안 안전"}
+ ],
+ "review": false
+}
