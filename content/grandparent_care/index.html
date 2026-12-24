@@ -153,6 +153,11 @@ function calc() {
   return { region, months, kids, hours, pay, mh, hourly, ref: hourly * mh };
 }
 
+function stale(checked, today = new Date()) {
+  const days = Math.floor((today - new Date(checked + "T00:00:00+09:00")) / 86400000);
+  return days > 45 ? days : 0;
+}
+
 function govHtml(r) {
   const g = GOV[r.region];
   if (!g) return "<p>이 지역의 조부모 돌봄수당 정보는 아직 정리하지 못했어요. 시·군·구청 누리집이나 행정복지센터에 '조부모 돌봄수당'이 있는지 물어보세요.</p>";
@@ -167,7 +172,7 @@ function govHtml(r) {
     <tr><td>돌봄 시간 조건${needH?` (월 ${needH}시간 이상)`:""}</td><td>${mark(hourOk)}</td></tr>
     <tr><td>기타</td><td>${g.extra}</td></tr>
     <tr><td>공식·보도 링크</td><td><a href="${g.link}" target="_blank" rel="noopener">열기</a> (정리일 ${g.checked})</td></tr>
-  </table>`;
+  </table>${stale(g.checked) ? `<p class="no">정리한 지 ${stale(g.checked)}일이 지났어요. 바뀌었을 수 있으니 공고를 꼭 확인하세요.</p>` : ""}`;
 }
 
 function promiseText(r) {
