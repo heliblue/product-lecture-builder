@@ -32,7 +32,7 @@
 <body>
 <main>
   <h1>손주 돌봄 약속 계산기</h1>
-  <p class="sub">부모님께 아이를 맡기고 있다면, 말 꺼내기 어려운 <b>시간·돈·쉬는 날</b>을 숫자로 먼저 정리해 보세요.</p>
+  <p class="sub">부모님께 아이를 맡기고 있다면, <b>시간·돈·쉬는 날</b>을 숫자로 먼저 정리해 보세요.</p>
 
   <form id="f" class="card" onsubmit="return false">
     <label for="region">사는 곳</label>
@@ -53,8 +53,6 @@
     <label for="hours">부모님이 돌봐 주시는 시간 (주당)</label>
     <input id="hours" type="number" min="0" max="80" value="20" inputmode="numeric">
 
-    <label for="pay">지금 드리는 돈 (월, 원) — 없으면 0</label>
-    <input id="pay" type="number" min="0" step="10000" value="300000" inputmode="numeric">
 
     <button id="go" type="button">정리해 보기</button>
     <p class="note">입력한 내용은 이 화면 안에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
@@ -78,13 +76,10 @@
         <tr><th>항목</th><th>값</th></tr>
         <tr><td>손주 돌보는 조부모 중 매달 정기적으로 돈을 받는 비율</td><td>34.6%</td></tr>
         <tr><td>정기적으로 받는 조부모의 월평균 금액</td><td>77.3만 원</td></tr>
-        <tr><td>조부모가 생각하는 적정 금액 (주 20시간 기준)</td><td>107만 원</td></tr>
-        <tr><td>위 적정 금액을 시간당으로 바꾸면 (107만 ÷ (20×4.345))</td><td>약 <span id="hourly"></span>원</td></tr>
-        <tr><td><b>우리 집 시간에 시간당 금액을 곱하면 (참고값)</b></td><td><b class="accent"><span id="ref"></span>원</b></td></tr>
-        <tr><td>지금 드리는 돈</td><td><span id="cur"></span>원</td></tr>
+        <tr><td>조부모가 생각하는 적정 월 금액 (돌봄 시간 기준은 보도에 없음)</td><td>107만 원</td></tr>
       </table>
       <p class="note">출처: 한국여성정책연구원 '가족 내 손자녀 돌봄 현황과 정책방안 연구'(2025년 7~8월, 주 15시간 이상 돌본 만 55~74세 조부모 1,063명) — <a href="https://www.segye.com/newsView/20260203516128" target="_blank" rel="noopener">세계일보 보도</a>.
-      참고값은 정답이 아닙니다. 집마다 사정(생활비 지원, 함께 사는지, 건강)이 달라요.</p>
+      조사 응답자의 평균일 뿐 우리 집 정답이 아닙니다. 집마다 사정(생활비 지원, 함께 사는지, 부모 형편, 건강)이 달라요. 우리 집 금액을 계산해 드리지 않는 이유예요.</p>
     </div>
 
     <div class="card">
@@ -109,26 +104,24 @@
       <button type="button" id="mkcard">카드 다시 그리기</button>
       <button type="button" class="ghost" id="savecard">그림으로 저장하기</button>
     </div>
-    <p class="note">이 계산기는 시제품입니다. 감사 인사나 편지는 대신 써 드리지 않아요. 그건 직접 하실 때 가장 잘 전해지니까요.</p>
+    <p class="note">이 계산기는 시제품입니다. 감사 인사나 편지는 대신 써 드리지 않아요. 직접 쓰시길 권해요.</p>
   </section>
 </main>
 
 <script>
 const WEEKS = 4.345;
-const FAIR = 1070000;      // 조부모 적정 금액(주 20시간 기준)
-const FAIR_WEEK_H = 20;
 
 // 지자체 정보: 2026-12-25 확인. 출처 링크 필수, 금액·조건은 보도 기준.
 const GOV = {
-  seoul: { name:"서울형 아이돌봄비", min:24, max:36, hours:40,
-    amount:"아이 1명 월 30만 원(2명이면 월 60시간 이상·45만 원, 3명이면 월 80시간 이상), 최대 13개월",
+  seoul: { name:"서울형 아이돌봄비 (2023년 보도 기준)", min:24, max:36, hours:40,
+    amount:"아이 1명 월 30만 원, 최대 13개월. 아이 2명 이상의 금액·시간은 공고 확인",
     extra:"4촌 이내 친인척·민간 도우미. 소득 기준은 바뀌는 중이라 공고 확인",
     link:"https://mediahub.seoul.go.kr/archives/2008753", checked:"2026-12-25" },
-  gyeonggi: { name:"경기형 가족돌봄수당 (2026년 26개 시군)", min:24, max:36, hours:40,
+  gyeonggi: { name:"경기형 가족돌봄수당 (2026년 31개 시군 중 26곳 시행)", min:24, max:36, hours:null,
     amount:"월 30만~60만 원(시군·아이 수에 따라 다름)",
-    extra:"중위소득 150% 이하. 돌봄 확인은 카카오 알림톡. 매월 1~15일 경기민원24 신청. 시군마다 시작 시기 다름",
+    extra:"사는 시군이 시행하는지 먼저 확인. 중위소득 150% 이하. 돌봄 확인은 카카오 알림톡. 매월 1~15일 경기민원24 신청. 시군마다 시작 시기 다름",
     link:"https://www.gg.go.kr/always360/ggCare/alwys360/ggFamCare.jsp", checked:"2026-12-25" },
-  jeju: { name:"제주 손주돌봄수당", min:null, max:null, hours:40,
+  jeju: { name:"제주 손주돌봄수당", min:null, max:null, hours:null,
     amount:"월 최대 60만 원(보도 기준)",
     extra:"하루 최대 4시간 인정, 심야 제외, 조부모 교육 이수 필요하다는 보도. 대상 나이·소득은 공고 확인",
     link:"https://biz.sbs.co.kr/amp/article/20000271367", checked:"2026-12-25" },
@@ -147,10 +140,8 @@ function calc() {
   const months = +$("months").value || 0;
   const kids = Math.max(1, +$("kids").value || 1);
   const hours = Math.max(0, +$("hours").value || 0);
-  const pay = Math.max(0, +$("pay").value || 0);
   const mh = hours * WEEKS;
-  const hourly = FAIR / (FAIR_WEEK_H * WEEKS);
-  return { region, months, kids, hours, pay, mh, hourly, ref: hourly * mh };
+  return { region, months, kids, hours, mh };
 }
 
 function stale(checked, today = new Date()) {
@@ -161,17 +152,18 @@ function stale(checked, today = new Date()) {
 function govHtml(r) {
   const g = GOV[r.region];
   if (!g) return "<p>이 지역의 조부모 돌봄수당 정보는 아직 정리하지 못했어요. 시·군·구청 누리집이나 행정복지센터에 '조부모 돌봄수당'이 있는지 물어보세요.</p>";
-  const needH = g.hours ? g.hours + (r.region === "seoul" ? 20 * (Math.min(r.kids, 3) - 1) : 0) : null;
-  const ageOk = g.min == null ? null : (r.months >= g.min && r.months <= g.max);
+  const one = r.kids === 1;  // 아이 2명 이상은 조건이 복잡해 판정하지 않음
+  const needH = g.hours && one ? g.hours : null;
+  const ageOk = g.min == null || !one ? null : (r.months >= g.min && r.months <= g.max);
   const hourOk = needH == null ? null : r.mh >= needH;
-  const mark = v => v == null ? "공고 확인" : (v ? '<span class="ok">맞음</span>' : '<span class="no">안 맞음</span>');
+  const mark = v => v == null ? "공고 확인" : (v ? '<span class="ok">이 조건은 맞음</span>' : '<span class="no">이 조건은 안 맞음</span>');
   return `<table>
     <tr><td>제도</td><td><b>${g.name}</b></td></tr>
     <tr><td>금액</td><td>${g.amount}</td></tr>
     <tr><td>아이 나이 조건${g.min!=null?` (${g.min}~${g.max}개월)`:""}</td><td>${mark(ageOk)}</td></tr>
     <tr><td>돌봄 시간 조건${needH?` (월 ${needH}시간 이상)`:""}</td><td>${mark(hourOk)}</td></tr>
-    <tr><td>기타</td><td>${g.extra}</td></tr>
-    <tr><td>공식·보도 링크</td><td><a href="${g.link}" target="_blank" rel="noopener">열기</a> (정리일 ${g.checked})</td></tr>
+    <tr><td>소득·거주·가구 조건</td><td>판정하지 않음 — ${g.extra}</td></tr>
+    <tr><td>공식·보도 링크</td><td><a href="${g.link}" target="_blank" rel="noopener">열기</a> (보도·안내 기준 정리일 ${g.checked}, 공고 원문 미확인)</td></tr>
   </table>${stale(g.checked) ? `<p class="no">정리한 지 ${stale(g.checked)}일이 지났어요. 바뀌었을 수 있으니 공고를 꼭 확인하세요.</p>` : ""}`;
 }
 
@@ -180,7 +172,7 @@ function promiseText(r) {
     "[우리 집 돌봄 약속]",
     `· 돌봐 주시는 시간: 주 ${r.hours}시간 (한 달 약 ${Math.round(r.mh)}시간)`,
     "· 요일·시간: ________________",
-    `· 매달 드리는 돈: ${won(r.pay)}원 → 앞으로: ________원`,
+    "· 매달 드리는 돈·드리는 날: ________ (석 달마다 같이 다시 보기)",
     "· 쉬시는 날(한 달에): ____일 / 그날은 ________가 맡기",
     "· 부모님이 아프실 때: ________________",
     "· 아이가 아플 때 연락 순서: ________________",
@@ -193,9 +185,6 @@ function promiseText(r) {
 $("go").addEventListener("click", () => {
   const r = calc();
   $("mh").textContent = Math.round(r.mh);
-  $("hourly").textContent = won(r.hourly);
-  $("ref").textContent = won(r.ref);
-  $("cur").textContent = won(r.pay);
   $("gov").innerHTML = govHtml(r);
   $("promise").textContent = promiseText(r);
   $("out").classList.remove("hidden");
