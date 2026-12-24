@@ -1,0 +1,10 @@
+{
+ "round": 75, "rule": "v3", "zone": 7, "method": "M1",
+ "candidates": [
+  {"tmp":"c01","origin":"통념:검색","track":"A","topic":"고양이 인사는 흔드는 꼬리가 아니라 '세운 꼬리'","myth":"고양이도 꼬리를 흔들면 반가운 것","fact":"Cafazzo·Natoli 2009(Behavioural Processes 80(1):60-66): 고양이 무리 관찰, 꼬리 세우기는 친화 의도 신호로 해석, 사람·고양이에게 인사처럼 쓰임(2차 요약). Cameron-Beaumont 1997 학위논문: 꼬리 세우기는 친화 상황에서, 특히 몸 비비기와 시간적으로 연결. 꼬리를 세차게 흔드는 건 짜증 신호라는 설명은 공식 기관·논문 확인 못 해 제외","action":"꼬리 세우고 다가오면 손을 낮게 내밀어 볼을 비비게 기다리기","benefit":"없음","hook":"고양이도 꼬리 흔들면 반가운 거지?","hook_type":"긍정반전형","target":"고양이 가구","urls":["https://pubmed.ncbi.nlm.nih.gov/18930121/","https://www.Gwern.net/doc/cat/psychology/1997-cameronbeaumont.pdf"],"verify":"원문확인(서지)+2차 요약","gates":[2,1,2,2,2,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] '흔들면 짜증'은 근거 수준 미달로 카드에서 뺌. P-0018 쓰다듬기·P-0003 눈 깜빡과 '고양이 인사' 묶음"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,1,2,2,2,1,2],"drop":false,"code":"","reason":"","memo":"A1 고양이 가구 전반. A2 개와 다른 꼬리 의미 일부 알려짐 → G2 1. A3 해 없음. A4 Behav Processes 2009 서지·1997 학위논문, 논문 본문 직접 확인 못 함(2차 요약) → 단정 대신 '연구에서 인사로 해석'.","a1":"고양이 가구","a2":"개와 반대","a3":"해 없음","a4":"논문 서지","verify":"원문확인","target":"고양이 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"오늘 현관에서 바로 보는 신호","compressed":"흔드는 꼬리 X → 세운 꼬리 = 인사 → Behav Processes 2009","win_line":"고양이 인사법"}
+ ],
+ "review": false
+}
