@@ -1,0 +1,14 @@
+{
+ "round": 71, "rule": "v3", "zone": 3, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"새 장난감 사기 전에, 있던 장난감 숨겼다 돌려 쓰기","myth":"질리면 새 장난감을 사야 한다","fact":"Kaulfuss·Mills 2008(Animal Cognition): 개 17마리, 익숙한 장난감 2개와 새 장난감 1개 중 새것을 76% 선택(Psychology Today 요약). Pullen 외 2012(Animal Cognition): 래브라도 16마리, 흥미가 떨어지는 건 장난감 자극에 익숙해지는 것(습관화) 때문. 돌려 쓰고 씻으면 새롭게 느낄 것이라는 건 Mills의 인터뷰 의견(논문 결과 아님)","action":"장난감 절반을 상자에 넣어 두고 1주마다 바꿔 꺼내기","benefit":"새 장난감 값 0원","hook":"질린 장난감, 버리기 전에 숨겨 봐?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://link.springer.com/doi/10.1007/s10071-007-0128-x","https://link.springer.com/article/10.1007/s10071-012-0538-2","https://psychologytoday.com/gb/blog/canine-corner/201602/which-toys-do-dogs-prefer"],"verify":"원문확인(논문 초록)+인터뷰 의견","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:혜택] 안 사도 되는 것. '돌려 쓰면 다시 좋아한다'는 의견 수준으로만, 1주 주기는 내 제안이라 카드엔 '며칠~1주' 대신 '얼마간'으로"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 반려견 가구 전반. A2 습관화 연구 덜 알려짐. A3 효능 단정 없이 '새것 선호 76%'+'돌려쓰기는 연구자 의견'. A4 Animal Cognition 2008·2012 초록, 76%는 2차 요약.","a1":"반려견 전반","a2":"습관화","a3":"의견 표기","a4":"논문 초록","verify":"원문확인","target":"반려견 가구","breadth":3,"hook_strength":3,"keep_code":"K-V3","keep_reason":"0원, 오늘 장난감 정리로 바로","compressed":"새것 76% 선호 → 숨겼다 꺼내기 → 연구자 의견","win_line":"안 사도 되는 장난감"}
+ ],
+ "review": {
+  "md": "# 반려동물 루프 full_review R71 (2026-12-25 07:4x KST)\n\n- Q1 채점: R68~R70 생존 2(P-0162·P-0164 12). 일관.\n- Q2 쏠림: 생존작 '안 사도 되는 것'(수염 그릇·겨울 옷·러그·장난감) 패턴 반복 → 시리즈 '안 사도 되는 반려템'으로 묶기.\n- Q3 훅=본문: c01 '숨겨 봐?' = 연구자 의견 수준, 본문에 의견이라 명시.\n- Q4 챔피언: 변동 없음 예상.\n- Q5 사유: R70 질환 관리 소재(기관 허탈)는 진료 영역이라 9점.\n",
+  "demote": [], "rest_zones": [1, 8],
+  "learned": ["'안 사도 되는 반려템' 시리즈 형성(P-0085·P-0136·P-0162·이번)", "질환 관리 소재는 진료 대체 위험으로 낮게"]
+ }
+}

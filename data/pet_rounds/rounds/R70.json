@@ -1,0 +1,7 @@
+{
+ "round": 70, "rule": "v3", "zone": 2, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"거위 소리 기침하는 소형견, 목줄 대신 가슴줄","myth":"목줄이 기본","fact":"VCA(기관 허탈): 흥분을 줄이고 목줄 대신 하네스 사용 권장, 체중 관리 중요. 오클라호마주립대 세미나 자료(Lyon): 기관 허탈 환자는 목줄·목 리드 피하기. 소형·토이 품종에 흔함","action":"기침하는 소형견은 가슴줄로 바꾸고 수의사 진료","benefit":"없음","hook":"켁켁 거위 기침, 목줄 때문일 수도?","hook_type":"사전알람형","target":"기침하는 소형견 가구","urls":["https://vcahospitals.com/know-your-pet/tracheal-collapse-in-dogs","https://vetmed.okstate.edu/site-files/documents/continuing-education/summer_seminar_documents_2024/proceedings_lyon1_tracheal-collapse.pdf"],"verify":"원문확인(VCA 하네스 문장은 검색 요약)","gates":[2,1,1,2,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"9점, 질환 개 대상·진료 영역","memo":"[축:사전알람] 질환 관리 소재라 카드화 시 진료 대체 위험"}
+ ],
+ "attack": [], "review": false
+}
