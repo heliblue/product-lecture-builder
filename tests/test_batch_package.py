@@ -1,0 +1,55 @@
+"""batch_package 자동 점검 테스트: 지어낸 숫자, 장당 숫자, 효능 표현, 반대 근거"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import batch_package as bp  # noqa: E402
+
+ROW = {"주제": "우유", "통념": "", "사실": "72명 실험, 음료 7개", "행동": "", "혜택숫자": "", "훅": "",
+       "적용대상": "", "출처URL": "https://example.org"}
+
+
+def script(cards=None, caption="본문", counter="반대로 볼 점"):
+    base = [{"line": "매울 땐", "punch": "우유", "src": "x"} for _ in range(5)]
+    return {"id": "T-0", "title": "t", "cards": cards or base, "caption": caption, "counter": counter}
+
+
+class CheckTest(unittest.TestCase):
+    def test_clean_passes(self):
+        self.assertEqual(bp.check(script(), ROW), [])
+
+    def test_invented_number_flagged(self):
+        c = [{"line": "음료", "punch": "50개", "src": ""}] + script()["cards"][1:]
+        self.assertTrue(any("지어낸 숫자" in p for p in bp.check(script(c), ROW)))
+
+    def test_ledger_number_ok(self):
+        c = [{"line": "음료", "punch": "7개", "src": ""}] + script()["cards"][1:]
+        self.assertEqual(bp.check(script(c), ROW), [])
+
+    def test_two_numbers_per_card(self):
+        c = [{"line": "72명이", "punch": "7개 마셨어", "src": ""}] + script()["cards"][1:]
+        self.assertTrue(any("장당" in p for p in bp.check(script(c), ROW)))
+
+    def test_range_counts_as_one(self):
+        row = dict(ROW, 사실="10~15분 누르기")
+        c = [{"line": "콧볼을", "punch": "10~15분", "src": ""}] + script()["cards"][1:]
+        self.assertEqual(bp.check(script(c), row), [])
+
+    def test_efficacy_flagged(self):
+        self.assertTrue(any("효능" in p for p in bp.check(script(caption="이거 하면 피부가 좋아진다"), ROW)))
+
+    def test_counter_required(self):
+        self.assertTrue(any("반대로" in p for p in bp.check(script(counter=" "), ROW)))
+
+    def test_emergency_number_allowed(self):
+        self.assertEqual(bp.check(script(caption="급하면 119"), ROW), [])
+
+    def test_caption_has_counter_and_sources(self):
+        txt = bp.caption_text(script(), ROW)
+        self.assertIn("반대로 볼 점", txt)
+        self.assertIn("https://example.org", txt)
+
+
+if __name__ == "__main__":
+    unittest.main()
