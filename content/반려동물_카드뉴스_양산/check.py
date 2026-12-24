@@ -45,6 +45,10 @@ def check(path):
             if k == "src": continue
             if n not in refn and n.replace(",", "") not in refn:
                 out["errors"].append(f"{i}장 {k}: 숫자 '{n}'이 장부 사실 문장에 없음")
+        if k not in ("src", "caption"):
+            for w in re.findall(r"[A-Za-z][A-Za-z.]+", v):
+                if w.lower() not in ref.lower() and w not in ("OK", "ON", "kcal", "kg", "g", "X"):
+                    out["errors"].append(f"{i}장 {k}: 영문 단어 '{w}'가 장부에 없음(근거 밖 내용 의심)")
         mg = missing_glyphs(v, k)
         if mg: out["errors"].append(f"{i}장 {k}: 폰트에 없는 글자 {mg}")
         if k == "punch" and len(v) > 22: out["warns"].append(f"{i}장 punch {len(v)}자(22자 초과, 글자 작아짐)")

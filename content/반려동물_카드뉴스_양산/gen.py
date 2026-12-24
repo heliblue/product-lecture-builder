@@ -10,6 +10,7 @@ BG, FG, AC = (18, 18, 18), (245, 245, 245), (255, 210, 0)
 DIM = (150, 150, 150)
 HANDLE, SERIES = "@계정아이디", "반려동물 와 진짜?"
 _fc = {}
+LAYOUT_WARN = []
 def font(p, s):
     k = (p, int(s))
     if k not in _fc: _fc[k] = ImageFont.truetype(p, int(s))
@@ -103,6 +104,7 @@ def card(c, i, n, meta):
         f, ls = fit(d, c["title"], HEAVY, 140, maxw, 3, 84)
         y = 560 if c.get("icon") else 380
         y = center(d, y, ls, f, FG, 1.18)
+        if y > 1150: LAYOUT_WARN.append(f"{i}장 표지 글이 아래로 넘침(y={int(y)})")
         if c.get("sub"):
             f2, l2 = fit(d, c["sub"], HEAVY, 76, maxw, 2, 50); center(d, y + 18, l2, f2, AC, 1.15)
     else:
@@ -113,6 +115,7 @@ def card(c, i, n, meta):
         f2, l2 = fit(d, c["punch"], HEAVY, 96, maxw, 2, 60); y = center(d, y, l2, f2, AC, 1.15) + 14
         if c.get("sub"):
             f3, l3 = fit(d, c["sub"], BOLD, 44, maxw, 2, 32); y = center(d, y, l3, f3, FG) + 6
+        if y > 1150: LAYOUT_WARN.append(f"{i}장 본문이 출처 줄을 침범(y={int(y)})")
         if c.get("src"):
             f4, l4 = fit(d, "출처: " + c["src"], REG, 32, maxw, 1, 24); center(d, max(y, 1150), l4, f4, DIM)
     # 화살표(마지막 장 제외), 하단
@@ -133,7 +136,8 @@ def build(script, out):
     tw_, th = 360, 450; sheet = Image.new("RGB", (tw_ * len(ims) + 20 * (len(ims) + 1), th + 40), (235, 235, 235))
     for k, im in enumerate(ims): sheet.paste(im.resize((tw_, th)), (20 + k * (tw_ + 20), 20))
     sheet.save(out / "sheet.png")
-    return len(ims)
+    json.dump(LAYOUT_WARN, open(out / "layout.json", "w"), ensure_ascii=False)
+    return len(ims), list(LAYOUT_WARN)
 
 if __name__ == "__main__":
     print(build(sys.argv[1], sys.argv[2]))
