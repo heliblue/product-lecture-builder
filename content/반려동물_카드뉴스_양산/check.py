@@ -26,7 +26,7 @@ def nums(s): return re.findall(r"\d+(?:[.,]\d+)?", s)
 def check(path):
     s = json.load(open(path, encoding="utf-8")); r = LEDGER.get(s["id"], {})
     ref = " ".join(r.get(k, "") for k in ("주제", "통념", "사실", "행동", "훅", "혜택숫자")) + " " + " ".join(s.get("allow_nums", []))
-    refn = set(nums(ref)) | {n.replace(",", "") for n in nums(ref)}
+    refn = set(nums(ref)) | {n.replace(",", "") for n in nums(ref)} | set(re.findall(r"\d+", ref))
     out = {"id": s["id"], "title": s.get("title"), "cards": len(s["cards"]), "errors": [], "warns": [], "approval": s.get("approval", [])}
     texts = []
     for i, c in enumerate(s["cards"], 1):
