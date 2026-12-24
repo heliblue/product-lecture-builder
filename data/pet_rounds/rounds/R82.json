@@ -1,0 +1,7 @@
+{
+ "round": 82, "rule": "v3", "zone": 9, "method": "M2",
+ "candidates": [
+  {"tmp":"c01","origin":"기본값:검색","track":"A","topic":"명절 남은 갈비·닭뼈, 그리고 가공 '뼈 간식'도 주지 않기","myth":"개는 뼈를 좋아하니 줘도 된다","fact":"FDA 2017 경고(보도 다수): 가공 '뼈 간식' 관련 약 68건 보고·약 90마리 질환·약 15마리 사망(질식, 소화관 막힘, 입 상처, 구토, 설사, 직장 출혈). 식탁에서 나온 닭뼈 등은 잘 부서져 씹을 때 다칠 수 있음","action":"명절 음식 치울 때 뼈는 바로 뚜껑 있는 쓰레기통에","benefit":"없음","hook":"갈비뼈 하나쯤은?","hook_type":"사전알람형","target":"반려견 가구","urls":["https://www.nbcnews.com/health/health-news/processed-bone-treats-may-be-deadly-dogs-fda-warns-n824791","https://www.dvm360.com/view/give-a-dog-a-bone-fda-says-no"],"verify":"보도(FDA 경고 인용)","gates":[2,2,2,2,1,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-SCORE","reason":"11점, 경고형·FDA 원문 미확인(보도)","memo":"[축:사전알람] 설 시즌 'S-연말 주의' 묶음 보강 후보, FDA 원문 찾으면 재도전"}
+ ],
+ "attack": [], "review": false
+}
