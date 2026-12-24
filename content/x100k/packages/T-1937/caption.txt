@@ -1,0 +1,11 @@
+GPS 위성의 시계는 발사 전에 일부러 살짝 느리게 맞춰서 쏘아 올려요.
+
+위성 시계는 상대성이론 때문에 지상보다 하루 약 38마이크로초 빨리 가요(일반상대성 +45, 특수상대성 −7). 그래서 기준 주파수를 10.23MHz보다 살짝 낮은 10.22999999543MHz로 설정해요(ESA Navipedia, arXiv).
+
+반대로 볼 점: 생활 혜택은 없고 대화 소재용 지식이에요. '보정 안 하면 하루 10km 오차'라는 말은 단순 계산 추정이라 쓰지 않았어요.
+
+출처: 원문확인
+- https://gssc.esa.int/navipedia/index.php/Relativistic_Clock_Correction
+- https://arxiv.org/pdf/gr-qc/0507121
+
+#GPS #상대성이론 #과학상식

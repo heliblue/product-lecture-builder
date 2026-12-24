@@ -1,0 +1,11 @@
+윈도우는 알려진 파일 형식의 확장자를 기본으로 숨겨요. 그래서 문서 아이콘을 한 실행 파일을 알아보기 어려워요.
+
+파일 탐색기 > 보기 > 표시 > '파일 이름 확장명'을 체크하면 확장자가 보이고, 설정이 유지돼요.
+
+반대로 볼 점: MS 공식 지원 문서 원문은 이번에 확인하지 못했고 여러 가이드로 확인했어요. 확장자를 보이게 해도 백신·업데이트는 그대로 필요해요. 확장자를 실수로 지우면 파일이 안 열릴 수 있어요.
+
+출처: 2차출처
+- https://www.howtogeek.com/205086/beginner-how-to-make-windows-show-file-extensions
+- https://fileinfo.com/help/windows_11_show_file_extensions
+
+#윈도우 #보안 #기본값바꾸기

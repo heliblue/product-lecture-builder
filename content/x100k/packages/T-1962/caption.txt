@@ -1,0 +1,11 @@
+아이폰에서 오타를 고칠 때 글자 사이를 손가락으로 찍지 말고, 스페이스바를 길게 눌러 보세요.
+
+키보드가 연한 회색이 될 때까지 누른 뒤 손가락을 움직이면 커서(삽입점)가 따라 움직여요. 두 번째 손가락으로 누르면 텍스트를 선택할 수 있어요(애플 iPhone 사용 설명서).
+
+반대로 볼 점: iOS 버전에 따라 동작이 조금 다를 수 있어요. 익숙해지는 데 몇 번 연습이 필요해요.
+
+출처: 원문확인
+- https://support.apple.com/en-gb/guide/iphone/iph3c50f96e/13.0/ios
+- https://tidbits.com/2024/08/31/tipbits-use-trackpad-mode-when-editing-text-on-the-iphone-and-ipad/
+
+#아이폰 #숨은기능 #키보드

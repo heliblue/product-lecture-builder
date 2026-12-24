@@ -159,7 +159,7 @@ def check(sc, row, imgs_d=None):
         probs.append(f"카드 수 {len(cards)} (5장이어야 함)")
     led = ledger_text(row).replace(",", "")
     led_nums = set(nums(led))
-    allow = set(str(x) for x in sc.get("allow_nums", []))
+    allow = set(str(x) for x in sc.get("allow_nums", [])) | {"112", "119"}  # 긴급전화 번호는 수치 주장이 아님
     for i, c in enumerate(cards, 1):
         txt = f"{c['line']} {c['punch']} {c.get('big', '')}"
         exprs = sorted(set(e.strip() for e in EXPR.findall(f"{c['line']} {c['punch']}")))

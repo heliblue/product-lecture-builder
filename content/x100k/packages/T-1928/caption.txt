@@ -1,0 +1,11 @@
+구글 비밀번호 관리자의 '비밀번호 진단'으로 유출된 비밀번호를 찾을 수 있어요.
+
+passwords.google.com > 비밀번호 진단 > 확인을 누르면 유출·취약·재사용 3가지로 나눠 보여 줘요(구글 지원). '유출됨'부터 비밀번호를 바꾸세요.
+
+반대로 볼 점: 구글에 저장한 비밀번호만 확인돼요. 진단하라는 문자·메일 링크는 가짜일 수 있으니 직접 주소를 입력해 들어가세요.
+
+출처: 원문확인
+- https://support.google.com/accounts/answer/9457609
+- https://security.googleblog.com/2019/02/protect-your-accounts-from-data.html
+
+#비밀번호 #보안 #구글
