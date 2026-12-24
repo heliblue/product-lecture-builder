@@ -33,7 +33,7 @@
 | 1 | F2 부모님 우편물·고지서 요약 구독 (B-1456) | 고령자 포함 일반가구 713만 7천 ([이투데이](https://www.etoday.co.kr/news/view/2492190)) | 0.12% | Carefull 월 $12.99 / 연 $119.99, 시리즈A 1,650만 달러 ([WealthManagement](https://www.wealthmanagement.com/technology/carefull-raises-165m-expand-develop-new-features-protect-seniors)) | 우편물 = 금융·개인정보. 부모 동의와 처리방침이 없으면 시작할 수 없음 |
 | 2 | F5 식당 운영 기록(메뉴 4분면 + 위생 기록) (B-0183·B-0436 외) | 숙박·음식점업 85만 8,373개 ([통계청 전국사업체조사](https://mods.go.kr/boardDownload.es?bid=233&list_no=438719&seq=7)) | 0.97% | 캐시노트 매출 리포트 월 16,500원 ([캐시노트 도움말](https://cashnote.zendesk.com/hc/ko/articles/360003495872-%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8-%EC%9D%B4%EC%9A%A9%EB%A3%8C%EA%B0%80-%EC%9E%88%EB%82%98%EC%9A%94-)), 일본 HACCP 기록 월 1,000엔 ([HACCPi](https://haccpi.com/)) | 위생등급제 신청률 2025년 2.9%, 누적 4.5% ([의약일보](https://www.medicaldaily.co.kr/post/121972)) → 국내는 기록할 동기가 약함 |
 | 3 | F1 학교 알림 → 이번 주 준비물·일정 한 장 (B-0256 외 4) | 초등학생 234만 5,488명 ([교육플러스](https://www.edpl.co.kr/news/articleView.html?idxno=17976)) | 0.36% | 해외 앱 다수, 가격 미공개 ([Product Hunt](https://www.producthunt.com/p/schooldigest-ai-powered-email-assistant)) | 국내 무료 대안 존재: 알림장 요약 크롬 확장 ([Chrome 웹스토어](https://chromewebstore.google.com/detail/moms-helper-ai-%EC%95%8C%EB%A6%BC%EC%9E%A5-%EC%9A%94%EC%95%BD%EA%B8%B0/maiooiabfhnhgnkljcheoipdgnambcje)) |
-| 4 | F6 작은 교회 설교 재가공(요약·질문지) (B-0512 외 6) | 미국 회중 약 37만 ([Hartford Institute](https://hirr.hartfordinternational.edu/?p=40)) + 국내 교회 83,883(2018, 2차 인용 [cemk](https://cemk.org/13611/)) | 국내+미국 1.84% / 국내만 9.94% | Pastors.ai 월 약 $30, SermonStack 월 $27부터 ([Capterra](https://www.capterra.com/p/10048632/SermonStack/)) | 성도 65% "AI 설교문 작성 부적절" ([국민일보](https://www.kmib.co.kr/article/view.asp?arcid=0029650839&code=61221111&sid1=chr)), 국내 교회 수는 원문 대조 안 됨 |
+| 4 | F6 작은 교회 설교 재가공(요약·질문지) (B-0512 외 6) | 미국 회중 약 37만 ([Hartford Institute](https://hirr.hartfordinternational.edu/?p=40)) + 국내 5만 5,104 ([한국성결신문](http://www.kehcnews.co.kr/news/articleView.html?idxno=33959))~83,883(교단 자기보고 합계 [한국기독신문](https://kcnp.com/news/view.php?no=4246)) | 국내+미국 1.84~1.96% / 국내만 9.94~15.1% | Pastors.ai 월 약 $30, SermonStack 월 $27부터 ([Capterra](https://www.capterra.com/p/10048632/SermonStack/)) | 성도 65% "AI 설교문 작성 부적절" ([국민일보](https://www.kmib.co.kr/article/view.asp?arcid=0029650839&code=61221111&sid1=chr)), 국내 교회 수는 원문 대조 안 됨 |
 | 5 | F4 퇴거 키트(입퇴거 사진 비교 + 장기수선충당금 계산) (B-0631 외 5) | 연 이동자 611만 8천 ([정책브리핑](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156742003)) | 1회 구매 기준 1.63% | 해외 Tenant Inspect $19.99, DomuSpect 리포트 1건 $14.99 ([App Store](https://apps.apple.com/us/app/domuspect/id1088582543?l=en)) | 국내 무료 경쟁 '안심이' ([ansim2.com](http://ansim2.com/)), 1회성 |
 
 - 순위 재점검(07:32): 첫 초안에서는 F1이 2위였다. 이후 F1에는 학부모 무료 앱(하이클래스)과 교육청 공공 통합 플랫폼이라는 반대 근거가 더해졌다. F5 메뉴 분석은 사장이 이미 매달 돈을 내는 시장(캐시노트 월 16,500원)이 있고, 무료 대안(서금원 컨설팅)은 약 40명 규모다. 그래서 F5를 2위, F1을 3위로 바꿨다. F2는 종이 우편 감소(-19.2%)라는 반대가 생겼지만 문자·카톡 고지까지 범위를 넓히면 대응할 수 있어 1위를 유지했다.
@@ -81,10 +81,10 @@
 |---|---|---|---|
 | 1 | 모르는 교회 1곳 결제 | 손으로: 설교 녹음을 주보 요약·소그룹 질문지로 | 결제 링크, 게시 |
 | 100 | 3개월 연속 결제 50% 이상 | 매주 같은 양식 | 가격 |
-| 1만 | 국내만으로는 9.94%가 필요해 해외(영어) 판이 필요 | 영어판 | 해외 진출 결정 |
-| 10만 | 국내+미국 1.84% | 교단·교회 앱 제휴 | 제휴 |
+| 1만 | 국내만으로는 9.94~15.1%가 필요해 해외(영어) 판이 필요 | 영어판 | 해외 진출 결정 |
+| 10만 | 국내+미국 1.84~1.96% | 교단·교회 앱 제휴 | 제휴 |
 - 자문자답(이게 정말 필요한가): 국내에도 같은 상품 '설교AI'가 월 1만 원대부터 유료로 팔림 ([설교AI](https://www.seolgyo-ai.com/)) → 수요는 있지만 국내 선점자가 있음
-- 반대 근거 3개: ① 설교 '작성' AI에는 성도 반발 65% ② 해외는 경쟁 제품 다수 ③ 국내 교회 수는 2018년 2차 인용이라 근거가 약함
+- 반대 근거 3개: ① 설교 '작성' AI에는 성도 반발 65% ② 해외는 경쟁 제품 다수 ③ 국내 교회 수는 5만 5천~8만 4천으로 출처마다 다르고, 높은 값은 교단 자기보고라 부풀려졌을 수 있음
 
 ### F4 퇴거 키트
 | 단계 | 기준(목표치) | 하는 일 | 운영자 승인 필요 |
