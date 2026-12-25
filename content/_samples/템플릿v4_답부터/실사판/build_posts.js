@@ -37,8 +37,8 @@ ${c.how.map((s,i)=>`<div class="step"><span class="no">${i+1}</span><div class="
 ${c.chk.map(([t,a,b])=>`<div class="step" style="gap:24px"><img src="${E}${t=='ok'?'2705':'274c'}.png" style="width:70px"><div class="m" style="font-size:46px">${a}<br><span style="opacity:.55;font-size:36px">${b}</span></div></div>`).join('')}</div>
 <div class="m" style="position:absolute;left:72px;right:72px;bottom:130px;font-size:40px;opacity:.7">출처 링크는 캡션에 다 있어</div></body>`,
 `<body style="background:${Y}">${top(6)}
-<div class="h" style="position:absolute;left:66px;top:200px;font-size:110px;letter-spacing:-6px">답은 다 줬어<br>댓글 안 달아도 돼</div>
-<div style="position:absolute;left:72px;top:520px;display:flex;align-items:center;gap:28px"><img src="${E}1f516.png" style="width:150px"><div class="m" style="font-family:X;font-size:58px;letter-spacing:-2.5px">필요한 날 꺼내 보게<br>저장만 해 둬</div></div>
+<div class="h" style="position:absolute;left:66px;top:200px;font-size:110px;letter-spacing:-6px">너는 이거<br>알고 있었어?</div>
+<div style="position:absolute;left:72px;top:520px;display:flex;align-items:center;gap:28px"><img src="${E}1f516.png" style="width:150px"><div class="m" style="font-family:X;font-size:58px;letter-spacing:-2.5px">댓글로 O / X 남기고<br>필요한 날 꺼내 보게 저장</div></div>
 <div style="position:absolute;left:72px;right:72px;bottom:110px;background:${INK};color:#fff;border-radius:28px;padding:44px 50px">
 <div style="font:34px B;color:${Y}">다음 편</div><div style="font:60px/1.25 X;letter-spacing:-2.5px;margin-top:10px">${br(c.next)}</div></div></body>`];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});

@@ -46,8 +46,8 @@ const P=[
 <div class="step" style="gap:24px"><img src="${A('274c')}" style="width:70px"><div class="m">얼음찜질 효과<br><span style="opacity:.55;font-size:40px">근거가 강하지 않다고 해서 뺐어</span></div></div></div>
 <div class="m" style="position:absolute;left:72px;right:72px;bottom:130px;font-size:40px;opacity:.7">출처 링크는 캡션에 다 있어</div></body>`,
 `<body style="background:${Y}">${top(6)}
-<div class="h" style="position:absolute;left:66px;top:200px;font-size:110px;letter-spacing:-6px">답은 다 줬어<br>댓글 안 달아도 돼</div>
-<div style="position:absolute;left:72px;top:520px;display:flex;align-items:center;gap:28px"><img src="${A('1f516')}" style="width:150px"><div class="m" style="font-family:X;font-size:58px;letter-spacing:-2.5px">코피 나는 날 꺼내 보게<br>저장만 해 둬</div></div>
+<div class="h" style="position:absolute;left:66px;top:200px;font-size:110px;letter-spacing:-6px">너는 이거<br>알고 있었어?</div>
+<div style="position:absolute;left:72px;top:520px;display:flex;align-items:center;gap:28px"><img src="${A('1f516')}" style="width:150px"><div class="m" style="font-family:X;font-size:58px;letter-spacing:-2.5px">댓글로 O / X 남기고<br>코피 나는 날 꺼내 보게 저장</div></div>
 <div style="position:absolute;left:72px;right:72px;bottom:110px;background:${INK};color:#fff;border-radius:28px;padding:44px 50px">
 <div style="font:34px B;color:${Y}">다음 편</div><div style="font:60px/1.25 X;letter-spacing:-2.5px;margin-top:10px">양치하고 물로 헹구면<br>손해인 이유</div></div></body>`];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});fs.mkdirSync('out',{recursive:true});
