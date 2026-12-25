@@ -100,8 +100,15 @@ lines += ["", "## 승인 필요(일정 밖)", ""] + [f"- {s['id']} {s['title']}:
 
 # 6) 캡션 끝 해시태그(일반 분류어만, 사실 주장 없음) → caption.txt에 덧붙임
 def tags(s):
-    txt = s["title"] + s["caption"][:80]
-    base = ["#고양이정보", "#집사"] if ("고양이" in txt or "집사" in txt) else ["#강아지정보", "#견주"]
+    import importlib.util as _u  # 카드 그림과 같은 개/고양이 판단을 씀(불일치 방지)
+    _sp = _u.spec_from_file_location("gen", str(B / "gen.py")); _g = _u.module_from_spec(_sp); _sp.loader.exec_module(_g)
+    import json as _j
+    t = s["title"] + s["caption"] + _j.dumps(s["cards"], ensure_ascii=False)
+    c = sum(t.count(w) for w in ("고양이", "집사", "냥")); d = sum(t.count(w) for w in ("강아지", "산책", "개가", "개는", "개를", "개도", "견"))
+    if "고양이" not in s["title"] and "강아지" not in s["title"] and c and d and min(c, d) / max(c, d) >= 0.2:
+        base = ["#반려견", "#반려묘"]  # 개·고양이 둘 다 해당
+    else:
+        base = ["#고양이정보", "#집사"] if _g.animal_of(dict(s)) == "cat" else ["#강아지정보", "#견주"]
     return " ".join(base + ["#반려동물", "#반려생활팁", "#와진짜"])
 for s in S:
     o = B / "out" / s["id"]
