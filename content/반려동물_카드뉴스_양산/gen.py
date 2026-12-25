@@ -150,7 +150,13 @@ def card(c, i, n, meta):
         if not c.get("icon") and i < n and not meta.get("_animal_used"):
             c = dict(c, icon={"t": animal_of(meta)}); meta["_animal_used"] = True
         if c.get("icon"): icon(d, c["icon"], W / 2, 420)
-        y = 720 if c.get("icon") else 520
+        if c.get("icon"): y = 720
+        else:  # 아이콘 없는 장은 글 덩어리를 세로 가운데로
+            hh = 0
+            if c.get("setup"): f1, l1 = fit(d, c["setup"], BOLD, 64, maxw, 2, 44); hh += len(l1) * f1.size * 1.22 + 10
+            f2, l2 = fit(d, c["punch"], HEAVY, 96, maxw, 2, 60); hh += len(l2) * f2.size * 1.15 + 14
+            if c.get("sub"): f3, l3 = fit(d, c["sub"], BOLD, 44, maxw, 2, 32); hh += len(l3) * f3.size * 1.22
+            y = max(260, (1150 - 120 - hh) / 2 + 90)
         if c.get("setup"):
             f1, l1 = fit(d, c["setup"], BOLD, 64, maxw, 2, 44); y = center(d, y, l1, f1, FG) + 10
         f2, l2 = fit(d, c["punch"], HEAVY, 96, maxw, 2, 60); y = center(d, y, l2, f2, AC, 1.15) + 14
