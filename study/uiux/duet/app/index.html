@@ -36,7 +36,7 @@ h2{font-size:var(--t1);line-height:1.35;margin:var(--s8) 0 var(--s16);font-weigh
 .bar{display:flex;align-items:center;gap:var(--s4);min-height:48px}
 .bar h1{font-size:var(--tb);margin:0;font-weight:800;flex:1}
 .hero .ib{color:#fff}.hero .ib:active{background:rgba(255,255,255,.15)}
-.fsb{gap:1px;align-items:center;font-size:var(--t2);line-height:1}.fsb small{font-size:.72em}.fsb{position:relative}.fsb::after{content:'1/3';position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;line-height:1;opacity:.95;white-space:nowrap}.fsb[data-s='1']::after{content:'2/3'}.fsb[data-s='2']::after{content:'3/3'}
+.fsb{gap:1px;align-items:center;font-size:var(--t2);line-height:1}.fsb small{font-size:.72em}.fsb{position:relative}.fsb::after{content:'글자 1/3';position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;line-height:1;opacity:.95;white-space:nowrap}.fsb[data-s='1']::after{content:'글자 2/3'}.fsb[data-s='2']::after{content:'글자 3/3'}
 .prog{display:flex;align-items:center;gap:var(--s12);margin:var(--s8) 0 var(--s16)}
 .prog b{font-size:var(--t0);line-height:1.1;font-weight:800;display:block}
 .prog span{font-size:var(--tm);opacity:.92}
@@ -635,7 +635,7 @@ function renderWeek() {
   $('map').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if ($('edb').getAttribute('aria-pressed') === 'true') { toast('고치는 중이에요. 아래 목록의 체크를 눌러 바꿔요'); return; } const x = DAYS.find(y => y.id === b.dataset.m); openDay(x, startAt(x)); });
 
   const list = DAYS.filter(x => x.week === week);
-  $('wtheme').textContent = list[0].week_theme;
+  $('wtheme').textContent = `${list[0].week}주차 일차 · ${list[0].week_theme}`;
   const ed = editRec;
   $('days').classList.toggle('ed', ed);
   $('edb').setAttribute('aria-pressed', ed); $('edb').textContent = ed ? '다 고쳤어요' : '완료 표시 고치기 (✓ 넣기·빼기)';
@@ -698,7 +698,8 @@ function block(b, si, bi, prev) {
     case 'figure': {
       if (b.table) { const T = b.table, short = true;
         const qk = id, qz = quizOn.has(qk);
-        return `<div class="qbar"><span>${qz ? '그림만 보고 이름을 떠올린 뒤 카드를 눌러요' : `${T.rows.length}개 · 외웠는지 확인해 볼까요?`}</span><button class="qtg" data-qz2="${qk}" aria-pressed="${qz}">${qz ? '정답 모두 보기' : '이름 가리고 맞히기'}</button></div><div class="${short ? 'fgrid' : 'flist'}${qz ? ' qz' : ''}">` + T.rows.map((r, ri) => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')], open = qz && revealed.has(qk + '-' + ri);
+        /* 카드 3장 이하는 가리고 맞히기 의미가 적어 버튼 줄을 숨긴다 */
+        return `<div class="qbar"${T.rows.length < 4 ? ' hidden' : ''}><span>${qz ? '그림만 보고 이름을 떠올린 뒤 카드를 눌러요' : `${T.rows.length}개 · 외웠는지 확인해 볼까요?`}</span><button class="qtg" data-qz2="${qk}" aria-pressed="${qz}">${qz ? '정답 모두 보기' : '이름 가리고 맞히기'}</button></div><div class="${short ? 'fgrid' : 'flist'}${qz ? ' qz' : ''}">` + T.rows.map((r, ri) => { const f = F[b.id + '/' + r[0].replace(/\*\*/g, '')], open = qz && revealed.has(qk + '-' + ri);
           return `<div class="fc${open ? ' open' : ''}"${qz ? ` role="button" tabindex="0" data-rvc="${qk}-${ri}" aria-label="${open ? esc(r[0]) : '눌러서 이름 확인'}"` : ''}>${qz && !open ? '<i class="qm">?</i>' : ''}<div class="art"${qz && !open ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(r[0].replace(/\*\*/g, ''))} 예시 그림"`}>${f ? f() : ''}</div><div class="tx2">${b.id === '형용사' ? `<span class="adj">✕ “${md(r[0])}”</span>` : `<b>${md(r[0])}</b>`}${r.slice(1).map((c, k) => !c ? '' : k === 0 ? (b.id === '형용사' ? `<b>○ ${md(c)}</b>` : md(c)) : `<span><em>${esc(T.headers[k + 1].replace(/^[❌✅]$/, m => m === '❌' ? '✕' : '○'))}</em> · ${md(c)}</span>`).join('')}</div></div>`; }).join('') + `</div>`; }
       const f = F[b.id]; return f ? `<figure class="fig" role="img" aria-label="${esc((b.caption || b.id).replace(/\*\*/g, ''))}"><div class="art">${f()}</div>${b.caption ? `<figcaption>${md(b.caption)}</figcaption>` : ''}</figure>` : ''; }
     case 'key': return `<div class="key"><small>핵심 한 줄</small><div>${md(b.text)}</div></div>`;
