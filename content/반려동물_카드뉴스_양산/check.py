@@ -69,6 +69,16 @@ def check(path):
     last = s["cards"][-1]
     if last.get("src"): out["warns"].append("마지막 장에 출처(행동 유도 1개 원칙)")
     if r.get("검증상태", "").startswith("보도") and not s.get("approval"): out["errors"].append("보도 근거인데 승인 항목 없음")
+    # 묶음 세트: 구성 세트의 승인 항목을 물려받음 (승인 안 된 근거가 묶음으로 우회 통과하지 않게)
+    if len(ids) > 1:
+        import os
+        for i in ids:
+            sp = os.path.join(os.path.dirname(os.path.abspath(path)), f"{i}.json")
+            if os.path.exists(sp):
+                for a in json.load(open(sp, encoding="utf-8")).get("approval", []):
+                    out["approval"] = out["approval"] + [f"{i}에서 물려받음: {a}"]
+            if LEDGER.get(i, {}).get("검증상태", "").startswith("보도") and not out["approval"]:
+                out["errors"].append(f"{i} 보도 근거인데 승인 항목 없음")
     out["status"] = "보류" if out["errors"] else ("승인 필요" if out["approval"] else "통과")
     return out
 
