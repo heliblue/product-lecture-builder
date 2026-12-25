@@ -1,0 +1,12 @@
+{
+ "round": 86, "rule": "v3", "zone": 7, "method": "M2",
+ "candidates": [
+  {"tmp":"c01","origin":"기본값:검색","track":"A","topic":"우리 개 하루 물 양, 아침에 채우고 밤에 재 두기","myth":"물은 알아서 마시니 신경 안 써도 된다","fact":"검색 결과 PetMD(수의사 검토)·Purina·Hill's: 체중 1파운드당 약 1온스/일, 물 제한 금지. 과다 기준 100mL/kg/일은 Today's Veterinary Practice 인용 2차 출처. VCA·Merck 원문 확인 못 함","action":"없음(근거 미확인)","benefit":"없음","hook":"우리 개 하루 물 양, 알아?","hook_type":"사전알람형","target":"반려견 가구","urls":["https://www.petmd.com/dog/nutrition/evr_dg_the_importance_of_water"],"verify":"미확인(비공식·2차)","gates":[2,2,2,2,2,1,1],"dup":false,"dup_of":"","excluded":false,"code":"D-A4","reason":"공식 기관·논문 원문 확인 못 함","memo":"[축:사전알람] Merck·VCA 원문 확인되면 P-0027 자는 숨·P-0152 잇몸과 '기본값 기록' 시리즈"}
+ ],
+ "attack": [],
+ "review": {
+  "md": "# 반려동물 루프 full_review R86 (2026-12-25 09:3x KST)\n\n- Q1 채점: R83~R85 생존 0(중복·원문 미확인). 원문 사이트 접속 차단(aaha.org·wsu.edu)이 D-A4 원인 2건.\n- Q2 쏠림: 오늘 생존 9개 모두 카드뉴스화, 시리즈 6세트.\n- Q3 훅=본문: 해당 없음.\n- Q4 챔피언: 변동 없음.\n- Q5 사유: 생존율 급감(최근 8회 생존 0) → 장부 177개로 소재 고갈 + 원문 접근 제한. 남은 시간은 소재 찾기보다 기존 세트 품질·패키지 개선이 효율적.\n",
+  "demote": [], "rest_zones": [1, 4, 8],
+  "learned": ["최근 8회차 생존 0 → 루프 빈도 낮추고 품질 개선에 시간 배분", "원문 사이트 접속 차단 목록을 리포트 승인 항목(네트워크 허용)에 올림"]
+ }
+}

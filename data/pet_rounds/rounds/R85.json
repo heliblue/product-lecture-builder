@@ -1,0 +1,7 @@
+{
+ "round": 85, "rule": "v3", "zone": 1, "method": "M3",
+ "candidates": [
+  {"tmp":"c01","origin":"통계:검색","track":"A","topic":"반려동물 월평균 양육비 중 병원비 3만 7천 원","myth":"병원비가 대부분이다","fact":"P-0130대 R56 근거(농식품부 2025 양육현황조사: 1마리 월 12만 1천 원 중 병원비 3만 7천 원)와 같음","action":"없음","benefit":"없음","hook":"병원비는 월 얼마?","hook_type":"충격형","target":"반려 가구","urls":["https://www.dailyvet.co.kr/print?id=273697"],"verify":"보도","gates":[2,1,2,0,0,0,1],"dup":true,"dup_of":"P-0132","excluded":false,"code":"D-DUP","reason":"R56 양육비 소재와 같음","memo":"구역1 휴식"}
+ ],
+ "attack": [], "review": false
+}
