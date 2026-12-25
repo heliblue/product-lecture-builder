@@ -523,7 +523,7 @@ function renderScreen() {
       h += `<div class="yday"><b>어제 퀴즈</b> · ${md(pv.quiz.q)}${ys ? `${S.ans && S.ans['y-' + cur.id] ? `<br><b>내 답</b> · ${esc(S.ans['y-' + cur.id])}` : '<br><b>내 답</b> · (안 적음)'}<br><b>정답</b> · ${md(cur.yesterday_answer)}<div class="two">` : `<input class="ya" id="ya" placeholder="내 답을 짧게 적어 보세요" aria-label="어제 퀴즈 내 답" autocomplete="off"><button class="reveal" data-yr="${cur.id}">적었으면 정답 확인 (몰라도 눌러요)</button><div class="two" hidden>`}<button data-qz="right" aria-pressed="${q === 'right'}">${S.ans && S.ans['y-' + cur.id] ? '맞혔어요' : '떠올린 답이 맞았어요'}</button><button data-qz="wrong" aria-pressed="${q === 'wrong' || q === 'fixed'}">틀렸어요</button></div></div>`; }
     /* 좋은 지시문을 떠올리기 전에는 같은 화면의 완성 지시문(복사 상자)도 숨긴다 */
     hideP = s.blocks.some((b, bi) => b.type === 'good' && s.blocks[bi - 1] && s.blocks[bi - 1].type === 'bad' && !opened.has(`${cur.id}-${b._k}`) && !S.seen[`g-${cur.id}-${b._k}`]);
-    const src = /점검표$/.test(s.title || '') && {5: ['d04'], 10: ['d04', 'd09']}[cur.day];
+    const src = /점검표$/.test(s.title || '') && {5: ['d04'], 10: ['d04', 'd06', 'd09']}[cur.day];
     if (src) { const got = src.filter(k => S.notes[k]); h += `<div class="prev4"><span class="lb">채점할 내 지시서 (${src.map(k => 'D' + +k.slice(1)).join(' + ')} 미션 칸에 저장한 것)</span>${got.length ? got.map(k => `<pre>${esc(S.notes[k])}</pre>`).join('') : `<p>아직 저장된 게 없어요. ${src.map(k => 'D' + +k.slice(1)).join('·')} '오늘의 미션' 칸에 붙여 두면 여기 보여요.</p>`}</div>`; }
     /* 떠올리기 전에 완성 지시문이 먼저 보이지 않게: ❌/✅ 비교가 있는 화면은 지시문을 ✅ 뒤로 옮기고, ✅를 열 때 함께 보여 준다 */
     let bl = s.blocks; const g0 = bl.findIndex((b, bi) => b.type === 'good' && bl[bi - 1] && bl[bi - 1].type === 'bad');
