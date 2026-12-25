@@ -7,23 +7,23 @@
 <style>
   :root { --ink:#1d1b18; --paper:#fbf6ec; --line:#1d1b18; --accent:#d8362a; --muted:#6b645a; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height:1.55; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height:1.6; font-size:17px; }
   main { max-width:560px; margin:0 auto; padding:24px 18px 64px; }
-  h1 { font-size:24px; margin:0 0 4px; }
-  .sub { color:var(--muted); margin:0 0 20px; font-size:15px; }
+  h1 { font-size:27px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:17px; }
   .card { border:2px solid var(--line); border-radius:14px; padding:16px; margin:14px 0; background:#fff; }
-  label { display:block; font-weight:600; margin:12px 0 4px; font-size:15px; }
-  select, input { width:100%; font-size:16px; padding:10px; border:1.5px solid var(--line); border-radius:8px; background:#fff; }
-  button { font-size:16px; padding:12px 14px; border:2px solid var(--line); border-radius:10px; background:var(--ink); color:#fff; font-weight:700; width:100%; margin-top:16px; cursor:pointer; }
+  label { display:block; font-weight:600; margin:14px 0 6px; font-size:17px; }
+  select, input { width:100%; font-size:18px; padding:12px; min-height:48px; border:1.5px solid var(--line); border-radius:8px; background:#fff; }
+  button { font-size:18px; padding:14px; min-height:52px; border:2px solid var(--line); border-radius:10px; background:var(--ink); color:#fff; font-weight:700; width:100%; margin-top:16px; cursor:pointer; }
   button.ghost { background:#fff; color:var(--ink); }
-  .big { font-size:28px; font-weight:800; }
+  .big { font-size:34px; font-weight:800; }
   .accent { color:var(--accent); }
-  .note { font-size:13px; color:var(--muted); }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  td, th { border-bottom:1px solid #ddd; padding:6px 4px; text-align:left; vertical-align:top; }
+  .note { font-size:16px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:16px; }
+  td, th { border-bottom:1px solid #ddd; padding:8px 4px; text-align:left; vertical-align:top; }
   .ok { color:#1d7a3a; font-weight:700; }
   .no { color:var(--accent); font-weight:700; }
-  .promise { white-space:pre-wrap; font-size:15px; border:2px dashed var(--line); border-radius:10px; padding:14px; background:var(--paper); }
+  .promise { white-space:pre-wrap; font-size:17px; border:2px dashed var(--line); border-radius:10px; padding:14px; background:var(--paper); }
   .hidden { display:none; }
   a { color:var(--ink); }
   @media print { form, button, .noprint { display:none !important; } .card { border:none; } }
