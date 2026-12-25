@@ -1,0 +1,29 @@
+{
+ "sum": {
+  "renders": 106,
+  "C1_over": 0,
+  "C1_squash": 0,
+  "C2_small": 0,
+  "C2_svg": 0,
+  "C2_svgClip": 0,
+  "C3C4_axe": 0,
+  "C5_touch": 0,
+  "C6_errs": 0,
+  "C7_long": 2,
+  "axeSec": 8
+ },
+ "renders": 106,
+ "over": [],
+ "small": [],
+ "svgSmall": [],
+ "touch": [],
+ "squash": [],
+ "svgClip": [],
+ "long": [
+  "light/fs0 home 1484",
+  "light/fs0 d20/4 1292"
+ ],
+ "axe": [],
+ "errs": [],
+ "tAxe": 7931
+}

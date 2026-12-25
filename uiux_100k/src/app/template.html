@@ -215,6 +215,10 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .rest{border-radius:var(--r1);background:var(--bluesoft);padding:var(--s16);display:flex;flex-direction:column;gap:var(--s4)}.rest b{color:var(--bluetx);font-size:var(--tb)}.rest span{color:var(--sub);font-size:var(--tm)}
 .lnk{border:0;background:transparent;color:var(--sub);text-decoration:underline;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
 .mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
+.think .tfr{margin:0 0 var(--s8);font-size:var(--tm);color:var(--sub);line-height:1.5}
+.lvq .lb small{font-size:var(--tm)}
+.verdict{margin:0 0 var(--s8);padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft);font-weight:700;font-size:var(--tm)}.verdict.ok{background:var(--bluesoft);color:var(--bluetx)}
+.rec{color:var(--bluetx);font-weight:700}.lvb button{position:relative}.lvb button.isrec:not([aria-pressed=true]){border-color:var(--blue);border-width:2px}.lvb .rdot{position:absolute;top:4px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--blue)}.lvb button[aria-pressed=true] .rdot{background:#fff}
 .lvq{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
 .lvb{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4);margin-top:var(--s8)}.lvb button{padding:0}
 .kind{font-size:var(--tm);color:var(--bluetx);font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:0 var(--s8)}.kind.w{color:var(--ink)}
@@ -272,7 +276,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .flist .fc .art{height:auto;min-height:100px}
 .flist .fc .art svg.tall{height:96px}
 svg .fr{fill:var(--card);stroke:light-dark(var(--line),#4a5059);stroke-width:1.5}svg .card{fill:var(--card)}
-svg .g{fill:light-dark(var(--line),#3d434b)}svg .s{fill:var(--sub)}svg .k{fill:var(--ink)}svg .b{fill:var(--blue)}svg .bd{fill:#1e3f8c}svg .bs{fill:var(--bluesoft)}svg .w{fill:#fff}
+svg .g{fill:light-dark(var(--line),#3d434b)}svg .s{fill:var(--sub)}svg .sx{fill:#5b6068}svg .k{fill:var(--ink)}svg .b{fill:var(--blue)}svg .bd{fill:#1e3f8c}svg .bs{fill:var(--bluesoft)}svg .w{fill:#fff}
 svg .sk{fill:var(--soft)}svg .dim{fill:#000;opacity:.28}svg .tap{fill:var(--blue);opacity:.3}svg .sw{stroke:var(--line);stroke-width:1}
 svg .ln{fill:none;stroke:var(--sub);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}svg .ln2{fill:none;stroke:var(--sub);stroke-width:2}
 svg .lb,svg .lb2{fill:none;stroke:var(--bluetx);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}svg .lb2{stroke-width:2.4}
@@ -355,7 +359,7 @@ function match(mine, ans) { if (!mine) return ''; const k = KW(ans), m = k.filte
 function dueList() { const t = today(); return DAYS.filter(x => { const dd = S.done[x.id], st = (S.rvd || {})[x.id] || 0; if (!dd || st >= GAPS.length) return false; const d = new Date(dd + 'T00:00:00'); d.setDate(d.getDate() + GAPS[st]); return ymd(d) <= t; }); }
 const wrongList = () => DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
 const kind = d => d.day % 5 === 0 ? '참고 · 점검의 날' : d.type + '지식';
-function lvGuide() { const f = DAYS[4].screens.flatMap(x => x.blocks).find(b => b.table && /Lv1/.test(JSON.stringify(b.table.rows))), t = f && f.table; if (!t) return ''; const rows = t.rows.map(r => `<li><b>${md(r[0])}</b> ${md(r[1])}</li>`).join('') + '<li><b>Lv5</b> D20 최종 점검 5개 모두 체크</li>'; return `<details class="lvg" open><summary>단계 기준</summary><ul>${rows}</ul></details>`; }
+function lvGuide() { const f = DAYS[4].screens.flatMap(x => x.blocks).find(b => b.table && /Lv1/.test(JSON.stringify(b.table.rows))), t = f && f.table; if (!t) return ''; const rows = t.rows.map(r => `<li><b>${md(r[0])}</b> ${md(r[1])}</li>`).join('') + (t.rows.some(r => /Lv5/.test(r[0])) ? '' : '<li><b>Lv5</b> D20 최종 점검 5개 모두 체크</li>'); return `<details class="lvg" open><summary>단계 기준</summary><ul>${rows}</ul></details>`; }
 // 화면 종류 이름(장면·핵심·실전)과 한두 글자 제목은 할 일이 드러나게 표시만 바꾼다(원고는 그대로)
 const STT = { '장면': '오늘의 장면', '핵심': '핵심 정리', '실전': '실전 · 직접 고쳐 보기' };
 const stitle = x => STT[x.title] || (x.title.length <= 3 && x.blocks && x.blocks.some(b => b.type === 'checklist') ? `${x.title} 점검표` : x.title);
@@ -367,6 +371,13 @@ let popKey = null;
 const doneCount = () => DAYS.filter(d => S.done[d.id]).length;
 const nextDay = () => DAYS.find(d => !S.done[d.id]) || DAYS[DAYS.length - 1];
 const screens = d => [...d.screens, {type:'end', title:'오늘의 미션'}];
+/* 내 지시문 칸 위에 그날의 틀을 보여 준다(다른 대화 2차 루프에서 가져옴: 좋은 지시문의 굵은 틀 → 없으면 그날 핵심 한 줄) */
+const tryHint = si => { const sc = cur.screens[si], g = sc && (sc.blocks || []).find(b => b.type === 'good'), bm = g && /\*\*([^*]*[→·+][^*]*)\*\*/.exec(g.text); if (bm) return '틀: ' + bm[1]; const k = cur.screens.flatMap(x => x.blocks || []).find(b => b.type === 'key'); return k ? '오늘의 틀: ' + k.text.replace(/\*\*/g, '').replace(/^>\s*/, '') : ''; };
+const WK = {5: {n: 5, L: 3}, 10: {n: 8, L: 4}, 15: {n: 10, L: 4}};
+function wkRec() { const w = WK[cur.day]; if (!w) return null;
+  for (const [si, x] of cur.screens.entries()) for (const [bi, b] of (x.blocks || []).entries()) if (b.type === 'checklist' && (b.items || []).length === w.n && !b.items.some(t => t.answer)) {
+    const on = b.items.filter((_, k) => S.checks[`${cur.id}-${si}-${bi}-${k}`]).length; return {on, n: w.n, lv: on ? (on / w.n >= .8 ? w.L : w.L - 1) : 0}; }
+  return null; }
 const startAt = d => S.done[d.id] ? 0 : (S.pos[d.id] || 0);
 function streak() { const set = new Set(Object.values(S.done)); let n = 0; const d = new Date(); if (!set.has(ymd(d))) d.setDate(d.getDate() - 1); while (set.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
 let tt = 0, tfn = null;
@@ -439,13 +450,15 @@ function block(b, si, bi, prev) {
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
     case 'good': { const k = `${cur.id}-${si}-${bi}`, hide = prev && prev.type === 'bad' && !opened.has(k);
-      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장 적어 보세요</p><input class="ya" data-tk="${k}" placeholder="여기에 한 문장" aria-label="내 지시문" autocomplete="off" value="${esc((S.ans || {})['t-' + k] || '')}"><button class="reveal" data-think="${k}">좋은 지시문과 비교하기 ▼</button></div>` : `${(S.ans || {})['t-' + k] ? `<div class="mine"><small>내 지시문 <button class="copy" data-cpm="${k}">복사</button></small>${esc(S.ans['t-' + k])}${match(S.ans['t-' + k], b.text)}</div>` : ''}<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`; }
+      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장 적어 보세요</p>${tryHint(si) ? `<p class="tfr">${esc(tryHint(si))}</p>` : ''}<input class="ya" data-tk="${k}" placeholder="여기에 한 문장" aria-label="내 지시문" autocomplete="off" value="${esc((S.ans || {})['t-' + k] || '')}"><button class="reveal" data-think="${k}">좋은 지시문과 비교하기 ▼</button></div>` : `${(S.ans || {})['t-' + k] ? `<div class="mine"><small>내 지시문 <button class="copy" data-cpm="${k}">복사</button></small>${esc(S.ans['t-' + k])}${match(S.ans['t-' + k], b.text)}</div>` : ''}<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`; }
     case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw" tabindex="0" role="region" aria-label="표 · 옆으로 밀어서 보기"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
     case 'prompt': return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
     case 'checklist': { const quiz = b.items.some(i => i.answer), on = b.items.filter((_, k) => S.checks[id + '-' + k]).length;
-      return (quiz ? '' : `<p class="score">체크 <b>${on}</b> / ${b.items.length}${on ? '' : ' <small>· 내 화면에 해당하는 것을 눌러요</small>'}</p>`) + `<div class="chk">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
+      const wk = !quiz && WK[cur.day] && WK[cur.day].n === b.items.length, r = on / b.items.length;
+      const vd = wk ? `<p class="verdict${r >= .8 ? ' ok' : ''}" aria-live="polite">${on === 0 ? '내 지시서를 보며 들어 있는 항목만 체크해요' : r >= .8 ? '목표 통과 ✓ 다음 화면에서 오늘 미션을 해요' : r >= .4 ? '빠진 항목을 지시서에 하나 채워 넣고 다시 체크해 봐요' : `D${cur.day - 4}부터 이번 주 핵심 화면을 다시 훑어봐요`}</p>` : '';
+      return (quiz ? '' : `<p class="score">체크 <b>${on}</b> / ${b.items.length}${on ? '' : ' <small>· 내 화면에 해당하는 것을 눌러요</small>'}</p>`) + vd + `<div class="chk">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
         return `<div><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${it.answer && sh ? `<span class="ans">정답 · ${md(it.answer)}</span>` : ''}</span></button>${it.answer ? `<button class="tg" data-rv="${ck}">${sh ? '정답 숨기기' : '정답 보기'}</button>` : ''}</div>`; }).join('') + `</div>`; }
   }
   return '';
@@ -459,7 +472,7 @@ function renderScreen() {
   if (s.type === 'end') {
     h += (done ? `<button class="ci${popKey === 'doneT' && done ? ' pop' : ''}" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">한 번 더 누르면 완료가 취소돼요</span></span></button>` : '')
       + `<div class="mission"><span class="lb">3분 미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요 <button class="lnk" data-mgx>목표 바꾸기</button></span>` : `<details class="mgq"><summary>내 목표 고르기 (선택)</summary><div class="gchips">${GOALS.map(g => `<button class="gchip" data-mg="${g}">${g}</button>`).join('')}</div></details>`}<textarea id="memo" placeholder="해 본 것을 한두 줄 적어 두세요">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id], cur.day)}</div></div>`
-      + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계?${(() => { const pv = DAYS.filter(x => x.day < cur.day && S.lv && S.lv[x.id]).pop(); return pv ? ` <small>· 지난번 D${pv.day}엔 Lv${S.lv[pv.id]}</small>` : ''; })()}</span><div class="lvb">${[1, 2, 3, 4, 5].map(v => `<button data-lv="${v}" aria-pressed="${(S.lv || {})[cur.id] === v}">Lv${v}</button>`).join('')}</div>${lvGuide()}</div>` : '')
+      + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계?${(() => { const pv = DAYS.filter(x => x.day < cur.day && S.lv && S.lv[x.id]).pop(); return pv ? ` <small>· 지난번 D${pv.day}엔 Lv${S.lv[pv.id]}</small>` : ''; })()}${(() => { const w = wkRec(); return !w ? '' : w.on ? ` <small class="rec">· 점검표 ${w.on}/${w.n} → Lv${w.lv} 추천</small>` : ' <small>· 점검표를 체크하면 추천 단계가 보여요</small>'; })()}</span><div class="lvb">${(() => { const w = wkRec(), rc = w && w.lv; return [1, 2, 3, 4, 5].map(v => `<button data-lv="${v}" class="${rc === v ? 'isrec' : ''}" aria-pressed="${(S.lv || {})[cur.id] === v}">Lv${v}${rc === v ? '<span class="vh"> (추천)</span><i class="rdot" aria-hidden="true"></i>' : ''}</button>`).join(''); })()}</div>${lvGuide()}</div>` : '')
       + (cur.review.length ? `<div class="note"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}</div>` : '')
       + `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`
       + `<div class="teaser"><span class="lb">다음 화</span>${md(cur.next_teaser)}</div>`;
