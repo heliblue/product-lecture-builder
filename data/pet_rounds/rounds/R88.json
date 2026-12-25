@@ -1,0 +1,10 @@
+{
+ "round": 88, "rule": "v3", "zone": 9, "method": "M2",
+ "candidates": [
+  {"tmp":"c01","origin":"기본값:검색","track":"A","topic":"따 놓은 습식 캔, 바로 냉장하고 72시간 안에","myth":"남은 캔은 상온에 두었다가 다음 끼니에","fact":"FDA(사료 보관): 쓰고 남은 캔·파우치 사료는 바로 냉장하거나 버리기, 냉장고는 4℃(40°F) 이하. 터프츠 수의영양: 개봉한 캔은 냉장해도 72시간 지나면 버리기. AVMA: 남은 습식은 가능한 빨리, 라벨 지시 따르기","action":"개봉 캔 뚜껑에 날짜·시각 적고 바로 냉장","benefit":"없음","hook":"남은 캔, 언제까지 줘도 될까?","hook_type":"긍정반전형","target":"습식 사료 급여 가구","urls":["https://www.fda.gov/animal-veterinary/animal-health-literacy/proper-storage-pet-food-treats","https://vetnutrition.tufts.edu/?p=9958","https://atwork.avma.org/resources-tools/pet-owners/petcare/safe-handling-pet-food-and-pet-treats"],"verify":"원문확인","gates":[2,2,2,2,1,1,2],"dup":false,"dup_of":"","excluded":false,"code":"","reason":"","memo":"[축:모르는 정보] P-0032 개봉일 적기·P-0007 봉투째 보관과 '사료 보관' 묶음. 상온 몇 시간 기준은 FDA에 없음 → 쓰지 않음"}
+ ],
+ "attack": [
+  {"tmp":"c01","gates":[2,2,2,2,1,1,2],"drop":false,"code":"","reason":"","memo":"A1 습식 급여(특히 고양이) 가구. A2 72시간 기준 덜 알려짐. A3 해 없음, 숫자는 터프츠·FDA 그대로. A4 FDA·터프츠·AVMA 원문.","a1":"습식 가구","a2":"72시간","a3":"해 없음","a4":"FDA·터프츠","verify":"원문확인","target":"습식 사료 급여 가구","breadth":2,"hook_strength":3,"keep_code":"K-V3","keep_reason":"오늘 냉장고에서 바로","compressed":"남은 캔 → 바로 냉장·72시간 → FDA·터프츠","win_line":"사료 보관 3종"}
+ ],
+ "review": false
+}
