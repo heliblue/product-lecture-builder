@@ -174,7 +174,7 @@ body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 .mlegend{display:flex;gap:var(--s12);font-size:var(--tm);color:var(--sub);margin:var(--s4) 0 var(--s12);flex-wrap:wrap}
 .mlegend b{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue);vertical-align:-1px;margin-right:var(--s4)}
 .mlegend b.m{background:linear-gradient(var(--ink),var(--ink)) 0 0/2px 100% no-repeat;border-radius:0;position:relative}.mlegend b.m::after{content:'';position:absolute;left:2px;top:0;width:9px;height:7px;background:var(--blue);clip-path:polygon(0 0,100% 50%,0 100%)}
-.mlegend b.o{background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--blue);border-radius:var(--rs)}.mlegend b.n{background:var(--soft);border-radius:var(--rs)}
+.mlegend b.o{background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--blue);border-radius:var(--rs)}.mlegend b.n{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--sub);border-radius:50%}
 svg .bp{fill:var(--blue);filter:brightness(.72)}
 .burst{position:relative;width:88px;height:88px;margin:0 auto var(--s16)}
 .burst .big{margin:0}
@@ -210,7 +210,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .rest{border-radius:var(--r1);background:var(--bluesoft);padding:var(--s16);display:flex;flex-direction:column;gap:var(--s4)}.rest b{color:var(--bluetx);font-size:var(--tb)}.rest span{color:var(--sub);font-size:var(--tm)}
 .lnk{border:0;background:transparent;color:var(--sub);text-decoration:underline;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
 .mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
-.lvb{grid-template-columns:1fr!important}.lvb button{display:flex!important;border-radius:var(--r1)!important;align-items:center;gap:var(--s12);text-align:left;min-height:48px;padding:var(--s8) var(--s12)!important}.lvb button b{flex:none;width:44px}.lvb button span{font-size:var(--tm);font-weight:500}
+.lvb{grid-template-columns:1fr!important}.lvb button{display:flex!important;border-radius:var(--r1)!important;align-items:center;gap:var(--s12);text-align:left;min-height:46px;padding:var(--s6,6px) var(--s12)!important}.lvb button b{flex:none;width:44px}.lvb button span{font-size:var(--tm);font-weight:500}
 .prev4{margin:var(--s8) 0;padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft)}.prev4 pre{white-space:pre-wrap;font:inherit;margin:4px 0 0;max-height:220px;overflow:auto}
 .gset{display:block;margin:var(--s8) 0 0;padding:0}
 .qlist{display:grid;gap:var(--s8);margin:0 0 var(--s16)}.qi{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.qi.ok{border-color:var(--blue)}.qi .qq{margin:0 0 var(--s8);font-weight:700}.qi .ans{margin:0 0 var(--s8);color:var(--bluetx);font-weight:700}.qi .reveal{width:100%}.qa{display:flex;gap:var(--s8);align-items:center}.qa .ci{flex:1;margin:0}
@@ -468,7 +468,7 @@ function block(b, si, bi, prev) {
     case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw" tabindex="0" role="region" aria-label="표 · 옆으로 밀어 보기"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
-    case 'prompt': if (hideP) return ''; return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
+    case 'prompt': return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
     case 'checklist': { const quiz = b.items.some(i => i.answer), on = b.items.filter((_, k) => S.checks[id + '-' + k]).length;
       if (quiz) return `<p class="score">먼저 떠올린 뒤 정답을 열어요 · 맞힌 문제 <b>${on}</b> / ${b.items.length}</p><div class="qlist">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
         return `<div class="qi${o ? ' ok' : ''}"><p class="qq">${md(it.text)}</p>${sh ? `<p class="ans">정답 · ${md(it.answer)}</p><div class="qa"><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>맞혔어요</span></button><button class="lnk" data-rv="${ck}">정답 숨기기</button></div>` : `<button class="reveal" data-rv="${ck}">정답 보기</button>`}</div>`; }).join('') + `</div>`;
@@ -498,7 +498,7 @@ function renderScreen() {
     /* 좋은 지시문을 떠올리기 전에는 같은 화면의 완성 지시문(복사 상자)도 숨긴다 */
     hideP = s.blocks.some((b, bi) => b.type === 'good' && s.blocks[bi - 1] && s.blocks[bi - 1].type === 'bad' && !opened.has(`${cur.id}-${b._k}`));
     const gi = s.blocks.findIndex(b => b.type === 'good');
-    h += s.blocks.map((b, bi) => hideP && b.type === 'note' && gi >= 0 && bi > gi ? '' : block(b, idx, bi, s.blocks[bi - 1])).join('');
+    h += s.blocks.map((b, bi) => hideP && (b.type === 'note' || b.type === 'prompt') && gi >= 0 && bi > gi ? '' : block(b, idx, bi, s.blocks[bi - 1])).join('');
 
   }
   const sc = $('screen'); sc.innerHTML = termify(h); setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
