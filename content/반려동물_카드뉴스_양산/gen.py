@@ -44,6 +44,7 @@ def balanced(d, s, f, maxw, nlines):
         widths = [tw(d, p, f) for p in parts]
         if max(widths) > maxw: continue
         bad_cut = sum(1 for p in parts[:-1] if "," in s and not p.endswith(","))
+        bad_cut += sum(1 for p in parts[1:] if p.split(" ")[0] in ("데", "것", "수", "때", "거", "게", "중", "적", "뿐", "만큼"))
         score = (bad_cut, max(widths), max(widths) - min(widths))
         if best is None or score < best[0]: best = (score, parts)
     return best[1] if best else None
