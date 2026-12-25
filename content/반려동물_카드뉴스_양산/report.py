@@ -95,7 +95,21 @@ _order = {"1": 0, "2": 1, "3": 2}
 for _r in sorted(_inbox, key=lambda r: (_order.get(r.get('우선순위', ''), 3), r['번호'])):
     A(f"| {_r.get('우선순위', '')} | {_r['번호']} | {_r['주제']} | {_r['원문확인']} | {_r['다음 행동']} |")
 A("")
-A("**묶음 제안:** 같이 쓸 묶음 23개(설 전 알람, 고양이 놀이 3장, 노령 반려 통증 신호, 봄·여름 사전 알람 등)은 `data/pet_rounds/수집함_묶음.md`에 시기·기존 세트 연결과 함께 정리.\n")
+# 묶음별 우선순위 집계(수집함_묶음.md 표에서 I-번호 추출)
+import re as _re
+_pri = {r["번호"]: r.get("우선순위", "") for r in _inbox}
+A("**묶음별 아이디어 수(우선순위)** — 1순위가 많은 묶음부터 카드로 만들기 좋음\n")
+A("| 묶음 | 1순위 | 2순위 | 3순위·제외 | 올릴 시기 |\n|---|---|---|---|---|")
+_brow = []
+for _l in (ROOT / "data/pet_rounds/수집함_묶음.md").read_text(encoding="utf-8").splitlines():
+    if not _l.startswith("| ") or _l.startswith("| 묶음") or _l.startswith("|---"): continue
+    _c = [x.strip() for x in _l.strip("|").split("|")]
+    _ids = sorted(set(_re.findall(r"I-\d{3}", _c[1])))
+    _p = [_pri.get(i, "") for i in _ids]
+    _brow.append((_p.count("1"), _p.count("2"), len(_p) - _p.count("1") - _p.count("2"), _c[0], _c[2]))
+for a, b, c, n, t in sorted(_brow, key=lambda x: (-x[0], -x[1])): A(f"| {n} | {a} | {b} | {c} | {t} |")
+A("")
+A("**묶음 제안:** 같이 쓸 묶음 25개(설 전 알람, 고양이 놀이 3장, 노령 반려 통증 신호, 봄·여름 사전 알람 등)은 `data/pet_rounds/수집함_묶음.md`에 시기·기존 세트 연결과 함께 정리.\n")
 A("## 6. 산출물 위치 (loop-pet 브랜치)\n")
 A("- `content/반려동물_카드뉴스_양산/out/<ID>/` 카드 PNG·sheet.png·caption.txt·alt.txt·check.txt")
 A("- `covers.png` 표지 모아보기, `카드뉴스_양산_목록.xlsx`(목록·숫자대조·캡션·대체텍스트·검수 상세)")
