@@ -211,10 +211,11 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .lnk{border:0;background:transparent;color:var(--sub);text-decoration:underline;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
 .mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
 .lvb{grid-template-columns:1fr!important}.lvb button{display:flex!important;border-radius:var(--r1)!important;align-items:center;gap:var(--s12);text-align:left;min-height:48px;padding:var(--s8) var(--s12)!important}.lvb button b{flex:none;width:44px}.lvb button span{font-size:var(--tm);font-weight:500}
+.prev4{margin:var(--s8) 0;padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft)}.prev4 pre{white-space:pre-wrap;font:inherit;margin:4px 0 0;max-height:220px;overflow:auto}
 .gset{display:block;margin:var(--s8) 0 0;padding:0}
 .qlist{display:grid;gap:var(--s8);margin:0 0 var(--s16)}.qi{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.qi.ok{border-color:var(--blue)}.qi .qq{margin:0 0 var(--s8);font-weight:700}.qi .ans{margin:0 0 var(--s8);color:var(--bluetx);font-weight:700}.qi .reveal{width:100%}.qa{display:flex;gap:var(--s8);align-items:center}.qa .ci{flex:1;margin:0}
 textarea::placeholder,input::placeholder{color:var(--sub);opacity:1}
-.term{display:inline;min-height:0;border:0;padding:0;background:none;font:inherit;color:inherit;text-decoration:underline dotted var(--blue) 2px;text-underline-offset:3px;cursor:help}
+.term{display:inline;min-height:0;border:0;padding:10px 2px;margin:-10px -2px;background:none;font:inherit;color:inherit;text-decoration:underline dotted var(--blue) 2px;text-underline-offset:3px;cursor:help}
 .lvq{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
 .lvb{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4);margin-top:var(--s8)}.lvb button{padding:0}
 .kind{font-size:var(--tm);color:var(--bluetx);font-weight:700}.kind.w{background:var(--ink);color:var(--bg);border-radius:999px;padding:1px var(--s8)}
@@ -432,6 +433,11 @@ const TERMS = [
   [/게슈탈트/, '게슈탈트', '가까운 것·비슷한 것을 한 묶음으로 보는 눈의 원리들이에요'],
   [/스켈레톤/, '스켈레톤', '불러오는 동안 내용 자리에 먼저 보여 주는 회색 틀이에요'],
   [/브레이크포인트/, '브레이크포인트', '화면 폭이 이 값을 넘으면 배치가 바뀌는 기준 폭이에요'],
+  [/위계/, '위계', '중요한 것이 먼저·크게 보이도록 정한 순서예요 (크기·굵기·색·위치로 만듦)'],
+  [/휴리스틱/, '휴리스틱', '전문가가 화면을 빠르게 점검할 때 쓰는 경험 규칙 목록이에요'],
+  [/해피 패스/, '해피 패스', '오류 없이 모든 게 잘 될 때의 흐름이에요. 실제로는 빈·에러 상황도 함께 봐야 해요'],
+  [/사용성/, '사용성', '처음 쓰는 사람도 헤매지 않고 목적을 이룰 수 있는 정도예요'],
+  [/바텀시트/, '바텀시트', '화면 아래에서 올라오는 판이에요 (옵션 고르기 등)'],
   [/(?<![0-9A-Za-z&])#[0-9a-fA-F]{6}(?![0-9A-Za-z])/, '색 코드', '#과 6자리 숫자·영문으로 색을 적는 방법이에요 (예: #2b59c3 = 진한 파랑)'],
 ];
 function termify(h) { const seen = new Set(); let skip = 0;
@@ -441,7 +447,7 @@ function termify(h) { const seen = new Set(); let skip = 0;
       x = x.slice(0, i) + `<button class="term" data-term="${TERMS.findIndex(t => t[1] === name)}" aria-label="${m[0]} 뜻 보기">${m[0]}</button>` + x.slice(i + m[0].length); break; }
     return x; }).join(''); }
 let hideP = false, gOpen = false;
-const LV = ['가리키기·형용사로 말함 (“위에 그거 예쁘게”)', '부품 이름으로 말함 (“앱바 제목 바꿔 줘”)', '+ 숫자·위계 (“단가 28px, 주요 버튼 하나”)', '+ 목적·상태·바꾸지 말 것까지', '+ 규칙 블록·검수·사용자 테스트까지 (D20 목표)'];
+const LV = ['가리키기·형용사로 말함 (“위에 그거 예쁘게”)', '부품 이름으로 말함 (“앱바 제목 바꿔 줘”)', '+ 숫자·위계 (“단가 28px, 주요 버튼 하나”)', '+ 목적·상태·유지 조건 (“결과 없으면 안내문, 탭바는 그대로”)', '+ 규칙 블록·검수·사용자 테스트까지 (D20 목표)'];
 function block(b, si, bi, prev) {
   const id = `${cur.id}-${b._k || si + '-' + bi}`;
   switch (b.type) {
@@ -480,7 +486,7 @@ function renderScreen() {
   let h = `<div class="meta"><span class="dayb">D${cur.day}</span></div><h2>${esc(idx === 0 ? cur.title : s.title)}</h2>`;
   if (s.type === 'end') {
     h += (done ? `<button class="ci${popKey === 'doneT' && done ? ' pop' : ''}" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">한 번 더 누르면 완료가 취소돼요</span></span></button>` : '')
-      + `<div class="mission"><span class="lb">미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요 <button class="lnk" data-mgx>목표 바꾸기</button></span>` : (cur.day === 20 ? '' : (cur.day <= 2 || gOpen) ? `<div class="mgq"><span class="mgoal">만들고 싶은 게 있나요? 고르면 다음 미션부터 맞춰 드려요 (선택)</span><div class="gchips">${GOALS.map(g => `<button class="gchip" data-mg="${g}">${g}</button>`).join('')}</div></div>` : `<button class="lnk gset" data-mgo>내 목표 정하기 (선택)</button>`)}<textarea id="memo" placeholder="${cur.day === 20 ? '마지막 기록이에요. D4에 쓴 지시서와 비교해 달라진 점을 한두 줄 적어 두세요.' : '해 본 것을 한두 줄 적어 두세요 (캡처는 사진첩에). 20일차에 다시 봐요.'}">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id], cur.day)}</div></div>`
+      + `<div class="mission"><span class="lb">미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요 <button class="lnk" data-mgx>목표 바꾸기</button></span>` : (cur.day === 20 ? '' : (cur.day <= 2 || gOpen) ? `<div class="mgq"><span class="mgoal">만들고 싶은 게 있나요? 고르면 다음 미션부터 맞춰 드려요 (선택)</span><div class="gchips">${GOALS.map(g => `<button class="gchip" data-mg="${g}">${g}</button>`).join('')}</div></div>` : `<button class="lnk gset" data-mgo>내 목표 정하기 (선택)</button>`)}${cur.day === 5 && S.notes.d04 ? `<div class="prev4"><span class="lb">D4에 저장한 지시서</span><pre>${esc(S.notes.d04)}</pre></div>` : ''}<textarea id="memo"${cur.day === 4 ? ' rows="8"' : ''} placeholder="${cur.day === 4 ? '지시서 전체를 여기에 붙여 두세요. 내일(D5) 이 내용으로 채점해요.' : cur.day === 20 ? '마지막 기록이에요. D4에 쓴 지시서와 비교해 달라진 점을 한두 줄 적어 두세요.' : '해 본 것을 한두 줄 적어 두세요 (캡처는 사진첩에). 20일차에 다시 봐요.'}">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id], cur.day)}</div></div>`
       + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계? (D5 실력 단계표)${(() => { const pv = DAYS.filter(x => x.day < cur.day && S.lv && S.lv[x.id]).pop(); return pv ? ` <small>· 지난번 D${pv.day}엔 Lv${S.lv[pv.id]}</small>` : ''; })()}</span><div class="lvb">${LV.map((t, k) => `<button data-lv="${k + 1}" aria-pressed="${(S.lv || {})[cur.id] === k + 1}"><b>Lv${k + 1}</b><span>${t}</span></button>`).join('')}</div></div>` : '')
       + (cur.review.length ? (() => { const n = wrongList().length + dueList().length; return `<div class="note rvn"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}${n ? `<button class="reveal" data-orv>복습 열기 · ${n}개</button>` : ''}</div>`; })() : '')
       + (cur.day === 20 ? `<div class="quiz"><span class="lb">마지막 확인 퀴즈</span>${md(cur.quiz.q)}${S.seen['q-' + cur.id] ? `<p class="ans">정답 · ${md(cur.quiz.a)}</p>` : `<button class="reveal" data-rv="q-${cur.id}">떠올린 뒤 정답 보기</button>`}</div>` : `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`)
@@ -491,7 +497,8 @@ function renderScreen() {
       h += `<div class="yday"><b>어제 퀴즈</b> · ${md(pv.quiz.q)}${ys ? `${S.ans && S.ans['y-' + cur.id] ? `<br><b>내 답</b> · ${esc(S.ans['y-' + cur.id])}` : ''}<br><b>정답</b> · ${md(cur.yesterday_answer)}<div class="two">` : `<input class="ya" id="ya" placeholder="내 답을 짧게 적어 보세요" aria-label="어제 퀴즈 내 답" autocomplete="off"><button class="reveal" data-yr="${cur.id}">적었으면 정답 확인 (몰라도 눌러요)</button><div class="two" hidden>`}<button data-qz="right" aria-pressed="${q === 'right'}">맞혔어요</button><button data-qz="wrong" aria-pressed="${q === 'wrong' || q === 'fixed'}">틀렸어요</button></div></div>`; }
     /* 좋은 지시문을 떠올리기 전에는 같은 화면의 완성 지시문(복사 상자)도 숨긴다 */
     hideP = s.blocks.some((b, bi) => b.type === 'good' && s.blocks[bi - 1] && s.blocks[bi - 1].type === 'bad' && !opened.has(`${cur.id}-${b._k}`));
-    h += s.blocks.map((b, bi) => block(b, idx, bi, s.blocks[bi - 1])).join('');
+    const gi = s.blocks.findIndex(b => b.type === 'good');
+    h += s.blocks.map((b, bi) => hideP && b.type === 'note' && gi >= 0 && bi > gi ? '' : block(b, idx, bi, s.blocks[bi - 1])).join('');
 
   }
   const sc = $('screen'); sc.innerHTML = termify(h); setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
