@@ -80,8 +80,14 @@ A("- 드라이브 폴더 정리: 다른 세션과 충돌해 손대지 않음.\n"
 _inbox = list(csv.DictReader(open(ROOT / "data/pet_rounds/수집함.csv", encoding="utf-8")))
 A(f"## 5-1. 아이디어 수집함 ({len(_inbox)}개, 원문 차단으로 접었던 I-001~004 포함)\n")
 A("- 운영자 지시로 10:13 KST 이후 카드 렌더를 멈추고 아이디어만 모음. 원문 사이트 다수가 막혀 v3 생존 판정은 못 하므로 장부(ideas.csv)와 분리해 `data/pet_rounds/수집함.csv`에 둠. 원문확인 X/△는 게시 근거로 쓰지 않음.\n")
-A("| 번호 | 주제 | 원문확인 | 다음 행동 |\n|---|---|---|---|")
-for _r in _inbox: A(f"| {_r['번호']} | {_r['주제']} | {_r['원문확인']} | {_r['다음 행동']} |")
+A("- 우선순위 기준: **1** = 공식 기관·논문 근거가 있고 오늘 할 행동이 있으며 다가오는 시기(설·봄·여름)에 맞음 / **2** = 소재는 좋지만 근거가 보도·업체·2차 인용 / **3** = 행동 약함·공식 지침 없음 / **제외** = 장부와 중복.\n")
+from collections import Counter as _C
+_c = _C(_r.get('우선순위', '') for _r in _inbox)
+A("- 개수: " + ", ".join(f"{k or '미정'} {v}개" for k, v in sorted(_c.items())) + "\n")
+A("| 우선순위 | 번호 | 주제 | 원문확인 | 다음 행동 |\n|---|---|---|---|---|")
+_order = {"1": 0, "2": 1, "3": 2}
+for _r in sorted(_inbox, key=lambda r: (_order.get(r.get('우선순위', ''), 3), r['번호'])):
+    A(f"| {_r.get('우선순위', '')} | {_r['번호']} | {_r['주제']} | {_r['원문확인']} | {_r['다음 행동']} |")
 A("")
 A("## 6. 산출물 위치 (loop-pet 브랜치)\n")
 A("- `content/반려동물_카드뉴스_양산/out/<ID>/` 카드 PNG·sheet.png·caption.txt·alt.txt·check.txt")
