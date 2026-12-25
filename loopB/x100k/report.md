@@ -138,6 +138,9 @@
 - F2 1단계 손 MVP 초안: `loopB/x100k/mvp_f2_draft.md`(안내 문구·요약 양식·승인 체크리스트, 게시 안 함)
 - 드라이브: 02_신규아이디어허브_loopB 폴더에 업로드(링크는 보고 메시지에 적음)
 
+## 9-1. 결과 한 장
+- 최초(07:24 초안)와 최종을 비교한 한 장: onepage/onepage.png, onepage/onepage.pdf (생성기 onepage/make_onepage.py)
+
 ## 10. 출처 (sources.csv 원문 중 리포트에 쓴 것)
 - [교육플러스 2025 교육기본통계](https://www.edpl.co.kr/news/articleView.html?idxno=17976)
 - [정책브리핑 2025 국내인구이동통계](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156742003)
