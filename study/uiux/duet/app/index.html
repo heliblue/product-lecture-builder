@@ -211,7 +211,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .lnk{border:0;background:transparent;color:var(--sub);text-decoration:underline;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
 .mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
 .lvb{grid-template-columns:1fr!important}.lvb button{display:flex!important;border-radius:var(--r1)!important;align-items:center;gap:var(--s12);text-align:left;min-height:48px;padding:var(--s8) var(--s12)!important}.lvb button b{flex:none;width:44px}.lvb button span{font-size:var(--tm);font-weight:500}
-.gset{margin:var(--s8) 0}
+.gset{display:block;margin:var(--s8) 0 0;padding:0}
 .qlist{display:grid;gap:var(--s8);margin:0 0 var(--s16)}.qi{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.qi.ok{border-color:var(--blue)}.qi .qq{margin:0 0 var(--s8);font-weight:700}.qi .ans{margin:0 0 var(--s8);color:var(--bluetx);font-weight:700}.qi .reveal{width:100%}.qa{display:flex;gap:var(--s8);align-items:center}.qa .ci{flex:1;margin:0}
 textarea::placeholder,input::placeholder{color:var(--sub);opacity:1}
 .term{display:inline;min-height:0;border:0;padding:0;background:none;font:inherit;color:inherit;text-decoration:underline dotted var(--blue) 2px;text-underline-offset:3px;cursor:help}
@@ -570,11 +570,11 @@ let editRec = false, lastFk = '';
 let popKey = null;
 const doneCount = () => DAYS.filter(d => S.done[d.id]).length;
 const nextDay = () => DAYS.find(d => !S.done[d.id]) || DAYS[DAYS.length - 1];
-/* '핵심 한 줄'만 있는 화면은 다음 화면 맨 위에 붙인다(빈 화면 줄이기). 블록 키(_k)는 원래 번호를 유지해 저장 데이터와 맞춘다 */
-const keyAt = d => d.screens.findIndex(s => s.blocks.length && s.blocks.every(b => b.type === 'key' || b.type === 'note') && s.blocks.some(b => b.type === 'key'));
+/* '핵심 한 줄' 화면은 앞 장면 화면 끝에 붙인다(이야기 → 결론). 빈 화면을 없애고 개념 화면이 길어지지 않게. 블록 키(_k)는 원래 번호를 유지해 저장 데이터와 맞춘다 */
+const keyAt = d => d.screens.findIndex((s, i) => i > 0 && s.blocks.some(b => b.type === 'key') && !s.blocks.some(b => b.type === 'figure'));
 const screens = d => d._sc || (d._sc = (() => { const o = [], k = keyAt(d);
   d.screens.forEach((s, i) => { const bl = s.blocks.map((b, bi) => ({...b, _k: i + '-' + bi}));
-    if (i === k && d.screens[i + 1]) return; if (i === k + 1 && k >= 0) { const ks = d.screens[k].blocks.map((b, bi) => ({...b, _k: k + '-' + bi})); o.push({...s, blocks: [...ks, ...bl]}); return; } o.push({...s, blocks: bl}); });
+    if (k > 0 && i === k) { const pv = o[o.length - 1]; pv.blocks = [...pv.blocks, ...bl]; return; } o.push({...s, blocks: bl}); });
   o.push({type:'end', title:'오늘의 미션'}); return o; })());
 /* 2차 루프: 핵심 화면을 합치면서 화면 번호가 하나 당겨짐 → 예전 위치 보정(한 번만) */
 if (!S.m2) { for (const id in S.pos || {}) { const d = DAYS.find(x => x.id === id), k = d ? keyAt(d) : -1; if (k >= 0 && S.pos[id] > k) S.pos[id]--; } S.m2 = 1; }
