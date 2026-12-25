@@ -93,9 +93,11 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   await fresh({ ...base, done: { d01: ago(3), d02: ago(2) }, quiz: { d01: 'wrong' } });
   ok('홈 오늘 카드에 "먼저 복습" 버튼', await page.locator('#rvf').count() === 1);
   ok('복습 입구는 하나(아래 복습 카드 숨김)', await page.locator('#rv').count() === 0);
+  ok('복습이 남았으면 복습이 주 버튼', (await page.getAttribute('#rvf', 'class')).includes('cta') && (await page.getAttribute('#go', 'class')) === 'cta2');
   await page.click('#rvf'); await page.waitForTimeout(250); ok('먼저 복습 → 복습 화면', /오늘의 복습/.test(await page.textContent('#ttl')));
   await fresh({ ...base, done: { d01: ago(5), d02: ago(4), d03: ago(3), d04: ago(2) } }); await page.evaluate(() => { location.hash = 'd05'; }); await page.waitForTimeout(300);
   await page.click('#cnt'); await page.click('#sheet [data-go="7"]'); await page.waitForTimeout(250);
+  ok('미션 비면 "미션은 건너뛰고 완료"', /건너뛰고/.test(await page.textContent('#next'))); await page.fill('#memo', '해 봄'); ok('미션 적으면 "오늘 학습 완료"', (await page.textContent('#next')).trim() === '오늘 학습 완료');
   ok('점검의 날: 단계 기준 보기(D5 표에서)', /가리키기/.test(await page.textContent('details.lvg')));
   await page.click('#cnt'); await page.waitForTimeout(150); ok('화면 목록: 지난 화면 ✓', await page.locator('#sheet .sl2.past').count() === 7); await page.keyboard.press('Escape');
 

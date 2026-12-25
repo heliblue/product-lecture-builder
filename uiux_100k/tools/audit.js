@@ -45,6 +45,7 @@ function inPage() {
   document.querySelectorAll('svg text').forEach(tx => {
     if (!vis(tx.ownerSVGElement)) return; const svg = tx.ownerSVGElement; const m = tx.getScreenCTM(); if (!m) return;
     const fsz = parseFloat(getComputedStyle(tx).fontSize) * Math.hypot(m.a, m.b);
+    if (getComputedStyle(tx).display === 'none') return; // 안 보이는 글자(홈 미리보기 그림은 글자를 숨김)
     if (fsz < 11) res.small.push({ el: 'svg ' + label(tx), px: +fsz.toFixed(1), svg: true });
     const bb = tx.getBBox(), pt = svg.createSVGPoint(); pt.x = bb.x + bb.width / 2; pt.y = bb.y + bb.height / 2; const sp = pt.matrixTransform(m);
     const shapes = [...svg.querySelectorAll('rect,circle,path,ellipse,polygon')]; let under = [];
