@@ -57,7 +57,7 @@ function inPage() {
     if (r < need - 0.005) res.contrast.push({ el: 'svg ' + label(tx), ratio: +r.toFixed(2), need, px: +fsz.toFixed(1), svg: true });
   });
   // 3) 누르는 영역
-  document.querySelectorAll('button,a[href],[role=button],input,textarea,select,[tabindex="0"]').forEach(el => {
+  document.querySelectorAll('button,a[href],[role=button],input,textarea,select,summary,[tabindex="0"]').forEach(el => {
     if (!vis(el)) return; const r = el.getBoundingClientRect();
     if (r.width < 43.5 || r.height < 43.5) res.target.push({ el: label(el), w: Math.round(r.width), h: Math.round(r.height) });
   });

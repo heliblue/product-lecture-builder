@@ -1,0 +1,252 @@
+{
+ "when": "2026-12-25T00:24:58.046Z",
+ "pass": 49,
+ "fail": 0,
+ "results": [
+  {
+   "name": "C8 첫 화면 그리기 1초 이내",
+   "pass": true,
+   "info": "244ms"
+  },
+  {
+   "name": "C8 파일 크기 R7 대비 +10% 이하",
+   "pass": true,
+   "info": "183667B"
+  },
+  {
+   "name": "처음 사용자: 첫 행동 버튼 1개가 \"1일차 시작하기\"",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "시작하면 D1 플레이어가 열림",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "주소가 #d01 (딥링크)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "첫 사용 안내(코치)가 보임",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "코치 닫기 후 다시 안 보임",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "다음 → 2번째 화면",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "화면 넘김 후 포커스가 제목(h2)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "위치 저장(pos)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "키보드 ← 로 이전",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "카운터 → 화면 목록 시트 열림",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "시트 열리면 포커스가 시트 안",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "Esc로 시트 닫힘·포커스 복귀",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "시트에서 4번째 화면으로 이동",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "‹ 홈 → 홈 화면",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "홈 첫 행동이 \"이어서 하기\"",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "이어서 하기 → 저장된 위치(4번째)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "브라우저 뒤로가기 → 홈",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "이름 가리기 모드 켜짐",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "카드 눌러 이름 확인",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "좋은 지시문 보기 → 펼쳐짐",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "메모 자동 저장",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "내 지시문 점검 피드백 표시",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "새로고침 후 메모 복원",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "마지막 화면 → 완료 축하 화면",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "완료 기록(done.d01)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "완료 취소",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "홈으로 → 홈",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "오늘 분량 끝 상태(내일 미리보기 버튼 없음)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "내 답과 정답이 함께 보임",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "틀렸어요 → 복습 목록",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "한 번 더 누르면 취소",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "빈 답일 때 버튼 이름이 \"모르겠어요\"",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "답을 적으면 \"정답 확인\"으로 바뀜",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "모르겠어요 → 자동으로 복습 목록(틀림)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "Enter로 정답 확인 + 핵심 단어 일치 표시",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "체크 켜기",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "체크 다시 누르면 꺼짐",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "복습 타일 표시",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "복습 화면 열림",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "복습 카드 2개 이상(틀림+간격)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "편집 모드에서 완료 표시",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "되돌리기로 원상복구",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "편집 모드 끄기",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "글자 크기 1단계 커짐",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "세 번 누르면 기본으로",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "다크 모드 배경이 어두움",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "C6 콘솔·스크립트 오류 0",
+   "pass": true,
+   "info": ""
+  }
+ ]
+}
