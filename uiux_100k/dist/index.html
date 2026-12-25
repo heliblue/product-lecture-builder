@@ -141,7 +141,7 @@ textarea{width:100%;min-height:6.4em;margin-top:var(--s8);border:1.5px solid var
 .next{border:0;background:var(--blue);color:#fff}
 body.typing .nav{display:none}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:var(--s4) var(--s16);border-radius:999px;font-size:var(--tm);z-index:9;opacity:0;visibility:hidden;transition:opacity var(--fast) var(--ease),visibility 0s linear var(--fast);pointer-events:none;display:flex;align-items:center;gap:var(--s4);width:max-content;max-width:calc(100vw - 32px);min-height:44px}
-body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}.coach:not([hidden])+.toast{bottom:calc(156px + env(safe-area-inset-bottom))}
 .toast.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--fast) var(--ease)}.toast.act{padding-right:var(--s4)}
 .toast button{border:0;background:transparent;color:var(--bg);font-weight:800;text-decoration:underline;min-height:44px;padding:0 var(--s12)}
 .finov{position:fixed;inset:0;z-index:8;background:var(--bg);display:grid;place-items:center;text-align:center;padding:var(--s24) max(var(--s24),env(safe-area-inset-right)) calc(var(--s24) + env(safe-area-inset-bottom))}
@@ -302,12 +302,12 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
   </main>
 </div>
 <div class="player" id="player" hidden>
-  <div class="ph pad">
+  <header class="ph pad">
     <div class="bar"><button class="ib home" id="close">‹ 홈</button><span class="ttl" id="ttl"></span><button class="ib cnt" id="cnt" aria-haspopup="dialog"></button></div>
     <div class="segs" id="segs" aria-hidden="true"></div>
-  </div>
-  <div class="stage" id="stage"><div class="in pad" id="screen"></div></div>
-  <div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></div>
+  </header>
+  <main class="stage" id="stage"><div class="in pad" id="screen"></div></main>
+  <nav class="nav" aria-label="화면 이동"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></nav>
 </div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT"><div><h3 id="sheetT">오늘의 화면</h3><div id="sheetL"></div><button class="cta2" id="sheetX">닫기</button></div></div>
 <div class="finov" id="fin" hidden><div><div class="burst" id="burst"><div class="big">✓</div></div><div class="week7" id="fweek"></div><h2 id="ft"></h2><p id="fp"></p><div class="key fkey" id="fkey"></div><button class="cta" id="fhome">홈으로</button><br><button class="undo" id="fundo">완료 취소하고 다시 보기</button></div></div>
@@ -371,7 +371,7 @@ window.FIGS = (() => {
 
   /* D4 형용사 → 숫자 */
   '형용사/여백 넉넉히': () => VS(r(6, 6, 44, 10, 'g', 2) + r(6, 18, 44, 10, 'g', 2) + r(6, 30, 44, 10, 'g', 2) + r(6, 42, 44, 10, 'g', 2),
-    r(6, 4, 44, 9, 'b', 2) + r(6, 17, 44, 9, 'b', 2) + r(6, 36, 44, 9, 's', 2) + r(6, 49, 44, 9, 's', 2) + t(52, 16, '8', 'tb', 6, 'end') + t(52, 33, '24', 'tb', 6, 'end')),
+    r(6, 4, 32, 9, 'b', 2) + r(6, 17, 32, 9, 'b', 2) + r(6, 36, 44, 9, 's', 2) + r(6, 49, 44, 9, 's', 2) + t(52, 11, '8', 'tb', 7, 'end') + t(52, 24, '24', 'tb', 7, 'end')),
   '형용사/제목 크게': () => VS([8, 18, 28, 38, 48].map(y => l(6, y, 44)).join(''),
     r(6, 6, 40, 9, 'k', 2) + t(48, 13, '24', 'tb', 6) + l(6, 24, 40, 's', 5) + t(48, 28, '16', 'tb', 6) + l(6, 36, 28, 'g', 3) + l(6, 43, 34, 'g', 3) + t(48, 45, '13', 'tb', 6)),
   '형용사/버튼 누르기 쉽게': () => VS(l(6, 8, 40) + l(6, 16, 30) + btn(34, 40, 16, 8, '', 'b'),
@@ -399,7 +399,7 @@ window.FIGS = (() => {
   /* D7 */
   '덜기/인지 부하': () => VS([0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => r(6 + (i % 3) * 15, 6 + Math.floor(i / 3) * 16, 13, 13, i % 2 ? 's' : 'g', 2)).join(''),
     l(6, 8, 36, 'k') + btn(6, 22, 44, 14, '', 'b') + btn(6, 40, 44, 14, '', 'fr'), '✕ 한 번에 9개', '○ 결정 1개'),
-  '덜기/멘탈 모델': () => W(r(34, 4, 52, 68, 'fr', 7) + r(38, 10, 44, 10, 'bs', 5) + r(38, 10, 44, 10, 'lbx', 5) + c(44, 15, 2.5, 'b') + card(30).replace(/x="8"/g, 'x="38"').replace(/width="64"/g, 'width="44"') + l(40, 58, 40) + t(92, 18, '← 검색은', 'tb', 7) + t(92, 28, '   늘 맨 위', 'tb', 7)),
+  '덜기/멘탈 모델': () => W(r(34, 4, 52, 68, 'fr', 7) + r(38, 10, 44, 10, 'bs', 5) + r(38, 10, 44, 10, 'lbx', 5) + c(44, 15, 2.5, 'b') + card(30).replace(/x="8"/g, 'x="38"').replace(/width="64"/g, 'width="44"') + l(40, 58, 40) + t(93, 18, '← 검색은', 'tb', 7) + t(99, 28, '늘 맨 위', 'tb', 7)),
   '덜기/기억보다 알아보기': () => W(r(10, 8, 100, 14, 'fr', 7) + c(20, 15, 3, 's') + t(12, 36, '최근 검색', 'tx', 7) + [['물티슈', 10], ['키친타월', 42], ['세제', 82]].map(([s, x]) => r(x, 42, s.length * 8 + 6, 13, 'bs', 6.5) + t(x + 3 + s.length * 4, 51, s, 'tb', 7, 'middle')).join('')),
   '덜기/점진적 공개': () => W([['묶음', 6], ['단품', 32], ['브랜드', 58]].map(([s, x]) => r(x, 20, s.length * 7 + 8, 14, 'fr', 7) + t(x + 4 + s.length * 3.5, 30, s, 'tk', 7, 'middle')).join('') + r(88, 20, 28, 14, 'bs', 7) + t(102, 30, '+ 더보기', 'tb', 6.5, 'middle') + t(60, 56, '나머지 9개는 눌러야 보여요', 'tx', 7, 'middle')),
   '실전/d07': () => BA(l(8, 10, 30) + [0, 1, 2, 3].map(rw => [0, 1, 2].map(i => r(7 + i * 22, 20 + rw * 12, 20, 9, 'lbx', 4.5)).join('')).join('') + card(72) + card(96),
@@ -486,7 +486,7 @@ window.FIGS = (() => {
   '실전/d14': () => svg('0 0 184 124', t(4, 10, '✕ 화면마다 다른 버튼', 'tx', 9) + [0, 1, 2].map(i => r(4 + i * 61, 16, 54, 44, 'fr', 4) + r(10 + i * 61, 22, 30, 4, 'g', 2) + [r(10, 42, 42, 12, 'b', 2), r(71 + 4, 40, 34, 14, 'k', 7), r(132, 44, 46, 10, 's', 0)][i]).join('')
     + t(4, 76, '○ 규칙 블록 하나로 통일', 'tb', 9) + [0, 1, 2].map(i => r(4 + i * 61, 82, 54, 40, 'fr', 4) + r(10 + i * 61, 88, 30, 4, 'g', 2) + r(10 + i * 61, 104, 42, 12, 'b', 4)).join(''), 'big'),
   '실전/d18': () => BA(l(8, 10, 40) + r(7, 22, 66, 26, 'fr', 4) + r(11, 26, 14, 14, 'g', 2) + t(28, 32, '대용량 프리미엄 순면 물티슈', 'tk', 6.5) + r(7, 54, 66, 26, 'fr', 4) + btn(12, 86, 28, 12, '', 'b') + btn(44, 86, 28, 12, '', 'b'),
-    l(8, 10, 40) + r(7, 22, 66, 26, 'fr', 4) + r(11, 26, 14, 14, 'g', 2) + t(28, 32, '대용량 프리미엄', 'tk', 6.5) + t(28, 41, '순면 물티슈…', 'tk', 6.5) + r(7, 54, 66, 26, 'fr', 4) + btn(12, 86, 28, 12, '', 'b') + btn(44, 86, 28, 12, '', 'lbx'), '✕ 넘침·채움 2개', '○ 2줄 말줄임·채움 1개'),
+    l(8, 10, 40) + r(7, 22, 66, 26, 'fr', 4) + r(11, 26, 14, 14, 'g', 2) + t(28, 33, '대용량', 'tk', 6) + t(28, 43, '프리미엄…', 'tk', 6) + r(7, 54, 66, 26, 'fr', 4) + btn(12, 86, 28, 12, '', 'b') + btn(44, 86, 28, 12, '', 'lbx'), '✕ 넘침·채움 2개', '○ 2줄 말줄임·채움 1개'),
 
   /* R4: 남은 개념 화면 그림 */
   'Lv/Lv1': () => W(t(112, 8, '✕ 약함', 'tx', 8, 'end') + r(8, 14, 70, 30, 'bs', 8) + t(14, 33, '위에 그거 예쁘게', 'tk', 8.5) + p('M88 40l10-12M98 28l-6 0M98 28l0 6', 'lb2') + t(60, 64, '가리키기·형용사', 'tx', 8, 'middle')),
@@ -677,13 +677,17 @@ function renderScreen() {
   const first = cur.day === 1 && idx === 0;
   $('prev').disabled = first; $('prev').textContent = '이전';
   $('next').textContent = last ? (done ? '홈으로' : '오늘 학습 완료') : '다음';
-  bind(sc); setTimeout(moreHint, 50);
+  bind(sc); fitSvg(sc); setTimeout(moreHint, 50);
   const fk = cur.id + ':' + idx; if (fk !== lastFk) { lastFk = fk; const h2 = sc.querySelector('h2'); if (h2) { h2.tabIndex = -1; h2.focus({preventScroll: true}); } }
   if (!done) { S.pos[cur.id] = idx; save(); }
 }
 /* 키보드가 실제로 열렸을 때만 아래 버튼 숨김 (포커스만으로는 숨기지 않음) */
 function kbd() { const vv = window.visualViewport, on = !!vv && document.activeElement && document.activeElement.tagName === 'TEXTAREA' && vv.height < window.innerHeight * 0.75; document.body.classList.toggle('typing', on); }
 if (window.visualViewport) visualViewport.addEventListener('resize', kbd);
+// 그림 글자가 그림 틀 밖으로 나가면 안쪽으로 옮기고, 그래도 넓으면 글자를 줄인다(최소 8.5)
+function fitSvg(root) { root.querySelectorAll('svg[viewBox]').forEach(svg => { const vb = svg.viewBox.baseVal; if (!vb || !vb.width) return; svg.querySelectorAll('text').forEach(tx => { if (!tx.textContent.trim()) return; let bb; try { bb = tx.getBBox(); } catch (e) { return; } if (!bb.width) return; const ctm = tx.getCTM(), sv = svg.getCTM(); const k = ctm && sv ? ctm.a / sv.a : 1, ox = ctm && sv ? (ctm.e - sv.e) / sv.a : 0; let L = ox + bb.x * k, R = L + bb.width * k; const lo = vb.x + 1, hi = vb.x + vb.width - 1;
+  if (R - L > hi - lo) { const f = parseFloat(tx.getAttribute('font-size')) || 7, nf = Math.max(Math.min(f, 8.5), f * (hi - lo) / (R - L)); tx.setAttribute('font-size', +nf.toFixed(2)); bb = tx.getBBox(); L = ox + bb.x * k; R = L + bb.width * k; }
+  const dx = R > hi ? hi - R : L < lo ? lo - L : 0; if (dx) tx.setAttribute('transform', `translate(${(dx / k).toFixed(2)} 0)${tx.getAttribute('transform') ? ' ' + tx.getAttribute('transform') : ''}`); }); }); }
 function moreHint() { const st = $('stage'); $('player').classList.toggle('hasmore', st.scrollHeight - st.clientHeight - st.scrollTop > 24); }
 $('stage').addEventListener('scroll', moreHint, {passive:true});
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }

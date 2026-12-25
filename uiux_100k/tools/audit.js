@@ -51,6 +51,11 @@ function inPage() {
     for (const sh of shapes) { if (!(sh.compareDocumentPosition(tx) & Node.DOCUMENT_POSITION_FOLLOWING)) continue; const cs = getComputedStyle(sh); if (cs.fill === 'none' || cs.display === 'none') continue; const sm = sh.getScreenCTM(); if (!sm) continue; const lp = sp.matrixTransform(sm.inverse()); try { if (sh.isPointInFill(lp)) under.push(sh); } catch (e) {} }
     let bg = htmlBg(svg.parentElement); if (!bg) return;
     for (const sh of under) { const cs = getComputedStyle(sh); const c = parse(cs.fill); if (!c) continue; let op = +cs.opacity * +cs.fillOpacity; for (let g = sh.parentElement; g && g !== svg; g = g.parentElement) op *= +getComputedStyle(g).opacity; bg = over({ ...c, a: c.a * op }, bg); }
+    { // 2-1) 그림 글자 잘림: 글자 상자가 그림 틀(뷰박스) 또는 잘라내는 부모 밖으로 나가면 문제
+      const tr = tx.getBoundingClientRect(); let cl = svg.getBoundingClientRect(); cl = { l: cl.left, t: cl.top, r: cl.right, b: cl.bottom };
+      for (let e = svg.parentElement; e && e !== document.body; e = e.parentElement) { const s2 = getComputedStyle(e); if (s2.overflow !== 'visible') { const er = e.getBoundingClientRect(); cl = { l: Math.max(cl.l, er.left), t: Math.max(cl.t, er.top), r: Math.min(cl.r, er.right), b: Math.min(cl.b, er.bottom) }; break; } }
+      if (tx.textContent.trim() && tr.width > 0 && getComputedStyle(tx).display !== 'none' && (tr.left < cl.l - 2.5 || tr.right > cl.r + 2.5 || tr.top < cl.t - fsz * 0.35 || tr.bottom > cl.b + fsz * 0.35)) res.overflow.push({ el: 'svgclip ' + label(tx), text: tx.textContent.trim().slice(0, 20), out: Math.round(Math.max(cl.l - tr.left, tr.right - cl.r, cl.t - tr.top, tr.bottom - cl.b)) });
+    }
     if (tx.classList.contains('tl')) return; // 예외: 저대비 시연용 그림 글자(이유는 PLAN.md)
     const cs = getComputedStyle(tx), fg = parse(cs.fill); if (!fg) return; const f = over({ ...fg, a: fg.a * +cs.fillOpacity * +cs.opacity }, bg);
     const r = ratio(f, bg), bold = +cs.fontWeight >= 700, need = (fsz >= 24 || (bold && fsz >= 18.66)) ? 3 : 4.5;

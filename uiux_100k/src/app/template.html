@@ -141,7 +141,7 @@ textarea{width:100%;min-height:6.4em;margin-top:var(--s8);border:1.5px solid var
 .next{border:0;background:var(--blue);color:#fff}
 body.typing .nav{display:none}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:var(--s4) var(--s16);border-radius:999px;font-size:var(--tm);z-index:9;opacity:0;visibility:hidden;transition:opacity var(--fast) var(--ease),visibility 0s linear var(--fast);pointer-events:none;display:flex;align-items:center;gap:var(--s4);width:max-content;max-width:calc(100vw - 32px);min-height:44px}
-body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}.coach:not([hidden])+.toast{bottom:calc(156px + env(safe-area-inset-bottom))}
 .toast.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--fast) var(--ease)}.toast.act{padding-right:var(--s4)}
 .toast button{border:0;background:transparent;color:var(--bg);font-weight:800;text-decoration:underline;min-height:44px;padding:0 var(--s12)}
 .finov{position:fixed;inset:0;z-index:8;background:var(--bg);display:grid;place-items:center;text-align:center;padding:var(--s24) max(var(--s24),env(safe-area-inset-right)) calc(var(--s24) + env(safe-area-inset-bottom))}
@@ -302,12 +302,12 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
   </main>
 </div>
 <div class="player" id="player" hidden>
-  <div class="ph pad">
+  <header class="ph pad">
     <div class="bar"><button class="ib home" id="close">‹ 홈</button><span class="ttl" id="ttl"></span><button class="ib cnt" id="cnt" aria-haspopup="dialog"></button></div>
     <div class="segs" id="segs" aria-hidden="true"></div>
-  </div>
-  <div class="stage" id="stage"><div class="in pad" id="screen"></div></div>
-  <div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></div>
+  </header>
+  <main class="stage" id="stage"><div class="in pad" id="screen"></div></main>
+  <nav class="nav" aria-label="화면 이동"><button class="prev" id="prev">이전</button><button class="next" id="next">다음</button></nav>
 </div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT"><div><h3 id="sheetT">오늘의 화면</h3><div id="sheetL"></div><button class="cta2" id="sheetX">닫기</button></div></div>
 <div class="finov" id="fin" hidden><div><div class="burst" id="burst"><div class="big">✓</div></div><div class="week7" id="fweek"></div><h2 id="ft"></h2><p id="fp"></p><div class="key fkey" id="fkey"></div><button class="cta" id="fhome">홈으로</button><br><button class="undo" id="fundo">완료 취소하고 다시 보기</button></div></div>
@@ -463,13 +463,17 @@ function renderScreen() {
   const first = cur.day === 1 && idx === 0;
   $('prev').disabled = first; $('prev').textContent = '이전';
   $('next').textContent = last ? (done ? '홈으로' : '오늘 학습 완료') : '다음';
-  bind(sc); setTimeout(moreHint, 50);
+  bind(sc); fitSvg(sc); setTimeout(moreHint, 50);
   const fk = cur.id + ':' + idx; if (fk !== lastFk) { lastFk = fk; const h2 = sc.querySelector('h2'); if (h2) { h2.tabIndex = -1; h2.focus({preventScroll: true}); } }
   if (!done) { S.pos[cur.id] = idx; save(); }
 }
 /* 키보드가 실제로 열렸을 때만 아래 버튼 숨김 (포커스만으로는 숨기지 않음) */
 function kbd() { const vv = window.visualViewport, on = !!vv && document.activeElement && document.activeElement.tagName === 'TEXTAREA' && vv.height < window.innerHeight * 0.75; document.body.classList.toggle('typing', on); }
 if (window.visualViewport) visualViewport.addEventListener('resize', kbd);
+// 그림 글자가 그림 틀 밖으로 나가면 안쪽으로 옮기고, 그래도 넓으면 글자를 줄인다(최소 8.5)
+function fitSvg(root) { root.querySelectorAll('svg[viewBox]').forEach(svg => { const vb = svg.viewBox.baseVal; if (!vb || !vb.width) return; svg.querySelectorAll('text').forEach(tx => { if (!tx.textContent.trim()) return; let bb; try { bb = tx.getBBox(); } catch (e) { return; } if (!bb.width) return; const ctm = tx.getCTM(), sv = svg.getCTM(); const k = ctm && sv ? ctm.a / sv.a : 1, ox = ctm && sv ? (ctm.e - sv.e) / sv.a : 0; let L = ox + bb.x * k, R = L + bb.width * k; const lo = vb.x + 1, hi = vb.x + vb.width - 1;
+  if (R - L > hi - lo) { const f = parseFloat(tx.getAttribute('font-size')) || 7, nf = Math.max(Math.min(f, 8.5), f * (hi - lo) / (R - L)); tx.setAttribute('font-size', +nf.toFixed(2)); bb = tx.getBBox(); L = ox + bb.x * k; R = L + bb.width * k; }
+  const dx = R > hi ? hi - R : L < lo ? lo - L : 0; if (dx) tx.setAttribute('transform', `translate(${(dx / k).toFixed(2)} 0)${tx.getAttribute('transform') ? ' ' + tx.getAttribute('transform') : ''}`); }); }); }
 function moreHint() { const st = $('stage'); $('player').classList.toggle('hasmore', st.scrollHeight - st.clientHeight - st.scrollTop > 24); }
 $('stage').addEventListener('scroll', moreHint, {passive:true});
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }
