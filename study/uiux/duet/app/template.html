@@ -308,7 +308,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
       <h3>20일 과정</h3>
       <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>다음 차례</span><span><b class="n"></b>남은 날</span><span><b class="m"></b>점검의 날</span></div>
       <p class="wtheme" id="wtheme"></p>
-      <div class="edbar"><p class="hint" id="edhint"></p><button class="edb" id="edb" aria-pressed="false">완료 기록 고치기</button></div><div id="days"></div>
+      <div class="edbar"><p class="hint" id="edhint"></p><button class="edb" id="edb" aria-pressed="false">완료 표시 고치기 (✓ 넣기·빼기)</button></div><div id="days"></div>
       
     </section>
     <p class="foot" id="save">진행 상황은 이 기기에 저장돼요.</p>
@@ -415,7 +415,7 @@ function renderWeek() {
   $('wtheme').textContent = list[0].week_theme;
   const ed = editRec;
   $('days').classList.toggle('ed', ed);
-  $('edb').setAttribute('aria-pressed', ed); $('edb').textContent = ed ? '다 고쳤어요' : '완료 기록 고치기';
+  $('edb').setAttribute('aria-pressed', ed); $('edb').textContent = ed ? '다 고쳤어요' : '완료 표시 고치기 (✓ 넣기·빼기)';
   $('edhint').textContent = ed ? '줄을 누르면 완료·미완료가 바뀌어요' : '완료는 각 일차 마지막 화면에서 표시돼요';
   $('days').innerHTML = list.map(x => { const dn = !!S.done[x.id], now = x.id === nd.id && !all;
     const meta = `D${x.day}${dn ? ' · 완료' : now ? (todayDoneH() ? ' · 내일 할 차례' : ' · 오늘 할 차례') : S.pos[x.id] ? ` · ${S.pos[x.id] + 1}/${screens(x).length}까지 봄` : ''}`;
@@ -508,7 +508,7 @@ function renderScreen() {
     h += (done ? `<button class="ci${popKey === 'doneT' && done ? ' pop' : ''}" id="doneT" aria-pressed="${done}" style="margin-bottom:14px"><span class="bx">${done ? '✓' : ''}</span><span><b>${done ? '완료한 날이에요' : '오늘 학습을 완료로 표시'}</b><span class="sub">한 번 더 누르면 완료가 취소돼요</span></span></button>` : '')
       + `<div class="mission"><span class="lb">미션</span>${md(cur.mission)}${S.goal ? `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요 <button class="lnk" data-mgx>목표 바꾸기</button></span>` : (cur.day === 20 ? '' : (cur.day <= 2 || gOpen) ? `<div class="mgq"><span class="mgoal">만들고 싶은 게 있나요? 고르면 다음 미션부터 맞춰 드려요 (선택)</span><div class="gchips">${GOALS.map(g => `<button class="gchip" data-mg="${g}">${g}</button>`).join('')}</div></div>` : `<button class="lnk gset" data-mgo>＋ 내 목표 정하기 (선택)</button>`)}${cur.day === 20 && Object.keys(S.notes || {}).some(k => k !== 'd20' && S.notes[k]) ? `<details class="prev4"><summary>지난 기록 모아 보기 · ${Object.keys(S.notes).filter(k => k !== 'd20' && S.notes[k]).length}개</summary>${DAYS.filter(x => x.id !== 'd20' && S.notes[x.id]).map(x => `<p><b>D${x.day}</b> ${esc(S.notes[x.id])}</p>`).join('')}</details>` : ''}${cur.day === 5 && S.notes.d04 ? `<div class="prev4"><span class="lb">D4에 저장한 지시서</span><pre>${esc(S.notes.d04)}</pre></div>` : ''}<textarea id="memo"${cur.day === 4 ? ' rows="8"' : ''} placeholder="${cur.day === 4 ? '지시서 전체를 여기에 붙여 두세요. 내일(D5) 이 내용으로 채점해요.' : cur.day === 20 ? '마지막 기록이에요. D4에 쓴 지시서와 비교해 달라진 점을 한두 줄 적어 두세요.' : '해 본 것을 한두 줄 적어 두세요 (캡처는 사진첩에). 20일차에 다시 봐요.'}">${esc(S.notes[cur.id] || '')}</textarea><div class="saved" id="savedT">${S.notes[cur.id] ? '저장돼 있어요' : ''}</div><div id="pchk">${pcheck(S.notes[cur.id], cur.day)}</div></div>`
       + (cur.type === '참고' ? `<div class="lvq"><span class="lb">오늘 내 지시문은 몇 단계? (D5 단계표) · 눌러 고르기${(() => { const pv = DAYS.filter(x => x.day < cur.day && S.lv && S.lv[x.id]).pop(); return pv ? ` <small>· 지난번 D${pv.day}엔 Lv${S.lv[pv.id]}</small>` : ''; })()}</span><div class="lvb">${LV.map((t, k) => `<button data-lv="${k + 1}" aria-pressed="${(S.lv || {})[cur.id] === k + 1}"><b>Lv${k + 1}</b><span>${t}</span></button>`).join('')}</div></div>` : '')
-      + (cur.review.length ? (() => { const n = wrongList().length + dueList().length; return `<div class="note rvn"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}${n ? `<button class="reveal" data-orv>복습 열기 · ${n}개</button>` : cur.review.some(r => /퀴즈/.test(r)) ? `<br><small>틀린 퀴즈가 생기면 여기서 바로 열려요.</small>` : ''}</div>`; })() : '')
+      + (cur.review.length ? (() => { const n = wrongList().length + dueList().length; return `<div class="note rvn"><b>오늘의 복습</b><br>${cur.review.map(md).join('<br>')}${n ? `<button class="reveal" data-orv>복습 열기 · ${n}개</button>` : cur.review.some(r => /퀴즈/.test(r)) ? (() => { for (let dd = cur.day - 1; dd >= 1; dd--) { const i = screens(DAYS[dd - 1]).findIndex(x => (x.blocks || []).some(b => b.type === 'checklist' && (b.items || []).some(t => t.answer))); if (i >= 0) return `<br><small>틀린 퀴즈가 없어요. 지난 퀴즈를 다시 풀어 봐도 좋아요.</small><button class="reveal" data-qz="${dd}:${i}">D${dd} 퀴즈 다시 풀기</button>`; } return `<br><small>틀린 퀴즈가 생기면 여기서 바로 열려요.</small>`; })() : ''}</div>`; })() : '')
       + (cur.day === 20 ? `<div class="quiz"><span class="lb">마지막 확인 퀴즈</span>${md(cur.quiz.q)}${S.seen['q-' + cur.id] ? `<p class="ans">정답 · ${md(cur.quiz.a)}</p>` : `<button class="reveal" data-rv="q-${cur.id}">떠올린 뒤 정답 보기</button>`}</div>` : `<div class="quiz"><span class="lb">확인 퀴즈 · 정답은 내일 첫 화면에</span>${md(cur.quiz.q)}</div>`)
       + `<div class="teaser"><span class="lb">다음 화</span>${md(cur.next_teaser)}</div>`;
   } else {
@@ -558,6 +558,7 @@ function bind(sc) {
   const dt = $('doneT'); if (dt) dt.onclick = () => { const on = !S.done[cur.id]; popKey = on ? 'doneT' : null; setDone(cur, on); if (!on) S.pos[cur.id] = idx; keep(renderScreen);
     toast(on ? '완료로 표시했어요' : '완료를 취소했어요', '되돌리기', () => { setDone(cur, !on); keep(renderScreen); }); };
   $('screen').querySelectorAll('[data-orv]').forEach(b => b.onclick = openReview);
+  $('screen').querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { const [dd, i] = b.dataset.qz.split(':').map(Number); openDay(DAYS[dd - 1], i); });
   $('screen').querySelectorAll('[data-mgo]').forEach(b => b.onclick = () => { gOpen = true; keep(renderScreen); });
   $('screen').querySelectorAll('[data-mgx]').forEach(b => b.onclick = () => { S.goal = ''; save(); keep(renderScreen); });
   $('screen').querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { S.goal = b.dataset.mg; save(); buzz(); const q = b.closest('.mgq'); q.outerHTML = `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요</span>`; toast(`목표를 “${S.goal}”로 정했어요`, '취소', () => { S.goal = ''; save(); renderHome(); }); });
