@@ -43,7 +43,10 @@
   "p2": "p2_T-1875.jpg",
   "p2c": "jamonation",
   "p4": "p4_T-1875.jpg",
-  "p4c": "Alan Levine"
+  "p4c": "Alan Levine",
+  "cta": "save",
+  "share": "감자 쌓아 두는 친구한테",
+  "saveline": "장 보고 와서 꺼내 보게"
  },
  {
   "id": "T-1887",
@@ -89,7 +92,10 @@
   "p2": "p2_T-1887.jpg",
   "p2c": "Jessica Merz",
   "p4": "p4_T-1887.jpg",
-  "p4c": "Nancy Qian"
+  "p4c": "Nancy Qian",
+  "cta": "follow",
+  "share": "양치하고 물 세 번 헹구는 친구한테",
+  "saveline": ""
  },
  {
   "id": "T-1853",
@@ -135,7 +141,10 @@
   "p2": "p2_T-1853.jpg",
   "p2c": "RURU HEBE Lucero del Alba",
   "p4": "p4_T-1853.jpg",
-  "p4c": "Jessica Spengler"
+  "p4c": "Jessica Spengler",
+  "cta": "follow",
+  "share": "매운 거 먹고 콜라 찾는 친구한테",
+  "saveline": ""
  },
  {
   "id": "T-1864",
@@ -181,7 +190,10 @@
   "p2": "p2_T-1864.jpg",
   "p2c": "James Creegan",
   "p4": "p4_T-1864.jpg",
-  "p4c": "Chris Evans"
+  "p4c": "Chris Evans",
+  "cta": "follow",
+  "share": "겨울마다 따끔하다는 친구한테",
+  "saveline": ""
  },
  {
   "id": "T-1869",
@@ -227,7 +239,10 @@
   "p2": "p2_T-1869.jpg",
   "p2c": "Heather Cowper",
   "p4": "p4_T-1869.jpg",
-  "p4c": "Selina"
+  "p4c": "Selina",
+  "cta": "save",
+  "share": "요즘 잠 못 자는 친구한테",
+  "saveline": "잠 안 오는 밤에 꺼내 보게"
  },
  {
   "id": "T-2076",
@@ -273,6 +288,9 @@
   "p2": "p2_T-2076.jpg",
   "p2c": "Neeta Lind",
   "p4": "p4_T-2076.jpg",
-  "p4c": "sookie"
+  "p4c": "sookie",
+  "cta": "save",
+  "share": "포장에 1시간 쓰는 친구한테",
+  "saveline": "선물할 때 꺼내 보게"
  }
 ]

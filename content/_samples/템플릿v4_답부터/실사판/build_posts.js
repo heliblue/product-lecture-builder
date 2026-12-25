@@ -1,7 +1,7 @@
 // v4 실사판 완성본 6장 x N편. 1장 실사 표지 + 2~6장 v4 구조(왜·방법·주의·우리가 확인한 것·저장)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const F='file://'+path.resolve('../../../../tools/fonts')+'/';const E='file://'+path.resolve('../../템플릿v4_답부터/assets')+'/';
-const Y='#E9FF5B',INK='#111',G='#F1F1EE';const L=JSON.parse(fs.readFileSync('posts.json','utf8'));
+const Y='#FFD21F',INK='#111',G='#F1F1EE';const L=JSON.parse(fs.readFileSync('posts.json','utf8'));
 const br=s=>s.split('|').join('<br>');
 const CSS=`@font-face{font-family:X;src:url(${F}Pretendard-ExtraBold.otf)}@font-face{font-family:B;src:url(${F}Pretendard-Bold.otf)}@font-face{font-family:R;src:url(${F}Pretendard-Regular.otf)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:B;color:${INK}}
@@ -37,10 +37,13 @@ ${c.how.map((s,i)=>`<div class="step"><span class="no">${i+1}</span><div class="
 ${c.chk.map(([t,a,b])=>`<div class="step" style="gap:24px"><img src="${E}${t=='ok'?'2705':'274c'}.png" style="width:70px"><div class="m" style="font-size:46px">${a}<br><span style="opacity:.55;font-size:36px">${b}</span></div></div>`).join('')}</div>
 <div class="m" style="position:absolute;left:72px;right:72px;bottom:130px;font-size:40px;opacity:.7">출처 링크는 캡션에 다 있어</div></body>`,
 `<body style="background:${Y}">${top(6)}
-<div class="h" style="position:absolute;left:66px;top:200px;font-size:110px;letter-spacing:-6px">너는 이거<br>알고 있었어?</div>
-<div style="position:absolute;left:72px;top:520px;display:flex;align-items:center;gap:28px"><img src="${E}1f516.png" style="width:150px"><div class="m" style="font-family:X;font-size:58px;letter-spacing:-2.5px">댓글로 O / X 남기고<br>필요한 날 꺼내 보게 저장</div></div>
-<div style="position:absolute;left:72px;right:72px;bottom:110px;background:${INK};color:#fff;border-radius:28px;padding:44px 50px">
-<div style="font:34px B;color:${Y}">다음 편</div><div style="font:60px/1.25 X;letter-spacing:-2.5px;margin-top:10px">${br(c.next)}</div></div></body>`];
+<div class="h" style="position:absolute;left:66px;top:170px;font-size:100px;letter-spacing:-5px">너는 이거<br>알고 있었어?</div>
+<div class="m" style="position:absolute;left:72px;top:410px;font-size:44px;opacity:.75">댓글로 O / X 남겨 줘</div>
+<div style="position:absolute;left:72px;right:72px;top:510px;display:flex;flex-direction:column;gap:22px">
+<div style="background:#fff;border:5px solid ${INK};border-radius:28px;padding:30px 36px;display:flex;align-items:center;gap:28px"><img src="${E}1f48c.png" style="width:110px"><div><div style="font:34px B;opacity:.6">공유하기</div><div style="font:50px/1.25 X;letter-spacing:-2px">${c.share}<br>보내 줘</div></div></div>
+${c.cta=='save'?`<div style="background:#fff;border:5px solid ${INK};border-radius:28px;padding:30px 36px;display:flex;align-items:center;gap:28px"><img src="${E}1f516.png" style="width:110px"><div><div style="font:34px B;opacity:.6">저장하기</div><div style="font:50px/1.25 X;letter-spacing:-2px">${c.saveline}<br>저장해 둬</div></div></div>`:`<div style="background:#fff;border:5px solid ${INK};border-radius:28px;padding:30px 36px;display:flex;align-items:center;gap:28px"><img src="${E}1f514.png" style="width:110px"><div><div style="font:34px B;opacity:.6">팔로우하기</div><div style="font:50px/1.25 X;letter-spacing:-2px">이런 거 매일 하나씩<br>팔로우하고 받아 봐</div></div></div>`}</div>
+<div style="position:absolute;left:72px;right:72px;bottom:80px;background:${INK};color:#fff;border-radius:28px;padding:34px 44px">
+<div style="font:32px B;color:${Y}">다음 편</div><div style="font:50px/1.25 X;letter-spacing:-2px;margin-top:8px">${br(c.next)}</div></div></body>`];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(const c of L){const dir=`posts/${c.id}`;fs.mkdirSync(dir,{recursive:true});const P=pages(c);
  for(let i=0;i<P.length;i++){fs.writeFileSync('_t.html',`<html><head><meta charset=utf-8><style>${CSS}</style></head>${P[i]}</html>`);await p.goto('file://'+path.resolve('_t.html'));await p.waitForLoadState('networkidle');await p.screenshot({path:`${dir}/0${i+1}.png`});}}

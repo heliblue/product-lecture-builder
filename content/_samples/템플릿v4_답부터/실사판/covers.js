@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const F='file://'+path.resolve('../../../../tools/fonts')+'/';const Y='#E9FF5B';const L=JSON.parse(fs.readFileSync('covers.json','utf8'));
+const F='file://'+path.resolve('../../../../tools/fonts')+'/';const Y='#FFD21F';const L=JSON.parse(fs.readFileSync('covers.json','utf8'));
 const CSS=`@font-face{font-family:X;src:url(${F}Pretendard-ExtraBold.otf)}@font-face{font-family:R;src:url(${F}Pretendard-Regular.otf)}@font-face{font-family:B;src:url(${F}Pretendard-Bold.otf)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;background:${Y};color:#111}`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});fs.mkdirSync('covers',{recursive:true});

@@ -1,6 +1,6 @@
 // v4 실사판: 위 실사 사진(밝게, 흑백 아님) + 아래 형광 연두 답 띠. 사진은 Open Images(CC BY 2.0) 무료.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const F='file://'+path.resolve('../../../../tools/fonts')+'/';const Y='#E9FF5B';
+const F='file://'+path.resolve('../../../../tools/fonts')+'/';const Y='#FFD21F';
 const CSS=`@font-face{font-family:X;src:url(${F}Pretendard-ExtraBold.otf)}@font-face{font-family:R;src:url(${F}Pretendard-Regular.otf)}@font-face{font-family:B;src:url(${F}Pretendard-Bold.otf)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;background:${Y};color:#111}`;
 const P=[`<div style="position:absolute;left:0;top:0;width:1080px;height:720px;background:url(photo1.jpg) center/cover"></div>
