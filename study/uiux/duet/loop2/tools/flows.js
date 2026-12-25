@@ -92,6 +92,19 @@ const ok = (name, cond, note = '') => { res.push([cond ? 'PASS' : 'FAIL', name, 
     ok('F5 복습 답 먼저 쓰기·저장', hasInput && s.ans && Object.values(s.ans).includes('테스트 답'));
     await ctx.close();
   }
+  // F5b 어제 퀴즈 자기 채점 + 오늘의 복습 퀴즈 바로가기: 누르면 오류 없이 반영 (11:21 버튼 속성 충돌 사고 재발 방지)
+  {
+    const {p, ctx, errs} = await fresh({v: 1, t: 1, coach: 1});
+    await p.evaluate(() => location.hash = 'd03'); await p.waitForTimeout(250);
+    await p.click('[data-yr]'); await p.waitForTimeout(100); await p.click('button[data-qz="right"]'); await p.waitForTimeout(200);
+    const q = (await st(p)).quiz || {};
+    await p.evaluate(() => location.hash = 'd07'); await p.waitForTimeout(250);
+    const n = await p.$$eval('#sl [data-go]', x => x.length); await p.click('#segb'); await p.click(`#sl [data-go="${n - 1}"]`); await p.waitForTimeout(150);
+    await p.click('[data-rq]'); await p.waitForTimeout(300);
+    const h = await p.evaluate(() => location.hash + ' ' + document.querySelector('#screen h2').textContent);
+    ok('F5b 어제 퀴즈 채점·복습 퀴즈 이동', q.d02 === 'right' && /d05 1주차 복습/.test(h) && !errs.length, h + (errs.length ? ' 오류 ' + errs[0] : ''));
+    await ctx.close();
+  }
   // F6 글자 크기: 바꾸면 저장되고 새로고침 후 유지
   {
     const {p, ctx} = await fresh({v: 1, t: 1, coach: 1});
