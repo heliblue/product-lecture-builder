@@ -1,6 +1,10 @@
 // 과제 시나리오 자동 재생 (C8 시나리오 6개 + C9 첫 화면 시간 + C11 옛 데이터 호환)
 const {chromium} = require('playwright');
-const APP = 'file://' + require('path').resolve(__dirname, '../../app/index.html');
+// file:// 에서는 Chromium이 새로고침 직전 localStorage 쓰기를 가끔 잃어버림(시험 환경 흔들림, http에서는 16/16 정상).
+// 그래서 내장 정적 서버(http://127.0.0.1)로 연다
+const http = require('http'), fsx = require('fs'), APPDIR = require('path').resolve(__dirname, '../../app');
+const srv = http.createServer((q, r) => { const f = require('path').join(APPDIR, decodeURIComponent(q.url.split('?')[0].split('#')[0]) === '/' ? 'index.html' : decodeURIComponent(q.url.split('?')[0])); fsx.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream'}); r.end(d); }); }).listen(0);
+const APP = 'http://127.0.0.1:' + srv.address().port + '/index.html';
 const ds = n => { const x = new Date(); x.setDate(x.getDate() - n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
 const st = p => p.evaluate(() => JSON.parse(localStorage.getItem('malro-v1') || '{}'));
 const res = [];
@@ -130,5 +134,5 @@ const ok = (name, cond, note = '') => { res.push([cond ? 'PASS' : 'FAIL', name, 
   }
   await b.close();
   for (const r of res) console.log(r.join(' | '));
-  console.log('PASS', res.filter(r => r[0] === 'PASS').length + '/' + res.length);
+  console.log('PASS', res.filter(r => r[0] === 'PASS').length + '/' + res.length); srv.close();
 })();
