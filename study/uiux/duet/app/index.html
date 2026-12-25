@@ -218,6 +218,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .verdict{margin:0 0 var(--s8);padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft);font-weight:700;font-size:var(--tm)}.verdict.ok{background:var(--bluesoft);color:var(--blue)}
 .early{margin-top:var(--s8)}
 .svd{display:block;min-height:1.4em;color:var(--sub)}
+.tdef{scroll-margin-bottom:110px;display:flex;align-items:center;gap:var(--s8);margin:var(--s4) 0 var(--s8);padding:var(--s4) var(--s4) var(--s4) var(--s12);border-left:3px solid var(--blue);background:var(--bluesoft);border-radius:var(--r1);font-size:var(--tm);color:var(--ink)}.tdef>span{flex:1;min-width:0}.tdef .lnk{flex:none;margin-left:auto;white-space:nowrap}
 .prev4{margin:var(--s8) 0;padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft)}.prev4 pre{white-space:pre-wrap;font:inherit;margin:4px 0 0;max-height:220px;overflow:auto}
 .prev4 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.prev4 p{margin:4px 0;white-space:pre-wrap;max-height:120px;overflow:auto}
 .gset{display:block;margin:var(--s8) 0 0;padding:0 var(--s12);border:1px solid var(--line);border-radius:var(--r1);text-decoration:none;color:var(--ink);font-weight:700}
@@ -758,7 +759,13 @@ function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop =
 function bind(sc) {
   sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
   sc.querySelectorAll('[data-tk]').forEach(t => t.oninput = () => { S.ans = S.ans || {}; S.ans['t-' + t.dataset.tk] = t.value; save(); const m = t.parentNode.querySelector('.svd'); if (m) { m.textContent = '저장했어요 ✓'; clearTimeout(t._st); t._st = setTimeout(() => m.textContent = '', 2000); } });
-  sc.querySelectorAll('[data-term]').forEach(b => b.onclick = () => { const t = TERMS[+b.dataset.term]; toast(`${t[1]} · ${t[2]}`, '닫기', () => {}); });
+  /* 용어 뜻: 아래 알림 대신 그 문장 바로 아래에 펼친다(문장을 가리지 않게). 다시 누르거나 닫기로 접는다 */
+  sc.querySelectorAll('[data-term]').forEach(b => b.onclick = () => { const t = TERMS[+b.dataset.term], blk = b.closest('p,li,td,th,.note,.box,.mission,pre,h2,h3') || b.parentNode, id = 'td-' + b.dataset.term;
+    if (b.closest('.tw')) { toast(`${t[1]} · ${t[2]}`, '닫기', () => {}); return; } /* 표 안은 칸 폭이 좁아 아래 알림으로 */
+    const old = sc.querySelector('#' + id); sc.querySelectorAll('.tdef').forEach(e => e.remove()); b.setAttribute('aria-expanded', 'false');
+    if (old) return; const d = document.createElement('div'); d.className = 'tdef'; d.id = id; d.setAttribute('role', 'note');
+    d.innerHTML = `<span><b>${esc(t[1])}</b> · ${esc(t[2])}</span><button class="lnk" aria-label="뜻 닫기">닫기</button>`; d.querySelector('button').onclick = () => { d.remove(); b.setAttribute('aria-expanded', 'false'); b.focus(); };
+    blk.insertAdjacentElement('afterend', d); b.setAttribute('aria-expanded', 'true'); d.scrollIntoView({block: 'nearest'}); buzz(); });
   sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; popKey = k; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = 1; save(); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { const k = b.dataset.rv; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { const pid = DAYS[cur.day - 2].id, v = b.dataset.qz, curv = S.quiz[pid] === 'fixed' ? 'wrong' : S.quiz[pid];
