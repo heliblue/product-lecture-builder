@@ -4,7 +4,7 @@
 
 반대로 볼 점: 기관마다 반사율 숫자가 달라요. 흐린 날이나 오래된 눈은 반사가 줄어요.
 
-출처: 원문확인
+출처:
 - https://www.cancercouncil.com.au/cancer-prevention/sun-protection/preventing-skin-cancer/sun-protection-at-the-snow/
 - https://www.betterhealth.vic.gov.au/health/HealthyLiving/sun-protection-at-the-snow
 

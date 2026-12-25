@@ -4,7 +4,7 @@
 
 반대로 볼 점: 출생연도 홀짝에 따라 대상 해가 달라요. 증상이 있으면 검진 주기와 상관없이 진료를 받으세요.
 
-출처: 원문확인
+출처:
 - https://www.mohw.go.kr/menu.es?mid=a10706050300
 - https://koreascience.kr/article/JAKO201904533809538.pdf
 

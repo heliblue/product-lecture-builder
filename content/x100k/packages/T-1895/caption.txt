@@ -4,7 +4,7 @@
 
 반대로 볼 점: 휴대폰 기본 긴급재난문자는 앱 없이도 와요. 앱 알림을 늘리면 알림이 많아질 수 있어요. 대피소 종류(지진·민방위 등)는 지역마다 달라요.
 
-출처: 원문확인
+출처:
 - https://mois.go.kr/frt/sub/a06/b11/safetyStep/screen.do
 - https://www.incheon.go.kr/safe/SAFE060302/2183225
 - https://www.korea.kr/news/policyNewsView.do?newsId=148936669

@@ -9,10 +9,10 @@ Minimal black line art illustration, single-weight clean ink outlines, white bac
 Minimal black line art illustration, single-weight clean ink outlines, white background, one small red accent only, friendly simple people with round faces, no shading, no gradients, no text, no letters, no numbers, no logos, square-ish 5:4 composition, lots of white space. Scene (Korean context): '갈등 대화에서' → '끝에 한 사과가 더 통했어'. Key prop that explains it at a glance: 끝. Topic: 사과는 상대 말을 다 듣고 나서.
 
 ## 03
-Minimal black line art illustration, single-weight clean ink outlines, white background, one small red accent only, friendly simple people with round faces, no shading, no gradients, no text, no letters, no numbers, no logos, square-ish 5:4 composition, lots of white space. Scene (Korean context): '사과의 진짜 목적은' → ''이해받았다'는 느낌'. Key prop that explains it at a glance: 이해. Topic: 사과는 상대 말을 다 듣고 나서.
+Minimal black line art illustration, single-weight clean ink outlines, white background, one small red accent only, friendly simple people with round faces, no shading, no gradients, no text, no letters, no numbers, no logos, square-ish 5:4 composition, lots of white space. Scene (Korean context): '가상 갈등 상황 실험' → '83명이 참여했어'. Key prop that explains it at a glance: 83명. Topic: 사과는 상대 말을 다 듣고 나서.
 
 ## 04
 Minimal black line art illustration, single-weight clean ink outlines, white background, one small red accent only, friendly simple people with round faces, no shading, no gradients, no text, no letters, no numbers, no logos, square-ish 5:4 composition, lots of white space. Scene (Korean context): '상대 말을' → '한 번 요약하고 사과'. Key prop that explains it at a glance: 요약. Topic: 사과는 상대 말을 다 듣고 나서.
 
 ## 05
-Minimal black line art illustration, single-weight clean ink outlines, white background, one small red accent only, friendly simple people with round faces, no shading, no gradients, no text, no letters, no numbers, no logos, square-ish 5:4 composition, lots of white space. Scene (Korean context): '같은 사과라도' → '언제 하느냐가 달랐어'. Key prop that explains it at a glance: 타이밍. Topic: 사과는 상대 말을 다 듣고 나서.
+Minimal black line art illustration, single-weight clean ink outlines, white background, one small red accent only, friendly simple people with round faces, no shading, no gradients, no text, no letters, no numbers, no logos, square-ish 5:4 composition, lots of white space. Scene (Korean context): '사과가 노리는 건 결국' → ''이해받았다'는 느낌'. Key prop that explains it at a glance: 이해. Topic: 사과는 상대 말을 다 듣고 나서.

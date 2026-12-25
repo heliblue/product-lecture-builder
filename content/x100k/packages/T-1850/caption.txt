@@ -4,7 +4,7 @@
 
 반대로 볼 점: 벌 한 마리씩 잰 값이 아니라 평균 추정치예요.
 
-출처: 원문확인
+출처:
 - https://blogs.ifas.ufl.edu/putnamco/?p=3937
 - https://ucanr.edu/blog/bug-squad/article/honey-day
 

@@ -199,7 +199,7 @@ def check(sc, row, imgs_d=None):
     if not row.get("출처URL", "").strip():
         probs.append("장부 출처 URL 없음")
     for k in ("caption", "counter"):
-        if re.search(r"재확인 결과|\(재확인|카드에는|카드에서|장부", sc.get(k, "")):
+        if re.search(r"재확인 결과|\(재확인|카드에는|카드에서|장부|적지 않았|쓰지 않았|적었어요|확인 필요\)|원문확인|2차출처", sc.get(k, "")):
             probs.append(f"{k}: 작업 메모 노출(재확인·카드에는·장부)")
     for i, c in enumerate(cards, 1):
         if c.get("big", "").strip() == "반전":
@@ -215,6 +215,10 @@ def check(sc, row, imgs_d=None):
     return probs
 
 
+# 내부 검증상태 라벨은 독자에게 보이지 않게 바꾼다
+SRC_LABEL = {"원문확인": "출처:", "2차출처": "출처(원문을 인용한 자료):", "보도2곳일치": "출처(보도):"}
+
+
 def caption_text(sc, row):
     urls = row.get("출처URL", "").split()
     parts = []
@@ -224,7 +228,7 @@ def caption_text(sc, row):
     else:
         parts += [sc["caption"]]
     parts += ["", "반대로 볼 점: " + sc["counter"], "",
-              f"출처: {sc.get('src_note') or row.get('검증상태', '')}"]
+              sc.get("src_note") or SRC_LABEL.get(row.get("검증상태", ""), "출처:")]
     parts += [f"- {u}" for u in urls]
     parts += ["", " ".join("#" + t for t in sc.get("tags", []))]
     return "\n".join(parts).strip() + "\n"

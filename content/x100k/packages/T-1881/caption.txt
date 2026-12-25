@@ -4,7 +4,7 @@
 
 반대로 볼 점: OLED 화면 기준이에요. LCD 화면은 다크모드 절약이 더 작을 수 있어요. 앱과 사용 패턴에 따라 달라요.
 
-출처: 원문확인
+출처:
 - https://www.purdue.edu/newsroom/releases/2021/Q3/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think,-but-there-are-a-few-silver-linings.html
 
 #배터리 #다크모드 #폰꿀팁

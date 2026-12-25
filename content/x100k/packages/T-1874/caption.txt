@@ -4,7 +4,7 @@ timeanddate·미 해군천문대 자료에 따르면 가장 이른 일몰은 동
 
 반대로 볼 점: 위도마다 날짜가 달라요. 서울 날짜는 원문으로 확인하지 못했어요. 낮 길이가 가장 짧은 날은 동지가 맞아요.
 
-출처: 원문확인
+출처:
 - https://www.timeanddate.com/astronomy/earliest-sunset.html
 - https://aa.usno.navy.mil/faq/rs_solstices
 

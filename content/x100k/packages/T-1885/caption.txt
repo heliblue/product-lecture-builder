@@ -4,7 +4,7 @@
 
 반대로 볼 점: 잠금화면에서 누구나 볼 수 있으니, 꼭 필요한 정보만 적어 주세요. 갤럭시 메뉴 이름은 기종·버전마다 다를 수 있어요.
 
-출처: 원문확인
+출처:
 - https://support.apple.com/105072
 - https://r1.community.samsung.com/t5/%EA%B0%A4%EB%9F%AD%EC%8B%9C-s/%EA%B0%A4%EB%9F%AD%EC%8B%9C-one-ui-5-%EC%9D%98%EB%A3%8C%EC%A0%95%EB%B3%B4-%E3%86%8D-%EA%B8%B4%EA%B8%89-sos-%EB%93%B1%EB%A1%9D%ED%95%98%EA%B8%B0/m-p/19423572/highlight/true
 

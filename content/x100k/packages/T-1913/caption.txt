@@ -4,7 +4,7 @@ Windows 10 1809 버전부터 외장 저장장치 기본 정책이 '빠른 제거
 
 반대로 볼 점: MS 원문이 아니라 보도로 확인했어요. 설정을 '더 나은 성능'으로 바꿔 둔 경우, 맥, 일부 외장 하드는 꺼내기를 해야 해요. 복사 중에 뽑으면 파일이 깨질 수 있어요.
 
-출처: 2차출처
+출처(원문을 인용한 자료):
 - https://betanews.com/news/windows-10-safely-remove-usb
 - https://www.techradar.com/news/windows-10-now-lets-you-yank-out-usb-devices-at-the-drop-of-a-hat
 

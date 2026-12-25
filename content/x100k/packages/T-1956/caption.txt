@@ -4,7 +4,7 @@
 
 반대로 볼 점: 설문 응답 기준이라 실제 상황과 다를 수 있어요. 21.3%는 보도 인용값이고 국가데이터처 설명 페이지는 21.2%예요. 안부 연락 하나로 고립이 해결된다는 뜻은 아니에요.
 
-출처: 원문확인
+출처:
 - https://www.index.go.kr/unify/idx-info.do?idxCd=8080
 - https://www.etoday.co.kr/news/view/2560904
 

@@ -4,7 +4,7 @@
 
 반대로 볼 점: 공용 PC에서는 시크릿 창이 기록을 덜 남기는 데 도움이 돼요. 다만 다 쓰고 로그아웃은 꼭 하세요.
 
-출처: 원문확인
+출처:
 - https://support.google.com/chrome/answer/9845881
 - https://www.mozilla.org/en-US/technology/incognito-browser
 

@@ -4,7 +4,7 @@
 
 반대로 볼 점: 애플이 아닌 이어폰은 소리 크기를 추정치로 계산해요. 상한을 너무 낮추면 시끄러운 곳에서 잘 안 들릴 수 있어요.
 
-출처: 원문확인
+출처:
 - https://support.apple.com/en-lamr/guide/iphone/iph64ac7296f/16.0/ios
 - https://support.apple.com/HT211903
 

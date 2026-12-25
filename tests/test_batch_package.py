@@ -63,6 +63,12 @@ class CheckTest(unittest.TestCase):
     def test_work_memo_leak_flagged(self):
         self.assertTrue(any("작업 메모" in p for p in bp.check(script(counter="장부에 있던 예시는 뺐어요"), ROW)))
 
+    def test_caption_hides_internal_label(self):
+        row = dict(ROW, 검증상태="2차출처")
+        cap = bp.caption_text(script(), row)
+        self.assertNotIn("2차출처", cap)
+        self.assertIn("출처(원문을 인용한 자료):", cap)
+
     def test_efficacy_flagged(self):
         self.assertTrue(any("효능" in p for p in bp.check(script(caption="이거 하면 피부가 좋아진다"), ROW)))
 
