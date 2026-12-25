@@ -78,7 +78,19 @@ print(len(S), "세트,", sum(1 for s in S if R[s["id"]]["status"] == "통과"), 
 for s in S:
     o = B / "out" / s["id"]; ck = R[s["id"]]
     (o / "caption.txt").write_text(s["caption"] + "\n", encoding="utf-8")
-    (o / "alt.txt").write_text("\n".join(f"{i}장: " + " ".join(x for x in (c.get("title"), c.get("setup"), c.get("punch"), c.get("sub")) if x) for i, c in enumerate(s["cards"], 1)) + "\n", encoding="utf-8")
+    def _icon(c):  # 그림 속 글자도 대체텍스트에 (화면 낭독기 사용자는 그림 글자를 못 읽음)
+        ic = c.get("icon") or {}; t = ic.get("t")
+        if t == "big": return f"[큰 글자 '{ic.get('v')}']"
+        if t == "check": return "[체크 목록: " + ", ".join(ic.get("items", [])) + "]"
+        if t == "vs": return f"[비교: {ic.get('a')} 대 {ic.get('b')}]"
+        if t == "phone": return f"[휴대폰 화면 '{ic.get('v')}']"
+        return {"q": "[물음표 그림]", "warn": "[주의 표시]", "dog": "[강아지 얼굴 그림]", "cat": "[고양이 얼굴 그림]"}.get(t, "")
+    def _alt(i, c):
+        parts = [x for x in (c.get("title"), c.get("setup"), c.get("punch"), c.get("sub")) if x]
+        if _icon(c): parts.insert(0, _icon(c))
+        if c.get("src"): parts.append(f"(출처: {c['src']})")
+        return f"{i}장: " + " ".join(parts)
+    (o / "alt.txt").write_text("\n".join(_alt(i, c) for i, c in enumerate(s["cards"], 1)) + "\n", encoding="utf-8")
     (o / "check.txt").write_text(f"상태: {ck['status']}\n승인 필요: {' / '.join(ck['approval']) or '없음'}\n오류: {' / '.join(ck['errors']) or '없음'}\n경고: {' / '.join(ck['warns']) or '없음'}\n", encoding="utf-8")
 
 # 5) 게시 일정 초안(운영자 승인 전 초안): 하루 1시간 운영 기준 주 3회(월·수·금), 시즌 소재 먼저
