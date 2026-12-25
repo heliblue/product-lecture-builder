@@ -49,7 +49,7 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   await page.click('#cnt'); await page.click('#sheet [data-go="2"]'); await page.waitForTimeout(300);
   const qz = page.locator('[data-qz2]').first(); if (await qz.count()) { await qz.click(); await page.waitForTimeout(150); ok('이름 가리기 모드 켜짐', await page.locator('.fgrid.qz').count() > 0); const c1 = page.locator('[data-rvc]').first(); await c1.click(); await page.waitForTimeout(100); ok('카드 눌러 이름 확인', await page.locator('.fc.open').count() === 1); } else ok('이름 가리기 버튼 존재', false);
   await page.click('#cnt'); await page.click('#sheet [data-go="4"]'); await page.waitForTimeout(300);
-  const th = page.locator('[data-think]').first(); if (await th.count()) { await th.click(); await page.waitForTimeout(150); ok('좋은 지시문 보기 → 펼쳐짐', await page.locator('.box.good').count() > 0); } else ok('좋은 지시문 먼저 떠올리기 단계 존재', false);
+  const th = page.locator('[data-think]').first(); if (await th.count()) { await page.fill('[data-tk]', '가격을 28px로');  await th.click(); await page.waitForTimeout(150); ok('좋은 지시문 보기 → 펼쳐짐', await page.locator('.box.good').count() > 0); ok('내 지시문이 좋은 지시문 옆에 보임', /28px/.test(await page.textContent('.mine'))); } else ok('좋은 지시문 먼저 떠올리기 단계 존재', false);
 
   // 5. 미션 메모 저장·복원, 완료, 축하, 완료 취소
   await page.click('#cnt'); const last = await page.locator('#sheet [data-go]').count(); await page.click(`#sheet [data-go="${last - 1}"]`); await page.waitForTimeout(300);
@@ -66,15 +66,15 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   // 6. 어제 퀴즈: 내 답 적고 정답 보기 → 맞혔어요/틀렸어요 토글
   await fresh({ ...base, done: { d01: ago(1) } }); await page.evaluate(() => { location.hash = 'd02'; }); await page.waitForTimeout(300);
   if (await page.locator('#ya').count()) {
-    await page.fill('#ya', '토스트'); await page.click('[data-yr]'); await page.waitForTimeout(200);
+    await page.fill('#ya', '토스트'); await page.click('[data-yr][data-k="ok"]'); await page.waitForTimeout(200);
     ok('내 답과 정답이 함께 보임', /토스트/.test(await page.textContent('.yday')) && /정답/.test(await page.textContent('.yday')));
     await page.click('[data-qz="wrong"]'); await page.waitForTimeout(150); ok('틀렸어요 → 복습 목록', (await S()).quiz.d01 === 'wrong');
     await page.click('[data-qz="wrong"]'); await page.waitForTimeout(150); ok('한 번 더 누르면 취소', !(await S()).quiz.d01);
   } else ok('어제 퀴즈 내 답 입력란', false);
   await fresh({ ...base, done: { d01: ago(1), d02: ago(1) } }); await page.evaluate(() => { location.hash = 'd03'; }); await page.waitForTimeout(300);
-  ok('빈 답일 때 버튼 이름이 "모르겠어요"', /모르겠어요/.test(await page.textContent('[data-yr]')));
-  await page.fill('#ya', '대비'); ok('답을 적으면 "정답 확인"으로 바뀜', /^정답 확인/.test(await page.textContent('[data-yr]')));
-  await page.fill('#ya', ''); await page.click('[data-yr]'); await page.waitForTimeout(200); ok('모르겠어요 → 자동으로 복습 목록(틀림)', (await S()).quiz.d02 === 'wrong');
+  ok('빈 답이면 "정답 확인"은 꺼져 있고 "모르겠어요"가 따로 있음', await page.locator('[data-yr][data-k="ok"]').isDisabled() && await page.locator('[data-yr][data-k="idk"]').count() === 1);
+  await page.fill('#ya', '대비'); ok('답을 적으면 "정답 확인"이 켜짐', await page.locator('[data-yr][data-k="ok"]').isEnabled());
+  await page.fill('#ya', ''); await page.click('[data-yr][data-k="idk"]'); await page.waitForTimeout(200); ok('모르겠어요 → 자동으로 복습 목록(틀림)', (await S()).quiz.d02 === 'wrong');
   await fresh({ ...base, done: { d01: ago(1), d02: ago(1) } }); await page.evaluate(() => { location.hash = 'd03'; }); await page.waitForTimeout(300);
   await page.fill('#ya', '주요 버튼만 색 채우기 대비'); await page.keyboard.press('Enter'); await page.waitForTimeout(200); ok('Enter로 정답 확인 + 핵심 단어 일치 표시', /핵심 단어 \d+\/\d+/.test(await page.textContent('.yday')));
 
@@ -85,13 +85,14 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   if (found) { const ck = page.locator('[data-ck]').first(); await ck.click(); await page.waitForTimeout(100); ok('체크 켜기', (await ck.getAttribute('aria-pressed')) === 'true'); await page.locator('[data-ck]').first().click(); await page.waitForTimeout(100); ok('체크 다시 누르면 꺼짐', (await page.locator('[data-ck]').first().getAttribute('aria-pressed')) === 'false'); } else ok('체크리스트 존재', false);
 
   // 8. 복습 큐(간격 1·3·7일, 틀린 퀴즈)
-  await fresh({ ...base, done: { d01: ago(3), d02: ago(2) }, quiz: { d01: 'wrong' } });
+  await fresh({ ...base, done: { d01: ago(3), d02: ago(1), d03: ago(0) }, quiz: { d01: 'wrong' } });
   ok('복습 타일 표시', await page.locator('#rv').count() === 1);
   await page.click('#rv'); await page.waitForTimeout(250); ok('복습 화면 열림', /복습/.test(await page.textContent('#screen')));
   ok('복습 카드 2개 이상(틀림+간격)', await page.locator('.rvcard').count() >= 2);
   await page.click('#next'); await page.waitForTimeout(250); ok('아무것도 안 하고 끝내면 "남아 있어요" 안내', /남아 있어요/.test(await page.textContent('#tmsg')));
   await fresh({ ...base, done: { d01: ago(3), d02: ago(2) }, quiz: { d01: 'wrong' } });
   ok('홈 오늘 카드에 "먼저 복습" 버튼', await page.locator('#rvf').count() === 1);
+  ok('복습 입구는 하나(아래 복습 카드 숨김)', await page.locator('#rv').count() === 0);
   await page.click('#rvf'); await page.waitForTimeout(250); ok('먼저 복습 → 복습 화면', /오늘의 복습/.test(await page.textContent('#ttl')));
   await fresh({ ...base, done: { d01: ago(5), d02: ago(4), d03: ago(3), d04: ago(2) } }); await page.evaluate(() => { location.hash = 'd05'; }); await page.waitForTimeout(300);
   await page.click('#cnt'); await page.click('#sheet [data-go="7"]'); await page.waitForTimeout(250);

@@ -15,7 +15,7 @@ const SH = [
   for (const [name, seed, hash, scheme, at] of SH) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: dsf, colorScheme: scheme }); const p = await ctx.newPage();
     await p.goto(file); await p.evaluate(s => localStorage.setItem('malro-v1', JSON.stringify(s)), seed); await p.goto('about:blank'); await p.goto(file + hash); await p.waitForTimeout(300);
-    if (at === 'review') { await p.click('#rv'); }
+    if (at === 'review') { await p.click('#rv, #rvf'); }
     else if (at === 'sheet') { await p.click('#cnt'); }
     else if (at === 'finish') { await p.click('#cnt'); const n = await p.locator('#sheet [data-go]').count(); await p.click(`#sheet [data-go="${n - 1}"]`); await p.waitForTimeout(200); await p.click('#next'); await p.waitForTimeout(900); }
     else if (typeof at === 'number') { await p.click('#cnt'); const n = await p.locator('#sheet [data-go]').count(); await p.click(`#sheet [data-go="${at < 0 ? n + at : at}"]`); }

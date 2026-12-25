@@ -83,7 +83,7 @@ function inPage() {
   const browser = await chromium.launch();
   const configs = [];
   const only = (process.argv.find(x => x.startsWith('--scheme=')) || '').slice(9);
-  for (const scheme of (only ? [only] : ['light', 'dark'])) for (const fsIdx of (quick ? [0] : [0, 1, 2])) for (const w of (quick ? [390] : [390, 360, 320])) configs.push({ scheme, fsIdx, w });
+  for (const scheme of (only ? [only] : ['light', 'dark'])) for (const fsIdx of (quick ? [0] : [0, 1, 2])) for (const w of (quick ? [390] : (process.argv.find(x => x.startsWith('--width=')) ? [+process.argv.find(x => x.startsWith('--width=')).slice(8)] : [390, 360, 320]))) configs.push({ scheme, fsIdx, w });
   const all = []; const errors = [];
   for (const c of configs) {
     const ctx = await browser.newContext({ viewport: { width: c.w, height: 844 }, colorScheme: c.scheme, deviceScaleFactor: 1 });
@@ -110,7 +110,7 @@ function inPage() {
     }
     // 복습 화면, 완료 화면
     await load(SEED.mid, '');
-    const rv = page.locator('#rv, [data-review], .rvt'); if (await rv.count()) { await rv.first().click(); await page.waitForTimeout(200); all.push(await check(page, c, 'review')); }
+    const rv = page.locator('#rv, #rvf, [data-review], .rvt'); if (await rv.count()) { await rv.first().click(); await page.waitForTimeout(200); all.push(await check(page, c, 'review')); }
     await load(SEED.mid, '#d04'); const n4 = await page.locator('#segs i').count(); await page.locator('#cnt').click(); await page.locator('#sheet [data-go="0"]').click(); for (let i = 0; i < n4 - 1; i++) await page.locator('#next').click(); await page.waitForTimeout(200); await page.locator('#next').click(); await page.waitForTimeout(800); all.push(await check(page, c, 'finish'));
     await ctx.close();
     process.stdout.write(`. ${c.scheme}/fs${c.fsIdx}/${c.w} `);
