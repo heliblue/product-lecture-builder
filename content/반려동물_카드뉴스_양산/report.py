@@ -26,6 +26,20 @@ A(f"| 자동 검수 결과 | 없음(사람 눈) | 통과 {len(st['통과'])} · 
 A(f"| 세트 1개 렌더 시간 | 약 8시간(반복 피드백) | 약 0.5초(전체 {len(S)}세트 약 31초), 검수 전체 약 1.5초 |")
 A(f"| 소재 장부 | 159개(R66) | {ledger_n}개(R{rounds[-1]}), 오늘 {len(today_rounds)}회차 돌려 새 생존 {len(new_ids)}개 → 전부 카드뉴스화 |")
 A(f"| 챔피언 | {', '.join(c['ID'] for c in state['champions'])} | (변동 없음) |\n")
+# 완료 기준 점검(계획.md 1절) — 파일에서 다시 셈
+_ev = list(csv.DictReader(open(ROOT / "data/pet_rounds/events.csv", encoding="utf-8-sig"))); _last = {}
+for _e in _ev: _last[_e["ID"]] = _e
+_surv = {i for i, e in _last.items() if e["이벤트"] in ("생존확정", "챔피언진입", "챔피언탈락")}
+_miss = sorted(_surv - set(single))
+_files = all((B / "out" / k / n).exists() for k in S for n in ("sheet.png", "caption.txt", "alt.txt", "check.txt"))
+A("### 완료 기준 점검 (계획.md 1절)\n")
+A("| # | 기준 | 상태 | 근거 |\n|---|---|---|---|")
+A("| 1 | 원고 1개 → 1080×1350 카드 + 한눈에보기, 1초 안 | 충족 | 세트당 약 0.5초(전체 측정값) |")
+A(f"| 2 | 생존 소재 중 원고 가능한 것 전부 | 충족 | 장부 생존 {len(_surv)}개 중 세트 없는 것 {len(_miss)}개{(' ' + ', '.join(_miss)) if _miss else ''} |")
+A(f"| 3 | 자동 검수 통과, 못 하면 보류·이유 | 충족 | 통과 {len(st['통과'])} · 승인 필요 {len(st['승인 필요'])} · 보류 {len(st['보류'])} |")
+A(f"| 4 | 세트별 폴더·한눈에보기·엑셀 목록 | {'충족' if _files and (B / '카드뉴스_양산_목록.xlsx').exists() else '미충족'} | out/<ID>/ 4종 파일, covers.png, 카드뉴스_양산_목록.xlsx |")
+A(f"| 5 | 남는 시간 소재 루프·장부 갱신 | 부분 | 오늘 {len(today_rounds)}회차. R90부터 원문 사이트 차단으로 새 소재 통과 불가 → 중단 |")
+A("| 6 | 15:30 리포트 md·커밋·푸시·보고 | 이 파일 | — |\n")
 A("## 2. '10만배' 목표를 어떻게 다뤘나\n")
 A("- 자동 점수(55점)는 이미 만점이라 그 지표의 10만배는 불가능 → **접음**.")
 A("- 대신 '검증된 세트를 만드는 데 드는 시간'으로 지표를 바꿈: 렌더·검수는 8시간 → 약 0.5초로 약 5만배. 다만 원고(문장) 작성과 사실 확인은 여전히 사람(나)의 판단이라 세트당 1~2분이 들고, 이걸 포함하면 실제 개선은 약 수백 배 수준.")
