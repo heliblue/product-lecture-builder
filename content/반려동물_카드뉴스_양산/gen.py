@@ -47,6 +47,8 @@ def balanced(d, s, f, maxw, nlines):
         bad_cut += sum(1 for p in parts[1:] if p.split(" ")[0] in ("데", "것", "수", "때", "거", "게", "중", "적", "뿐", "만큼"))
         # 꾸미는 말(이 카드, 온 집, 안 돼, 두 번)이 줄 끝에 홀로 남으면 감점
         bad_cut += sum(1 for p in parts[:-1] if p.split(" ")[-1] in ("이", "그", "저", "온", "안", "못", "더", "꼭", "한", "두", "세", "네", "몇", "새", "각", "매", "이런", "그런", "저런", "=", "+", "×"))
+        # '개,'처럼 두 글자 이하 한 줄은 크게 감점(쉼표 규칙보다 우선)
+        bad_cut += sum(2 for p in parts if len(p.replace(",", "").strip()) <= 1 or len(p) <= 2)
         score = (bad_cut, max(widths), max(widths) - min(widths))
         if best is None or score < best[0]: best = (score, parts)
     return best[1] if best else None
