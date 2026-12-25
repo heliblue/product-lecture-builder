@@ -1,0 +1,5 @@
+번호,수집시각(KST),주제,통념,사실(검색 요약 기준),출처URL,원문확인,중복확인,다음 행동
+I-001,12-25 09:34,고양이 약 먹일 때 수건으로 감싸고 머리만 내놓기,혼자서는 고양이 알약을 못 먹인다,콜로라도주립대·코넬 수의대 안내에 수건 감싸기 언급(검색 요약),https://vetmedbiosci.colostate.edu/vth/animal-health/how-to-give-a-cat-a-pill/,X(접속 차단),중복 없음(P-0172 땅콩버터와 별개),원문 허용되면 확인 후 v3 루프 투입
+I-002,12-25 09:50,더운 날 젖은 발자국 = 개 발바닥 땀,개는 땀을 전혀 안 흘린다,AKC: 발바닥 머로크린 땀샘·냉각은 헐떡임이 주(검색 요약),https://www.akc.org/expert-advice/health/do-dogs-sweat/,X(접속 차단),중복 없음,행동 약함 → 다른 소재와 묶음 후보
+I-003,12-25 09:50,골골송이 늘 행복하다는 뜻은 아님,그르렁 = 행복,AAHA·Cats Protection: 아프거나 불안할 때도 그르렁(검색 요약),https://www.aaha.org/resources/the-secret-feline-language-5-reasons-why-your-cat-purrs/,X(접속 차단),중복 없음,1순위(개 신호 시리즈의 고양이 편)
+I-004,12-18,고양이 모래 무향이 기본,향 있는 모래가 냄새 잡아 좋다,AAHA 등(검색 요약),https://www.aaha.org,X(접속 차단),R67 기록,원문 허용되면 재시도
