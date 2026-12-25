@@ -13,7 +13,7 @@
  "title": "겨울 반려 안전",
  "tier": "S",
  "approval": [],
- "caption": "겨울 반려 안전: 전기장판 수건 한 장 / 겨울 옷 체크 / 보닛 노크 / 노령견 미끄럼 러그. 각 항목 출처: VCA, AKC, 강동구.",
+ "caption": "겨울 반려 안전: 전기장판 수건 한 장 / 겨울 옷 체크 / 보닛 노크 / 노령견 미끄럼 러그. 각 항목 출처: VCA, VIN(DeGioia), AKC, PetMD(BluePearl 수의사), Small Door 수의원, 강동구, 농림축산식품부, 한국고양이보호협회, Zoetis, Dog Aging Project.",
  "cards": [
   {
    "kind": "cover",
@@ -32,7 +32,7 @@
     "t": "big",
     "v": "수건"
    },
-   "src": "VCA"
+   "src": "VCA, VIN(DeGioia)"
   },
   {
    "setup": "패딩, 우리 개한텐 필요 없을 수도?",
@@ -41,7 +41,7 @@
     "t": "big",
     "v": "0도"
    },
-   "src": "AKC"
+   "src": "AKC, PetMD(BluePearl 수의사), Small Door 수의원"
   },
   {
    "setup": "시동 걸기 전에 똑똑 해 봤어?",
@@ -54,7 +54,7 @@
      "발"
     ]
    },
-   "src": "강동구"
+   "src": "강동구, 농림축산식품부, 한국고양이보호협회"
   },
   {
    "setup": "노령견 미끄럼, 집 전체 매트 깔아야 해?",
@@ -63,7 +63,7 @@
     "t": "big",
     "v": "길만"
    },
-   "src": "VCA"
+   "src": "VCA, Zoetis, Dog Aging Project"
   },
   {
    "setup": "올겨울 몇 개 챙겼어?",

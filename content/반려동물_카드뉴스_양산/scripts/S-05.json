@@ -13,7 +13,7 @@
  "title": "연말 반려 주의",
  "tier": "S",
  "approval": [],
- "caption": "연말 반려 주의: 고양이 트리 반짝이 / 크리스마스 초콜릿 / 포인세티아 / 강아지 '그만' 신호. 각 항목 출처: ASPCA, Veterinary Record 2017(리버풀대).",
+ "caption": "연말 반려 주의: 고양이 트리 반짝이 / 크리스마스 초콜릿 / 포인세티아 / 강아지 '그만' 신호. 각 항목 출처: ASPCA, Veterinary Record 2017(리버풀대), AKC, Pet Poison Helpline.",
  "cards": [
   {
    "kind": "cover",
@@ -54,7 +54,7 @@
     "t": "big",
     "v": "높이"
    },
-   "src": "ASPCA"
+   "src": "ASPCA, AKC, Pet Poison Helpline"
   },
   {
    "setup": "우리 개 하품, 졸려서가 아닐 수도?",

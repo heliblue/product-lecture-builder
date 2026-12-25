@@ -14,7 +14,7 @@
  "title": "안 사도 되는 반려템",
  "tier": "S",
  "approval": [],
- "caption": "안 사도 되는 반려템: 수염 그릇 0원 시험 / 겨울 옷 체크 / 노령견 미끄럼 러그 / 장난감 돌려 쓰기 / 이갈이 냉동 수건. 각 항목 출처: JFMS 2020(Slovak, Foster), AKC, VCA, Animal Cognition 2008.",
+ "caption": "안 사도 되는 반려템: 수염 그릇 0원 시험 / 겨울 옷 체크 / 노령견 미끄럼 러그 / 장난감 돌려 쓰기 / 이갈이 냉동 수건. 각 항목 출처: JFMS 2020(Slovak, Foster), AKC, PetMD(BluePearl 수의사), Small Door 수의원, VCA, Zoetis, Dog Aging Project, Animal Cognition 2008, Animal Cognition 2012, Mills 인터뷰, dvm360.",
  "cards": [
   {
    "kind": "cover",
@@ -46,7 +46,7 @@
     "t": "big",
     "v": "0도"
    },
-   "src": "AKC"
+   "src": "AKC, PetMD(BluePearl 수의사), Small Door 수의원"
   },
   {
    "setup": "노령견 미끄럼, 집 전체 매트 깔아야 해?",
@@ -55,7 +55,7 @@
     "t": "big",
     "v": "길만"
    },
-   "src": "VCA"
+   "src": "VCA, Zoetis, Dog Aging Project"
   },
   {
    "setup": "질린 장난감, 버리기 전에 숨겨 봐?",
@@ -64,7 +64,7 @@
     "t": "big",
     "v": "숨기기"
    },
-   "src": "Animal Cognition 2008"
+   "src": "Animal Cognition 2008, Animal Cognition 2012, Mills 인터뷰"
   },
   {
    "setup": "이갈이 장난감, 냉동실에 이미 있다고?",
@@ -73,7 +73,7 @@
     "t": "big",
     "v": "0원"
    },
-   "src": "AKC"
+   "src": "AKC, dvm360"
   },
   {
    "setup": "너네 집에 이미 있는 거 뭐야?",

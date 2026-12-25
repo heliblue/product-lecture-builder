@@ -13,7 +13,7 @@
  "title": "고양이 0원 배치",
  "tier": "S",
  "approval": [],
- "caption": "고양이 0원 배치: 고양이 화장실 수+1 / 고양이 물그릇 위치 / 스크래처 위치 / 빈 통 먹이 퍼즐. 각 항목 출처: AAHA/AAFP 2021, iCatCare, AAFP, JFMS 2016.",
+ "caption": "고양이 0원 배치: 고양이 화장실 수+1 / 고양이 물그릇 위치 / 스크래처 위치 / 빈 통 먹이 퍼즐. 각 항목 출처: AAHA/AAFP 2021, AAFP/ISFM, iCatCare, Four Paws, ISFM, JFMS 2016, 2019 설문.",
  "cards": [
   {
    "kind": "cover",
@@ -36,7 +36,7 @@
      "벌주지 않기"
     ]
    },
-   "src": "AAHA/AAFP 2021"
+   "src": "AAHA/AAFP 2021, AAFP/ISFM"
   },
   {
    "setup": "밥 옆 물그릇, 고양이는 싫어할 수도?",
@@ -49,7 +49,7 @@
      "0원"
     ]
    },
-   "src": "iCatCare"
+   "src": "iCatCare, Four Paws"
   },
   {
    "setup": "스크래처, 구석에 두셨다면?",
@@ -62,7 +62,7 @@
      "세로로 높게"
     ]
    },
-   "src": "AAFP"
+   "src": "AAFP, ISFM"
   },
   {
    "setup": "밥그릇 대신 빈 통?",
@@ -71,7 +71,7 @@
     "t": "big",
     "v": "0원"
    },
-   "src": "JFMS 2016"
+   "src": "JFMS 2016, 2019 설문"
   },
   {
    "setup": "너네 집 배치는 몇 개 맞아?",

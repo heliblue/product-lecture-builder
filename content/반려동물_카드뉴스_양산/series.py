@@ -1,3 +1,4 @@
+from srcjoin import join_srcs
 # 시리즈 묶음: 이미 검수된 세트들의 '저장용 한 장 정리'를 모아 새 세트 원고 생성 (새 사실 없음)
 import json, sys
 from pathlib import Path
@@ -8,7 +9,7 @@ def make(sid, title, badge, cover_title, sub, ids, cta_setup, cta_punch):
     for i in ids:
         s = json.load(open(B / "scripts" / f"{i}.json", encoding="utf-8"))
         summ = next(c for c in s["cards"] if c.get("setup") == "저장용 한 장 정리")
-        src = next((c["src"] for c in s["cards"] if c.get("src")), "")
+        src = join_srcs([c["src"] for c in s["cards"] if c.get("src")])  # 요약 장은 세트 전체 근거를 담으므로 출처도 전부
         cards.append({"setup": s["cards"][0]["title"], "punch": summ["punch"], "icon": summ.get("icon"), "src": src})
         srcs.append(src)
     cards.append({"setup": cta_setup, "punch": cta_punch, "sub": "카드마다 자세한 편이 있어, 저장해 둬"})

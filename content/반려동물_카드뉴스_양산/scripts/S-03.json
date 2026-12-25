@@ -13,7 +13,7 @@
  "title": "개가 보내는 신호",
  "tier": "S",
  "approval": [],
- "caption": "개가 보내는 신호: 강아지 '그만' 신호 / 마른 몸 털기 신호 / 발톱 딸깍 소리 / 하품 전염. 각 항목 출처: ASPCA, AKC, VCA, Biology Letters 2008.",
+ "caption": "개가 보내는 신호: 강아지 '그만' 신호 / 마른 몸 털기 신호 / 발톱 딸깍 소리 / 하품 전염. 각 항목 출처: ASPCA, AKC, VCA, Biology Letters 2008, PLOS ONE 2013.",
  "cards": [
   {
    "kind": "cover",
@@ -44,11 +44,11 @@
      "산책 뒤"
     ]
    },
-   "src": "AKC"
+   "src": "AKC, VCA"
   },
   {
    "setup": "딸깍딸깍, 우리 개가 보내는 신호?",
-   "punch": "딸깍 = 깎을 때",
+   "punch": "딸깍 소리 = 발톱 깎을 때",
    "icon": {
     "t": "check",
     "items": [
@@ -66,7 +66,7 @@
     "t": "big",
     "v": "3배"
    },
-   "src": "Biology Letters 2008"
+   "src": "Biology Letters 2008, PLOS ONE 2013, ASPCA"
   },
   {
    "setup": "너네 개는 어떤 신호를 자주 보내?",

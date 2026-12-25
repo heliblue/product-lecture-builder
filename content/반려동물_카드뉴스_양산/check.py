@@ -1,3 +1,4 @@
+import os
 # 원고 자동 검수: 금지어, 숫자 대조(장부 사실 문장), 글리프, 글자 수, 출처, 마지막 장 CTA
 import csv, json, re, sys
 from pathlib import Path
@@ -79,6 +80,17 @@ def check(path):
                     out["approval"] = out["approval"] + [f"{i}에서 물려받음: {a}"]
             if LEDGER.get(i, {}).get("검증상태", "").startswith("보도") and not out["approval"]:
                 out["errors"].append(f"{i} 보도 근거인데 승인 항목 없음")
+    # 묶음 세트: 요약 장 출처가 원 세트의 출처를 모두 담는지 (첫 출처만 가져와 근거가 엇갈리는 것 방지)
+    if len(ids) > 1:
+        import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from srcjoin import split_src
+        for i, c in zip(ids, s["cards"][1:]):
+            sp = os.path.join(os.path.dirname(os.path.abspath(path)), f"{i}.json")
+            if not os.path.exists(sp): continue
+            need = {t for c2 in json.load(open(sp, encoding="utf-8"))["cards"] if c2.get("src") for t in split_src(c2["src"])}
+            have = c.get("src", "")
+            miss = [t for t in need if t not in have]
+            if miss: out["errors"].append(f"{i} 요약 장 출처 누락: {', '.join(miss)}")
     out["status"] = "보류" if out["errors"] else ("승인 필요" if out["approval"] else "통과")
     return out
 
