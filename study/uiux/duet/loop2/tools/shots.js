@@ -11,5 +11,8 @@ for(let d=1;d<=20;d++){const id='d'+String(d).padStart(2,'0');await p.evaluate(i
   // 화면 전체(스크롤 영역 포함)를 한 장에
   const h=await p.evaluate(()=>document.getElementById('stage').scrollHeight);
   await p.setViewportSize({width:390,height:Math.max(844,Math.min(2400,h+180))});await p.waitForTimeout(30);
-  await p.screenshot({path:`${OUT}/${id}_${i}.png`});await p.setViewportSize({width:390,height:844});}}
+  await p.screenshot({path:`${OUT}/${id}_${i}.png`});await p.setViewportSize({width:390,height:844});
+  // 접힌 내용(정답·좋은 예·어제 퀴즈 답 등)을 모두 펼친 상태도 한 장 (OPEN=1 일 때)
+  if(process.env.OPEN){let c=0;for(let k=0;k<12;k++){const el=await p.$('#stage .reveal:not([data-orv]):not([data-done]), #stage .tg[data-tg][aria-expanded=false]');if(!el)break;await el.evaluate(e=>e.dataset.done=1);await el.click().catch(()=>{});c++;await p.waitForTimeout(50);}
+   if(c){const h2=await p.evaluate(()=>document.getElementById('stage').scrollHeight);await p.setViewportSize({width:390,height:Math.max(844,Math.min(2400,h2+180))});await p.waitForTimeout(30);await p.screenshot({path:`${OUT}/${id}_${i}_open.png`});await p.setViewportSize({width:390,height:844});}}}}
 await b.close();console.log('ok')})();
