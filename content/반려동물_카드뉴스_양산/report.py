@@ -52,6 +52,12 @@ A("| 전체 | 게시 여부·계정 개설·게시 순서 | CLAUDE.md 8번: 게�
 A("| 전체 | 겸업 규정 | 운영자 회사 규정은 내가 확인할 수 없음 |")
 A("| 드라이브 | '사이드프로젝트' 폴더 정리 담당 세션 | 다른 세션 3곳과 겹쳐 중단한 상태(12-18) |")
 A("| 네트워크 | 수의 기관 사이트 허용(aaha.org, hospital.vetmed.wsu.edu, www.vet.cornell.edu, vetmedbiosci.colostate.edu, www.vetmed.auburn.edu, petmd.com, www.akc.org, cats.org.uk) | 막혀서 접은 소재 4개(고양이 모래 무향, 고양이 약 수건 감싸기, 개 발바닥 땀, 골골송 의미) 재시도 가능. 수집함 1·2순위 아이디어 원문 확인용 호스트 목록은 `data/pet_rounds/수집함_원문확인_호스트.md`(호스트별 아이디어 수). 환경 설정 변경이라 운영자 결정 |\n")
+_inb = list(csv.DictReader(open(ROOT / "data/pet_rounds/수집함.csv", encoding="utf-8")))
+_ap = [r for r in _inb if r.get("우선순위") in ("1", "2") and "승인" in (r["다음 행동"] + r["원문확인"])]
+A(f"**수집함 중 운영자 승인이 필요한 아이디어 {len(_ap)}개** (카드로 만들기 전에 결정 필요)\n")
+A("| 번호 | 순위 | 주제 | 이유 |\n|---|---|---|---|")
+for _r in _ap: A(f"| {_r['번호']} | {_r['우선순위']} | {_r['주제']} | {_r['다음 행동']} |")
+A("")
 A("## 4. 내가 스스로 검증한 근거 (승인과 분리)\n")
 A("| 검증 | 방법 | 결과 |\n|---|---|---|")
 A(f"| 금지어(효능 단정) | check.py 사전 {len(__import__('check').BANNED)}개, 부정문 속도 잡음 | 전 세트 0건 |")
