@@ -221,8 +221,8 @@ textarea::placeholder,input::placeholder{color:var(--sub);opacity:1}
 .lvq{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
 .lvb{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4);margin-top:var(--s8)}.lvb button{padding:0}
 .kind{font-size:var(--tm);color:var(--bluetx);font-weight:700}.kind.w{background:var(--ink);color:var(--bg);border-radius:999px;padding:1px var(--s8)}
-.mrow .wk{height:44px;border:0;background:transparent;font-weight:700;font-size:var(--tm);color:var(--sub);border-radius:var(--r0);padding:0}
-.mrow.sel .wk{background:var(--ink);color:var(--bg)}
+.mrow .wk{height:44px;border:1.5px solid var(--line);background:transparent;font-weight:700;font-size:var(--tm);color:var(--sub);border-radius:var(--r0);padding:0}
+.mrow.sel .wk{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .ci.pop .bx{animation:pop var(--slow) var(--spring)}
 .finov.mile .big{width:104px;height:104px;font-size:var(--t0)}
 .finov.mile h2{color:var(--bluetx)}
@@ -382,7 +382,7 @@ function renderHome() {
   const n = doneCount(), st = streak(), r = 28, c = 2 * Math.PI * r, todayDone = Object.values(S.done).includes(today());
   const d = nextDay(), all = n === 20, at = S.pos[d.id] || 0, total = screens(d).length;
   $('prog').innerHTML = `<svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="35" cy="35" r="${r}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - n / 20)}" transform="rotate(-90 35 35)"/></svg><div><small class="cum">누적</small><b>${n}/20일</b><span>${all ? '수료! 정말 수고했어요' : todayDone ? '오늘 학습 끝! 내일 또 만나요' : n > 0 ? `${20 - n}일 남았어요 · 오늘 10분` : '오늘 10분이면 하루 끝'}</span></div>`;
-  const w7 = $('w7') || (() => { const e = document.createElement('div'); e.id = 'w7'; e.className = 'week7'; $('prog').after(e); return e; })(); w7.innerHTML = week7(); w7.setAttribute('aria-label', '이번 주 공부한 날'); w7.dataset.l = st > 0 ? `이번 주 · ${st}일 연속` : '이번 주';
+  const w7 = $('w7') || (() => { const e = document.createElement('div'); e.id = 'w7'; e.className = 'week7'; $('prog').after(e); return e; })(); w7.innerHTML = week7(); w7.setAttribute('aria-label', '이번 주 공부한 날'); w7.dataset.l = st > 0 ? `이번 주 공부한 날 · ${st}일 연속 · 점선 = 오늘` : '이번 주 공부한 날 · 점선 = 오늘';
   const left = Math.max(1, Math.ceil(d.minutes * (1 - at / total)));
   $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span>${todayDone && !all ? '내일 볼 내용' : at > 0 && !all ? `약 ${left}분 남음` : `${d.week}주차 · ${d.minutes}분`}</span></div>
     <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>${firstFig(d) ? `<div class="todayart">${firstFig(d)}</div>` : ''}
