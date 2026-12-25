@@ -118,7 +118,10 @@ def icon(d, ic, cx, cy):
             d.arc([cx-40, cy+60, cx+40, cy+110], 20, 160, fill=FG, width=6)
     elif t == "phone":
         d.rounded_rectangle([cx - 110, cy - 190, cx + 110, cy + 190], radius=30, outline=FG, width=8)
-        f = font(HEAVY, 80); s = v[:4]; d.text((cx - tw(d, s, f) / 2, cy - 50), s, font=f, fill=AC)
+        s = v; sz = 80  # 잘라 쓰지 않음(예전 v[:4]가 "4, 9월"을 "4, 9"로 잘랐음)
+        while sz > 36 and tw(d, s, font(HEAVY, sz)) > 180: sz -= 4  # 휴대폰 테두리(폭 220) 안에 들어가게
+        f = font(HEAVY, sz); d.text((cx - tw(d, s, f) / 2, cy - 10 - sz / 2), s, font=f, fill=AC)
+        if tw(d, s, f) > 180: LAYOUT_WARN.append(f"휴대폰 그림 글자 넘침: {s}")
         d.ellipse([cx - 14, cy + 150, cx + 14, cy + 178], outline=FG, width=5)
 
 def animal_of(meta):
