@@ -198,6 +198,9 @@ def check(sc, row, imgs_d=None):
         probs.append("반대로 볼 점 없음")
     if not row.get("출처URL", "").strip():
         probs.append("장부 출처 URL 없음")
+    for k in ("caption", "counter"):
+        if re.search(r"재확인 결과|\(재확인|카드에는|카드에서|장부", sc.get(k, "")):
+            probs.append(f"{k}: 작업 메모 노출(재확인·카드에는·장부)")
     for i, c in enumerate(cards, 1):
         if c.get("big", "").strip() == "반전":
             probs.append(f"{i}장: 큰 글자가 '반전'(공식 반복) → 내용 낱말로")

@@ -60,6 +60,9 @@ class CheckTest(unittest.TestCase):
         ImageDraw.Draw(im).rectangle([0, 1000, 30, 1050], fill="black")
         self.assertTrue(bp.edge_ink(im))
 
+    def test_work_memo_leak_flagged(self):
+        self.assertTrue(any("작업 메모" in p for p in bp.check(script(counter="장부에 있던 예시는 뺐어요"), ROW)))
+
     def test_efficacy_flagged(self):
         self.assertTrue(any("효능" in p for p in bp.check(script(caption="이거 하면 피부가 좋아진다"), ROW)))
 
