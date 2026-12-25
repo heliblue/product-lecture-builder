@@ -217,6 +217,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .newb{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--blue);color:#fff;font-size:var(--tm);font-weight:700;vertical-align:1px}
 .verdict{margin:0 0 var(--s8);padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft);font-weight:700;font-size:var(--tm)}.verdict.ok{background:var(--bluesoft);color:var(--blue)}
 .early{margin-top:var(--s8)}
+.svd{display:block;min-height:1.4em;color:var(--sub)}
 .prev4{margin:var(--s8) 0;padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft)}.prev4 pre{white-space:pre-wrap;font:inherit;margin:4px 0 0;max-height:220px;overflow:auto}
 .prev4 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.prev4 p{margin:4px 0;white-space:pre-wrap;max-height:120px;overflow:auto}
 .gset{display:block;margin:var(--s8) 0 0;padding:0 var(--s12);border:1px solid var(--line);border-radius:var(--r1);text-decoration:none;color:var(--ink);font-weight:700}
@@ -695,8 +696,8 @@ function block(b, si, bi, prev) {
     case 'key': return `<div class="key"><small>핵심 한 줄</small><div>${md(b.text)}</div></div>`;
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
-    case 'good': { const k = id, hide = prev && prev.type === 'bad' && !opened.has(k);
-      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 써 보고(선택) 눌러 보세요</p><textarea class="try" id="try-${k}" rows="2" aria-label="내가 쓴 지시문" placeholder="${esc(tryHint())}">${esc((S.ans || {})['t-' + k] || '')}</textarea><button class="reveal" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `<div class="box mine"><small>${(S.ans || {})['t-' + k] ? '내가 쓴 것 · 좋은 예를 보고 고쳐 써 봐요' : '내 지시문 · 좋은 예를 보며 직접 써 봐요'}</small><textarea class="try" data-tk="${k}" rows="2" aria-label="내 지시문 쓰기" placeholder="${esc(tryHint())}">${esc((S.ans || {})['t-' + k] || '')}</textarea></div><div class="box good"><small>○ 이렇게 말해요 · 내 것과 부품 이름·숫자·유지할 것을 비교해 보세요</small>${md(b.text)}</div>`; }
+    case 'good': { const k = id, hide = prev && prev.type === 'bad' && !opened.has(k) && !S.seen['g-' + k];
+      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 써 보고(선택) 눌러 보세요</p><textarea class="try" id="try-${k}" rows="2" aria-label="내가 쓴 지시문" placeholder="${esc(tryHint())}">${esc((S.ans || {})['t-' + k] || '')}</textarea><button class="reveal" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `<div class="box good"><small>○ 이렇게 말해요 · 내 것과 부품 이름·숫자·유지할 것을 비교해 보세요</small>${md(b.text)}</div><div class="box mine"><small>${(S.ans || {})['t-' + k] ? '내가 쓴 것 · 위 좋은 예를 보고 고쳐 써 봐요' : '내 지시문 · 위 좋은 예를 보며 직접 써 봐요'}</small><textarea class="try" data-tk="${k}" rows="2" aria-label="내 지시문 쓰기" placeholder="${esc(tryHint())}">${esc((S.ans || {})['t-' + k] || '')}</textarea><small class="svd" aria-live="polite"></small></div>`; }
     case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw" tabindex="0" role="region" aria-label="표 · 옆으로 밀어 보기"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
@@ -730,7 +731,7 @@ function renderScreen() {
       const ys = !!S.seen['y-' + cur.id] || !!q;
       h += `<div class="yday"><b>어제 퀴즈</b> · ${md(pv.quiz.q)}${ys ? `${S.ans && S.ans['y-' + cur.id] ? `<br><b>내 답</b> · ${esc(S.ans['y-' + cur.id])}` : '<br><b>내 답</b> · (안 적음)'}<br><b>정답</b> · ${md(cur.yesterday_answer)}<div class="two">` : `<input class="ya" id="ya" placeholder="내 답을 짧게 적어 보세요" aria-label="어제 퀴즈 내 답" autocomplete="off"><button class="reveal" data-yr="${cur.id}">적었으면 정답 확인 (몰라도 눌러요)</button><div class="two" hidden>`}<button data-qz="right" aria-pressed="${q === 'right'}">맞혔어요</button><button data-qz="wrong" aria-pressed="${q === 'wrong' || q === 'fixed'}">틀렸어요</button></div></div>`; }
     /* 좋은 지시문을 떠올리기 전에는 같은 화면의 완성 지시문(복사 상자)도 숨긴다 */
-    hideP = s.blocks.some((b, bi) => b.type === 'good' && s.blocks[bi - 1] && s.blocks[bi - 1].type === 'bad' && !opened.has(`${cur.id}-${b._k}`));
+    hideP = s.blocks.some((b, bi) => b.type === 'good' && s.blocks[bi - 1] && s.blocks[bi - 1].type === 'bad' && !opened.has(`${cur.id}-${b._k}`) && !S.seen[`g-${cur.id}-${b._k}`]);
     const src = /점검표$/.test(s.title || '') && {5: ['d04'], 10: ['d04', 'd09']}[cur.day];
     if (src) { const got = src.filter(k => S.notes[k]); h += `<div class="prev4"><span class="lb">채점할 내 지시서 (${src.map(k => 'D' + +k.slice(1)).join(' + ')} 미션 칸에 저장한 것)</span>${got.length ? got.map(k => `<pre>${esc(S.notes[k])}</pre>`).join('') : `<p>아직 저장된 게 없어요. ${src.map(k => 'D' + +k.slice(1)).join('·')} '오늘의 미션' 칸에 붙여 두면 여기 보여요.</p>`}</div>`; }
     /* 떠올리기 전에 완성 지시문이 먼저 보이지 않게: ❌/✅ 비교가 있는 화면은 지시문을 ✅ 뒤로 옮기고, ✅를 열 때 함께 보여 준다 */
@@ -756,7 +757,7 @@ $('stage').addEventListener('scroll', moreHint, {passive:true});
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }
 function bind(sc) {
   sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
-  sc.querySelectorAll('[data-tk]').forEach(t => t.oninput = () => { S.ans = S.ans || {}; S.ans['t-' + t.dataset.tk] = t.value; save(); });
+  sc.querySelectorAll('[data-tk]').forEach(t => t.oninput = () => { S.ans = S.ans || {}; S.ans['t-' + t.dataset.tk] = t.value; save(); const m = t.parentNode.querySelector('.svd'); if (m) { m.textContent = '저장했어요 ✓'; clearTimeout(t._st); t._st = setTimeout(() => m.textContent = '', 2000); } });
   sc.querySelectorAll('[data-term]').forEach(b => b.onclick = () => { const t = TERMS[+b.dataset.term]; toast(`${t[1]} · ${t[2]}`, '닫기', () => {}); });
   sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; popKey = k; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = 1; save(); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { const k = b.dataset.rv; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderScreen); });
@@ -774,7 +775,7 @@ function bind(sc) {
     memo.onfocus = kbd; memo.onblur = () => document.body.classList.remove('typing'); }
   sc.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.lv = S.lv || {}; const v = +b.dataset.lv; if (S.lv[cur.id] === v) delete S.lv[cur.id]; else S.lv[cur.id] = v; save(); buzz(); keep(renderScreen); toast(S.lv[cur.id] ? `Lv${v}로 기록했어요. 홈에서 추이를 볼 수 있어요` : '기록을 지웠어요'); });
   sc.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => { const v = ($('ya') || {}).value; if (v && v.trim()) { S.ans = S.ans || {}; S.ans['y-' + b.dataset.yr] = v.trim(); } S.seen['y-' + b.dataset.yr] = 1; save(); keep(renderScreen); });
-  sc.querySelectorAll('[data-think]').forEach(b => b.onclick = () => { const tv = ($('try-' + b.dataset.think) || {}).value; if (tv && tv.trim()) { S.ans = S.ans || {}; S.ans['t-' + b.dataset.think] = tv.trim(); save(); } opened.add(b.dataset.think); buzz(); keep(renderScreen); });
+  sc.querySelectorAll('[data-think]').forEach(b => b.onclick = () => { const tv = ($('try-' + b.dataset.think) || {}).value; if (tv && tv.trim()) { S.ans = S.ans || {}; S.ans['t-' + b.dataset.think] = tv.trim(); save(); } opened.add(b.dataset.think); S.seen['g-' + b.dataset.think] = 1; save(); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz2]').forEach(b => b.onclick = () => { const k = b.dataset.qz2; if (quizOn.has(k)) { quizOn.delete(k); } else { quizOn.add(k); [...revealed].forEach(x => x.startsWith(k + '-') && revealed.delete(x)); } buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rvc]').forEach(b => { const fn = () => { const k = b.dataset.rvc; revealed.has(k) ? revealed.delete(k) : revealed.add(k); buzz(); keep(renderScreen);
       const qk = k.replace(/-\d+$/, ''), all = sc.querySelectorAll(`[data-rvc^="${qk}-"]`).length, n = [...revealed].filter(x => x.startsWith(qk + '-')).length; if (n === all) toast(`${all}개 모두 확인했어요`); };
