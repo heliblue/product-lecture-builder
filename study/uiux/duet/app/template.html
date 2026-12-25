@@ -211,6 +211,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .lnk{border:0;background:transparent;color:var(--sub);text-decoration:underline;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
 .mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
 .lvb{grid-template-columns:1fr!important}.lvb button{display:flex!important;border-radius:var(--r1)!important;align-items:center;gap:var(--s12);text-align:left;min-height:44px;padding:5px var(--s12)!important}.lvb button b{flex:none;width:44px}.lvb button span{font-size:var(--tm);font-weight:500}
+.try{width:100%;margin:var(--s8) 0;padding:var(--s8) var(--s12);border:1.5px solid var(--line);border-radius:var(--r1);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--tb);resize:vertical}.try::placeholder{color:var(--sub);opacity:1}.box.mine{border:1.5px dashed var(--line);background:var(--bg)}
 .prev4{margin:var(--s8) 0;padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft)}.prev4 pre{white-space:pre-wrap;font:inherit;margin:4px 0 0;max-height:220px;overflow:auto}
 .prev4 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.prev4 p{margin:4px 0;white-space:pre-wrap;max-height:120px;overflow:auto}
 .gset{display:block;margin:var(--s8) 0 0;padding:0}
@@ -465,7 +466,7 @@ function block(b, si, bi, prev) {
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
     case 'good': { const k = id, hide = prev && prev.type === 'bad' && !opened.has(k);
-      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 떠올린 뒤 눌러 보세요</p><button class="reveal" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `<div class="box good"><small>○ 이렇게 말해요</small>${md(b.text)}</div>`; }
+      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 써 보고(선택) 눌러 보세요</p><textarea class="try" id="try-${k}" rows="2" aria-label="내가 쓴 지시문" placeholder="예: 부품 이름 + 바꿀 것 + 그대로 둘 것">${esc((S.ans || {})['t-' + k] || '')}</textarea><button class="reveal" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `${(S.ans || {})['t-' + k] ? `<div class="box mine"><small>내가 쓴 것</small>${esc(S.ans['t-' + k])}</div>` : ''}<div class="box good"><small>○ 이렇게 말해요 · 내 것과 부품 이름·숫자·유지 조건을 비교해 보세요</small>${md(b.text)}</div>`; }
     case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw" tabindex="0" role="region" aria-label="표 · 옆으로 밀어 보기"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
@@ -540,7 +541,7 @@ function bind(sc) {
     memo.onfocus = kbd; memo.onblur = () => document.body.classList.remove('typing'); }
   sc.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.lv = S.lv || {}; const v = +b.dataset.lv; if (S.lv[cur.id] === v) delete S.lv[cur.id]; else S.lv[cur.id] = v; save(); buzz(); keep(renderScreen); toast(S.lv[cur.id] ? `Lv${v}로 기록했어요. 홈에서 추이를 볼 수 있어요` : '기록을 지웠어요'); });
   sc.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => { const v = ($('ya') || {}).value; if (v && v.trim()) { S.ans = S.ans || {}; S.ans['y-' + b.dataset.yr] = v.trim(); } S.seen['y-' + b.dataset.yr] = 1; save(); keep(renderScreen); });
-  sc.querySelectorAll('[data-think]').forEach(b => b.onclick = () => { opened.add(b.dataset.think); buzz(); keep(renderScreen); });
+  sc.querySelectorAll('[data-think]').forEach(b => b.onclick = () => { const tv = ($('try-' + b.dataset.think) || {}).value; if (tv && tv.trim()) { S.ans = S.ans || {}; S.ans['t-' + b.dataset.think] = tv.trim(); save(); } opened.add(b.dataset.think); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz2]').forEach(b => b.onclick = () => { const k = b.dataset.qz2; if (quizOn.has(k)) { quizOn.delete(k); } else { quizOn.add(k); [...revealed].forEach(x => x.startsWith(k + '-') && revealed.delete(x)); } buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rvc]').forEach(b => { const fn = () => { const k = b.dataset.rvc; revealed.has(k) ? revealed.delete(k) : revealed.add(k); buzz(); keep(renderScreen);
       const qk = k.replace(/-\d+$/, ''), all = sc.querySelectorAll(`[data-rvc^="${qk}-"]`).length, n = [...revealed].filter(x => x.startsWith(qk + '-')).length; if (n === all) toast(`${all}개 모두 확인했어요`); };
