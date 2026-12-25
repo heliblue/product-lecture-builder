@@ -1,6 +1,6 @@
-// 그거알아? 로고 시안 4종 (색: 형광 연두 #FFD21F + 먹색 #111, 카드뉴스 v4와 같은 색)
+// 그거알아? 로고 시안 4종 (색: 형광 연두 #FBEC52 + 먹색 #111, 카드뉴스 v4와 같은 색)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const F='file://'+path.resolve('../../../tools/fonts')+'/';const Y='#FFD21F',K='#111';
+const F='file://'+path.resolve('../../../tools/fonts')+'/';const Y='#FBEC52',K='#111';
 const FONT=`@font-face{font-family:X;src:url(${F}Pretendard-ExtraBold.otf)}@font-face{font-family:H;src:url(${F}BlackHanSans-Regular.ttf)}@font-face{font-family:B;src:url(${F}Pretendard-Bold.otf)}`;
 const L={
 A:`<div style="width:1000px;height:1000px;background:${Y};display:flex;align-items:center;justify-content:center">

@@ -1,6 +1,6 @@
 // 그거알아 로고 v2: 워드마크 + 확장(서브브랜드) 체계. 글꼴 전부 무료(OFL, 상업 사용 가능)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const F='file://'+path.resolve('../../../tools/fonts')+'/';const Y='#FFD21F',K='#141414',W='#FAFAF7';
+const F='file://'+path.resolve('../../../tools/fonts')+'/';const Y='#FBEC52',K='#141414',W='#FAFAF7';
 const CSS=`@font-face{font-family:HA;src:url(${F}Hahmlet.ttf);font-weight:100 900}@font-face{font-family:GB;src:url(${F}GowunBatang-Bold.ttf)}
 @font-face{font-family:GA;src:url(${F}GothicA1-Black.ttf)}@font-face{font-family:MA;src:url(${F}Marcellus.ttf)}@font-face{font-family:P;src:url(${F}Pretendard-Bold.otf)}
 *{margin:0;box-sizing:border-box}body{font-family:P}`;

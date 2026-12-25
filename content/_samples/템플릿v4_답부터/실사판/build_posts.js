@@ -1,7 +1,7 @@
 // v4 실사판 완성본 6장 x N편. 1장 실사 표지 + 2~6장 v4 구조(왜·방법·주의·우리가 확인한 것·저장)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const F='file://'+path.resolve('../../../../tools/fonts')+'/';const E='file://'+path.resolve('../../템플릿v4_답부터/assets')+'/';
-const Y='#FFD21F',INK='#111',G='#F1F1EE';const L=JSON.parse(fs.readFileSync('posts.json','utf8'));
+const Y='#FBEC52',INK='#111',G='#F1F1EE';const L=JSON.parse(fs.readFileSync('posts.json','utf8'));
 const br=s=>s.split('|').join('<br>');
 const CSS=`@font-face{font-family:X;src:url(${F}Pretendard-ExtraBold.otf)}@font-face{font-family:B;src:url(${F}Pretendard-Bold.otf)}@font-face{font-family:R;src:url(${F}Pretendard-Regular.otf)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:B;color:${INK}}
@@ -11,10 +11,10 @@ const CSS=`@font-face{font-family:X;src:url(${F}Pretendard-ExtraBold.otf)}@font-
 .src{position:absolute;left:72px;right:72px;bottom:56px;font:28px R;opacity:.6}
 .no{display:inline-block;width:92px;height:92px;border-radius:50%;background:${INK};color:${Y};font:52px/92px X;text-align:center;flex:none}
 .step{display:flex;gap:34px;align-items:center}`;
-const top=(n,c=INK)=>`<div class="top" style="color:${c}"><span>그거알아?</span><span style="opacity:.45">${n}/6</span></div>`;
+const top=(n,c=INK)=>`<div class="top" style="color:${c}"><span>ㄱ알아?</span><span style="opacity:.45">${n}/6</span></div>`;
 const pages=c=>[
 `<body style="background:${Y}"><div style="position:absolute;left:0;top:0;width:1080px;height:720px;background:url(${c.photo}) center/cover"></div>
-<div style="position:absolute;top:40px;left:56px;background:${Y};font:32px X;padding:8px 18px">그거알아?</div>
+<div style="position:absolute;top:40px;left:56px;background:${Y};font:32px X;padding:8px 18px">ㄱ알아?</div>
 <div style="position:absolute;top:40px;right:56px;background:rgba(0,0,0,.55);color:#fff;font:30px B;padding:8px 20px;border-radius:30px">1/6</div>
 <div style="position:absolute;left:64px;top:770px;font:54px X;letter-spacing:-2px">${c.q}</div>
 <div style="position:absolute;left:58px;top:850px;font:${c.a.length>6?126:150}px/1.05 X;letter-spacing:-7px">${c.a}</div>

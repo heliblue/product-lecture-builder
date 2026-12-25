@@ -2,7 +2,7 @@
 // 1장에 답을 다 준다(훅 = 반전된 답). 밝은 단색(다크모드 피드에서 튐). 사진 없음, 3D 이모지(MIT) 1개.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const F='file://'+path.resolve('../../../tools/fonts')+'/';const A=n=>'file://'+path.resolve('assets/'+n+'.png');
-const Y='#FFD21F',INK='#111111',G='#F1F1EE';
+const Y='#FBEC52',INK='#111111',G='#F1F1EE';
 const CSS=`@font-face{font-family:X;src:url(${F}Pretendard-ExtraBold.otf)}@font-face{font-family:B;src:url(${F}Pretendard-Bold.otf)}@font-face{font-family:R;src:url(${F}Pretendard-Regular.otf)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:B;color:${INK}}
 .top{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;font:32px X;letter-spacing:-1px}
