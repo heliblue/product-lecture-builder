@@ -79,7 +79,7 @@ h2{font-size:var(--t1);line-height:1.35;margin:var(--s8) 0 var(--s16);font-weigh
 .slist button span{flex:1}.slist button em{font-style:normal;font-size:var(--tm);font-weight:700;color:var(--blue)}
 .slist button.on{background:var(--soft)}.slist button.on b{background:var(--blue);color:#fff}
 .segs{display:flex;gap:var(--s4);padding-bottom:var(--s4)}
-.segs{margin:calc(-1 * var(--s8)) 0 calc(-1 * var(--s4))}.segs .segb{flex:1;display:flex;gap:var(--s4);height:44px;border:0;background:transparent;padding:var(--s20) 0;cursor:pointer}.segs .segb span{flex:1;display:block}.segs .segb .segl{flex:none;align-self:center;margin-left:var(--s4);padding:3px 8px;border:1.5px solid var(--line);border-radius:999px;font-size:var(--tm);font-weight:700;color:var(--sub);line-height:1.2}
+.segs{margin:calc(-1 * var(--s8)) 0 calc(-1 * var(--s4))}.segs .segb{flex:1;display:flex;gap:var(--s4);height:44px;border:0;background:transparent;padding:var(--s20) 0;cursor:pointer}.segs .segb span{flex:1;display:block}.segs .segb .segl{flex:none;align-self:center;margin-left:var(--s4);padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:var(--tm);font-weight:700;color:var(--sub);line-height:1.2}
 .segs .segb i{display:block;height:6px;border-radius:var(--rs);background:var(--line)}
 .segs .segb .past i{background:var(--blue);opacity:.45}
 .segs .segb .cur i{background:var(--blue)}
@@ -129,7 +129,7 @@ td:first-child{font-weight:800;white-space:nowrap}
 .lb{display:block;font-weight:800;font-size:var(--tm);color:var(--sub);margin-bottom:var(--s4)}
 .mission{background:var(--soft);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
 textarea{width:100%;min-height:96px;margin-top:var(--s8);border:1.5px solid var(--line);border-radius:var(--r1);padding:var(--s12) var(--s12);font:max(16px,1rem)/1.55 "Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
-.saved{font-size:var(--tm);color:var(--sub);margin-top:var(--s4);min-height:1.5em}
+.saved:empty{display:none}.saved{font-size:var(--tm);color:var(--sub);margin-top:var(--s4);min-height:1.5em}
 .quiz{border:1.5px dashed var(--sub);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
 .teaser{border-radius:var(--r2);padding:var(--s16);font-weight:700;background:var(--bluesoft)}
 .nav{display:grid;grid-template-columns:104px 1fr;gap:var(--s8);padding:var(--s8) max(var(--s16),env(safe-area-inset-right)) calc(var(--s8) + env(safe-area-inset-bottom)) max(var(--s16),env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--bg)}
@@ -293,7 +293,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
 <div class="app">
 <div id="homeV">
   <header class="hero"><div class="pad">
-    <div class="bar"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H14l-7 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fff"/><rect x="8" y="10" width="9" height="3" rx="1.5" fill="#2b59c3"/><rect x="8" y="16" width="14" height="3" rx="1.5" fill="#2b59c3" opacity=".45"/><path d="M21 9l4 4-4 4" fill="none" stroke="#2b59c3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>말로 만드는 사람</h1><button class="ib fsb" id="fsBtn" aria-label="가가 글자 크기 바꾸기"><small>가</small>가</button><claude-share></claude-share></div>
+    <div class="bar"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H14l-7 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fff"/><rect x="8" y="10" width="9" height="3" rx="1.5" fill="#2b59c3"/><rect x="8" y="16" width="14" height="3" rx="1.5" fill="#2b59c3" opacity=".45"/><path d="M21 9l4 4-4 4" fill="none" stroke="#2b59c3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>말로 만드는 사람</h1><button class="ib fsb" id="fsBtn" title="글자 크기" aria-label="가가 글자 크기 바꾸기"><small>가</small>가</button><claude-share></claude-share></div>
     <div class="prog" id="prog"></div>
     <div class="today" id="today"></div>
   </div></header>
@@ -374,6 +374,8 @@ function streak() { const set = new Set(Object.values(S.done)); let n = 0; const
 let tt = 0, tfn = null;
 function toast(m, act, fn) { $('tmsg').textContent = m; const b = $('tact'); b.hidden = !act; b.textContent = act || ''; tfn = fn || null; $('toast').classList.toggle('act', !!act); $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), act ? 10000 : Math.max(1800, m.length * 90)); }
 $('tact').onclick = () => { $('toast').classList.remove('on'); tfn && tfn(); };
+/* 내 지시문 칸 예시: 그날의 핵심 한 줄을 틀로 보여 준다 */
+const tryHint = () => { const k = cur && cur.screens.flatMap(x => x.blocks).find(b => b.type === 'key'); return k ? '오늘의 틀: ' + k.text.replace(/\*\*/g, '').replace(/^>\s*/, '') : '부품 이름 + 바꿀 것 + 그대로 둘 것'; };
 const todayDoneH = () => Object.values(S.done).includes(today());
 function week7() { const now = new Date(), set = new Set(Object.values(S.done)), dow = (now.getDay() + 6) % 7; let h = '';
   for (let k = 0; k < 7; k++) { const d = new Date(now); d.setDate(now.getDate() - dow + k); const on = set.has(ymd(d)), td = k === dow;
@@ -455,7 +457,7 @@ function termify(h) { const seen = new Set(); let skip = 0;
       x = x.slice(0, i) + `<button class="term" data-term="${TERMS.findIndex(t => t[1] === name)}" aria-label="${m[0]} 뜻 보기">${m[0]}</button>` + x.slice(i + m[0].length); break; }
     return x; }).join(''); }
 let hideP = false, gOpen = false;
-const LV = ['가리키기·형용사로 말함 (“위에 그거 예쁘게”)', '부품 이름으로 말함 (“앱바 제목 바꿔 줘”)', '+ 숫자·위계 (“단가 28px, 주요 버튼 하나”)', '+ 목적·상태·유지 조건 (“결과 없으면 안내문, 탭바는 그대로”)', '+ 규칙 블록·검수·사용자 테스트까지 (D20 목표)'];
+const LV = ['가리키기·형용사 (“예쁘게”)', '부품 이름 (“앱바 제목 바꿔 줘”)', '+ 숫자·위계 (“단가 28px”)', '+ 목적·상태·유지 조건', '+ 규칙 블록·검수·테스트 (D20 목표)'];
 function block(b, si, bi, prev) {
   const id = `${cur.id}-${b._k || si + '-' + bi}`;
   switch (b.type) {
@@ -472,7 +474,7 @@ function block(b, si, bi, prev) {
     case 'quote': return `<div class="quote">${md(b.text)}</div>`;
     case 'bad': return `<div class="box bad"><small>✕ 이렇게 말하면</small>${md(b.text)}</div>`;
     case 'good': { const k = id, hide = prev && prev.type === 'bad' && !opened.has(k);
-      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 써 보고(선택) 눌러 보세요</p><textarea class="try" id="try-${k}" rows="2" aria-label="내가 쓴 지시문" placeholder="예: 부품 이름 + 바꿀 것 + 그대로 둘 것">${esc((S.ans || {})['t-' + k] || '')}</textarea><button class="reveal" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `${(S.ans || {})['t-' + k] ? `<div class="box mine"><small>내가 쓴 것 · 좋은 예를 보고 고쳐 써 봐요</small><textarea class="try" data-tk="${k}" rows="2" aria-label="내가 쓴 지시문 고쳐 쓰기">${esc(S.ans['t-' + k])}</textarea></div>` : ''}<div class="box good"><small>○ 이렇게 말해요 · 내 것과 부품 이름·숫자·유지 조건을 비교해 보세요</small>${md(b.text)}</div>`; }
+      return hide ? `<div class="think"><p>내가 지시한다면? 한 문장을 써 보고(선택) 눌러 보세요</p><textarea class="try" id="try-${k}" rows="2" aria-label="내가 쓴 지시문" placeholder="${esc(tryHint())}">${esc((S.ans || {})['t-' + k] || '')}</textarea><button class="reveal" data-think="${k}">좋은 지시문 보기 ▼</button></div>` : `<div class="box mine"><small>${(S.ans || {})['t-' + k] ? '내가 쓴 것 · 좋은 예를 보고 고쳐 써 봐요' : '내 지시문 · 좋은 예를 보며 직접 써 봐요'}</small><textarea class="try" data-tk="${k}" rows="2" aria-label="내 지시문 쓰기" placeholder="${esc(tryHint())}">${esc((S.ans || {})['t-' + k] || '')}</textarea></div><div class="box good"><small>○ 이렇게 말해요 · 내 것과 부품 이름·숫자·유지 조건을 비교해 보세요</small>${md(b.text)}</div>`; }
     case 'note': return `<div class="note">${chunk(b.text, 70).map(md).join('<span class="gap"></span>')}</div>`;
     case 'table': return `<div class="tw" tabindex="0" role="region" aria-label="표 · 옆으로 밀어 보기"><table><thead><tr>${b.headers.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'list': { const t = b.ordered ? 'ol' : 'ul'; return `<${t} class="list">${b.items.map(i => `<li>${md(i)}</li>`).join('')}</${t}>`; }
@@ -530,7 +532,7 @@ $('stage').addEventListener('scroll', moreHint, {passive:true});
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }
 function bind(sc) {
   sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
-  sc.querySelectorAll('[data-tk]').forEach(t => t.oninput = () => { S.ans['t-' + t.dataset.tk] = t.value; save(); });
+  sc.querySelectorAll('[data-tk]').forEach(t => t.oninput = () => { S.ans = S.ans || {}; S.ans['t-' + t.dataset.tk] = t.value; save(); });
   sc.querySelectorAll('[data-term]').forEach(b => b.onclick = () => { const t = TERMS[+b.dataset.term]; toast(`${t[1]} · ${t[2]}`, '닫기', () => {}); });
   sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; popKey = k; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = 1; save(); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { const k = b.dataset.rv; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderScreen); });
