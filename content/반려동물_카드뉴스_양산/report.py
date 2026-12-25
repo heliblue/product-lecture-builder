@@ -109,7 +109,7 @@ for _l in (ROOT / "data/pet_rounds/수집함_묶음.md").read_text(encoding="utf
     _brow.append((_p.count("1"), _p.count("2"), len(_p) - _p.count("1") - _p.count("2"), _c[0], _c[2]))
 for a, b, c, n, t in sorted(_brow, key=lambda x: (-x[0], -x[1])): A(f"| {n} | {a} | {b} | {c} | {t} |")
 A("")
-A("**묶음 제안:** 같이 쓸 묶음 27개(설 전 알람, 고양이 놀이 3장, 노령 반려 통증 신호, 봄·여름 사전 알람 등)은 `data/pet_rounds/수집함_묶음.md`에 시기·기존 세트 연결과 함께 정리.\n")
+A("**묶음 제안:** 같이 쓸 묶음 28개(설 전 알람, 고양이 놀이 3장, 노령 반려 통증 신호, 봄·여름 사전 알람 등)은 `data/pet_rounds/수집함_묶음.md`에 시기·기존 세트 연결과 함께 정리.\n")
 A("## 6. 산출물 위치 (loop-pet 브랜치)\n")
 A("- `content/반려동물_카드뉴스_양산/out/<ID>/` 카드 PNG·sheet.png·caption.txt·alt.txt·check.txt")
 A("- `covers.png` 표지 모아보기, `카드뉴스_양산_목록.xlsx`(목록·숫자대조·캡션·대체텍스트·검수 상세)")
