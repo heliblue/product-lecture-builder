@@ -43,7 +43,8 @@ def balanced(d, s, f, maxw, nlines):
         for c in list(cuts) + [n]: parts.append(" ".join(ws[prev:c])); prev = c
         widths = [tw(d, p, f) for p in parts]
         if max(widths) > maxw: continue
-        score = (max(widths), max(widths) - min(widths))
+        bad_cut = sum(1 for p in parts[:-1] if "," in s and not p.endswith(","))
+        score = (bad_cut, max(widths), max(widths) - min(widths))
         if best is None or score < best[0]: best = (score, parts)
     return best[1] if best else None
 
@@ -97,10 +98,29 @@ def icon(d, ic, cx, cy):
             yy = cy - len(ls) * ff.size * 0.6
             for l in ls: d.text((x0 + 180 - tw(d, l, ff) / 2, yy), l, font=ff, fill=col); yy += ff.size * 1.15
         d.polygon([(cx - 20, cy - 30), (cx + 20, cy), (cx - 20, cy + 30)], fill=FG)
+    elif t in ("dog", "cat"):
+        s = 1.0
+        if t == "cat":
+            for sg in (-1, 1): d.polygon([(cx+sg*120, cy-50), (cx+sg*95, cy-175), (cx+sg*30, cy-95)], outline=FG, width=8)
+            d.ellipse([cx-140, cy-120, cx+140, cy+130], outline=FG, width=8)
+            for ex in (-55, 55): d.arc([cx+ex-22, cy-5, cx+ex+22, cy+30], 200, 340, fill=AC, width=8)
+            d.polygon([(cx-14, cy+45), (cx+14, cy+45), (cx, cy+62)], fill=AC)
+            for sg in (-1, 1):
+                for k in (-1, 1): d.line([(cx+sg*60, cy+60+k*12), (cx+sg*170, cy+50+k*30)], fill=FG, width=4)
+        else:
+            for sg in (-1, 1): d.ellipse([cx+sg*140-45, cy-110, cx+sg*140+45, cy+70], fill=BG, outline=FG, width=8)
+            d.ellipse([cx-130, cy-120, cx+130, cy+130], fill=BG, outline=FG, width=8)
+            for ex in (-50, 50): d.ellipse([cx+ex-16, cy-20, cx+ex+16, cy+12], fill=AC)
+            d.ellipse([cx-28, cy+35, cx+28, cy+75], fill=AC)
+            d.arc([cx-40, cy+60, cx+40, cy+110], 20, 160, fill=FG, width=6)
     elif t == "phone":
         d.rounded_rectangle([cx - 110, cy - 190, cx + 110, cy + 190], radius=30, outline=FG, width=8)
         f = font(HEAVY, 80); s = v[:4]; d.text((cx - tw(d, s, f) / 2, cy - 50), s, font=f, fill=AC)
         d.ellipse([cx - 14, cy + 150, cx + 14, cy + 178], outline=FG, width=5)
+
+def animal_of(meta):
+    txt = meta.get("title", "") + meta.get("caption", "")[:60]
+    return "cat" if ("고양이" in txt or "집사" in txt) else "dog"
 
 def card(c, i, n, meta):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
@@ -127,6 +147,8 @@ def card(c, i, n, meta):
         if c.get("sub"):
             f2, l2 = fit(d, c["sub"], HEAVY, 76, maxw, 2, 50); center(d, y + 18, l2, f2, AC, 1.15)
     else:
+        if not c.get("icon") and i < n and not meta.get("_animal_used"):
+            c = dict(c, icon={"t": animal_of(meta)}); meta["_animal_used"] = True
         if c.get("icon"): icon(d, c["icon"], W / 2, 420)
         y = 720 if c.get("icon") else 520
         if c.get("setup"):

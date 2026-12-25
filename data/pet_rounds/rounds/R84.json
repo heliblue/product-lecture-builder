@@ -1,0 +1,7 @@
+{
+ "round": 84, "rule": "v3", "zone": 6, "method": "M6",
+ "candidates": [
+  {"tmp":"c01","origin":"관심:검색","track":"A","topic":"강아지 목욕, 자주 안 해도 된다","myth":"자주 씻길수록 좋다","fact":"검색 결과는 대부분 소비자 매체(머니·케어닷컴·비즈니스인사이더·Chewy): 보통 1~3개월, 너무 잦으면 피부 기름이 빠져 건조. 워싱턴주립대 동물병원 페이지는 결과에 있으나 내용 미확인, AKC는 '여러 요인에 따라 다름'만","action":"없음(근거 미확인)","benefit":"샴푸·미용비 절약","hook":"자주 씻길수록 좋을까?","hook_type":"긍정반전형","target":"반려견 가구","urls":["https://hospital.vetmed.wsu.edu/2021/11/10/bathing-your-dog/","https://www.akc.org/expert-advice/health/how-often-should-you-wash-your-dog/"],"verify":"미확인","gates":[2,2,2,2,1,2,2],"dup":false,"dup_of":"","excluded":false,"code":"D-A4","reason":"수의 기관 원문에서 횟수 근거 확인 못 함","memo":"[축:혜택] WSU 병원 페이지 내용 확인되면 재도전('안 사도 되는/안 해도 되는' 시리즈)"}
+ ],
+ "attack": [], "review": false
+}
