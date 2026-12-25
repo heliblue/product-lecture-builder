@@ -214,6 +214,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .gset{margin:var(--s8) 0}
 .qlist{display:grid;gap:var(--s8);margin:0 0 var(--s16)}.qi{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.qi.ok{border-color:var(--blue)}.qi .qq{margin:0 0 var(--s8);font-weight:700}.qi .ans{margin:0 0 var(--s8);color:var(--bluetx);font-weight:700}.qi .reveal{width:100%}.qa{display:flex;gap:var(--s8);align-items:center}.qa .ci{flex:1;margin:0}
 textarea::placeholder,input::placeholder{color:var(--sub);opacity:1}
+.term{display:inline;min-height:0;border:0;padding:0;background:none;font:inherit;color:inherit;text-decoration:underline dotted var(--blue) 2px;text-underline-offset:3px;cursor:help}
 .lvq{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s16);margin:0 0 var(--s12)}
 .lvb{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4);margin-top:var(--s8)}.lvb button{padding:0}
 .kind{font-size:var(--tm);color:var(--bluetx);font-weight:700}.kind.w{background:var(--ink);color:var(--bg);border-radius:999px;padding:1px var(--s8)}
@@ -366,7 +367,7 @@ if (!S.m2) { for (const id in S.pos || {}) { const d = DAYS.find(x => x.id === i
 const startAt = d => S.done[d.id] ? 0 : (S.pos[d.id] || 0);
 function streak() { const set = new Set(Object.values(S.done)); let n = 0; const d = new Date(); if (!set.has(ymd(d))) d.setDate(d.getDate() - 1); while (set.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
 let tt = 0, tfn = null;
-function toast(m, act, fn) { $('tmsg').textContent = m; const b = $('tact'); b.hidden = !act; b.textContent = act || ''; tfn = fn || null; $('toast').classList.toggle('act', !!act); $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), act ? 10000 : 1800); }
+function toast(m, act, fn) { $('tmsg').textContent = m; const b = $('tact'); b.hidden = !act; b.textContent = act || ''; tfn = fn || null; $('toast').classList.toggle('act', !!act); $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), act ? 10000 : Math.max(1800, m.length * 90)); }
 $('tact').onclick = () => { $('toast').classList.remove('on'); tfn && tfn(); };
 function week7() { const now = new Date(), set = new Set(Object.values(S.done)), dow = (now.getDay() + 6) % 7; let h = '';
   for (let k = 0; k < 7; k++) { const d = new Date(now); d.setDate(now.getDate() - dow + k); const on = set.has(ymd(d)), td = k === dow;
@@ -417,6 +418,28 @@ $('fsBtn').onclick = () => { S.fs = ((S.fs || 0) + 1) % FS.length; applyFs(); sa
 const sents = t => String(t).split(/(?<=[.?!])\s+(?=\S)/);
 function chunk(t, lim) { if (t.replace(/\*\*/g, '').length <= lim) return [t]; const ss = sents(t), out = []; let cur = '';
   for (const x of ss) { if (cur && (cur + ' ' + x).replace(/\*\*/g, '').length > lim) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; } if (cur) out.push(cur); return out; }
+/* 용어 뜻: 화면마다 처음 나온 낯선 용어를 눌러 뜻을 본다 (토스트로 읽어 줌) */
+const TERMS = [
+  [/(?<![A-Za-z])px(?![A-Za-z])/, 'px', '픽셀. 화면에서 길이·크기를 재는 단위예요. 숫자가 클수록 커요'],
+  [/(?<![A-Za-z])CTA(?![A-Za-z])/, 'CTA', '그 화면에서 가장 중요한 버튼이에요 (예: 구매하기, 시작하기)'],
+  [/(?<![A-Za-z])FAB(?![A-Za-z])/, 'FAB', '화면 오른쪽 아래에 떠 있는 둥근 버튼이에요 (예: 글쓰기)'],
+  [/NN\/g/, 'NN/g', '닐슨 노먼 그룹. 사용성 연구 자료로 널리 알려진 미국 회사예요'],
+  [/(?<![A-Za-z])WCAG(?![A-Za-z])/, 'WCAG', '웹 접근성 국제 기준이에요 (W3C가 만듦)'],
+  [/(?<![A-Za-z])dp(?![A-Za-z])/, 'dp', '안드로이드에서 쓰는 크기 단위예요. 기기가 달라도 비슷한 크기로 보이게 해요'],
+  [/(?<![A-Za-z])pt(?![A-Za-z])/, 'pt', '아이폰(iOS)에서 쓰는 크기 단위예요'],
+  [/(?<![A-Za-z])HIG(?![A-Za-z])/, 'HIG', '애플의 디자인 안내서(Human Interface Guidelines)예요'],
+  [/(?<![A-Za-z])Material(?![A-Za-z])/, 'Material', '구글이 만든 디자인 시스템 이름이에요'],
+  [/게슈탈트/, '게슈탈트', '가까운 것·비슷한 것을 한 묶음으로 보는 눈의 원리들이에요'],
+  [/스켈레톤/, '스켈레톤', '불러오는 동안 내용 자리에 먼저 보여 주는 회색 틀이에요'],
+  [/브레이크포인트/, '브레이크포인트', '화면 폭이 이 값을 넘으면 배치가 바뀌는 기준 폭이에요'],
+  [/(?<![0-9A-Za-z&])#[0-9a-fA-F]{6}(?![0-9A-Za-z])/, '색 코드', '#과 6자리 숫자·영문으로 색을 적는 방법이에요 (예: #2b59c3 = 진한 파랑)'],
+];
+function termify(h) { const seen = new Set(); let skip = 0;
+  return h.split(/(<[^>]+>)/).map(x => { if (x[0] === '<') { const m = x.match(/^<(\/?)(pre|button|h2|textarea|svg|small|label|figure|span class="lb")/); if (m) skip += m[1] ? -1 : 1; return x; }
+    if (skip > 0 || !x.trim()) return x;
+    for (const [re, name, def] of TERMS) { if (seen.has(name)) continue; const m = x.match(re); if (!m) continue; seen.add(name); const i = m.index;
+      x = x.slice(0, i) + `<button class="term" data-term="${TERMS.findIndex(t => t[1] === name)}" aria-label="${m[0]} 뜻 보기">${m[0]}</button>` + x.slice(i + m[0].length); break; }
+    return x; }).join(''); }
 let hideP = false, gOpen = false;
 const LV = ['가리키기·형용사로 말함 (“위에 그거 예쁘게”)', '부품 이름으로 말함 (“앱바 제목 바꿔 줘”)', '+ 숫자·위계 (“단가 28px, 주요 버튼 하나”)', '+ 목적·상태·바꾸지 말 것까지', '+ 규칙 블록·검수·사용자 테스트까지 (D20 목표)'];
 function block(b, si, bi, prev) {
@@ -471,7 +494,7 @@ function renderScreen() {
     h += s.blocks.map((b, bi) => block(b, idx, bi, s.blocks[bi - 1])).join('');
 
   }
-  const sc = $('screen'); sc.innerHTML = h; setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
+  const sc = $('screen'); sc.innerHTML = termify(h); setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
   const first = cur.day === 1 && idx === 0;
   $('prev').disabled = first; $('prev').textContent = '이전';
   $('next').textContent = last ? (done ? '홈으로' : '오늘 학습 완료') : '다음';
@@ -487,6 +510,7 @@ $('stage').addEventListener('scroll', moreHint, {passive:true});
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }
 function bind(sc) {
   sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
+  sc.querySelectorAll('[data-term]').forEach(b => b.onclick = () => { const t = TERMS[+b.dataset.term]; toast(`${t[1]} · ${t[2]}`); });
   sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; popKey = k; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = 1; save(); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { const k = b.dataset.rv; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { const pid = DAYS[cur.day - 2].id, v = b.dataset.qz, curv = S.quiz[pid] === 'fixed' ? 'wrong' : S.quiz[pid];

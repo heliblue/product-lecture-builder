@@ -32,7 +32,7 @@ const probe = () => {
   }
   for (const e of document.querySelectorAll('button,a[href],input,select,textarea,[role=button],[role=checkbox],[role=tab],[role=switch]')) {
     if (!vis(e)) continue; const r = e.getBoundingClientRect();
-    if (e.type === 'hidden') continue;
+    if (e.type === 'hidden' || e.classList.contains('term')) continue; // 문장 속 용어 버튼은 WCAG 2.5.8 '문장 안' 예외
     if (r.width < 44 || r.height < 44) out.touch.push(`${Math.round(r.width)}x${Math.round(r.height)}:${(e.id || e.className || e.tagName)}:${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 10)}`);
   }
   const st = document.getElementById('stage');
