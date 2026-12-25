@@ -91,7 +91,8 @@ const ok = (name, cond, note = '') => { res.push([cond ? 'PASS' : 'FAIL', name, 
   // F6 글자 크기: 바꾸면 저장되고 새로고침 후 유지
   {
     const {p, ctx} = await fresh({v: 1, t: 1, coach: 1});
-    await p.click('#fsBtn'); await p.click('#fsBtn'); await p.waitForTimeout(80);
+    await p.waitForFunction(() => typeof document.getElementById('fsBtn').onclick === 'function'); // 처리기 연결 전 클릭이 빠지는 시험 쪽 흔들림 방지
+    await p.click('#fsBtn'); await p.waitForTimeout(50); await p.click('#fsBtn'); await p.waitForTimeout(80);
     await p.reload(); await p.waitForTimeout(300);
     const v = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--fs').trim());
     ok('F6 글자 크기 저장·유지', (await st(p)).fs === 2 && v === '1.25', 'fs=' + v);
