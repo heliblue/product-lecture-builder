@@ -306,7 +306,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
     <div id="review"></div>
     <section class="sec">
       <h3>20일 과정</h3>
-      <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>오늘 할 차례</span><span><b class="n"></b>남은 날</span><span><b class="m"></b>점검의 날</span></div>
+      <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>다음 차례</span><span><b class="n"></b>남은 날</span><span><b class="m"></b>점검의 날</span></div>
       <p class="wtheme" id="wtheme"></p>
       <div class="edbar"><p class="hint" id="edhint"></p><button class="edb" id="edb" aria-pressed="false">완료 기록 고치기</button></div><div id="days"></div>
       
@@ -577,7 +577,7 @@ $('sl').onclick = e => { const b = e.target.closest('[data-go]'); if (b) { const
 $('sheet').onclick = e => { if (e.target === $('sheet')) $('sheet').close(); };
 /* 화면 전환: 뒤로 가기 버튼과 연동 */
 function openDay(d, i) { want = [d.id, i]; if (location.hash !== '#' + d.id) { pushed = true; location.hash = d.id; } else show(d, i); }
-function show(d, i) { cur = d; idx = Math.max(0, Math.min(i || 0, screens(d).length - 1)); document.body.classList.remove('onhome', 'typing'); $('homeV').hidden = true; $('fin').hidden = true; $('player').hidden = false; renderScreen(); if (!S.coach) { $('coach').hidden = false; } }
+function show(d, i) { cur = d; idx = Math.max(0, Math.min(i || 0, screens(d).length - 1)); document.body.classList.remove('onhome', 'typing'); $('homeV').hidden = true; $('fin').hidden = true; $('player').hidden = false; renderScreen(); if (!S.coach) { $('coach').hidden = false; clearTimeout(window._ct); window._ct = setTimeout(() => { $('coach').hidden = true; }, 6000); } } /* 6초 뒤 저절로 접혀 본문을 계속 가리지 않게(다음에 다시 보일 수 있음) */
 function switchDay(d, i) { history.replaceState(null, '', '#' + d.id); show(d, i); }
 function goHome() { if (pushed) { pushed = false; history.back(); } else { history.replaceState(null, '', '#home'); toHome(); } }
 function toHome() { const was = cur; cur = null; $('player').hidden = true; $('fin').hidden = true; $('coach').hidden = true; $('homeV').hidden = false; document.body.classList.add('onhome'); document.body.classList.remove('typing');
