@@ -10,7 +10,7 @@ const FAST = process.argv[3] === '1';
 const probe = () => {
   const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden]'); };
   const out = {over: [], small: [], svgSmall: [], touch: [], squash: [], svgClip: [], len: 0};
-  if (document.documentElement.scrollWidth > 390) out.over.push('doc:' + document.documentElement.scrollWidth);
+  if (document.documentElement.scrollWidth > innerWidth) out.over.push('doc:' + document.documentElement.scrollWidth);
   for (const e of document.querySelectorAll('body *')) {
     if (!vis(e) || e.closest('svg')) continue;
     const r = e.getBoundingClientRect();
@@ -45,7 +45,7 @@ const probe = () => {
   const res = {renders: 0, over: [], small: [], svgSmall: [], touch: [], squash: [], svgClip: [], long: [], axe: [], errs: [], tAxe: 0};
   const combos = FAST ? [['light', 0]] : [['light', 0], ['dark', 0], ['light', 2], ['dark', 2]];
   for (const [scheme, f] of combos) {
-    const ctx = await b.newContext({viewport: {width: 390, height: 844}, reducedMotion: 'reduce', colorScheme: scheme});
+    const ctx = await b.newContext({viewport: {width: +(process.env.W || 390), height: +(process.env.H || 844)}, reducedMotion: 'reduce', colorScheme: scheme});
     await ctx.addInitScript(f => { if (!localStorage.getItem('malro-v1')) localStorage.setItem('malro-v1', JSON.stringify({v: 1, t: 1, coach: 1, fs: f})); }, f);
     const p = await ctx.newPage();
     p.on('pageerror', e => res.errs.push(e.message)); p.on('console', m => m.type() === 'error' && res.errs.push(m.text()));

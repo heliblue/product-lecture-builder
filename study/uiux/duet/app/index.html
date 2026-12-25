@@ -160,6 +160,7 @@ body.onhome .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 .todayart svg{height:100%;width:auto;max-width:100%}.todayart svg.wide,.todayart svg.big{width:100%;height:auto;max-height:100%}
 .map{display:flex;flex-direction:column;gap:var(--s4);margin:0 0 var(--s4)}
 .mrow{display:grid;grid-template-columns:44px repeat(5,1fr);align-items:center;gap:var(--s4);position:relative}
+@media (max-width:340px){.mrow{grid-template-columns:44px repeat(5,1fr);gap:0}}
 .mrow::before{content:'';grid-column:2/-1;grid-row:1;height:6px;margin:0 calc((100% - 60px)/10);border-radius:3px;background:var(--line)}
 .mrow.fill::before{background:var(--bluesoft)}
 .mrow>*{grid-row:1;position:relative;z-index:1}
@@ -255,7 +256,7 @@ textarea::placeholder,input::placeholder{color:var(--sub);opacity:1}
 /* 그림 */
 .fig{margin:0 0 var(--s16)}
 .fig .art{background:var(--soft);border-radius:var(--r2);padding:var(--s12);display:flex;justify-content:center}
-.fig .art svg{width:100%;height:auto;max-height:260px;display:block}
+.fig .art svg{width:100%;height:auto;max-height:260px;display:block;overflow:visible}
 .fig .art svg.big{max-width:420px}
 .fig figcaption{font-size:var(--tm);color:var(--sub);margin-top:var(--s8)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);margin:0 0 var(--s16)}
