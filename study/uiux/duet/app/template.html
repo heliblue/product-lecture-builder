@@ -213,6 +213,7 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .lvb{grid-template-columns:1fr!important}.lvb button{display:flex!important;border-radius:var(--r1)!important;align-items:center;gap:var(--s12);text-align:left;min-height:44px;padding:5px var(--s12)!important}.lvb button b{flex:none;width:44px}.lvb button span{font-size:var(--tm);font-weight:500}
 .try{width:100%;margin:var(--s8) 0;padding:var(--s8) var(--s12);border:1.5px solid var(--line);border-radius:var(--r1);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--tb);resize:vertical}.try::placeholder{color:var(--sub);opacity:1}.box.mine{border:1.5px dashed var(--line);background:var(--bg)}
 .tx2 .adj{display:block;color:var(--sub);font-size:var(--tm);font-weight:700;margin-bottom:2px}
+.newb{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--blue);color:#fff;font-size:var(--tm);font-weight:700;vertical-align:1px}
 .prev4{margin:var(--s8) 0;padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft)}.prev4 pre{white-space:pre-wrap;font:inherit;margin:4px 0 0;max-height:220px;overflow:auto}
 .prev4 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.prev4 p{margin:4px 0;white-space:pre-wrap;max-height:120px;overflow:auto}
 .gset{display:block;margin:var(--s8) 0 0;padding:0}
@@ -480,7 +481,7 @@ function block(b, si, bi, prev) {
       if (quiz) return `<p class="score">먼저 떠올리고 정답을 연 뒤, 맞혔으면 ‘맞혔어요’를 눌러요</p><p class="score">맞힌 문제 <b>${on}</b> / ${b.items.length}</p><div class="qlist">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
         return `<div class="qi${o ? ' ok' : ''}"><p class="qq">${md(it.text)}</p>${sh ? `<p class="ans">정답 · ${md(it.answer)}</p><div class="qa"><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>맞혔어요</span></button><button class="lnk" data-rv="${ck}">정답 숨기기</button></div>` : `<button class="reveal" data-rv="${ck}">정답 보기</button>`}</div>`; }).join('') + `</div>`;
       return `<p class="score">체크 <b>${on}</b> / ${b.items.length}</p>` + `<div class="chk">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
-        return `<div><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${it.answer && sh ? `<span class="ans">정답 · ${md(it.answer)}</span>` : ''}</span></button>${it.answer ? `<button class="tg" data-rv="${ck}">${sh ? '정답 숨기기' : '정답 보기'}</button>` : ''}</div>`; }).join('') + `</div>`; }
+        return `<div><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${(() => { const n = '①②③④⑤⑥⑦⑧⑨⑩'.indexOf((it.text.trim())[0]) + 1, th = {10: 5, 15: 8}[cur.day]; return th && n > th ? ' <small class="newb">새 항목</small>' : ''; })()}${it.answer && sh ? `<span class="ans">정답 · ${md(it.answer)}</span>` : ''}</span></button>${it.answer ? `<button class="tg" data-rv="${ck}">${sh ? '정답 숨기기' : '정답 보기'}</button>` : ''}</div>`; }).join('') + `</div>`; }
   }
   return '';
 }
