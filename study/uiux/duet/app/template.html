@@ -566,6 +566,7 @@ function toHome() { const was = cur; cur = null; $('player').hidden = true; $('f
   if (was && was.week) week = was.week; renderHome(); window.scrollTo(0, 0);
   if (was && was.day && !S.done[was.id] && S.pos[was.id] != null) toast(`D${was.day} ${S.pos[was.id] + 1}번째 화면까지 저장했어요`); }
 function go(step) {
+  if (!S.coach) { S.coach = 1; save(); $('coach').hidden = true; } // 한 번 넘겨 봤으면 안내는 닫는다
   const n = screens(cur).length;
   if (step > 0 && idx === n - 1) return S.done[cur.id] ? goHome() : finish();
   if (step < 0 && idx === 0) { if (cur.day > 1) { const p = DAYS[cur.day - 2]; dir = -1; switchDay(p, screens(p).length - 1); } return; }
