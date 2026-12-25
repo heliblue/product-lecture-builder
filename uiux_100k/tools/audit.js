@@ -82,7 +82,8 @@ function inPage() {
 (async () => {
   const browser = await chromium.launch();
   const configs = [];
-  for (const scheme of ['light', 'dark']) for (const fsIdx of (quick ? [0] : [0, 1, 2])) for (const w of (quick ? [390] : [390, 360, 320])) configs.push({ scheme, fsIdx, w });
+  const only = (process.argv.find(x => x.startsWith('--scheme=')) || '').slice(9);
+  for (const scheme of (only ? [only] : ['light', 'dark'])) for (const fsIdx of (quick ? [0] : [0, 1, 2])) for (const w of (quick ? [390] : [390, 360, 320])) configs.push({ scheme, fsIdx, w });
   const all = []; const errors = [];
   for (const c of configs) {
     const ctx = await browser.newContext({ viewport: { width: c.w, height: 844 }, colorScheme: c.scheme, deviceScaleFactor: 1 });
@@ -116,6 +117,7 @@ function inPage() {
   }
   async function check(page, c, name) {
     await page.addScriptTag({ content: AXE }).catch(() => {});
+    await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || (a.effect && a.effect.getTiming().iterations === Infinity)), null, { timeout: 1500 }).catch(() => {}); // 전환 중간 측정 방지
     const ax = await page.evaluate(async () => { const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, targets: v.nodes.slice(0, 4).map(n => n.target.join(' ')) })); });
     const own = await page.evaluate(inPage);
     return { cfg: `${c.scheme}/fs${c.fsIdx}/${c.w}`, name, axe: ax, ...own };

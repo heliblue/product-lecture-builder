@@ -89,6 +89,14 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   ok('복습 타일 표시', await page.locator('#rv').count() === 1);
   await page.click('#rv'); await page.waitForTimeout(250); ok('복습 화면 열림', /복습/.test(await page.textContent('#screen')));
   ok('복습 카드 2개 이상(틀림+간격)', await page.locator('.rvcard').count() >= 2);
+  await page.click('#next'); await page.waitForTimeout(250); ok('아무것도 안 하고 끝내면 "남아 있어요" 안내', /남아 있어요/.test(await page.textContent('#tmsg')));
+  await fresh({ ...base, done: { d01: ago(3), d02: ago(2) }, quiz: { d01: 'wrong' } });
+  ok('홈 오늘 카드에 "먼저 복습" 버튼', await page.locator('#rvf').count() === 1);
+  await page.click('#rvf'); await page.waitForTimeout(250); ok('먼저 복습 → 복습 화면', /오늘의 복습/.test(await page.textContent('#ttl')));
+  await fresh({ ...base, done: { d01: ago(5), d02: ago(4), d03: ago(3), d04: ago(2) } }); await page.evaluate(() => { location.hash = 'd05'; }); await page.waitForTimeout(300);
+  await page.click('#cnt'); await page.click('#sheet [data-go="7"]'); await page.waitForTimeout(250);
+  ok('점검의 날: 단계 기준 보기(D5 표에서)', /가리키기/.test(await page.textContent('details.lvg')));
+  await page.click('#cnt'); await page.waitForTimeout(150); ok('화면 목록: 지난 화면 ✓', await page.locator('#sheet .sl2.past').count() === 7); await page.keyboard.press('Escape');
 
   // 9. 완료 기록 고치기(편집 모드) + 되돌리기
   await fresh({ ...base });
