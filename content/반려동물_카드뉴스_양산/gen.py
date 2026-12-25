@@ -50,7 +50,7 @@ def balanced(d, s, f, maxw, nlines):
         # 줄 끝이 한 글자 단어로 끝나면 약하게 감점('이어폰 끼고도 개 / 짖는 걸' → '이어폰 끼고도 / 개 짖는 걸')
         bad_cut += sum(0.5 for p in parts[:-1] if len(p.split(" ")[-1]) == 1 and not p.endswith((",", "?")))
         # '개,'처럼 두 글자 이하 한 줄은 크게 감점(쉼표 규칙보다 우선)
-        bad_cut += sum(2 for p in parts if len(p.replace(",", "").strip()) <= 1 or len(p) <= 2)
+        bad_cut += sum(2 for p in parts if len(p.replace(",", "").strip()) <= 2 and " " not in p)
         score = (bad_cut, max(widths), max(widths) - min(widths))
         if best is None or score < best[0]: best = (score, parts)
     return best[1] if best else None
