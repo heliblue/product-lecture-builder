@@ -102,8 +102,8 @@ def icon(d, ic, cx, cy):
     elif t in ("dog", "cat"):
         s = 1.0
         if t == "cat":
-            for sg in (-1, 1): d.polygon([(cx+sg*120, cy-50), (cx+sg*95, cy-175), (cx+sg*30, cy-95)], outline=FG, width=8)
-            d.ellipse([cx-140, cy-120, cx+140, cy+130], outline=FG, width=8)
+            for sg in (-1, 1): d.polygon([(cx+sg*120, cy-50), (cx+sg*95, cy-175), (cx+sg*30, cy-95)], fill=BG, outline=FG, width=8)
+            d.ellipse([cx-140, cy-120, cx+140, cy+130], fill=BG, outline=FG, width=8)
             for ex in (-55, 55): d.arc([cx+ex-22, cy-5, cx+ex+22, cy+30], 200, 340, fill=AC, width=8)
             d.polygon([(cx-14, cy+45), (cx+14, cy+45), (cx, cy+62)], fill=AC)
             for sg in (-1, 1):
@@ -120,8 +120,13 @@ def icon(d, ic, cx, cy):
         d.ellipse([cx - 14, cy + 150, cx + 14, cy + 178], outline=FG, width=5)
 
 def animal_of(meta):
-    txt = meta.get("title", "") + meta.get("caption", "")[:60]
-    return "cat" if ("고양이" in txt or "집사" in txt) else "dog"
+    if meta.get("animal") in ("dog", "cat"):
+        return meta["animal"]
+    import json as _j
+    txt = meta.get("title", "") + meta.get("caption", "") + _j.dumps(meta.get("cards", []), ensure_ascii=False)
+    cat = txt.count("고양이") + txt.count("집사") + txt.count("냥")
+    dog = txt.count("강아지") + txt.count("산책") + txt.count("개가") + txt.count("개는") + txt.count("개를") + txt.count("개도") + txt.count("견")
+    return "cat" if cat > dog else "dog"
 
 def card(c, i, n, meta):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
