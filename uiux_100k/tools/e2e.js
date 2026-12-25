@@ -12,7 +12,7 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
 (async () => {
   browser = await chromium.launch();
   ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (m.type() === 'error' && !/fonts|net::/.test(m.text())) errs.push(m.text()); });
+  page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e) + ' @' + (e.stack||'').split('\n').slice(1,3).join(' '))); page.on('console', m => { if (m.type() === 'error' && !/fonts|net::/.test(m.text())) errs.push(m.text()); });
 
   // 1. 첫 화면 속도와 첫 행동
   const t0 = Date.now(); await page.goto(file); await page.waitForSelector('#go'); const tFirst = await page.evaluate(() => { const p = performance.getEntriesByType('paint').find(x => x.name === 'first-contentful-paint'); return p ? p.startTime : performance.now(); });
@@ -100,6 +100,20 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   ok('미션 비면 "미션은 건너뛰고 완료"', /건너뛰고/.test(await page.textContent('#next'))); await page.fill('#memo', '해 봄'); ok('미션 적으면 "오늘 학습 완료"', (await page.textContent('#next')).trim() === '오늘 학습 완료');
   ok('점검의 날: 단계 기준 보기(D5 표에서)', /가리키기/.test(await page.textContent('details.lvg')));
   await page.click('#cnt'); await page.waitForTimeout(150); ok('화면 목록: 지난 화면 ✓', await page.locator('#sheet .sl2.past').count() === 7); await page.keyboard.press('Escape');
+  ok('점검의 날: 점검표 체크 전 추천 안내', /점검표를 체크하면/.test(await page.textContent('.lvq')));
+  // 통합(12-26): 주차 점검표 판정·추천 단계, 그날의 틀, 용어 풀이
+  await page.click('#cnt'); await page.click('#sheet [data-go="4"]'); await page.waitForTimeout(250);
+  { const c = page.locator('.chk .ci'); for (let k = 0; k < 4; k++) { await page.locator('.chk .ci').nth(k).click(); await page.waitForTimeout(120); } }
+  ok('주차 점검표 4/5 → "목표 통과" 판정', /목표 통과/.test(await page.textContent('.verdict')));
+  await page.click('#cnt'); await page.click('#sheet [data-go="7"]'); await page.waitForTimeout(250);
+  ok('추천 단계 Lv3 표시', /4\/5 → Lv3 추천/.test(await page.textContent('.lvq')) && (await page.getAttribute('.lvb [data-lv="3"]', 'class')).includes('isrec'));
+  await page.evaluate(() => { location.hash = 'd08'; }); await page.waitForTimeout(300);
+  for (let i = 0; i < 8 && !(await page.locator('[data-tk]').count()); i++) { await page.click('#next'); await page.waitForTimeout(150); }
+  ok('실전 입력칸 위에 그날의 틀', /틀: 현재 숫자/.test(await page.textContent('.think .tfr')));
+  await page.evaluate(() => { location.hash = 'd01'; }); await page.waitForTimeout(300); await page.click('#next'); await page.waitForTimeout(250);
+  await page.locator('.term').first().click(); await page.waitForTimeout(150); const td1 = await page.locator('.tdef').count();
+  await page.locator('.term').first().click(); await page.waitForTimeout(150);
+  ok('용어 누르면 뜻 펼침, 다시 누르면 접힘', td1 === 1 && (await page.locator('.tdef').count()) === 0);
 
   // 9. 완료 기록 고치기(편집 모드) + 되돌리기
   await fresh({ ...base });

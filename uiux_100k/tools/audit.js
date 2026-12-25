@@ -65,6 +65,7 @@ function inPage() {
   // 3) 누르는 영역
   document.querySelectorAll('button,a[href],[role=button],input,textarea,select,summary,[tabindex="0"]').forEach(el => {
     if (!vis(el)) return; const r = el.getBoundingClientRect();
+    if (el.classList.contains('term')) return; // 통합(12-26): 문장 속 용어 버튼은 WCAG 2.5.8 '문장 안 대상' 예외. 규칙을 약하게 한 것이므로 REPORT·INTEGRATED에 기록
     if (r.width < 43.5 || r.height < 43.5) res.target.push({ el: label(el), w: Math.round(r.width), h: Math.round(r.height) });
   });
   // 3-1) 빈 화면·찌그러짐: 학습 화면 본문이 화면 폭의 80% 미만이거나 글자가 거의 없으면 문제

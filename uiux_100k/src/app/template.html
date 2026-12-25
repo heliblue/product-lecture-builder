@@ -216,6 +216,8 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .lnk{border:0;background:transparent;color:var(--sub);text-decoration:underline;font-size:var(--tm);min-height:44px;padding:0 var(--s4)}
 .mgoal{display:block;margin-top:var(--s8);font-size:var(--tm);color:var(--bluetx)}
 .think .tfr{margin:0 0 var(--s8);font-size:var(--tm);color:var(--sub);line-height:1.5}
+.term{display:inline;min-height:0;border:0;padding:10px 2px;margin:-10px -2px;background:none;font:inherit;color:inherit;text-decoration:underline dotted var(--blue) 2px;text-underline-offset:3px;cursor:help}
+.tdef{scroll-margin-bottom:110px;display:flex;align-items:center;gap:var(--s8);margin:var(--s4) 0 var(--s8);padding:var(--s4) var(--s4) var(--s4) var(--s12);border-left:3px solid var(--blue);background:var(--bluesoft);border-radius:var(--r1);font-size:var(--tm);color:var(--ink)}.tdef>span{flex:1;min-width:0}.tdef .lnk{flex:none;margin-left:auto;white-space:nowrap}
 .lvq .lb small{font-size:var(--tm)}
 .verdict{margin:0 0 var(--s8);padding:var(--s8) var(--s12);border-radius:var(--r1);background:var(--soft);font-weight:700;font-size:var(--tm)}.verdict.ok{background:var(--bluesoft);color:var(--bluetx)}
 .rec{color:var(--bluetx);font-weight:700}.lvb button{position:relative}.lvb button.isrec:not([aria-pressed=true]){border-color:var(--blue);border-width:2px}.lvb .rdot{position:absolute;top:4px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--blue)}.lvb button[aria-pressed=true] .rdot{background:#fff}
@@ -434,6 +436,39 @@ $('fsBtn').onclick = () => { S.fs = ((S.fs || 0) + 1) % FS.length; applyFs(); sa
 const sents = t => String(t).split(/(?<=[.?!])\s+(?=\S)/);
 function chunk(t, lim) { if (t.replace(/\*\*/g, '').length <= lim) return [t]; const ss = sents(t), out = []; let cur = '';
   for (const x of ss) { if (cur && (cur + ' ' + x).replace(/\*\*/g, '').length > lim) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; } if (cur) out.push(cur); return out; }
+/* 용어 풀이 51개(다른 대화 2차 루프에서 가져옴): 화면마다 처음 나온 용어만 점선 밑줄 버튼으로, 누르면 문장 아래에 뜻이 펼쳐진다 */
+const TERMS = [
+  [/(?<![A-Za-z])px(?![A-Za-z])/, 'px', '픽셀. 화면에서 길이·크기를 재는 단위예요. 숫자가 클수록 커요'],
+  [/(?<![A-Za-z])CTA(?![A-Za-z])/, 'CTA', '그 화면에서 가장 중요한 버튼이에요 (예: 구매하기, 시작하기)'],
+  [/(?<![A-Za-z])FAB(?![A-Za-z])/, 'FAB', '화면 오른쪽 아래에 떠 있는 둥근 버튼이에요 (예: 글쓰기)'],
+  [/NN\/g/, 'NN/g', '닐슨 노먼 그룹. 사용성 연구 자료로 널리 알려진 미국 회사예요'],
+  [/(?<![A-Za-z])WCAG(?![A-Za-z])/, 'WCAG', '웹 접근성 국제 기준이에요 (W3C가 만듦)'],
+  [/(?<![A-Za-z])dp(?![A-Za-z])/, 'dp', '안드로이드의 크기 단위예요. 지시할 땐 px와 같은 값으로 봐도 돼요'],
+  [/(?<![A-Za-z])pt(?![A-Za-z])/, 'pt', '아이폰(iOS)의 크기 단위예요. 지시할 땐 px와 같은 값으로 봐도 돼요'],
+  [/(?<![A-Za-z])sp(?![A-Za-z])/, 'sp', '안드로이드의 글자 크기 단위예요. 지시할 땐 px와 같은 값으로 봐도 돼요'],
+  [/\d(?:\.\d)?:1(?![0-9])/, '대비비', '글자색과 바탕색의 밝기 차이예요. 4.5:1 이상이면 본문을 읽기 쉬워요(WCAG)'],
+  [/(?<![A-Za-z])primary(?![A-Za-z])/, 'primary', '주 색이라는 뜻의 토큰 이름이에요. 주요 버튼·강조에 쓰는 색'],
+  [/(?<![A-Za-z])HIG(?![A-Za-z])/, 'HIG', '애플의 디자인 안내서(Human Interface Guidelines)예요'],
+  [/(?<![A-Za-z])Material(?![A-Za-z])/, 'Material', '구글이 만든 디자인 시스템 이름이에요'],
+  [/게슈탈트/, '게슈탈트', '가까운 것·비슷한 것을 한 묶음으로 보는 눈의 원리들이에요'],
+  [/스켈레톤/, '스켈레톤', '불러오는 동안 내용 자리에 먼저 보여 주는 회색 틀이에요'],
+  [/브레이크포인트/, '브레이크포인트', '화면 폭이 이 값을 넘으면 배치가 바뀌는 기준 폭이에요'],
+  [/위계/, '위계', '중요한 것이 먼저·크게 보이도록 정한 순서예요 (크기·굵기·색·위치로 만듦)'],
+  [/휴리스틱/, '휴리스틱', '전문가가 화면을 빠르게 점검할 때 쓰는 경험 규칙 목록이에요'],
+  [/해피 패스/, '해피 패스', '오류 없이 모든 게 잘 될 때의 흐름이에요. 실제로는 빈·에러 상황도 함께 봐야 해요'],
+  [/사용성/, '사용성', '처음 쓰는 사람도 헤매지 않고 목적을 이룰 수 있는 정도예요'],
+  [/앱바/, '앱바', '화면 맨 위 줄이에요. 제목·뒤로 가기가 들어가요'],
+  [/탭바/, '탭바', '화면 맨 아래 고정된 메뉴 줄이에요 (홈·검색·내 정보 등)'],
+  [/(?<![가-힣])칩(?![가-힣])/, '칩', '알약 모양의 작은 버튼이에요. 필터·태그를 고를 때 써요'],
+  [/바텀시트/, '바텀시트', '화면 아래에서 올라오는 판이에요 (옵션 고르기 등)'],
+  [/(?<![0-9A-Za-z&])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9A-Za-z])/, '색 코드', '#과 6자리 숫자·영문으로 색을 적는 방법이에요 (예: #2b59c3 = 진한 파랑)'],
+];
+function termify(h) { const seen = new Set(); let skip = 0;
+  return h.split(/(<[^>]+>)/).map(x => { if (x[0] === '<') { const m = x.match(/^<(\/?)(pre|button|h2|textarea|svg|small|label|figure|span class="lb")/); if (m) skip += m[1] ? -1 : 1; return x; }
+    if (skip > 0 || !x.trim()) return x;
+    for (const [re, name, def] of TERMS) { if (seen.has(name)) continue; const m = x.match(re); if (!m) continue; seen.add(name); const i = m.index;
+      x = x.slice(0, i) + `<button class="term" data-term="${TERMS.findIndex(t => t[1] === name)}" aria-label="${m[0]} 뜻 보기">${m[0]}</button>` + x.slice(i + m[0].length); break; }
+    return x; }).join(''); }
 function block(b, si, bi, prev) {
   const id = `${cur.id}-${si}-${bi}`;
   switch (b.type) {
@@ -484,7 +519,7 @@ function renderScreen() {
 
   }
   if (!last) h += `<p class="upnext">다음 · ${esc(stitle(list[idx + 1]))} <span aria-hidden="true">→</span></p>`;
-  const sc = $('screen'); sc.innerHTML = h; setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
+  const sc = $('screen'); sc.innerHTML = termify(h); sc.querySelectorAll('.vh .term, .kwm .term, .mine .term, .upnext .term, .tfr .term').forEach(b => b.replaceWith(b.textContent)); setTimeout(() => popKey = null, 0); sc.classList.remove('sl', 'sr'); void sc.offsetWidth; if (dir) sc.classList.add(dir > 0 ? 'sl' : 'sr'); dir = 0; $('stage').scrollTop = 0;
   const first = cur.day === 1 && idx === 0;
   $('prev').disabled = first; $('prev').textContent = '이전';
   const mEmpty = () => $('memo') && !$('memo').value.trim(); $('next').textContent = last ? (done ? '홈으로' : mEmpty() ? '미션은 건너뛰고 완료' : '오늘 학습 완료') : '다음'; $('next').classList.toggle('skip', last && !done && mEmpty());
@@ -504,6 +539,13 @@ $('stage').addEventListener('scroll', moreHint, {passive:true});
 function keep(fn) { const y = $('stage').scrollTop; fn(); $('stage').scrollTop = y; }
 function bind(sc) {
   sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
+  /* 용어 뜻: 아래 알림 대신 그 문장 바로 아래에 펼친다(문장을 가리지 않게). 다시 누르거나 닫기로 접는다 */
+  sc.querySelectorAll('[data-term]').forEach(b => b.onclick = () => { const t = TERMS[+b.dataset.term], blk = b.closest('p,li,td,th,.note,.box,.mission,pre,h2,h3') || b.parentNode, id = 'td-' + b.dataset.term;
+    if (b.closest('.tw')) { toast(`${t[1]} · ${t[2]}`, '닫기', () => {}); return; } /* 표 안은 칸 폭이 좁아 아래 알림으로 */
+    const old = sc.querySelector('#' + id); sc.querySelectorAll('.tdef').forEach(e => e.remove()); b.setAttribute('aria-expanded', 'false');
+    if (old) return; const d = document.createElement('div'); d.className = 'tdef'; d.id = id; d.setAttribute('role', 'note');
+    d.innerHTML = `<span><b>${esc(t[1])}</b> · ${esc(t[2])}</span><button class="lnk" aria-label="뜻 닫기">닫기</button>`; d.querySelector('button').onclick = () => { d.remove(); b.setAttribute('aria-expanded', 'false'); b.focus(); };
+    blk.insertAdjacentElement('afterend', d); b.setAttribute('aria-expanded', 'true'); d.scrollIntoView({block: 'nearest'}); buzz(); });
   sc.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { const k = b.dataset.ck; popKey = k; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = 1; save(); buzz(); keep(renderScreen); });
   sc.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { const k = b.dataset.rv; if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderScreen); });
   sc.querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { const pid = DAYS[cur.day - 2].id, v = b.dataset.qz, curv = S.quiz[pid] === 'fixed' ? 'wrong' : S.quiz[pid];
@@ -514,7 +556,7 @@ function bind(sc) {
   $('screen').querySelectorAll('[data-mgx]').forEach(b => b.onclick = () => { S.goal = ''; save(); keep(renderScreen); });
   $('screen').querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { S.goal = b.dataset.mg; save(); buzz(); const q = b.closest('.mgq'); q.outerHTML = `<span class="mgoal">→ 끝나면 같은 방법을 <b>${esc(S.goal)}</b>에 한 번 더 써 보세요</span>`; toast(`목표를 “${S.goal}”로 정했어요`, '취소', () => { S.goal = ''; save(); renderHome(); }); });
   const memo = $('memo'); if (memo) { memo.addEventListener('input', () => { if (idx === screens(cur).length - 1 && !S.done[cur.id]) $('next').textContent = memo.value.trim() ? '오늘 학습 완료' : '미션은 건너뛰고 완료'; $('next').classList.toggle('skip', !memo.value.trim()); }); let mt = 0;
-    memo.oninput = () => { S.notes[cur.id] = memo.value; save(); $('savedT').textContent = '저장 중…'; clearTimeout(mt); mt = setTimeout(() => { $('savedT').textContent = '저장했어요 ✓'; $('pchk').innerHTML = pcheck(memo.value, cur.day); }, 700); };
+    memo.oninput = () => { S.notes[cur.id] = memo.value; save(); $('savedT').textContent = '저장 중…'; clearTimeout(mt); mt = setTimeout(() => { if (!$('savedT')) return; /* 0.7초 안에 화면을 떠나면 칸이 없다 */ $('savedT').textContent = '저장했어요 ✓'; $('pchk').innerHTML = pcheck(memo.value, cur.day); }, 700); };
     memo.onfocus = kbd; memo.onblur = () => document.body.classList.remove('typing'); }
   sc.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.lv = S.lv || {}; const v = +b.dataset.lv; if (S.lv[cur.id] === v) delete S.lv[cur.id]; else S.lv[cur.id] = v; save(); buzz(); keep(renderScreen); toast(S.lv[cur.id] ? `Lv${v}로 기록했어요. 홈에서 추이를 볼 수 있어요` : '기록을 지웠어요'); });
   const ya = $('ya'), yb = sc.querySelector('[data-yr][data-k="ok"]'); if (ya && yb) ya.oninput = () => { yb.disabled = !ya.value.trim(); };
