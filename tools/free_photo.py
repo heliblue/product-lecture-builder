@@ -2,7 +2,8 @@
 
 왜: 이 환경에서 Unsplash·Pexels는 막혀 있고 위키미디어 API는 요청 제한(429). 
     Open Images 메타데이터는 storage.googleapis.com, 사진은 AWS S3(open-images-dataset)에서 받아진다(둘 다 허용 주소).
-    검증·테스트 세트만 써도 사진 약 16만 장, 라벨 약 2만 종.
+    검증·테스트 세트 약 16만 장 + 학습 세트(약 900만 장)는 필요한 라벨만 흘려 읽어 걸러 둔다(scripts: 아래 stream 설명).
+    학습 세트 거르기: 라벨 CSV(2.7GB)를 curl로 흘려 grep → train_labels_sel.csv, 메타 CSV(2.7GB)도 같은 방식 → train_meta_sel.csv (디스크에 원본 저장 안 함, 약 4~6분)
 
 사용
   python3 tools/free_photo.py 데이터폴더 "Potato" [개수]     # 라벨 이름(영어, 정확히) 검색 → 사진·출처 저장
@@ -36,12 +37,24 @@ def main(a):
         for r in csv.DictReader(open(d / f, encoding="utf-8")):
             if r["Confidence"] == "1" and r["LabelName"] in (mid, face):
                 lab.setdefault(r["ImageID"], set()).add(r["LabelName"])
+    # 학습 세트(약 900만 장) 중 미리 걸러 둔 라벨(train_labels_sel.csv: ImageID,Source,LabelName,Confidence)
+    if (d / "train_labels_sel.csv").exists():
+        for r in csv.reader(open(d / "train_labels_sel.csv", encoding="utf-8")):
+            if float(r[3]) == 1 and r[2] in (mid, face):
+                lab.setdefault(r[0], set()).add(r[2])
     ids = [i for i, s in lab.items() if mid in s and face not in s]
     meta = {}
+    ids_set = set(ids)
     for f in ("validation-images-with-rotation.csv", "test-images-with-rotation.csv"):
         for r in csv.DictReader(open(d / f, encoding="utf-8")):
-            if r["ImageID"] in ids:
+            if r["ImageID"] in ids_set:
                 meta[r["ImageID"]] = r
+    # 학습 세트 메타(train_meta_sel.csv, 머리줄 없음, 열 순서는 검증 세트와 같음)
+    if (d / "train_meta_sel.csv").exists():
+        cols = ["ImageID", "Subset", "OriginalURL", "OriginalLandingURL", "License", "AuthorProfileURL", "Author", "Title"]
+        for r in csv.reader(open(d / "train_meta_sel.csv", encoding="utf-8")):
+            if r and r[0] in ids_set:
+                meta[r[0]] = dict(zip(cols, r))
     out = ROOT / "content" / "photos" / name.replace(" ", "_")
     out.mkdir(parents=True, exist_ok=True)
     rows = []
