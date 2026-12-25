@@ -564,7 +564,7 @@ async function push() {
 }
 const opened = new Set(), quizOn = new Set(), revealed = new Set();
 let cur = null, idx = 0, week = 0, pushed = false, dir = 0, want = null;
-const PCHK = [['부품 이름', 1, /(앱바|탭바|카드|리스트|칩|CTA|바텀시트|모달|토스트|FAB|버튼|검색창|필터|패널)/, '“위에 그거” 대신 부품 이름으로'], ['숫자', 4, /\d+\s*(px|개|단계|%|초|열|줄)/, '형용사 대신 px·개수로'], ['목적', 3, /(목적|위해|하려고|찾기|고르기|목표|과업)/, '이 화면이 무엇을 하라는지 한 줄'], ['상태', 9, /(빈|로딩|에러|0건|실패|없을 때)/, '잘 안 될 때 화면도'], ['유지', 1, /(그대로|유지|바꾸지)/, '바꾸지 말 것을 명시']];
+const PCHK = [['목적', 3, /(목적|위해|하려고|찾기|고르기|목표|과업)/, '이 화면이 무엇을 하라는지 한 줄'], ['부품 이름', 1, /(앱바|탭바|카드|리스트|칩|CTA|바텀시트|모달|토스트|FAB|버튼|검색창|필터|패널)/, '“위에 그거” 대신 부품 이름으로'], ['숫자', 4, /\d+\s*(px|개|단계|%|초|열|줄)/, '형용사 대신 px·개수로'], ['주요 버튼 1개', 1, /(주요 버튼|CTA[^\n]{0,12}(하나|1개)|하나만|1개만|채움 버튼)/, '가장 중요한 버튼을 하나로 정하기'], ['유지', 1, /(그대로|유지|바꾸지)/, '바꾸지 말 것을 명시'], ['상태', 9, /(빈|로딩|에러|0건|실패|없을 때)/, '잘 안 될 때 화면도']];
 function pcheck(t, day) { if (!t || t.trim().length < 12) return ''; const res = PCHK.map(([n, d0, re, tip]) => [n, d0 <= day, re.test(t), tip, d0]), L = res.filter(x => x[1]), ok = L.filter(x => x[2]).length;
   return `<div class="pchk" aria-live="polite"><span class="lb">내 지시문 점검 · 지금까지 배운 기준 ${L.length}개 중 ${ok}개 들어 있어요 <small>(단어 기준이라 참고만)</small></span><ul>${L.map(([n, , y, tip]) => `<li class="${y ? 'y' : 'n'}"><b>${y ? '○ 있음' : '△ 빠짐'} · ${n}</b>${y ? '' : `<span>${tip}</span>`}</li>`).join('')}${res.some(x => !x[1]) ? `<li class="l">앞으로 배울 기준 · ${res.filter(x => !x[1]).map(x => `${x[0]}(D${x[4]})`).join(', ')}</li>` : ''}</ul></div>`; }
 const GAPS = [1, 3, 7];
