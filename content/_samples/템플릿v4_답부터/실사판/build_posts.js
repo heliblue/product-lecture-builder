@@ -21,15 +21,17 @@ const pages=c=>[
 <div style="position:absolute;left:64px;top:1030px;font:50px/1.4 B;letter-spacing:-1.8px">${br(c.d)}</div>
 <div style="position:absolute;left:64px;bottom:40px;font:24px R;opacity:.6">사진: ${c.credit}(Flickr), CC BY 2.0 · Open Images</div></body>`,
 `<body style="background:${G}">${top(2)}<div class="k">왜?</div>
-<div class="h" style="position:absolute;left:66px;top:250px">${br(c.why.h)}</div>
-<div class="m" style="position:absolute;left:72px;right:72px;top:720px">${br(c.why.m)}</div><div class="src">${c.why.s}</div></body>`,
+<div class="h" style="position:absolute;left:66px;top:240px;font-size:96px;letter-spacing:-5px">${br(c.why.h)}</div>
+<div class="m" style="position:absolute;left:72px;right:72px;top:590px;font-size:44px">${br(c.why.m)}</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:430px;background:url(${c.p2}) center/cover"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 72px;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0));color:#fff;font:24px R">${c.why.s} · 사진: ${c.p2c}(Flickr), CC BY 2.0</div></body>`,
 `<body style="background:${G}">${top(3)}<div class="k">이렇게 해</div>
 <div style="position:absolute;left:72px;right:72px;top:290px;display:flex;flex-direction:column;gap:64px">
 ${c.how.map((s,i)=>`<div class="step"><span class="no">${i+1}</span><div class="m" style="font-size:60px;font-family:X;letter-spacing:-3px;line-height:1.25">${br(s)}</div></div>`).join('')}</div>
 <div class="src">${c.hows}</div></body>`,
-`<body style="background:${INK};color:#fff">${top(4,'#fff')}<div class="k" style="color:${Y};opacity:1">${c.warn.k}</div>
+`<body style="background:${INK};color:#fff"><div style="position:absolute;inset:0;background:url(${c.p4}) center/cover"></div><div style="position:absolute;inset:0;background:rgba(10,10,12,.78)"></div>${top(4,'#fff')}<div class="k" style="color:${Y};opacity:1">${c.warn.k}</div>
 <div class="h" style="position:absolute;left:66px;top:330px;color:#fff">${br(c.warn.h)}</div>
-<div class="m" style="position:absolute;left:72px;right:72px;top:760px;color:#fff;opacity:.8">${br(c.warn.m)}</div></body>`,
+<div class="m" style="position:absolute;left:72px;right:72px;top:760px;color:#fff;opacity:.85">${br(c.warn.m)}</div><div class="src" style="color:#fff">사진: ${c.p4c}(Flickr), CC BY 2.0</div></body>`,
 `<body style="background:${G}">${top(5)}<div class="k">우리가 확인한 것</div>
 <div style="position:absolute;left:72px;right:72px;top:280px;background:#fff;border:5px solid ${INK};border-radius:24px;padding:50px 50px;display:flex;flex-direction:column;gap:36px">
 ${c.chk.map(([t,a,b])=>`<div class="step" style="gap:24px"><img src="${E}${t=='ok'?'2705':'274c'}.png" style="width:70px"><div class="m" style="font-size:46px">${a}<br><span style="opacity:.55;font-size:36px">${b}</span></div></div>`).join('')}</div>
