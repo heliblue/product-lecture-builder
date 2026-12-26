@@ -56,6 +56,8 @@ pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;background:v
 .pic{display:block;width:100%;border:0;padding:8px;background:var(--soft);cursor:zoom-in;color:var(--ink)}
 .pic svg{display:block;width:100%;height:auto;aspect-ratio:160/110}
 .itb{display:flex;gap:10px;align-items:flex-start;padding:12px}.itb div{flex:1}
+.rlist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}.rlist .itb{padding:8px;gap:6px}.rlist .pic{padding:4px}.nopic{cursor:default;opacity:.5}.it .w.why::before{content:"왜 · "}
+.mth{display:block;max-width:120px;max-height:120px;border-radius:10px;margin-bottom:6px}
 .it .w{color:var(--ink);font-size:14px;margin-top:6px}.it .w::before{content:"언제 · ";font-weight:700}
 .it b{display:block}
 .it .en{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--sub);font-size:14px}
@@ -111,9 +113,10 @@ footer a{color:inherit}
     <button class="chip" data-g="dev" data-v="모바일과 PC 둘 다" aria-pressed="false">둘 다</button>
    </div>
    <div id="imgRow" hidden>
-    <label class="f" for="img">고칠 화면 캡처 (선택)</label>
+    <label class="f" for="img">참고 사진 (선택)</label>
+    <p class="muted" style="margin:0 0 6px">내 화면 캡처, 따라 하고 싶은 앱 화면, 손으로 그린 스케치도 돼요. 사진만 넣고 눌러도 추천해 줘요.</p>
     <input type="file" id="img" accept="image/jpeg,image/png,image/webp">
-    <div class="thumb" id="thumb" hidden><img alt="고를 화면 캡처 미리보기" id="thumbI"><button class="chip" id="imgX">사진 빼기</button></div>
+    <div class="thumb" id="thumb" hidden><img alt="넣은 사진 미리보기" id="thumbI"><button class="chip" id="imgX">사진 빼기</button></div>
     <p class="muted">사진은 저장하지 않고, AI 버튼을 누를 때만 함께 보내요. 개인 정보는 가리고 넣어 주세요.</p>
    </div>
    <div class="row">
@@ -189,7 +192,7 @@ addEventListener('hashchange', () => TABS.includes(location.hash.slice(1)) && ta
 function renderKinds() { $('kinds').innerHTML = Object.keys(KINDS).map(k => `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.kind === k}">${esc(k)}</button>`).join(''); }
 $('kinds').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; S.kind = b.dataset.k; save(); renderKinds(); };
 document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S[b.dataset.g] = b.dataset.v; save(); syncOpts(); });
-function syncOpts() { document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', S[b.dataset.g] === b.dataset.v)); $('imgRow').hidden = !(AI && AI_IMG && S.goal === '고치기'); }
+function syncOpts() { document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', S[b.dataset.g] === b.dataset.v)); $('imgRow').hidden = !(AI && AI_IMG); }
 $('sit').value = S.sit; $('sit').oninput = () => { S.sit = $('sit').value; save(); };
 
 // cart
@@ -220,6 +223,8 @@ $('clear').onclick = () => { S.cart = []; S.thread = []; S.sit = ''; $('sit').va
 
 // AI
 let AI = null, AI_IMG = false, IMG = null;
+const thumbOf = f => new Promise(res => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const r = Math.min(1, 160 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); try { res(c.toDataURL('image/jpeg', .6)); } catch (e) { res(''); } }; im.onerror = () => res(''); im.src = u; });
+const canon = n => { const e = String(n.en || '').toLowerCase(); return byKo[n.ko] || ALL.find(x => x.en.toLowerCase() === e) || ALL.find(x => n.ko && (x.ko.includes(n.ko) || n.ko.includes(x.ko)) && Math.min(x.ko.length, n.ko.length) >= 2) || null; };
 (async () => { try { const sp = await window.claude?.use?.('sample'); if (!sp) { $('ask').hidden = true; return; } const lim = await sp.limits().catch(() => null); AI = sp; AI_IMG = !!(lim && lim.images); $('aiNote').textContent = '처음 누르면 허용 창이 떠요. 같은 대화에서 이어서 물어볼 수 있어요.'; syncOpts(); } catch (e) { $('ask').hidden = true; } })();
 setTimeout(() => { if (!AI) { $('ask').hidden = true; $('aiNote').textContent = 'AI 추천은 claude.ai에서 열었을 때 나타나요. 지금은 사전에서 골라 「AI 없이 프롬프트 만들기」를 써 주세요.'; } }, 12000);
 $('img').onchange = () => { const f = $('img').files[0]; if (!f) return; IMG = f; $('thumbI').src = URL.createObjectURL(f); $('thumb').hidden = false; };
@@ -235,33 +240,35 @@ const RULES = `너는 AI로 앱·웹 화면을 만드는 초보자를 돕는 UI/
 - "예쁘게", "깔끔하게" 같은 말은 쓰지 않는다. 효과를 단정하지 않는다.
 - 정보가 부족하면 그래도 최선의 답을 주고, ask에 더 물어볼 질문을 최대 2개 넣는다.
 - 질문이 단순한 설명 요청이면 answer에 짧게 답하고, names와 prompt는 관련 있을 때만 채운다.
-- 사진이 오면 화면 속 부품을 이름으로 짚어서 고칠 점을 말한다. 사진 속 개인 정보는 옮기지 않는다.
+- 사진이 오면 먼저 무슨 화면인지 보고, 화면 속 부품을 이름으로 짚어 fix에 '어디·문제·추천 이름'을 최대 5개 적는다. 따라 하고 싶은 화면이면 그 화면에 쓰인 부품 이름을 알려 준다. 사진 속 개인 정보(이름·메시지·금액·번호)는 옮기지 않는다.
 사전:
 ${NAMES}
-JSON만 답해: {"answer":"추천 이유나 답 2~4문장","names":[{"ko":"한글","en":"english","why":"이 상황에 왜, 20자 안팎"}],"ask":["더 알면 좋은 질문"],"prompt":"붙여 넣을 프롬프트(줄바꿈 가능)"}`;
-function ctx() { return `[만들 것] ${S.kind} · [목적] ${S.goal} · [기기] ${S.dev}\n[이미 고른 이름] ${S.cart.map(nm).join(', ') || '없음'}\n[상황·질문] ${S.sit.trim()}`; }
+JSON만 답해: {"answer":"추천 이유나 답 2~4문장","names":[{"ko":"한글","en":"english","why":"이 상황에 왜, 20자 안팎"}],"fix":[{"where":"화면 위치","issue":"문제나 특징","name":"한글 이름"}],"ask":["더 알면 좋은 질문"],"prompt":"붙여 넣을 프롬프트(줄바꿈 가능)"}`;
+function ctx() { const sit = S.sit.trim() || '(글 없이 사진만 보냄) 이 사진을 보고 어울리는 부품과 고칠 점을 추천해 줘.'; return `[만들 것] ${S.kind} · [목적] ${S.goal} · [기기] ${S.dev}\n[이미 고른 이름] ${S.cart.map(nm).join(', ') || '없음'}\n[상황·질문] ${sit}${IMG ? '\n[사진] 첨부함' : ''}`; }
 $('ask').onclick = async () => {
-  if (!AI) return; if (!S.sit.trim()) { toast('상황이나 질문을 먼저 적어 주세요'); $('sit').focus(); return; }
+  if (!AI) return; if (!S.sit.trim() && !IMG) { toast('상황·질문을 적거나 사진을 넣어 주세요'); $('sit').focus(); return; }
   const b = $('ask'); b.disabled = true; b.textContent = '생각하는 중… (10~40초)';
   const hist = S.thread.slice(-6).flatMap(m => [{role:'user', content:m.q}, {role:'assistant', content:JSON.stringify(m.a)}]);
   const q = ctx(), turns = [{role:'user', content:RULES}, ...hist, {role:'user', content:q}];
-  const opt = {modelTier:'default'}; if (IMG && AI_IMG && S.goal === '고치기') opt.images = [IMG];
+  const opt = {modelTier:'default'}; if (IMG && AI_IMG) opt.images = [IMG];
   try {
     const r = await AI.json(turns, opt); if (!r || typeof r !== 'object') throw {code:'invalid_json'};
-    const a = {answer:String(r.answer || '').slice(0, 600), names:(Array.isArray(r.names) ? r.names : []).slice(0, 10).map(n => ({ko:String(n.ko || '').slice(0, 30), en:String(n.en || '').slice(0, 40), why:String(n.why || '').slice(0, 60)})).filter(n => n.ko), ask:(Array.isArray(r.ask) ? r.ask : []).slice(0, 2).map(x => String(x).slice(0, 100)), prompt:String(r.prompt || '').slice(0, 3000)};
-    S.thread.push({q, a, sit:S.sit.trim().slice(0, 300)}); S.thread = S.thread.slice(-8); save(); renderThread();
+    const a = {answer:String(r.answer || '').slice(0, 600), names:(Array.isArray(r.names) ? r.names : []).slice(0, 10).map(n => ({ko:String(n.ko || '').slice(0, 30), en:String(n.en || '').slice(0, 40), why:String(n.why || '').slice(0, 60)})).filter(n => n.ko), ask:(Array.isArray(r.ask) ? r.ask : []).slice(0, 2).map(x => String(x).slice(0, 100)), fix:(Array.isArray(r.fix) ? r.fix : []).slice(0, 5).map(x => ({where:String(x.where || '').slice(0, 40), issue:String(x.issue || '').slice(0, 80), name:String(x.name || '').slice(0, 30)})), prompt:String(r.prompt || '').slice(0, 3000)};
+    S.thread.push({q, a, sit:S.sit.trim().slice(0, 300) || '(사진만 보냄)', th:IMG ? await thumbOf(IMG) : ''}); S.thread = S.thread.slice(-8); save(); renderThread();
     if (a.prompt) $('out').textContent = a.prompt; toast('추천이 왔어요');
   } catch (e) { toast(ERR[e && e.code] || `AI가 답하지 못했어요 (${String((e && (e.code || e.message)) || '알 수 없음').slice(0, 40)}). 다시 눌러 주세요`); }
   b.disabled = false; b.textContent = S.thread.length ? 'AI에게 이어서 묻기' : 'AI에게 추천 받기';
 };
 function renderThread() {
-  $('thread').innerHTML = S.thread.map((m, i) => `<div class="msg me"><b>나</b> · ${esc(m.sit)}</div><div class="msg card ans"><h3>추천</h3><p>${esc(m.a.answer)}</p>`
-    + (m.a.names.length ? `<h3>추천 이름 <span class="muted">누르면 담겨요</span></h3><div class="chips">${m.a.names.map(n => `<button class="chip${MISS.has(n.ko) ? ' miss' : ''}" data-pick="${esc(n.ko)}" data-en="${esc(n.en)}" aria-pressed="${S.cart.includes(n.ko)}" title="${esc(n.why)}">${esc(n.ko)} <span class="muted">${esc(n.en)}</span></button>`).join('')}</div><ul>${m.a.names.map(n => `<li><b>${esc(n.ko)}</b> — ${esc(n.why)}</li>`).join('')}</ul>` : '')
+  $('thread').innerHTML = S.thread.map((m, i) => `<div class="msg me">${m.th ? `<img class="mth" src="${m.th}" alt="보낸 사진">` : ''}<b>나</b> · ${esc(m.sit)}</div><div class="msg card ans"><h3>추천</h3><p>${esc(m.a.answer)}</p>`
+    + (m.a.fix && m.a.fix.length ? `<h3>사진에서 본 것</h3><ul>${m.a.fix.map(x => `<li><b>${esc(x.where)}</b> — ${esc(x.issue)}${x.name ? ` → <b>${esc(x.name)}</b>` : ''}</li>`).join('')}</ul>` : '')
+    + (m.a.names.length ? `<h3>추천 이름 <span class="muted">그림을 누르면 자세히, +는 담기</span></h3><div class="rlist">${m.a.names.map(n => { const x = canon(n), ko = x ? x.ko : n.ko, on = S.cart.includes(ko);
+      return `<div class="it">${x ? `<button class="pic" data-det="${esc(ko)}" aria-label="${esc(ko)} 크게 보기">${PIC(ko)}</button>` : `<div class="pic nopic">${PIC('')}</div>`}<div class="itb"><div><b>${esc(ko)}${MISS.has(ko) ? '<span class="tag">빠지기 쉬움</span>' : ''}</b><span class="en">${esc(x ? x.en : n.en)}</span><p class="w why">${esc(n.why)}</p></div><button class="add" data-pick="${esc(ko)}" aria-pressed="${on}" aria-label="${esc(ko)} ${on ? '빼기' : '담기'}">${on ? '✓' : '+'}</button></div></div>`; }).join('')}</div>` : '')
     + (m.a.ask.length ? `<h3>더 알려 주면 좋아요</h3><ul>${m.a.ask.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
     + (m.a.prompt ? `<button class="chip" data-use="${i}">이 프롬프트를 오른쪽에 놓기</button>` : '') + `</div>`).join('');
   if (S.thread.length && AI) $('ask').textContent = 'AI에게 이어서 묻기';
 }
-$('thread').onclick = e => { const p = e.target.closest('[data-pick]'); if (p) { toggleCart(p.dataset.pick); p.setAttribute('aria-pressed', S.cart.includes(p.dataset.pick)); return; } const u = e.target.closest('[data-use]'); if (u) { $('out').textContent = S.thread[+u.dataset.use].a.prompt; toast('오른쪽에 놓았어요'); } };
+$('thread').onclick = e => { const dt = e.target.closest('[data-det]'); if (dt) return detail(dt.dataset.det); const p = e.target.closest('[data-pick]'); if (p) { toggleCart(p.dataset.pick); const on = S.cart.includes(p.dataset.pick); p.setAttribute('aria-pressed', on); p.textContent = on ? '✓' : '+'; toast(on ? '담았어요' : '뺐어요'); return; } const u = e.target.closest('[data-use]'); if (u) { $('out').textContent = S.thread[+u.dataset.use].a.prompt; toast('오른쪽에 놓았어요'); } };
 
 // dictionary
 let cat = '전체';
