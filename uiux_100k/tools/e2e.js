@@ -18,7 +18,9 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   const t0 = Date.now(); await page.goto(file); await page.waitForSelector('#go'); const tFirst = await page.evaluate(() => { const p = performance.getEntriesByType('paint').find(x => x.name === 'first-contentful-paint'); return p ? p.startTime : performance.now(); });
   ok('C8 첫 화면 그리기 1초 이내', tFirst < 1000, `${Math.round(tFirst)}ms`);
   const size = fs.statSync(path.resolve(process.argv[2] || path.join(__dirname, '..', 'dist/index.html'))).size;
-  ok('C8 파일 크기 R7 대비 +10% 이하', size <= 178242 * 1.1, `${size}B`);
+  // 12-26 운영자 승인(D3): 원고가 늘어난 만큼은 빼고 코드만 잰다. R7 코드 = 178,242B − R7 강의 데이터 76,028B = 102,214B
+  const blob = Buffer.byteLength(JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src/course.json'), 'utf8'))).replace(/</g, '\\u003c'));
+  ok('C8 코드 크기(강의 데이터 제외) R7 대비 +10% 이하', size - blob <= 102214 * 1.1, `전체 ${size}B · 코드 ${size - blob}B (R7 102214B, +${((size - blob) / 102214 * 100 - 100).toFixed(1)}%)`);
   await fresh(null);
   ok('처음 사용자: 첫 행동 버튼 1개가 "1일차 시작하기"', /1일차/.test(await page.textContent('#go')));
   await page.click('#go'); await page.waitForTimeout(250);

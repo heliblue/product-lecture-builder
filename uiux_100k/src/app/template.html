@@ -360,7 +360,9 @@ const KW = t => [...new Set(String(t || '').replace(/\*\*/g, '').replace(/\([^)]
 function match(mine, ans) { if (!mine) return ''; const k = KW(ans), m = k.filter(w => mine.replace(/\s/g, '').includes(w)); if (!k.length) return ''; const note = '<small>(참고만, 판단은 직접)</small>'; if (k.length > 6) return `<span class="kwm">${m.length ? `겹치는 말 ${m.length}개 · ${m.slice(0, 5).map(esc).join(', ')}` : '겹치는 말이 없어요. 숫자·부품 이름이 들어갔는지 비교해 보세요'} ${note}</span>`; return `<span class="kwm">핵심 단어 ${m.length}/${k.length}개 일치${m.length ? ' · ' + m.map(esc).join(', ') : ''} ${note}</span>`; }
 function dueList() { const t = today(); return DAYS.filter(x => { const dd = S.done[x.id], st = (S.rvd || {})[x.id] || 0; if (!dd || st >= GAPS.length) return false; const d = new Date(dd + 'T00:00:00'); d.setDate(d.getDate() + GAPS[st]); return ymd(d) <= t; }); }
 const wrongList = () => DAYS.filter(x => S.quiz[x.id] === 'wrong' || S.quiz[x.id] === 'fixed');
-const kind = d => d.day % 5 === 0 ? '참고 · 점검의 날' : d.type + '지식';
+/* 분류 5종 → 3종으로 보여 주기(12-26 운영자 승인 D5). 원고의 type 값은 저장·내보내기 호환을 위해 그대로 둔다 */
+const KIND = {'기본': '개념 익히기', '배경': '개념 익히기', '학습': '직접 해 보기', '실전': '직접 해 보기', '참고': '점검의 날'};
+const kind = d => d.day % 5 === 0 ? '점검의 날' : (KIND[d.type] || d.type);
 function lvGuide() { const f = DAYS[4].screens.flatMap(x => x.blocks).find(b => b.table && /Lv1/.test(JSON.stringify(b.table.rows))), t = f && f.table; if (!t) return ''; const rows = t.rows.map(r => `<li><b>${md(r[0])}</b> ${md(r[1])}</li>`).join('') + (t.rows.some(r => /Lv5/.test(r[0])) ? '' : '<li><b>Lv5</b> D20 최종 점검 5개 모두 체크</li>'); return `<details class="lvg" open><summary>단계 기준</summary><ul>${rows}</ul></details>`; }
 // 화면 종류 이름(장면·핵심·실전)과 한두 글자 제목은 할 일이 드러나게 표시만 바꾼다(원고는 그대로)
 const STT = { '장면': '오늘의 장면', '핵심': '핵심 정리', '실전': '실전 · 직접 고쳐 보기' };
@@ -398,7 +400,7 @@ function renderHome() {
   $('prog').innerHTML = `<svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="${r}" fill="none" class="rg0" stroke-width="8"/><circle cx="35" cy="35" r="${r}" fill="none" class="rg1" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - n / 20)}" transform="rotate(-90 35 35)"/></svg><div><small class="cum">누적</small><b>${n}/20일</b><span>${all ? '수료! 정말 수고했어요' : todayDone ? '오늘 학습 끝! 내일 또 만나요' : n > 0 ? `${20 - n}일 남았어요 · 오늘 10분` : '오늘 10분이면 하루 끝'}</span></div>`;
   const w7 = $('w7') || (() => { const e = document.createElement('div'); e.id = 'w7'; e.className = 'week7'; $('prog').after(e); const l = document.createElement('p'); l.id = 'w7l'; l.className = 'w7l'; $('prog').after(l); return e; })(); w7.innerHTML = week7(); w7.setAttribute('role', 'img'); w7.setAttribute('aria-label', '이번 주 공부한 날 ' + week7n() + '일'); $('w7l').textContent = st > 0 ? `이번 주 · ${st}일 연속` : '이번 주';
   const left = Math.max(1, Math.ceil(d.minutes * (1 - at / total)));
-  $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span class="tag">${esc(kind(d))}</span><span>${todayDone && !all ? '내일 볼 내용' : at > 0 && !all ? `약 ${left}분 남음` : `${d.week}주차 · ${d.minutes}분 · ${total}화면`}</span></div>
+  $('today').innerHTML = `<div class="meta"><span class="dayb">D${d.day}</span><span class="tag">${esc(kind(d))}</span><span>${todayDone && !all ? '내일 볼 내용' : at > 0 && !all ? `약 ${left}분 남음` : `${d.week}주차 · 목표 ${d.minutes}분 · ${total}화면`}</span></div>
     <h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p>${firstFig(d) && S.fs < 2 ? `<div class="todayart">${firstFig(d)}</div>` : ''}
     ${todayDone && !all ? `<div class="rest" id="go" role="status"><b>오늘 분량 끝 ✓</b><span>${dueList().length || wrongList().length ? '아래 복습만 1분 하면 오늘 끝이에요.' : `내일 D${d.day}에서 만나요. 하루 10분이면 충분해요.`}</span></div>` : `<button class="cta" id="go">${all ? '처음부터 다시 보기' : at > 0 ? `이어서 하기 · ${at + 1}/${total}` : n === 0 ? '1일차 시작하기' : '오늘 학습 시작'}</button>`}`;
   if ($('go').tagName === 'BUTTON') $('go').onclick = () => openDay(all ? DAYS[0] : d, all ? 0 : at);
@@ -492,7 +494,7 @@ function block(b, si, bi, prev) {
     case 'prompt': return `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="${id}">복사</button></div><pre id="pre-${id}">${esc(b.text)}</pre></div>`;
     case 'checklist': { const quiz = b.items.some(i => i.answer), on = b.items.filter((_, k) => S.checks[id + '-' + k]).length;
       const wk = !quiz && WK[cur.day] && WK[cur.day].n === b.items.length, r = on / b.items.length;
-      const vd = wk ? `<p class="verdict${r >= .8 ? ' ok' : ''}" aria-live="polite">${on === 0 ? '내 지시서를 보며 들어 있는 항목만 체크해요' : r >= .8 ? '목표 통과 ✓ 다음 화면에서 오늘 미션을 해요' : r >= .4 ? '빠진 항목을 지시서에 하나 채워 넣고 다시 체크해 봐요' : `D${cur.day - 4}부터 이번 주 핵심 화면을 다시 훑어봐요`}</p>` : '';
+      const vd = wk ? `<p class="verdict${r >= .8 ? ' ok' : ''}" aria-live="polite">${on === 0 ? '내 지시문을 보며 들어 있는 항목만 체크해요' : r >= .8 ? '목표 통과 ✓ 다음 화면에서 오늘 미션을 해요' : r >= .4 ? '빠진 항목을 지시문에 하나 채워 넣고 다시 체크해 봐요' : `D${cur.day - 4}부터 이번 주 핵심 화면을 다시 훑어봐요`}</p>` : '';
       return (quiz ? '' : `<p class="score">체크 <b>${on}</b> / ${b.items.length}${on ? '' : ' <small>· 내 화면에 해당하는 것을 눌러요</small>'}</p>`) + vd + `<div class="chk">` + b.items.map((it, k) => { const ck = id + '-' + k, o = !!S.checks[ck], sh = !!S.seen[ck];
         return `<div><button class="ci${popKey === ck && o ? ' pop' : ''}" data-ck="${ck}" aria-pressed="${o}"><span class="bx">${o ? '✓' : ''}</span><span>${md(it.text)}${it.answer && sh ? `<span class="ans">정답 · ${md(it.answer)}</span>` : ''}</span></button>${it.answer ? `<button class="tg" data-rv="${ck}">${sh ? '정답 숨기기' : '정답 보기'}</button>` : ''}</div>`; }).join('') + `</div>`; }
   }
@@ -598,7 +600,7 @@ function finish() {
   const wkDone = DAYS.filter(x => x.week === cur.week).every(x => S.done[x.id]);
   $('ft').textContent = n === 20 ? '20일 완주! 말로 만드는 사람' : wkDone ? `${cur.week}주차 완주! “${cur.week_theme.split('·')[0].trim()}”을 얻었어요` : `${cur.day}일차 완료!`;
   $('fin').classList.toggle('mile', wkDone || n === 20);
-  $('fp').textContent = n === 20 ? 'D4에 쓴 첫 지시서와 오늘의 요청서를 나란히 비교해 보세요.' : `${n}/20일 · 내일은 “${nx ? nx.title : ''}”. 오늘은 여기까지면 충분해요.`;
+  $('fp').textContent = n === 20 ? 'D4에 쓴 첫 지시문과 오늘의 요청서를 나란히 비교해 보세요.' : `${n}/20일 · 내일은 “${nx ? nx.title : ''}”. 오늘은 여기까지면 충분해요.`;
   const ks = cur.screens.flatMap(x => x.blocks).find(b => b.type === 'key'); $('fkey').innerHTML = ks ? `<small>오늘의 핵심 한 줄</small><div>${sym(md(ks.text))}</div>` : ''; $('fkey').hidden = !ks;
   $('fweek').innerHTML = week7();
   $('burst').querySelectorAll('em').forEach(e => e.remove());
