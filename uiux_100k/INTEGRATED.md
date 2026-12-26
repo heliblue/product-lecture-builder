@@ -4,9 +4,9 @@
 - 「UI/UX 학습 및 프롬프트 작성」: 학습자료 제작 → 앱 → 1차 루프 → 2차 루프
 - 「(공부)_UI/UX 공부 카드」: 평가 → 10만 배 작업
 
-앞으로 고칠 곳은 `uiux_100k/src/`뿐입니다. `study/uiux/duet/`는 기록 보관용으로 그대로 둡니다.
+앞으로 고칠 곳은 `uiux_100k/src/`뿐입니다.
 
-- 통합 앱(검토용 사본, 나만 보기): https://claude.ai/artifact/YZySnSezFMQGpbazVHxZNr
+- 앱(하나, 사이드바 고정, 나만 보기): https://claude.ai/artifact/2HdM9qNxQXuqj7W7B4FoAS. 통합본 사본은 12-26에 지우고 하나로 합쳤습니다.
 - 브랜치: `claude/blissful-franklin-78smdq`
 
 ## 0. 추가 학습 (12-26 오후) — 우디디자인랩 무료 자료 9개
@@ -49,9 +49,9 @@
 | 부분 | 가져온 곳 | 방법 |
 |---|---|---|
 | 화면·동작(template.html) | **이쪽** | 이쪽 화면을 바탕으로 두고, 그쪽에만 있던 기능 4개를 옮겨 넣음(아래) |
-| 강의 원고(days/*.md 20개) | **그쪽** | 2차 루프 수정본을 그대로 씀. 변경 목록은 `study/uiux/duet/loop2/CONTENT_CHANGES.md` |
+| 강의 원고(days/*.md 20개) | **그쪽** | 2차 루프 수정본을 그대로 씀. 변경 목록은 `study/uiux/duet/loop2/CONTENT_CHANGES.md`(지움, 커밋 a47fe15) |
 | 그림(figures.js) | **양쪽** | 같은 출발점(R7)에서 3방향 병합. 충돌 6곳 중 그림 글자 최소 크기(9)·멘탈 모델·D18·D8은 그쪽, D4 막대·D5 기준값(좁은 폭 2단)은 이쪽 |
-| 검사 도구 | **이쪽** | audit.js(18조합 전수)·e2e.js. 그쪽 도구(flows.js·btnfit.js)는 `study/uiux/duet/loop2/tools/`에 보관 |
+| 검사 도구 | **이쪽** | audit.js(18조합 전수)·e2e.js. 그쪽 도구(flows.js·btnfit.js)는 `study/uiux/duet/loop2/tools/`에 있었음(지움, 커밋 a47fe15) |
 | 학습자료 | **그쪽** | `study/uiux/` 전체를 이 브랜치로 복사 (아래 4절) |
 
 ### 그쪽에서 옮겨 온 기능
@@ -112,27 +112,30 @@
 ## 4. 파일 지도 (하나로 합친 학습 내용)
 
 ```
-uiux_100k/                 ← 이제 여기가 기준
+uiux_100k/                 ← 기준 폴더
 ├── INTEGRATED.md          ← 이 문서(통합 안내·결정 목록)
-├── REPORT.md              ← 10만 배 작업 리포트(통합 전 숫자)
-├── FLOW.md                ← 개선 흐름표(통합 단계 포함)
-├── PLAN.md / PROGRESS.md  ← 기준·진행 메모
-├── src/days/*.md          ← 강의 원고 20일(그쪽 2차 루프 수정본)
+├── AUTO_UPDATE.md         ← 매주 자동 업데이트 절차
+├── PROGRESS.md            ← 진행 기록
+├── USERTEST.md            ← 사람 시험지(5분)
+├── woody_seen.txt         ← 이미 학습한 우디 자료 목록
+├── src/days/*.md          ← 강의 원고 20일
 ├── src/app/               ← 앱 화면(template.html)·그림(figures.js)
-├── dist/index.html        ← 통합 앱(빌드: python3 uiux_100k/tools/build.py)
-├── tools/                 ← 검사 도구(audit·e2e·content_check·전후 비교)
-└── report/                ← 전후 이미지·한 페이지 보고(통합 전 기준)
+├── dist/index.html        ← 앱(빌드: python3 uiux_100k/tools/build.py)
+├── results/               ← 마지막 전수 검사·기능 시험·내용 검사 결과
+└── tools/                 ← build·course_md_to_json·content_check·e2e·audit·merge·summarize·woody_check
 
-study/uiux/                ← 그쪽 대화의 기록(보관)
+study/uiux/                ← 학습 자료
 ├── README.md              ← 8주 커리큘럼·학습 원칙
-├── 01_사고프로세스와_소비자중심.md · 02_AI에게_UI_설명하는_법.md · 03_최신_트렌드_2026.md
-├── UIUX_스터디_1차.pdf · story/ · story_mobile/ (8주 스토리 PDF·HTML)
-├── season2/               ← 「말로 만드는 사람」 샘플(1주차·5일차 PDF)
-└── duet/
-    ├── SPEC.md · course.md · days/ · app/   ← 2차 루프 마지막 원본(앱 소스)
-    ├── loop/   ← 1차 루프(12-19~20) R1~R7 기록·검수표·보고서
-    └── loop2/  ← 2차 루프(12-25) PLAN·MEMO·REPORT·CONTENT_CHANGES·검수 r1~r5·UT-1·2·도구·전후 이미지
+├── 01~03 학습자료 · 04_우디디자인랩_학습노트.md
+├── UIUX_스터디_1차.pdf · story_mobile/ (8주 스토리)
+└── season2/               ← 「말로 만드는 사람」 샘플 PDF
 ```
+
+- 12-26 정리 때 지운 것(git 커밋 a47fe15에 남아 있음):
+  - `study/uiux/duet/`: 통합 전 그쪽 앱 기록
+  - `story/`: 모바일판과 겹침
+  - `REPORT.md`·`FLOW.md`·`PLAN.md`·`report/`: 통합 전 보고·기준
+  - 전후 비교 도구 3개, `baseline_R7.html`
 
 ### 학습 흐름 (처음부터 지금까지)
 | 날짜 | 대화 | 한 일 |

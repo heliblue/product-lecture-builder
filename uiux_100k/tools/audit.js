@@ -57,7 +57,7 @@ function inPage() {
       for (let e = svg.parentElement; e && e !== document.body; e = e.parentElement) { const s2 = getComputedStyle(e); if (s2.overflow !== 'visible') { const er = e.getBoundingClientRect(); cl = { l: Math.max(cl.l, er.left), t: Math.max(cl.t, er.top), r: Math.min(cl.r, er.right), b: Math.min(cl.b, er.bottom) }; break; } }
       if (tx.textContent.trim() && tr.width > 0 && getComputedStyle(tx).display !== 'none' && (tr.left < cl.l - 2.5 || tr.right > cl.r + 2.5 || tr.top < cl.t - fsz * 0.35 || tr.bottom > cl.b + fsz * 0.35)) res.overflow.push({ el: 'svgclip ' + label(tx), text: tx.textContent.trim().slice(0, 20), out: Math.round(Math.max(cl.l - tr.left, tr.right - cl.r, cl.t - tr.top, tr.bottom - cl.b)) });
     }
-    if (tx.classList.contains('tl')) return; // 예외: 저대비 시연용 그림 글자(이유는 PLAN.md)
+    if (tx.classList.contains('tl')) return; // 예외: 저대비를 일부러 보여 주는 시연용 그림 글자
     const cs = getComputedStyle(tx), fg = parse(cs.fill); if (!fg) return; const f = over({ ...fg, a: fg.a * +cs.fillOpacity * +cs.opacity }, bg);
     const r = ratio(f, bg), bold = +cs.fontWeight >= 700, need = (fsz >= 24 || (bold && fsz >= 18.66)) ? 3 : 4.5;
     if (r < need - 0.005) res.contrast.push({ el: 'svg ' + label(tx), ratio: +r.toFixed(2), need, px: +fsz.toFixed(1), svg: true });
