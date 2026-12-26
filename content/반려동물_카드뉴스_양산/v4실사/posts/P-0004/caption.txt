@@ -1,0 +1,15 @@
+강아지 1살 = 사람 7살? 🐶
+
+2020년 연구(UCSD·NIH, Cell Systems)는 DNA 메틸화로 계산했더니 1살 개는 사람 약 30살, 4살은 약 52살이었대.
+계산식: 16 × ln(개 나이) + 31 (계산기 앱 ln 버튼)
+
+한 연구의 계산식이라 참고용으로 봐 줘. 건강 상태를 알려 주는 숫자는 아니야.
+우리 개는 사람으로 몇 살인지 댓글로 알려 줘!
+
+출처
+- NIH https://www.nih.gov/news-events/news-releases/nih-researchers-reframe-dog-human-aging-comparisons
+- UCSD https://today.ucsd.edu/story/how-old-is-your-dog-in-human-years-scientists-develop-better-method-than-multiply-by-7
+
+사진: changehali, Walter Lim, Lori Bee (Flickr, CC BY 2.0) · Open Images
+
+#강아지 #반려견 #강아지나이 #그거알아
