@@ -113,6 +113,9 @@ function inPage() {
     // 복습 화면, 완료 화면
     await load(SEED.mid, '');
     const rv = page.locator('#rv, #rvf, [data-review], .rvt'); if (await rv.count()) { await rv.first().click(); await page.waitForTimeout(200); all.push(await check(page, c, 'review')); }
+    // 숙제 화면: 실습 탭, 암기 탭(정답 전부 펼침)
+    await load(SEED.mid, ''); if (await page.locator('#hwb').count()) { await page.locator('#hwb').click(); await page.waitForTimeout(150); all.push(await check(page, c, 'hw-p'));
+      await page.locator('[data-ht="m"]').click(); await page.evaluate(() => document.querySelectorAll('[data-ho]').forEach(b => b.click())); await page.waitForTimeout(150); all.push(await check(page, c, 'hw-m')); }
     await load(SEED.mid, '#d04'); const n4 = await page.locator('#segs i').count(); await page.locator('#cnt').click(); await page.locator('#sheet [data-go="0"]').click(); for (let i = 0; i < n4 - 1; i++) await page.locator('#next').click(); await page.waitForTimeout(200); await page.locator('#next').click(); await page.waitForTimeout(800); all.push(await check(page, c, 'finish'));
     await ctx.close();
     process.stdout.write(`. ${c.scheme}/fs${c.fsIdx}/${c.w} `);

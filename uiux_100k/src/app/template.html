@@ -237,7 +237,11 @@ svg .bp{fill:var(--blue);filter:brightness(.72)}
 .reveal{display:block;width:100%;min-height:48px;margin-top:var(--s8);border:1.5px solid var(--blue);border-radius:var(--r1);background:var(--bg);color:var(--bluetx);font-weight:800;font-size:var(--tm)}
 .reveal.big{min-height:52px;font-size:var(--tb);background:var(--blue);color:#fff}
 .think{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16) var(--s16);margin:0 0 var(--s12)}.think p{margin:0;color:var(--sub);font-size:var(--tm)}
-.rvcard{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.rvcard p{margin:0}.rvcard .ans{margin:var(--s8) 0;font-weight:700}
+.rvcard{border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s12) var(--s16)}.rvcard p{margin:0}
+.hwtabs{display:flex;gap:var(--s8);margin:0 0 var(--s12)}.hwtabs .gchip{flex:1}
+.hwc{display:flex;flex-direction:column;gap:var(--s8)}.hwc .rvcard{display:flex;flex-direction:column;gap:var(--s8)}.hwc ol{margin:0;padding-left:1.3em}.hwc textarea{width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:var(--r1);padding:var(--s8) var(--s12);font:inherit;background:var(--bg);color:var(--ink)}.hwc .prompt{margin:0}.hwc .qbtn>*{flex:1;margin-top:0}
+.hwok{font-size:var(--tm);color:var(--sub)}
+.hwf{display:flex;align-items:center;justify-content:space-between;gap:var(--s8);margin:0 0 var(--s8)}.rvcard .ans{margin:var(--s8) 0;font-weight:700}
 .coach{position:fixed;inset:0;z-index:7;display:flex;justify-content:center;padding:var(--s20) var(--s16);background:transparent;align-items:flex-end;pointer-events:none;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .coach>div{pointer-events:auto;display:flex;align-items:center;gap:var(--s8);background:var(--ink);color:var(--bg);border-radius:var(--r2);padding:var(--s8) var(--s8) var(--s8) var(--s16);font-size:var(--tm);box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .coach>div span{flex:1}.coach button{min-height:44px;border:0;border-radius:var(--r1);background:var(--blue);color:#fff;font-weight:800;padding:0 var(--s12);font-size:var(--tm);flex:none}
@@ -300,7 +304,7 @@ svg .tx{fill:var(--sub)}svg .tk{fill:var(--ink)}svg .tb{fill:var(--bluetx)}svg .
     <div class="today" id="today"></div>
   </div></header>
   <main class="pad">
-    <div id="review"></div>
+    <div id="review"></div><div id="hwT"></div>
     <section class="sec">
       <h3>20일 과정</h3>
       <div class="map" id="map"></div><div class="mlegend"><span><b></b>완료</span><span><b class="o"></b>오늘 할 차례</span><span><b class="n"></b>남은 날</span><span><b class="m"></b>점검의 날</span></div>
@@ -408,6 +412,7 @@ function renderHome() {
   const rvFirst = nr && $('go').tagName === 'BUTTON' && !all; if (rvFirst) { $('go').insertAdjacentHTML('beforebegin', `<button class="cta rvf" id="rvf">복습 ${nr}개 먼저 하기</button>`); $('go').className = 'cta2'; $('rvf').onclick = openReview; }
   $('review').innerHTML = nr && !rvFirst ? `<div class="bento"><button class="tile rvt" id="rv"><span class="lb">오늘의 복습</span><span class="v">${nr}개</span><span class="s">${[wrong.length ? `틀린 퀴즈 ${wrong.length}` : '', due.length ? `다시 볼 퀴즈 ${due.length}` : ''].filter(Boolean).join(' · ')} · 1분이면 끝 ›</span></button></div>` : '';
   if (nr && !rvFirst) $('rv').onclick = openReview;
+  { const h = hwStat(); $('hwT').innerHTML = `<div class="bento"><button class="tile" id="hwb"><span class="lb">숙제</span><span class="v">실습 ${h.p}/${h.pn} · 암기 ${h.m}/${h.mn}</span><span class="s">직접 시켜 보는 실습과 외울 것 모음 ›</span></button></div>`; $('hwb').onclick = openHw; }
   renderWeek();
 }
 function renderWeek() {
@@ -574,7 +579,7 @@ function bind(sc) {
 }
 /* 화면 목록 시트: 진행 막대 대신 카운터 버튼으로 연다 */
 let sheetBack = null;
-function openSheet() { if (!cur || cur.id === 'review') return; const list = screens(cur); sheetBack = document.activeElement;
+function openSheet() { if (!cur || cur.id === 'review' || cur.id === 'hw') return; const list = screens(cur); sheetBack = document.activeElement;
   $('sheetL').innerHTML = list.map((x, i) => `<button class="sl2${i < idx ? ' past' : ''}" data-go="${i}"${i === idx ? ' aria-current="step"' : ''}><i aria-hidden="true">${i < idx ? '✓' : i + 1}</i><span>${esc(stitle(x))}${i < idx ? '<span class="vh"> · 본 화면</span>' : ''}</span></button>`).join('');
   $('sheet').hidden = false; const c = $('sheetL').querySelector('[aria-current]') || $('sheetL').firstElementChild; c && c.focus(); }
 function closeSheet() { $('sheet').hidden = true; sheetBack && sheetBack.focus && sheetBack.focus(); sheetBack = null; }
@@ -611,6 +616,56 @@ function finish() {
 $('fhome').onclick = goHome;
 $('fundo').onclick = () => { setDone(cur, false); S.pos[cur.id] = screens(cur).length - 1; save(); $('fin').hidden = true; $('player').hidden = false; renderScreen(); toast('완료를 취소했어요'); };
 /* 복습 */
+const HWP = [
+ {id:'p1', d:1, t:'부품 이름표 붙이기', s:['자주 쓰는 앱 화면 1개를 캡처해요','보이는 부품 이름 5개를 적어요','토스트·스낵바처럼 헷갈리는 짝이 있으면 구분해 적어요'], ok:'이름 5개 + 헷갈리는 짝 1개'},
+ {id:'p2', d:3, t:'세 줄로 맥락 정하기', s:['무엇(화면)·누가(쓰는 사람)·할 일 세 줄을 써요','아래 문장의 [ ]를 채워 AI에게 첫 화면을 시켜요'], p:'[무엇] 화면을 모바일로 만들어 줘.\n쓰는 사람은 [누가]이고, 이 화면에서 [할 일]을 끝내.\n제일 중요한 버튼은 아래 고정 버튼 하나로, 색은 [대표 색] 하나만 써 줘.', ok:'세 줄 + AI 결과 1장'},
+ {id:'p3', d:9, t:'상태 지도 그리기', s:['내 화면 하나를 골라요','상태 5가지에 원인별 4가지(처음이라 없음·조건 때문에 없음·오프라인·권한 없음)를 한 줄씩 써요','AI에 보내고 빠진 상태 수를 세요'], p:'이 화면의 빈 상태(처음이라 없음/검색 결과 0건), 로딩, 부분, 에러(인터넷 끊김/권한 없음) 화면도 같이 만들어 줘.\n각 상태는 사람이 읽는 문장으로 쓰고, 다음에 할 행동 버튼을 하나씩 넣어 줘.', ok:'빠진 상태 0개'},
+ {id:'p4', d:13, t:'움직임 비교 실험', s:['같은 토스트를 두 번 시켜요: ① “부드럽게 나타나게” ② 아래 문장','두 결과의 차이를 한 줄로 적어요'], p:'저장 토스트는 이즈 아웃 0.2초로 아래에서 올라와 멈추고, 2초 뒤 이즈 인으로 사라지게 해 줘.\n기기에서 ‘동작 줄이기’를 켠 사람에게는 움직임 없이 나타나게 해 줘.', ok:'차이 한 줄'},
+ {id:'p5', d:14, t:'공개 시스템 빌려 입히기', s:['내 화면 캡처 1장과 아래 문장을 같이 보내요','칩·버튼 높이·간격·아이콘·브랜드색 다섯 가지가 바뀌었는지 확인해요'], p:'이 화면을 공개 디자인 시스템 SEED 규칙으로 다시 만들어 줘.\n먼저 https://seed-design.io/llms.txt 를 읽고 실제 값을 써 줘.\n- 브랜드색은 SEED 주황 대신 [내 브랜드색]\n- 당근 로고·이름·캐릭터는 쓰지 마\n- 기능과 글 내용은 그대로, 모양만 바꿔 줘', ok:'확인 5줄 중 5개'},
+ {id:'p6', d:17, t:'AI 티 네 곳 찾아 고치기', s:['AI가 만든 화면 하나에서 뻔한 로고 그림·점선 상자·칩마다 아이콘·똑같은 흰 카드를 찾아요','있는 것만 골라 고치는 문장을 보내요','고치기 전과 후를 나란히 놓고 봐요'], p:'이 화면에서 아래만 고쳐 줘. 나머지는 그대로.\n1. 로고 그림은 빼고 서비스 이름만 굵은 글자로\n2. 점선 상자 대신, 올리면 받을 결과를 카드 1장으로 미리 보여 줘\n3. 글자로 뜻이 통하는 곳의 아이콘은 빼고, 버튼·하단 메뉴에만 남겨 줘\n4. 가장 중요한 하나만 큰 카드로, 나머지는 구분선 목록으로\n끝나면 바꾼 곳만 짧게 알려 줘.', ok:'전·후 캡처 2장'},
+ {id:'p7', d:18, t:'다섯 순간 점검', s:['완성한 화면에 아래 문장을 보내요','빠졌다고 나온 순간만 고쳐 달라고 해요'], p:'이 화면을 쓰는 사람 입장에서 다섯 순간을 점검해 줘: 비어 있을 때, 기다릴 때, 틀렸을 때, 되돌릴 수 없을 때, 처음 볼 때.\n순간마다 지금 화면이 어떻게 보이는지 표로 적고, 빠진 것만 고쳐 줘. 나머지는 그대로.', ok:'빠진 순간 0개'},
+ {id:'p8', d:20, t:'졸업 과제 · 한 화면 처음부터', s:['맥락(누가·할 일) → 부품 이름 → 규칙 블록 → 상태 → 움직임 → 검수 순서로 지시문 하나를 써요','AI 결과를 지인 1명에게 보여 주고 막힌 곳을 적어요'], ok:'지시문 1개 + 막힌 곳 기록'}];
+const HWM = [
+ ['토스트와 스낵바의 차이는?','토스트는 안내만 하고 사라짐 · 스낵바는 ‘되돌리기’ 같은 버튼이 붙음'],
+ ['스피너와 스켈레톤은 언제 쓰나?','스피너: 짧은 기다림 · 스켈레톤: 모양이 정해진 목록을 1초 넘게 불러올 때'],
+ ['빈 상태를 원인으로 나누면 두 가지는?','처음이라 없음(첫 행동 버튼) · 조건 때문에 없음(검색어 바꾸기 + 필터 초기화)'],
+ ['에러를 원인으로 나누면 두 가지는?','인터넷 끊김(저장된 것만 보인다는 안내 띠) · 권한 없음(이유 + 다음에 할 일)'],
+ ['들어오는 요소(토스트·모달)에 쓰는 이징은?','이즈 아웃 (빠르게 와서 부드럽게 멈춤)'],
+ ['나가는 요소(닫히는 바텀시트)에 쓰는 이징은?','이즈 인 (천천히 출발해 빨라지며 사라짐)'],
+ ['화면 안에서 자리를 옮기는 요소(탭 밑줄)에 쓰는 이징은?','이즈 인 아웃'],
+ ['진행 바처럼 같은 속도로 움직일 때 쓰는 이징은?','리니어 (Linear)'],
+ ['움직임을 넣을 때 함께 적을 접근성 문장은?','‘동작 줄이기’를 켠 사람에게는 움직임을 빼 줘 (WCAG 2.3.3)'],
+ ['AI 티 나는 네 곳은?','뻔한 로고 그림 · 점선 상자 + 아이콘 · 칩마다 아이콘 · 똑같은 흰 카드'],
+ ['쓰는 사람의 다섯 순간은?','비어 있을 때 · 기다릴 때 · 틀렸을 때 · 되돌릴 수 없을 때 · 처음 볼 때'],
+ ['공개 디자인 시스템을 빌릴 때 지킬 세 가지는?','문서 주소를 같이 주기 · 브랜드색만 내 색으로 · 로고·이름·캐릭터는 빌리지 않기']];
+function hwCards() { return [...DAYS.map(x => ({k:'q-' + x.id, tag:`D${x.day} 퀴즈`, q:x.quiz.q, a:x.quiz.a})), ...HWM.map((m, i) => ({k:'m' + (i + 1), tag:'더 외우기', q:m[0], a:m[1]}))]; }
+function hwStat() { const H = S.hw || {}, p = HWP.filter(x => (H.done || {})[x.id]).length, c = hwCards(), m = c.filter(x => (H.mem || {})[x.k]).length; return {p, m, pn:HWP.length, mn:c.length}; }
+let hwTab = 'p', hwHide = false;
+function openHw() { cur = {id:'hw'}; document.body.classList.remove('onhome'); $('homeV').hidden = true; $('player').hidden = false; $('stage').scrollTop = 0; renderHw(); }
+function renderHw() {
+  S.hw = S.hw || {}; const H = S.hw; H.done = H.done || {}; H.mem = H.mem || {}; H.notes = H.notes || {}; H.open = H.open || {}; const st = hwStat();
+  $('segs').innerHTML = ''; $('ttl').textContent = '숙제'; { const cn = $('cnt'), k = hwTab === 'p' ? `${st.p}/${st.pn}` : `${st.m}/${st.mn}`; cn.disabled = true; cn.textContent = k; cn.setAttribute('aria-label', `${k} ${hwTab === 'p' ? '실습 완료' : '외움'}`); }
+  let h = `<div class="meta"><span class="tag">숙제</span></div><h2>실습 · 암기 숙제</h2><div class="hwtabs" role="group" aria-label="숙제 종류"><button class="gchip" data-ht="p" aria-pressed="${hwTab === 'p'}">실습 과제 ${st.p}/${st.pn}</button><button class="gchip" data-ht="m" aria-pressed="${hwTab === 'm'}">암기 과제 ${st.m}/${st.mn}</button></div>`;
+  if (hwTab === 'p') {
+    h += `<div class="note">직접 AI에게 시켜 보는 과제예요. 해당 날을 배운 뒤에 하면 좋아요. 해 본 결과를 한두 줄 적어 두면 이 기기에 저장돼요.</div><div class="hwc">` + HWP.map(x => { const dn = !!H.done[x.id], ready = DAYS.filter(y => S.done[y.id]).some(y => y.day >= x.d);
+      return `<div class="rvcard"><p><b>${esc(x.t)}</b> <small class="kind${ready ? '' : ' w'}">D${x.d} ${ready ? '배움' : '이후 추천'}</small></p><ol>${x.s.map(t => `<li>${md(t)}</li>`).join('')}</ol>${x.p ? `<div class="prompt"><div class="hd">지시문 · AI에 붙여 넣어 보세요<button class="copy" data-copy="hw-${x.id}">복사</button></div><pre id="pre-hw-${x.id}">${esc(x.p)}</pre></div>` : ''}<p class="hwok">다 했다는 기준 · ${esc(x.ok)}</p><textarea data-hn="${x.id}" aria-label="${esc(x.t)} 결과 메모" placeholder="해 본 결과를 한두 줄 적어 두세요">${esc(H.notes[x.id] || '')}</textarea><button class="ci" data-hd="${x.id}" aria-pressed="${dn}"><span class="bx">${dn ? '✓' : ''}</span><span>${dn ? '해 봤어요' : '해 봤으면 체크'}</span></button></div>`; }).join('') + `</div>`;
+  } else {
+    const cs = hwCards().filter(c => !(hwHide && H.mem[c.k]));
+    h += `<div class="note">질문을 보고 먼저 떠올린 뒤 ‘정답 보기’를 눌러요. 외운 것은 체크해 두고, ‘안 외운 것만’으로 남은 것만 다시 봐요.</div><div class="hwf"><span>${st.m}/${st.mn}개 외움</span><button class="gchip" data-hh aria-pressed="${hwHide}">안 외운 것만</button></div><div class="hwc">`
+      + (cs.length ? cs.map(c => { const op = !!H.open[c.k], mm = !!H.mem[c.k];
+        return `<div class="rvcard"><p><small class="kind">${esc(c.tag)}</small><br>${md(c.q)}</p>${op ? `<p class="ans">정답 · ${md(c.a)}</p>` : ''}<div class="qbtn"><button class="reveal" data-ho="${c.k}" aria-expanded="${op}">${op ? '정답 가리기' : '정답 보기'}</button><button class="ci" data-hm="${c.k}" aria-pressed="${mm}"><span class="bx">${mm ? '✓' : ''}</span><span>외웠어요</span></button></div></div>`; }).join('') : '<p class="note">모두 외웠어요. 체크를 풀면 다시 볼 수 있어요.</p>') + `</div>`;
+  }
+  $('screen').innerHTML = h; $('prev').disabled = true; $('next').textContent = '숙제 닫기';
+  const sc = $('screen');
+  sc.querySelectorAll('[data-ht]').forEach(b => b.onclick = () => { hwTab = b.dataset.ht; renderHw(); $('stage').scrollTop = 0; });
+  sc.querySelectorAll('[data-hh]').forEach(b => b.onclick = () => { hwHide = !hwHide; keep(renderHw); });
+  sc.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { const k = b.dataset.hd; if (H.done[k]) delete H.done[k]; else H.done[k] = today(); save(); buzz(); keep(renderHw); });
+  sc.querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const k = b.dataset.hm; if (H.mem[k]) delete H.mem[k]; else H.mem[k] = 1; save(); buzz(); keep(renderHw); });
+  sc.querySelectorAll('[data-ho]').forEach(b => b.onclick = () => { const k = b.dataset.ho; if (H.open[k]) delete H.open[k]; else H.open[k] = 1; save(); keep(renderHw); });
+  sc.querySelectorAll('[data-hn]').forEach(t => t.oninput = () => { const v = t.value; if (v.trim()) H.notes[t.dataset.hn] = v; else delete H.notes[t.dataset.hn]; save(); });
+  sc.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('pre-' + b.dataset.copy).textContent); b.textContent = '복사됨 ✓'; buzz(); toast('지시문을 복사했어요'); setTimeout(() => b.textContent = '복사', 1600); } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); } });
+}
+function endHw() { history.replaceState(null, '', '#home'); toHome(); }
 function openReview() { cur = {id:'review'}; document.body.classList.remove('onhome'); $('homeV').hidden = true; $('player').hidden = false; renderReview(); }
 const rvOk = new Set();
 function renderReview() {
@@ -625,15 +680,15 @@ function renderReview() {
   $('screen').querySelectorAll('[data-rs]').forEach(b => b.onclick = () => { const k = 'rv-' + b.dataset.rs, inp = b.classList.contains('idk') ? null : $('screen').querySelector(`[data-ra="${b.dataset.rs}"]`); if (inp && inp.value.trim()) { S.ans = S.ans || {}; S.ans[k] = inp.value.trim(); } if (S.seen[k]) delete S.seen[k]; else S.seen[k] = 1; save(); keep(renderReview); });
 }
 function endReview() { const n = DAYS.filter(x => S.quiz[x.id] === 'fixed').length + rvOk.size; DAYS.forEach(x => { if (S.quiz[x.id] === 'fixed') S.quiz[x.id] = 'right'; }); S.rvd = S.rvd || {}; rvOk.forEach(k => S.rvd[k] = (S.rvd[k] || 0) + 1); rvOk.clear(); save(); history.replaceState(null, '', '#home'); toHome(); if (n) toast(`${n}개를 기억해 냈어요. 복습 목록에서 뺐어요`); }
-$('close').onclick = () => cur?.id === 'review' ? endReview() : goHome();
-$('prev').onclick = () => cur?.id === 'review' ? endReview() : go(-1);
+$('close').onclick = () => cur?.id === 'hw' ? endHw() : cur?.id === 'review' ? endReview() : goHome();
+$('prev').onclick = () => cur?.id === 'hw' ? endHw() : cur?.id === 'review' ? endReview() : go(-1);
 let rvTouched = false, rvLeft = 0;
-$('next').onclick = () => { if (cur?.id !== 'review') return go(1); const skip = !rvTouched; endReview(); if (skip && rvLeft) toast(`복습 ${rvLeft}개는 홈에 그대로 남아 있어요`); };
+$('next').onclick = () => { if (cur?.id === 'hw') return endHw(); if (cur?.id !== 'review') return go(1); const skip = !rvTouched; endReview(); if (skip && rvLeft) toast(`복습 ${rvLeft}개는 홈에 그대로 남아 있어요`); };
 $('coachOk').onclick = () => { S.coach = 1; save(); $('coach').hidden = true; };
-document.addEventListener('keydown', e => { if ($('player').hidden || !$('sheet').hidden || !cur || cur.id === 'review' || /TEXTAREA|INPUT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Escape') goHome(); });
+document.addEventListener('keydown', e => { if ($('player').hidden || !$('sheet').hidden || !cur || cur.id === 'review' || cur.id === 'hw' || /TEXTAREA|INPUT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Escape') goHome(); });
 let sx = 0, sy = 0;
 $('stage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
-$('stage').addEventListener('touchend', e => { if (!cur || cur.id === 'review') return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+$('stage').addEventListener('touchend', e => { if (!cur || cur.id === 'review' || cur.id === 'hw') return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('.tw,pre,textarea')) go(dx < 0 ? 1 : -1); }, {passive:true});
 function route() { const h = location.hash.slice(1), d = DAYS.find(x => x.id === h);
   if (d) { const mine = want && want[0] === d.id, i = mine ? want[1] : startAt(d); if (!mine) pushed = false; want = null; if (cur?.id !== d.id || $('player').hidden) show(d, i); }

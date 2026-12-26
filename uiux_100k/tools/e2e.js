@@ -116,6 +116,17 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   await page.locator('.term').first().click(); await page.waitForTimeout(150);
   ok('용어 누르면 뜻 펼침, 다시 누르면 접힘', td1 === 1 && (await page.locator('.tdef').count()) === 0);
 
+  // 8-2. 숙제(실습·암기)
+  await fresh({ ...base });
+  ok('홈에 숙제 타일', /실습 0\/8 · 암기 0\/32/.test(await page.textContent('#hwb')));
+  await page.click('#hwb'); await page.waitForTimeout(200); ok('숙제 열림 · 실습 8개', (await page.locator('[data-hd]').count()) === 8);
+  await page.fill('[data-hn="p3"]', '빠진 상태 1개'); await page.click('[data-hd="p3"]'); await page.waitForTimeout(100);
+  ok('실습 체크·메모 저장', !!(await S()).hw.done.p3 && (await S()).hw.notes.p3 === '빠진 상태 1개');
+  await page.click('[data-ht="m"]'); await page.waitForTimeout(100); ok('암기 카드 32개', (await page.locator('[data-hm]').count()) === 32);
+  await page.click('[data-ho="m5"]'); await page.waitForTimeout(100); ok('정답 보기 → 정답 펼침', /이즈 아웃/.test(await page.textContent('.hwc')));
+  await page.click('[data-hm="m5"]'); await page.click('[data-hh]'); await page.waitForTimeout(100); ok('안 외운 것만 → 31개', (await page.locator('[data-hm]').count()) === 31);
+  await page.click('#next'); await page.waitForTimeout(200); ok('숙제 닫기 → 홈, 타일 숫자 갱신', await page.isVisible('#homeV') && /실습 1\/8 · 암기 1\/32/.test(await page.textContent('#hwb')));
+
   // 9. 완료 기록 고치기(편집 모드) + 되돌리기
   await fresh({ ...base });
   await page.click('#edb'); await page.waitForTimeout(150); const tg = page.locator('[data-tg]').first(); await tg.click(); await page.waitForTimeout(150);
