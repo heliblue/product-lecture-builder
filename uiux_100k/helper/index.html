@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI 프롬프트 도우미</title>
+<meta name="claude:search" content="내 상황을 적으면 AI가 어울리는 UI 부품 이름을 추천하고 AI에게 붙여 넣을 프롬프트를 짜 주는 도구. AI 없이도 이름 사전에서 골라 프롬프트를 조립할 수 있고, 이름 맞히기 카드로 공부도 한다. 흑백에 민트 한 가지 색, PC에서는 두 칸, 휴대폰에서는 한 칸.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--sub:light-dark(#4a4a4a,#b8b8b8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f4f4f4,#171717);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--onmint:#0b0b0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{background:var(--mint);color:var(--onmint)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0 0}
+h1{font:700 clamp(30px,5vw,46px)/1.05 "Space Grotesk","Noto Sans KR",sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{font-family:"Noto Sans KR";font-weight:900}
+.top p{margin:0;flex:1 1 260px;font-size:15px}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:14px 14px 0 0;background:transparent;color:var(--onmint);font-weight:700;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:24px 0 64px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.side{position:sticky;top:16px;align-self:start}}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:16px;margin:16px 0 8px}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+textarea,input[type=search],input[type=text]{width:100%;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] .muted,.opts .ok .muted,.opts .no .muted{color:inherit}
+.chip.miss::after{content:" · 빠지기 쉬움";font-size:13px;opacity:.8}
+.btn{min-height:52px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:900;cursor:pointer;font-size:16px}
+.btn.alt{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+.btn.mint{background:var(--mint);color:var(--onmint)}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.side .card{background:var(--soft);border-color:var(--soft)}
+.muted{color:var(--sub);font-size:14px}
+pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:14px;margin:8px 0;font:15px/1.6 "Noto Sans KR",sans-serif}
+.cart{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cart button{min-height:44px;border:0;border-radius:999px;background:var(--mint);color:var(--onmint);padding:0 12px;font-weight:700;cursor:pointer}
+.msg{margin-top:16px}
+.msg.me{background:var(--soft);border-radius:16px;padding:12px 16px}
+.ans h3:first-child{margin-top:0}
+.ans ul{margin:4px 0;padding-left:1.2em}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.it{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px}
+.it div{flex:1}
+.it b{display:block}
+.it .en{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--sub);font-size:14px}
+.it p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.add{flex:none;min-width:44px;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-weight:900;cursor:pointer}
+.add[aria-pressed=true]{background:var(--mint);color:var(--onmint);border-color:var(--mint)}
+.tag{display:inline-block;font-size:13px;background:var(--mint);color:var(--onmint);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.quiz{max-width:640px}
+.qd{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.3;margin:8px 0 16px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:56px;text-align:start;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-size:16px}
+.opts .ok{border-color:var(--ink);background:var(--mint);color:var(--onmint)}
+.opts .no{border-color:var(--ink);text-decoration:line-through}
+.score{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}
+.score b{display:block;font:700 40px/1 "Space Grotesk",sans-serif}
+.thumb{display:flex;gap:8px;align-items:center;margin-top:8px}
+.thumb img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+footer{border-top:2px solid var(--line);padding:16px 0 32px;font-size:14px;color:var(--sub)}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><h1>UI 프롬프트 <b>도우미</b></h1><p>내 상황을 적으면 어울리는 부품 이름을 고르고, AI에게 붙여 넣을 프롬프트를 짜 줘요. 이름 사전으로 공부도 해요.</p></div>
+ <nav role="tablist" aria-label="메뉴">
+  <button role="tab" id="t-make" aria-selected="true" aria-controls="v-make">만들기</button>
+  <button role="tab" id="t-dict" aria-selected="false" aria-controls="v-dict">이름 사전</button>
+  <button role="tab" id="t-study" aria-selected="false" aria-controls="v-study">공부</button>
+ </nav>
+</div></header>
+
+<main class="wrap">
+<section id="v-make" role="tabpanel" aria-labelledby="t-make">
+ <div class="grid">
+  <div>
+   <h2>무엇을 만드나요?</h2>
+   <div class="chips" id="kinds"></div>
+   <label class="f" for="sit">내 상황이나 질문</label>
+   <textarea id="sit" placeholder="예: 동네 빵집 예약 앱 첫 화면. 손님은 40대가 많고, 오늘 남은 빵과 예약 버튼이 먼저 보였으면 해요. 지금은 메뉴가 너무 많아 복잡해요."></textarea>
+   <div class="chips" style="margin-top:12px" role="group" aria-label="목적과 기기">
+    <button class="chip" data-g="goal" data-v="처음 만들기" aria-pressed="true">처음 만들기</button>
+    <button class="chip" data-g="goal" data-v="고치기" aria-pressed="false">있는 화면 고치기</button>
+    <button class="chip" data-g="dev" data-v="모바일" aria-pressed="true">모바일</button>
+    <button class="chip" data-g="dev" data-v="PC" aria-pressed="false">PC</button>
+    <button class="chip" data-g="dev" data-v="모바일과 PC 둘 다" aria-pressed="false">둘 다</button>
+   </div>
+   <div id="imgRow" hidden>
+    <label class="f" for="img">고칠 화면 캡처 (선택)</label>
+    <input type="file" id="img" accept="image/jpeg,image/png,image/webp">
+    <div class="thumb" id="thumb" hidden><img alt="고를 화면 캡처 미리보기" id="thumbI"><button class="chip" id="imgX">사진 빼기</button></div>
+    <p class="muted">사진은 저장하지 않고, AI 버튼을 누를 때만 함께 보내요. 개인 정보는 가리고 넣어 주세요.</p>
+   </div>
+   <div class="row">
+    <button class="btn" id="ask">AI에게 추천 받기</button>
+    <button class="btn alt" id="local">AI 없이 프롬프트 만들기</button>
+   </div>
+   <p class="muted" id="aiNote">AI 추천은 claude.ai에서 열었을 때 써요. 처음 누르면 허용 창이 떠요.</p>
+   <div id="thread" aria-live="polite"></div>
+  </div>
+  <aside class="side">
+   <div class="card">
+    <h2>고른 이름 <span id="cartN">0</span>개</h2>
+    <p class="muted">한 화면에 2~8개가 좋아요. 누르면 빠져요. 사전·추천에서 더 담을 수 있어요.</p>
+    <div class="cart" id="cart"></div>
+    <h3>붙여 넣을 프롬프트</h3>
+    <pre id="out">왼쪽에서 상황을 적고 버튼을 눌러 주세요.</pre>
+    <div class="row" style="margin-top:8px"><button class="btn mint" id="copy">프롬프트 복사</button><button class="btn alt" id="clear">처음부터</button></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section id="v-dict" role="tabpanel" aria-labelledby="t-dict" hidden>
+ <h2>UI 이름 사전 <span class="muted" id="dictN"></span></h2>
+ <label class="f" for="q">이름·영어·뜻으로 찾기</label>
+ <input type="search" id="q" placeholder="예: 토스트, sheet, 로딩">
+ <div class="chips" id="cats" style="margin:12px 0"></div>
+ <div class="list" id="list"></div>
+</section>
+
+<section id="v-study" role="tabpanel" aria-labelledby="t-study" hidden>
+ <div class="quiz">
+  <h2>뜻 보고 이름 맞히기</h2>
+  <div class="chips" id="scats" role="group" aria-label="공부할 범위"></div>
+  <div class="score"><div><b id="sOk">0</b><span class="muted">맞힘</span></div><div><b id="sNo">0</b><span class="muted">틀림</span></div><div><b id="sLeft">0</b><span class="muted">다시 볼 이름</span></div></div>
+  <p class="muted" id="qcat"></p>
+  <p class="qd" id="qd"></p>
+  <div class="opts" id="opts"></div>
+  <p id="qres" aria-live="polite"></p>
+  <div class="row"><button class="btn" id="qnext">다음 문제</button><button class="btn alt" id="qwrong">틀린 것만</button></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">이름과 뜻은 <a href="https://choosit.kr/ui/">츄즈잇 UI 이름 자료</a>와 강의 「말로 만드는 사람」을 바탕으로 다시 썼어요. AI 추천도 틀릴 수 있어요. 결과 화면은 직접 확인해 주세요.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const KEY = 'uihelper-v1';
+let S = {kind:'앱 화면', sit:'', goal:'처음 만들기', dev:'모바일', cart:[], thread:[], st:{ok:0, no:0, wrong:[], cat:'전체'}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const byKo = Object.fromEntries(ALL.map(x => [x.ko, x]));
+const nm = ko => { const x = byKo[ko]; return x ? `${x.ko}(${x.en})` : ko; };
+let tt; const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); };
+
+// tabs
+const TABS = ['make','dict','study'];
+function tab(n) { TABS.forEach(t => { $('t-' + t).setAttribute('aria-selected', t === n); $('v-' + t).hidden = t !== n; }); if (n === 'study' && !cur) nextQ(); if (location.hash.slice(1) !== n) history.replaceState(null, '', '#' + n); }
+TABS.forEach(t => $('t-' + t).onclick = () => tab(t));
+addEventListener('hashchange', () => TABS.includes(location.hash.slice(1)) && tab(location.hash.slice(1)));
+
+// make: kinds, options
+function renderKinds() { $('kinds').innerHTML = Object.keys(KINDS).map(k => `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.kind === k}">${esc(k)}</button>`).join(''); }
+$('kinds').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; S.kind = b.dataset.k; save(); renderKinds(); };
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S[b.dataset.g] = b.dataset.v; save(); syncOpts(); });
+function syncOpts() { document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', S[b.dataset.g] === b.dataset.v)); $('imgRow').hidden = !(AI && AI_IMG && S.goal === '고치기'); }
+$('sit').value = S.sit; $('sit').oninput = () => { S.sit = $('sit').value; save(); };
+
+// cart
+function renderCart() { $('cartN').textContent = S.cart.length; $('cart').innerHTML = S.cart.length ? S.cart.map(k => `<button data-rm="${esc(k)}" aria-label="${esc(k)} 빼기">${esc(k)} ✕</button>`).join('') : '<span class="muted">아직 없어요</span>'; renderList(); }
+$('cart').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; S.cart = S.cart.filter(k => k !== b.dataset.rm); save(); renderCart(); };
+const toggleCart = ko => { S.cart = S.cart.includes(ko) ? S.cart.filter(k => k !== ko) : [...S.cart, ko]; save(); renderCart(); };
+
+// local prompt (no AI)
+function localPrompt() {
+  const names = S.cart.length ? S.cart : KINDS[S.kind] || [];
+  if (!S.cart.length) { S.cart = [...names]; save(); renderCart(); }
+  const sit = S.sit.trim() || '(상황을 한 줄로 적어 주세요)';
+  const miss = names.filter(k => MISS.has(k));
+  const lines = [
+    S.goal === '고치기' ? `첨부한 ${S.kind} 화면을 고쳐 줘. ${S.dev} 기준이야.` : `${S.kind}을(를) ${S.dev} 기준으로 만들어 줘.`,
+    `상황: ${sit}`,
+    `들어갈 부품은 위에서부터 이 순서로: ${names.map(nm).join(', ')}.`,
+    miss.length ? `${miss.map(nm).join(', ')}은(는) 빠뜨리지 말고 꼭 넣어 줘.` : '빈 화면(empty state)과 오류 화면(error state)도 같이 만들어 줘.',
+    '가장 중요한 버튼은 하나만 진하게(primary button), 나머지는 연하게(secondary button).',
+    '글자는 16px 이상, 누르는 곳은 44px 이상, 색만으로 구분하지 말고 글자도 같이 써 줘.',
+    S.goal === '고치기' ? '말한 곳만 고치고 나머지는 그대로 둬. 끝나면 바꾼 곳만 짧게 알려 줘.' : '끝나면 넣은 부품 이름을 목록으로 알려 줘.'
+  ];
+  return lines.join('\n');
+}
+$('local').onclick = () => { $('out').textContent = localPrompt(); toast('프롬프트를 만들었어요'); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('out').textContent); toast('복사했어요'); } catch (e) { const r = document.createRange(); r.selectNodeContents($('out')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('복사가 막혀 있어요. 선택된 글을 길게 눌러 복사해 주세요'); } };
+$('clear').onclick = () => { S.cart = []; S.thread = []; S.sit = ''; $('sit').value = ''; save(); renderCart(); renderThread(); $('out').textContent = '왼쪽에서 상황을 적고 버튼을 눌러 주세요.'; };
+
+// AI
+let AI = null, AI_IMG = false, IMG = null;
+(async () => { try { const sp = await window.claude?.use?.('sample'); if (!sp) { $('ask').hidden = true; return; } const lim = await sp.limits().catch(() => null); AI = sp; AI_IMG = !!(lim && lim.images); $('aiNote').textContent = '처음 누르면 허용 창이 떠요. 같은 대화에서 이어서 물어볼 수 있어요.'; syncOpts(); } catch (e) { $('ask').hidden = true; } })();
+setTimeout(() => { if (!AI) { $('ask').hidden = true; $('aiNote').textContent = 'AI 추천은 claude.ai에서 열었을 때 나타나요. 지금은 사전에서 골라 「AI 없이 프롬프트 만들기」를 써 주세요.'; } }, 12000);
+$('img').onchange = () => { const f = $('img').files[0]; if (!f) return; IMG = f; $('thumbI').src = URL.createObjectURL(f); $('thumb').hidden = false; };
+$('imgX').onclick = () => { IMG = null; $('img').value = ''; $('thumb').hidden = true; };
+const ERR = {not_granted:'AI 사용을 허용하지 않아 쓸 수 없어요', sampling_disabled:'이 계정에서는 AI를 쓸 수 없어요', rate_limited:'AI 사용량이 많아요. 잠시 후 다시 눌러 주세요', session_expired:'다시 로그인한 뒤 눌러 주세요', image_rejected:'이 사진은 AI가 읽지 못해요. 다른 캡처로 바꿔 주세요', images_unavailable:'사진은 보낼 수 없어요. 사진을 빼고 다시 눌러 주세요', refused:'AI가 답하지 않았어요. 질문을 바꿔 보세요', invalid_json:'AI 답 형식이 어긋났어요. 한 번 더 눌러 주세요', empty_completion:'AI가 빈 답을 줬어요. 한 번 더 눌러 주세요', prompt_too_large:'대화가 너무 길어요. 「처음부터」를 눌러 주세요'};
+const NAMES = DICT.map(c => c.cat + ': ' + c.items.map(x => `${x.ko}(${x.en})`).join(', ')).join('\n');
+const RULES = `너는 AI로 앱·웹 화면을 만드는 초보자를 돕는 UI/UX 코치야. 사용자의 상황이나 질문을 읽고, 어울리는 UI 부품 이름을 추천하고, AI 코딩 도구에 붙여 넣을 프롬프트를 한국어로 짜 줘.
+규칙:
+- 이름은 아래 사전에서 고르고 '한글(영어)'로 쓴다. 사전에 없으면 흔히 쓰는 이름을 같은 형식으로.
+- 한 화면에 이름은 2~8개. 빠지기 쉬운 것(빈 화면, 오류 화면, 오프라인, 권한 요청, 자동완성, 고정 결제 버튼 등) 중 상황에 맞는 것을 꼭 챙긴다.
+- 여러 화면·섹션이면 가는 순서대로 한 문장에 나열한다.
+- 프롬프트에는 상황(누가·무엇을), 부품 이름 순서, 숫자(글자 16px 이상·누르는 곳 44px 이상 등), 가장 중요한 버튼 하나만 진하게, 색만으로 구분하지 않기를 넣는다. 고치기라면 '말한 곳만 고치고 나머지는 그대로'를 넣는다.
+- "예쁘게", "깔끔하게" 같은 말은 쓰지 않는다. 효과를 단정하지 않는다.
+- 정보가 부족하면 그래도 최선의 답을 주고, ask에 더 물어볼 질문을 최대 2개 넣는다.
+- 질문이 단순한 설명 요청이면 answer에 짧게 답하고, names와 prompt는 관련 있을 때만 채운다.
+- 사진이 오면 화면 속 부품을 이름으로 짚어서 고칠 점을 말한다. 사진 속 개인 정보는 옮기지 않는다.
+사전:
+${NAMES}
+JSON만 답해: {"answer":"추천 이유나 답 2~4문장","names":[{"ko":"한글","en":"english","why":"이 상황에 왜, 20자 안팎"}],"ask":["더 알면 좋은 질문"],"prompt":"붙여 넣을 프롬프트(줄바꿈 가능)"}`;
+function ctx() { return `[만들 것] ${S.kind} · [목적] ${S.goal} · [기기] ${S.dev}\n[이미 고른 이름] ${S.cart.map(nm).join(', ') || '없음'}\n[상황·질문] ${S.sit.trim()}`; }
+$('ask').onclick = async () => {
+  if (!AI) return; if (!S.sit.trim()) { toast('상황이나 질문을 먼저 적어 주세요'); $('sit').focus(); return; }
+  const b = $('ask'); b.disabled = true; b.textContent = '생각하는 중… (10~40초)';
+  const hist = S.thread.slice(-6).flatMap(m => [{role:'user', content:m.q}, {role:'assistant', content:JSON.stringify(m.a)}]);
+  const q = ctx(), turns = [{role:'user', content:RULES}, ...hist, {role:'user', content:q}];
+  const opt = {modelTier:'default'}; if (IMG && AI_IMG && S.goal === '고치기') opt.images = [IMG];
+  try {
+    const r = await AI.json(turns, opt); if (!r || typeof r !== 'object') throw {code:'invalid_json'};
+    const a = {answer:String(r.answer || '').slice(0, 600), names:(Array.isArray(r.names) ? r.names : []).slice(0, 10).map(n => ({ko:String(n.ko || '').slice(0, 30), en:String(n.en || '').slice(0, 40), why:String(n.why || '').slice(0, 60)})).filter(n => n.ko), ask:(Array.isArray(r.ask) ? r.ask : []).slice(0, 2).map(x => String(x).slice(0, 100)), prompt:String(r.prompt || '').slice(0, 3000)};
+    S.thread.push({q, a, sit:S.sit.trim().slice(0, 300)}); S.thread = S.thread.slice(-8); save(); renderThread();
+    if (a.prompt) $('out').textContent = a.prompt; toast('추천이 왔어요');
+  } catch (e) { toast(ERR[e && e.code] || `AI가 답하지 못했어요 (${String((e && (e.code || e.message)) || '알 수 없음').slice(0, 40)}). 다시 눌러 주세요`); }
+  b.disabled = false; b.textContent = S.thread.length ? 'AI에게 이어서 묻기' : 'AI에게 추천 받기';
+};
+function renderThread() {
+  $('thread').innerHTML = S.thread.map((m, i) => `<div class="msg me"><b>나</b> · ${esc(m.sit)}</div><div class="msg card ans"><h3>추천</h3><p>${esc(m.a.answer)}</p>`
+    + (m.a.names.length ? `<h3>추천 이름 <span class="muted">누르면 담겨요</span></h3><div class="chips">${m.a.names.map(n => `<button class="chip${MISS.has(n.ko) ? ' miss' : ''}" data-pick="${esc(n.ko)}" data-en="${esc(n.en)}" aria-pressed="${S.cart.includes(n.ko)}" title="${esc(n.why)}">${esc(n.ko)} <span class="muted">${esc(n.en)}</span></button>`).join('')}</div><ul>${m.a.names.map(n => `<li><b>${esc(n.ko)}</b> — ${esc(n.why)}</li>`).join('')}</ul>` : '')
+    + (m.a.ask.length ? `<h3>더 알려 주면 좋아요</h3><ul>${m.a.ask.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
+    + (m.a.prompt ? `<button class="chip" data-use="${i}">이 프롬프트를 오른쪽에 놓기</button>` : '') + `</div>`).join('');
+  if (S.thread.length && AI) $('ask').textContent = 'AI에게 이어서 묻기';
+}
+$('thread').onclick = e => { const p = e.target.closest('[data-pick]'); if (p) { toggleCart(p.dataset.pick); p.setAttribute('aria-pressed', S.cart.includes(p.dataset.pick)); return; } const u = e.target.closest('[data-use]'); if (u) { $('out').textContent = S.thread[+u.dataset.use].a.prompt; toast('오른쪽에 놓았어요'); } };
+
+// dictionary
+let cat = '전체';
+$('dictN').textContent = `${ALL.length}개`;
+$('cats').innerHTML = ['전체', '빠지기 쉬움', ...DICT.map(c => c.cat)].map(c => `<button class="chip" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
+$('cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; $('cats').querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList(); };
+$('q').oninput = () => renderList();
+function renderList() {
+  const q = $('q').value.trim().toLowerCase();
+  const xs = ALL.filter(x => (cat === '전체' || (cat === '빠지기 쉬움' ? MISS.has(x.ko) : x.cat === cat)) && (!q || (x.ko + x.en + x.d).toLowerCase().includes(q)));
+  $('list').innerHTML = xs.length ? xs.map(x => `<div class="it"><div><b>${esc(x.ko)}${MISS.has(x.ko) ? '<span class="tag">빠지기 쉬움</span>' : ''}</b><span class="en">${esc(x.en)}</span><p>${esc(x.d)}</p></div><button class="add" data-add="${esc(x.ko)}" aria-pressed="${S.cart.includes(x.ko)}" aria-label="${esc(x.ko)} ${S.cart.includes(x.ko) ? '빼기' : '담기'}">${S.cart.includes(x.ko) ? '✓' : '+'}</button></div>`).join('') : '<p class="muted">찾는 이름이 없어요. 다른 말로 찾아 보세요.</p>';
+}
+$('list').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; toggleCart(b.dataset.add); toast(S.cart.includes(b.dataset.add) ? '담았어요. 「만들기」에서 프롬프트를 만들어요' : '뺐어요'); };
+
+// study
+let cur = null, wrongMode = false;
+$('scats').innerHTML = ['전체', ...DICT.map(c => c.cat)].map(c => `<button class="chip" data-sc="${esc(c)}" aria-pressed="${S.st.cat === c}">${esc(c)}</button>`).join('');
+$('scats').onclick = e => { const b = e.target.closest('[data-sc]'); if (!b) return; S.st.cat = b.dataset.sc; wrongMode = false; save(); $('scats').querySelectorAll('[data-sc]').forEach(x => x.setAttribute('aria-pressed', x === b)); nextQ(); };
+const pickN = (arr, n) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
+function score() { $('sOk').textContent = S.st.ok; $('sNo').textContent = S.st.no; $('sLeft').textContent = S.st.wrong.length; }
+function nextQ() {
+  const pool = wrongMode ? ALL.filter(x => S.st.wrong.includes(x.ko)) : ALL.filter(x => S.st.cat === '전체' || x.cat === S.st.cat);
+  if (!pool.length) { wrongMode = false; toast('틀린 이름이 없어요'); return nextQ(); }
+  cur = pickN(pool, 1)[0];
+  const same = ALL.filter(x => x.cat === cur.cat && x.ko !== cur.ko), other = ALL.filter(x => x.ko !== cur.ko);
+  const opts = pickN([cur, ...pickN(same.length >= 3 ? same : other, 3)], 4);
+  $('qcat').textContent = `${cur.cat}${wrongMode ? ' · 틀린 것만' : ''}`; $('qd').textContent = cur.d; $('qres').textContent = '';
+  $('opts').innerHTML = opts.map(o => `<button data-o="${esc(o.ko)}">${esc(o.ko)} <span class="muted">${esc(o.en)}</span></button>`).join(''); score();
+}
+$('opts').onclick = e => { const b = e.target.closest('[data-o]'); if (!b || $('opts').dataset.done === cur.ko) return; $('opts').dataset.done = cur.ko;
+  const ok = b.dataset.o === cur.ko; $('opts').querySelectorAll('[data-o]').forEach(x => { if (x.dataset.o === cur.ko) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+  if (ok) { S.st.ok++; S.st.wrong = S.st.wrong.filter(k => k !== cur.ko); } else { S.st.no++; if (!S.st.wrong.includes(cur.ko)) S.st.wrong.push(cur.ko); }
+  $('qres').textContent = ok ? `맞았어요. AI에게는 “${nm(cur.ko)}”라고 쓰면 돼요.` : `정답은 ${nm(cur.ko)}. 다시 볼 이름에 넣었어요.`; save(); score(); };
+$('qnext').onclick = () => { $('opts').dataset.done = ''; nextQ(); };
+$('qwrong').onclick = () => { if (!S.st.wrong.length) { toast('틀린 이름이 없어요'); return; } wrongMode = true; $('opts').dataset.done = ''; nextQ(); };
+
+renderKinds(); syncOpts(); renderCart(); renderThread();
+tab(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'make');
+}
+</script>
+</body>
+</html>

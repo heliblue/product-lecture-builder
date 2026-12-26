@@ -49,7 +49,7 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   await page.evaluate(() => { location.hash = 'd01'; }); await page.waitForTimeout(250);
   await page.click('#cnt'); await page.click('#sheet [data-go="2"]'); await page.waitForTimeout(300);
   const qz = page.locator('[data-qz2]').first(); if (await qz.count()) { await qz.click(); await page.waitForTimeout(150); ok('이름 가리기 모드 켜짐', await page.locator('.fgrid.qz').count() > 0); const c1 = page.locator('[data-rvc]').first(); await c1.click(); await page.waitForTimeout(100); ok('카드 눌러 이름 확인', await page.locator('.fc.open').count() === 1); } else ok('이름 가리기 버튼 존재', false);
-  await page.click('#cnt'); await page.click('#sheet [data-go="4"]'); await page.waitForTimeout(300);
+  await page.click('#cnt'); await page.click('#sheet [data-go="5"]'); await page.waitForTimeout(300);
   const th = page.locator('[data-think]').first(); if (await th.count()) { await page.fill('[data-tk]', '가격을 28px로');  await th.click(); await page.waitForTimeout(150); ok('좋은 지시문 보기 → 펼쳐짐', await page.locator('.box.good').count() > 0); ok('내 지시문이 좋은 지시문 옆에 보임', /28px/.test(await page.textContent('.mine'))); } else ok('좋은 지시문 먼저 떠올리기 단계 존재', false);
 
   // 5. 미션 메모 저장·복원, 완료, 축하, 완료 취소
@@ -118,14 +118,14 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
 
   // 8-2. 숙제(실습·암기)
   await fresh({ ...base });
-  ok('홈에 숙제 타일', /실습 0\/8 · 암기 0\/32/.test(await page.textContent('#hwb')));
+  ok('홈에 숙제 타일', /실습 0\/8 · 암기 0\/36/.test(await page.textContent('#hwb')));
   await page.click('#hwb'); await page.waitForTimeout(200); ok('숙제 열림 · 실습 8개', (await page.locator('[data-hd]').count()) === 8);
   await page.fill('[data-hn="p3"]', '빠진 상태 1개'); await page.click('[data-hd="p3"]'); await page.waitForTimeout(100);
   ok('실습 체크·메모 저장', !!(await S()).hw.done.p3 && (await S()).hw.notes.p3 === '빠진 상태 1개');
-  await page.click('[data-ht="m"]'); await page.waitForTimeout(100); ok('암기 카드 32개', (await page.locator('[data-hm]').count()) === 32);
+  await page.click('[data-ht="m"]'); await page.waitForTimeout(100); ok('암기 카드 36개', (await page.locator('[data-hm]').count()) === 36);
   await page.click('[data-ho="m5"]'); await page.waitForTimeout(100); ok('정답 보기 → 정답 펼침', /이즈 아웃/.test(await page.textContent('.hwc')));
-  await page.click('[data-hm="m5"]'); await page.click('[data-hh]'); await page.waitForTimeout(100); ok('안 외운 것만 → 31개', (await page.locator('[data-hm]').count()) === 31);
-  await page.click('#next'); await page.waitForTimeout(200); ok('숙제 닫기 → 홈, 타일 숫자 갱신', await page.isVisible('#homeV') && /실습 1\/8 · 암기 1\/32/.test(await page.textContent('#hwb')));
+  await page.click('[data-hm="m5"]'); await page.click('[data-hh]'); await page.waitForTimeout(100); ok('안 외운 것만 → 35개', (await page.locator('[data-hm]').count()) === 35);
+  await page.click('#next'); await page.waitForTimeout(200); ok('숙제 닫기 → 홈, 타일 숫자 갱신', await page.isVisible('#homeV') && /실습 1\/8 · 암기 1\/36/.test(await page.textContent('#hwb')));
 
   // 8-3. 미션 사진 → AI 문제 → 내 답 → 정답 비교(가짜 Claude) + 접근성
   { const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');

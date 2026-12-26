@@ -67,3 +67,7 @@
 - 사진은 이 기기(localStorage)에만 저장, AI 버튼을 누를 때만 Claude에 전송. 문제·답·결과만 진행 기록에 저장.
 - 실제 화면 중심 재정렬: 미션 D2·4·6·7·9·13·14·16, 퀴즈 D3·8·9·10·13·19, 숙제 p2·p3·p4·p5(그대로)·p7·p8.
 - 한계: AI 문제·정답도 틀릴 수 있음(화면에 안내). claude.ai 밖에서 열면 AI 버튼 없음. 실제 Claude 응답은 가짜 응답으로만 시험함.
+
+## 추가 (12-26 밤)
+- 츄즈잇 UI 이름 학습 → 강의 D1·D6 개념 2개, 암기 카드 4장(32→36). 노트: study/uiux/06_츄즈잇_학습노트.md
+- 별도 도구 「UI 프롬프트 도우미」: https://claude.ai/artifact/6tvHVDuaiMwAGzYPTfwNnE (소스 uiux_100k/helper/, 시험 tools/helper_test.js)
