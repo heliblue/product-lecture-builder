@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI 프롬프트 도우미</title>
-<meta name="claude:search" content="내 상황을 적으면 AI가 어울리는 UI 부품 이름을 추천하고 AI에게 붙여 넣을 프롬프트를 짜 주는 도구. AI 없이도 이름 사전에서 골라 프롬프트를 조립할 수 있고, 이름 맞히기 카드로 공부도 한다. 흑백에 민트 한 가지 색, PC에서는 두 칸, 휴대폰에서는 한 칸.">
+<meta name="claude:search" content="내 상황을 적으면 AI가 어울리는 UI 부품 이름을 추천하고 AI에게 붙여 넣을 프롬프트를 짜 주는 도구. AI 없이도 이름 사전에서 골라 프롬프트를 조립할 수 있고, 이름 맞히기 카드로 공부도 한다. 이름마다 민트색으로 부품을 짚은 작은 화면 그림이 있고, 흑백에 민트 한 가지 색, PC에서는 두 칸, 휴대폰에서는 한 칸.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--sub:light-dark(#4a4a4a,#b8b8b8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f4f4f4,#171717);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--onmint:#0b0b0b}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--sub:light-dark(#4a4a4a,#b8b8b8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f4f4f4,#171717);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--onmint:#0b0b0b;--g1:light-dark(#e8e8e8,#2a2a2a);--g2:light-dark(#b5b5b5,#5a5a5a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -51,12 +51,18 @@ pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;background:v
 .msg.me{background:var(--soft);border-radius:16px;padding:12px 16px}
 .ans h3:first-child{margin-top:0}
 .ans ul{margin:4px 0;padding-left:1.2em}
-.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-.it{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px}
-.it div{flex:1}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.it{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.pic{display:block;width:100%;border:0;padding:8px;background:var(--soft);cursor:zoom-in;color:var(--ink)}
+.pic svg{display:block;width:100%;height:auto;aspect-ratio:160/110}
+.itb{display:flex;gap:10px;align-items:flex-start;padding:12px}.itb div{flex:1}
+.it .w{color:var(--ink);font-size:14px;margin-top:6px}.it .w::before{content:"언제 · ";font-weight:700}
 .it b{display:block}
 .it .en{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--sub);font-size:14px}
 .it p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(560px,calc(100% - 24px));width:100%;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:16px}.dlg .pic{border-radius:14px;cursor:default}.dlg h2{margin:12px 0 0;font-size:24px}.dlg .en{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--sub)}.dlg dl{margin:12px 0}.dlg dt{font-weight:900;margin-top:10px}.dlg dd{margin:2px 0 0}
+.qpic{max-width:320px;background:var(--soft);border-radius:14px;padding:8px;margin:8px 0}.qpic svg{display:block;width:100%;height:auto}
 .add{flex:none;min-width:44px;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-weight:900;cursor:pointer}
 .add[aria-pressed=true]{background:var(--mint);color:var(--onmint);border-color:var(--mint)}
 .tag{display:inline-block;font-size:13px;background:var(--mint);color:var(--onmint);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
@@ -73,6 +79,7 @@ pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;background:v
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
+@media(max-width:600px){#cats,#scats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#cats .chip,#scats .chip{flex:none}}
 footer{border-top:2px solid var(--line);padding:16px 0 32px;font-size:14px;color:var(--sub)}
 footer a{color:inherit}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -131,6 +138,7 @@ footer a{color:inherit}
 
 <section id="v-dict" role="tabpanel" aria-labelledby="t-dict" hidden>
  <h2>UI 이름 사전 <span class="muted" id="dictN"></span></h2>
+ <p class="muted">민트색이 그 부품이에요. 그림을 누르면 크게 보고 AI에게 쓸 문장을 복사할 수 있어요.</p>
  <label class="f" for="q">이름·영어·뜻으로 찾기</label>
  <input type="search" id="q" placeholder="예: 토스트, sheet, 로딩">
  <div class="chips" id="cats" style="margin:12px 0"></div>
@@ -139,10 +147,11 @@ footer a{color:inherit}
 
 <section id="v-study" role="tabpanel" aria-labelledby="t-study" hidden>
  <div class="quiz">
-  <h2>뜻 보고 이름 맞히기</h2>
+  <h2>그림과 뜻 보고 이름 맞히기</h2>
   <div class="chips" id="scats" role="group" aria-label="공부할 범위"></div>
   <div class="score"><div><b id="sOk">0</b><span class="muted">맞힘</span></div><div><b id="sNo">0</b><span class="muted">틀림</span></div><div><b id="sLeft">0</b><span class="muted">다시 볼 이름</span></div></div>
   <p class="muted" id="qcat"></p>
+  <div class="qpic" id="qpic" aria-hidden="true"></div>
   <p class="qd" id="qd"></p>
   <div class="opts" id="opts"></div>
   <p id="qres" aria-live="polite"></p>
@@ -152,9 +161,12 @@ footer a{color:inherit}
 </main>
 
 <footer><div class="wrap">이름과 뜻은 <a href="https://choosit.kr/ui/">츄즈잇 UI 이름 자료</a>와 강의 「말로 만드는 사람」을 바탕으로 다시 썼어요. AI 추천도 틀릴 수 있어요. 결과 화면은 직접 확인해 주세요.</div></footer>
+<dialog id="det" aria-label="이름 자세히"></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data.js"></script>
+<script src="when.js"></script>
+<script src="pics.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -260,9 +272,22 @@ $('q').oninput = () => renderList();
 function renderList() {
   const q = $('q').value.trim().toLowerCase();
   const xs = ALL.filter(x => (cat === '전체' || (cat === '빠지기 쉬움' ? MISS.has(x.ko) : x.cat === cat)) && (!q || (x.ko + x.en + x.d).toLowerCase().includes(q)));
-  $('list').innerHTML = xs.length ? xs.map(x => `<div class="it"><div><b>${esc(x.ko)}${MISS.has(x.ko) ? '<span class="tag">빠지기 쉬움</span>' : ''}</b><span class="en">${esc(x.en)}</span><p>${esc(x.d)}</p></div><button class="add" data-add="${esc(x.ko)}" aria-pressed="${S.cart.includes(x.ko)}" aria-label="${esc(x.ko)} ${S.cart.includes(x.ko) ? '빼기' : '담기'}">${S.cart.includes(x.ko) ? '✓' : '+'}</button></div>`).join('') : '<p class="muted">찾는 이름이 없어요. 다른 말로 찾아 보세요.</p>';
+  $('list').innerHTML = xs.length ? xs.map(x => `<div class="it"><button class="pic" data-det="${esc(x.ko)}" aria-label="${esc(x.ko)} 크게 보기">${PIC(x.ko)}</button><div class="itb"><div><b>${esc(x.ko)}${MISS.has(x.ko) ? '<span class="tag">빠지기 쉬움</span>' : ''}</b><span class="en">${esc(x.en)}</span><p>${esc(x.d)}</p><p class="w">${esc(WHEN[x.ko] || '')}</p></div><button class="add" data-add="${esc(x.ko)}" aria-pressed="${S.cart.includes(x.ko)}" aria-label="${esc(x.ko)} ${S.cart.includes(x.ko) ? '빼기' : '담기'}">${S.cart.includes(x.ko) ? '✓' : '+'}</button></div></div>`).join('') : '<p class="muted">찾는 이름이 없어요. 다른 말로 찾아 보세요.</p>';
 }
-$('list').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; toggleCart(b.dataset.add); toast(S.cart.includes(b.dataset.add) ? '담았어요. 「만들기」에서 프롬프트를 만들어요' : '뺐어요'); };
+$('list').onclick = e => { const dt = e.target.closest('[data-det]'); if (dt) return detail(dt.dataset.det); const b = e.target.closest('[data-add]'); if (!b) return; toggleCart(b.dataset.add); toast(S.cart.includes(b.dataset.add) ? '담았어요. 「만들기」에서 프롬프트를 만들어요' : '뺐어요'); };
+
+// detail
+const ex = x => `${x.ko}(${x.en})을(를) 넣어 줘. ${x.d}.`;
+function detail(ko) { const x = byKo[ko]; if (!x) return; const d = $('det'), on = S.cart.includes(ko);
+  d.innerHTML = `<div class="dlg"><div class="pic">${PIC(ko)}</div><h2>${esc(x.ko)}${MISS.has(ko) ? '<span class="tag">빠지기 쉬움</span>' : ''}</h2><div class="en">${esc(x.en)}</div>
+  <dl><dt>무엇</dt><dd>${esc(x.d)}</dd><dt>언제 쓰나</dt><dd>${esc(WHEN[ko] || '')}</dd><dt>분류</dt><dd>${esc(x.cat)}</dd><dt>AI에게 이렇게</dt><dd><pre id="detEx">${esc(ex(x))}</pre></dd></dl>
+  ${MISS.has(ko) ? '<p class="muted">AI가 이름 없이는 잘 안 넣어 줘요. 필요하면 꼭 이름으로 적어요.</p>' : ''}
+  <div class="row"><button class="btn" data-dadd>${on ? '고른 이름에서 빼기' : '고른 이름에 담기'}</button><button class="btn alt" data-dcp>문장 복사</button><button class="btn alt" data-dx>닫기</button></div></div>`;
+  d.querySelector('[data-dadd]').onclick = () => { toggleCart(ko); d.close(); toast(S.cart.includes(ko) ? '담았어요' : '뺐어요'); };
+  d.querySelector('[data-dcp]').onclick = async () => { try { await navigator.clipboard.writeText(ex(x)); toast('복사했어요'); } catch (e) { toast('복사가 막혀 있어요. 글을 길게 눌러 복사해 주세요'); } };
+  d.querySelector('[data-dx]').onclick = () => d.close();
+  d.showModal(); d.querySelector('[data-dx]').focus(); }
+$('det').addEventListener('click', e => { if (e.target === $('det')) $('det').close(); });
 
 // study
 let cur = null, wrongMode = false;
@@ -276,7 +301,7 @@ function nextQ() {
   cur = pickN(pool, 1)[0];
   const same = ALL.filter(x => x.cat === cur.cat && x.ko !== cur.ko), other = ALL.filter(x => x.ko !== cur.ko);
   const opts = pickN([cur, ...pickN(same.length >= 3 ? same : other, 3)], 4);
-  $('qcat').textContent = `${cur.cat}${wrongMode ? ' · 틀린 것만' : ''}`; $('qd').textContent = cur.d; $('qres').textContent = '';
+  $('qcat').textContent = `${cur.cat}${wrongMode ? ' · 틀린 것만' : ''}`; $('qd').textContent = cur.d; $('qpic').innerHTML = PIC(cur.ko); $('qres').textContent = '';
   $('opts').innerHTML = opts.map(o => `<button data-o="${esc(o.ko)}">${esc(o.ko)} <span class="muted">${esc(o.en)}</span></button>`).join(''); score();
 }
 $('opts').onclick = e => { const b = e.target.closest('[data-o]'); if (!b || $('opts').dataset.done === cur.ko) return; $('opts').dataset.done = cur.ko;

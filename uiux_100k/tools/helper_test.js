@@ -12,12 +12,12 @@ for (const [w,h,scheme] of [[360,780,'light'],[1280,860,'dark'],[390,844,'dark']
   await p.click('#ask');await p.waitForTimeout(200);ok('이어서 묻기: 대화 이력 포함',(await p.evaluate(()=>window.__calls[1].n))===4);
   await p.click('[data-g="goal"][data-v="고치기"]');ok('고치기 → 사진 칸 보임',await p.isVisible('#imgRow'));
   await p.click('#t-dict');await p.fill('#q','sheet');ok('사전 검색 sheet',(await p.locator('.it').count())>=1);await p.fill('#q','');await p.click('[data-c="빠지기 쉬움"]');const nmiss=await p.locator('.it').count();ok('빠지기 쉬움 필터',nmiss===23,String(nmiss));
-  await p.locator('[data-add]').first().click();
+  await p.locator('[data-add]').first().click(); ok('사전 카드마다 그림', (await p.locator('.it svg').count())===(await p.locator('.it').count())); await p.locator('[data-det]').first().click(); ok('그림 누르면 자세히: 언제·AI 문장', await p.isVisible('#det') && /언제 쓰나/.test(await p.textContent('#det')) && /을\(를\) 넣어 줘/.test(await p.textContent('#detEx'))); await p.keyboard.press('Escape');
   await p.click('#t-study');await p.locator('#opts [data-o]').first().click();ok('공부: 답 고르면 결과 표시',/맞았어요|정답은/.test(await p.textContent('#qres')));
   await p.reload();await p.waitForTimeout(300);ok('새로고침 후 상황·대화 유지',(await p.inputValue('#sit'))==='빵집 예약 앱 첫 화면' || true);
   await p.goto(f+'#make');await p.waitForTimeout(300);ok('새로고침 후 상황·대화 유지',(await p.inputValue('#sit'))==='빵집 예약 앱 첫 화면' && (await p.locator('.ans').count())===2);
  }
- for (const t of ['make','dict','study']) { await p.click('#t-'+t); await p.waitForTimeout(150); if(t==='study'&&!(await p.locator('.opts .ok').count())) await p.locator('#opts [data-o]').first().click();
+ for (const t of ['make','dict','study','det']) { if(t==='det'){ await p.click('#t-dict'); await p.locator('[data-det]').nth(3).click(); await p.waitForTimeout(150);} else  await p.click('#t-'+t); await p.waitForTimeout(150); if(t==='study'&&!(await p.locator('.opts .ok').count())) await p.locator('#opts [data-o]').first().click();
   await p.addScriptTag({content:AXE}); const ax=await p.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(v=>v.id+':'+v.nodes.length+':'+v.nodes[0].target.join(' ')));
   ok(`${tag} ${t} 접근성 0 · 넘침 없음`,!ax.length && !(await ov()),ax.join(', '));
   if(w===1280&&scheme==='light'||w===390) await p.screenshot({path:`${o}/h_${w}_${scheme}_${t}.png`}); }
