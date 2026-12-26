@@ -848,7 +848,9 @@ let SAMPLE = null, SAMPLE_IMG = false;
 (async () => { try { const sp = await window.claude?.use?.('sample'); if (!sp) return; const lim = await sp.limits().catch(() => null); SAMPLE = sp; SAMPLE_IMG = !!(lim && lim.images); document.querySelectorAll('[data-ph]').forEach(renderPh); } catch (e) {} })();
 function lessonOf(k) { const h = HWP.find(x => 'hw-' + x.id === k), d = h ? DAYS.find(x => x.day === h.d) : DAYS.find(x => x.id === k); if (!d) return {d:null, names:[]};
   const names = [...new Set(d.screens.flatMap(sc => sc.blocks).filter(b => b.table).flatMap(b => b.table.rows.map(r => String(r[0]).replace(/\*\*/g, '').trim())).filter(Boolean))].slice(0, 40); return {d, names}; }
-const aiErr = e => e && e.code === 'not_granted' ? 'AI 사용이 허용되지 않았어요' : e && e.code === 'rate_limited' ? '잠시 후 다시 시도해 주세요' : 'AI가 답하지 못했어요. 다시 시도해 주세요';
+function dataBlob(u) { const [h, b] = u.split(','), bin = atob(b), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], {type:(h.match(/data:([^;]+)/) || [])[1] || 'image/jpeg'}); }
+const AIERR = {not_granted:'AI 사용을 허용하지 않아 쓸 수 없어요', sampling_disabled:'이 계정에서는 AI를 쓸 수 없어요', rate_limited:'AI 사용량이 많아요. 잠시 후 다시 눌러 주세요', session_expired:'다시 로그인한 뒤 눌러 주세요', image_rejected:'이 사진은 AI가 읽지 못해요. 다른 캡처로 바꿔 주세요', images_unavailable:'이 화면에서는 사진을 AI에게 보낼 수 없어요', refused:'AI가 이 사진으로는 답하지 않았어요. 개인 정보가 적은 다른 화면으로 바꿔 보세요', invalid_json:'AI 답 형식이 어긋났어요. 한 번 더 눌러 주세요', empty_completion:'AI가 빈 답을 줬어요. 한 번 더 눌러 주세요', upstream_error:'연결이 잠깐 끊겼어요. 한 번 더 눌러 주세요'};
+const aiErr = e => (e && AIERR[e.code]) || `AI가 답하지 못했어요 (${String((e && (e.code || e.message)) || "알 수 없음").slice(0, 40)}). 다시 시도해 주세요`;
 async function aiMakeQs(el, k, btn) {
   const {d, names} = lessonOf(k), src = getImg(k); if (!src || !SAMPLE) return; btn.disabled = true; btn.textContent = '사진을 보고 문제를 만드는 중… (10~20초)';
   const prompt = `너는 UI/UX 입문 과정 선생님이야. 첨부한 사진은 학습자가 실제로 쓰는 앱 화면 캡처야.
@@ -862,7 +864,7 @@ async function aiMakeQs(el, k, btn) {
 - 사진 속 개인 정보(사람 이름, 메시지 내용, 금액, 번호)는 문제와 정답에 쓰지 마.
 - 앱 화면이 아니라서 문제를 못 만들면 qs를 빈 배열로 하고 note에 이유를 한 문장으로.
 JSON만 답해: {"qs":[{"x":0,"y":0,"q":"문제","a":"정답","why":"이유"}],"note":""}`;
-  try { const blob = await (await fetch(src)).blob(); const r = await SAMPLE.json(prompt, {images:[blob], modelTier:'default'});
+  try { const blob = dataBlob(src); const r = await SAMPLE.json(prompt, {images:[blob], modelTier:'default'});
     const qs = (r && Array.isArray(r.qs) ? r.qs : []).slice(0, 6).map(q => ({x:Math.max(0, Math.min(100, +q.x || 0)), y:Math.max(0, Math.min(100, +q.y || 0)), q:String(q.q || '').slice(0, 120), a:String(q.a || '').slice(0, 120), why:String(q.why || '').slice(0, 100)})).filter(q => q.q && q.a);
     S.pq = S.pq || {}; S.pq[k] = {qs, my:qs.map(() => ''), res:null, sum:'', note:qs.length ? '' : String((r && r.note) || '이 사진으로는 문제를 만들지 못했어요').slice(0, 120)}; save(); renderPh(el); buzz();
     if (qs.length) toast(`문제 ${qs.length}개를 만들었어요. 답을 적어 보세요`);
