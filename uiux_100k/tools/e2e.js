@@ -127,6 +127,30 @@ const ymd = d => d.toISOString().slice(0, 10); const ago = n => { const d = new 
   await page.click('[data-hm="m5"]'); await page.click('[data-hh]'); await page.waitForTimeout(100); ok('안 외운 것만 → 31개', (await page.locator('[data-hm]').count()) === 31);
   await page.click('#next'); await page.waitForTimeout(200); ok('숙제 닫기 → 홈, 타일 숫자 갱신', await page.isVisible('#homeV') && /실습 1\/8 · 암기 1\/32/.test(await page.textContent('#hwb')));
 
+  // 8-3. 미션 사진 → AI 문제 → 내 답 → 정답 비교(가짜 Claude) + 접근성
+  { const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+    for (const scheme of ['light', 'dark']) {
+      const pg = await ctx.newPage(); await pg.emulateMedia({ colorScheme: scheme }); const perr = []; pg.on('pageerror', e => perr.push(String(e)));
+      await pg.addInitScript(() => { window.__calls = []; const sp = async () => ({ text: '' }); sp.limits = async () => ({ images: true });
+        sp.json = async (p, o) => { window.__calls.push((o.images || []).length); return /문제를 4개/.test(p) ? { qs: [{ x: 50, y: 4, q: '1번이 가리키는 부품의 이름은?', a: '앱바', why: '맨 위 제목 줄' }, { x: 50, y: 96, q: '2번이 가리키는 부품의 이름은?', a: '탭 바', why: '아래 큰 메뉴 줄' }, { x: 50, y: 50, q: '<img src=x onerror=alert(1)>', a: '카드', why: 'x' }] } : { res: [{ n: 1, verdict: '맞음', why: '같은 부품' }, { n: 2, verdict: '비슷함', why: '하단 메뉴는 탭 바' }, { n: 3, verdict: '안 씀', why: '답이 비어 있음' }], summary: '3개 중 1개 맞음' }; };
+        window.claude = { use: async n => n === 'sample' ? sp : null }; });
+      await pg.goto(file); await pg.evaluate(s => { localStorage.clear(); localStorage.setItem('malro-v1', JSON.stringify(s)); }, base); await pg.goto(file + '#d01'); await pg.waitForTimeout(300);
+      await pg.click('#cnt'); const nn = await pg.locator('#sheet [data-go]').count(); await pg.click(`#sheet [data-go="${nn - 1}"]`); await pg.waitForTimeout(300);
+      const b64 = await pg.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 600; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 300, 600); g.fillStyle = '#ccc'; g.fillRect(0, 0, 300, 50); g.fillRect(0, 550, 300, 50); return c.toDataURL('image/png').split(',')[1]; });
+      await pg.setInputFiles('.ph [data-pf]', { name: 'shot.png', mimeType: 'image/png', buffer: Buffer.from(b64, 'base64') }); await pg.waitForSelector('.ph [data-aq]');
+      await pg.click('.ph [data-aq]'); await pg.waitForSelector('[data-pm]');
+      if (scheme === 'light') ok('AI 문제 받기: 사진 1장 전송 → 문제 3개·번호 3개 (문제 글은 글자로만)', (await pg.locator('[data-pm]').count()) === 3 && (await pg.locator('.pin').count()) === 3 && (await pg.evaluate(() => window.__calls[0])) === 1 && (await pg.locator('.pql img').count()) === 0);
+      await pg.locator('[data-pm]').nth(0).fill('앱바'); await pg.locator('[data-pm]').nth(1).fill('하단 메뉴');
+      if (scheme === 'light') ok('답을 적으면 미션 완료 버튼으로 바뀜', /오늘 학습 완료/.test(await pg.textContent('#next')));
+      await pg.click('[data-ag]'); await pg.waitForSelector('.aibox');
+      if (scheme === 'light') { ok('정답 비교: 사진 없이 전송·문제마다 판정+정답·요약', (await pg.evaluate(() => window.__calls[1])) === 0 && (await pg.locator('.aiv').count()) === 3 && /3개 중 1개/.test(await pg.textContent('.aibox')));
+        const st = await pg.evaluate(() => JSON.parse(localStorage.getItem('malro-v1'))); ok('사진은 따로, 문제·답·결과만 진행 기록에', !JSON.stringify(st).includes('data:image') && st.pq.d01.qs.length === 3 && st.pq.d01.my[0] === '앱바' && !!(await pg.evaluate(() => localStorage.getItem('malro-img:d01'))));
+        await pg.locator('[data-pm]').nth(2).fill('카드'); ok('답을 바꾸면 "다시 비교" 안내', await pg.isVisible('.aistale')); }
+      await pg.addScriptTag({ content: AXE }); const ax = await pg.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map(v => v.id + ':' + v.nodes.length));
+      ok(`사진 문제 화면 접근성 위반 0 (${scheme})`, ax.length === 0, ax.join(', '));
+      if (scheme === 'dark') { await pg.click('[data-px]'); ok('사진 지우기 → 사진·문제·결과 삭제', !(await pg.evaluate(() => localStorage.getItem('malro-img:d01'))) && (await pg.locator('.phadd').count()) === 1 && !(await pg.evaluate(() => JSON.parse(localStorage.getItem('malro-v1')).pq.d01))); }
+      ok(`사진 기능 오류 0 (${scheme})`, perr.length === 0, perr.join(' | ')); await pg.close(); } }
+
   // 9. 완료 기록 고치기(편집 모드) + 되돌리기
   await fresh({ ...base });
   await page.click('#edb'); await page.waitForTimeout(150); const tg = page.locator('[data-tg]').first(); await tg.click(); await page.waitForTimeout(150);
