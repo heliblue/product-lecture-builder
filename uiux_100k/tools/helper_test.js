@@ -25,19 +25,26 @@ const over = async (p, tag) => ok('가로 넘침 없음 ' + tag, await p.evaluat
   ok('사전에 없는 이름(카드·가나다라)은 비활성, 긴 이름은 사전 이름으로', (await p.locator('.res .nc[disabled]').count()) === 2 && (await p.locator('.res [data-det="고정 결제 버튼"]').count()) === 1);
   ok('첫 결과에서 프롬프트가 부품보다 위', await p.evaluate(() => document.querySelector('.pbox').compareDocumentPosition(document.querySelector('.strip')) & 4));
   ok('추가 정보는 접힘', !(await p.locator('details:not(#past)').first().evaluate(d => d.open)));
+  ok('결과 화면: 처음 버튼 보임', await p.isVisible('#back'));
+  await p.click('#back'); await p.waitForTimeout(200); ok('처음 버튼 → 예시 화면, 결과는 지난 추천에', await p.isVisible('#ex') && !(await p.isVisible('#back')) && /1개/.test(await p.textContent('#pastN')));
+  await p.goForward(); await p.waitForTimeout(200); ok('앞으로 가기 → 결과 다시', (await p.locator('#out .res').count()) === 1);
+  await p.goBack(); await p.waitForTimeout(200); ok('휴대폰 뒤로가기 → 처음 화면', await p.isVisible('#ex'));
+  await p.click('#t-dict'); await p.goBack(); await p.waitForTimeout(200); ok('탭 이동 후 뒤로가기 → 이전 탭', await p.isVisible('#v-make'));
+  await p.goForward(); await p.waitForTimeout(200); await p.click('#back'); await p.waitForTimeout(200); ok('사전에서 처음 버튼 → 만들기', await p.isVisible('#v-make') && await p.isVisible('#ex'));
+  await p.click('#ex button >> nth=0'); await p.waitForSelector('#out .pbox');
   await p.locator('.nc:not([disabled])').first().click(); ok('그림 누르면 바텀시트', await p.isVisible('#sheet') && /무엇/.test(await p.textContent('#sheet')));
   await axe(p, 'sheet'); await p.click('#shX');
   // 사진만
   await p.setInputFiles('#img', shot); ok('사진 첨부 표시', await p.isVisible('#att'));
   await p.click('#send'); await p.waitForTimeout(400);
-  ok('사진만 보내도 추천·사진 전송', (await p.evaluate(() => window.__calls[1].img)) === 1 && (await p.locator('.res .me img').count()) >= 1);
-  ok('지난 추천 접힘 1개', await p.isVisible('#past') && /1개/.test(await p.textContent('#pastN')));
+  ok('사진만 보내도 추천·사진 전송', (await p.evaluate(() => window.__calls[2].img)) === 1 && (await p.locator('.res .me img').count()) >= 1);
+  ok('지난 추천 접힘 2개', await p.isVisible('#past') && /2개/.test(await p.textContent('#pastN')));
   // 직접 입력 + 엔터는 모바일에선 줄바꿈 → 버튼
   await p.fill('#sit', '헬스장 홈페이지'); await p.click('#send'); await p.waitForTimeout(300);
-  ok('이어 묻기: 이전 대화 포함', (await p.evaluate(() => window.__calls[2].n)) >= 3);
+  ok('이어 묻기: 이전 대화 포함', (await p.evaluate(() => window.__calls[3].n)) >= 3);
   await axe(p, 'make light'); await over(p, 'make 390');
   // 검수
-  await p.click('#t-check'); ok('검수 탭: 입력창 숨김', !(await p.isVisible('#composer')));
+  await p.click('#t-check'); await p.waitForTimeout(150); ok('검수 탭: 입력창 숨김', !(await p.isVisible('#composer')));
   await p.click('#rvGo'); await p.waitForTimeout(200);
   await p.setInputFiles('#rvImg', shot); await p.click('#rvGo'); await p.waitForSelector('#rvOut .pbox');
   ok('AI 검수: 고칠 곳 8개·수정 지시', /고칠 곳 8개/.test(await p.textContent('#rvOut')) && /#333/.test(await p.textContent('#rvOut')));
@@ -51,7 +58,7 @@ const over = async (p, tag) => ok('가로 넘침 없음 ' + tag, await p.evaluat
   await axe(p, 'dict'); await over(p, 'dict 390');
   // 새로고침 유지
   await p.goto(f + '#make'); await p.waitForTimeout(300);
-  const nres=await p.locator('.res').count(); ok('새로고침 후 결과 유지', (await p.locator('#v-make .res').count()) === 3);
+  const nres=await p.locator('.res').count(); ok('새로고침 후 결과 유지', (await p.locator('#v-make .res').count()) === 4);
   await p.close();
   // AI 없음
   p = await b.newPage({viewport:{width:360, height:740}}); await p.goto(f); await p.waitForTimeout(200);
